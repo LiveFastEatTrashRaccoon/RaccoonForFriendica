@@ -1,5 +1,6 @@
 package com.livefast.eattrash.raccoonforfriendica.core.preferences.store
 
+import com.livefast.eattrash.raccoonforfriendica.core.preferences.provider.SettingsProvider
 import com.russhwolf.settings.Settings
 import com.russhwolf.settings.get
 import com.russhwolf.settings.set
@@ -16,9 +17,11 @@ import kotlinx.coroutines.withContext
 @ContributesBinding(AppScope::class)
 @Inject
 class DefaultTemporaryKeyStore(
-    private val settings: Settings,
+    settingsProvider: SettingsProvider,
     private val dispatcher: CoroutineDispatcher = Dispatchers.IO,
 ) : TemporaryKeyStore {
+    private val settings = settingsProvider.provide()
+
     override suspend fun containsKey(key: String): Boolean = withContext(dispatcher) {
         settings.keys.contains(key)
     }
