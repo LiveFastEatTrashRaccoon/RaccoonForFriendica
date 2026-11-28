@@ -52,7 +52,7 @@ class EncryptingPreferencesSettings(
         addListener(key) { callback(getStringOrNull(key)) }
 
     override fun clear() {
-        preferences.apply { clear() }
+        preferences.clear()
     }
 
     override fun getBoolean(key: String, defaultValue: Boolean): Boolean {

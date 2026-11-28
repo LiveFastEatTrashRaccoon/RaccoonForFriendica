@@ -40,7 +40,7 @@ private val POLLING_INTERVAL = 1.2.seconds
 @AssistedInject
 class ConversationViewModel(
     @Assisted private val otherUserId: String,
-    @Assisted private val parentUri: String,
+    @Assisted parentUri: String,
     private val paginationManager: DirectMessagesPaginationManager,
     private val identityRepository: IdentityRepository,
     private val userRepository: UserRepository,

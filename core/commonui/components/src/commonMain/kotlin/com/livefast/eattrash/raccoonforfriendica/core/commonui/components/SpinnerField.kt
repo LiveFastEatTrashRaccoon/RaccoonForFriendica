@@ -37,8 +37,6 @@ import com.livefast.eattrash.raccoonforfriendica.core.commonui.components.di.Pre
 import com.livefast.eattrash.raccoonforfriendica.core.l10n.LocalStrings
 import com.livefast.eattrash.raccoonforfriendica.core.resources.LocalResources
 
-data class SpinnerValue(val value: String, val title: String)
-
 @Composable
 fun SpinnerField(
     modifier: Modifier = Modifier,

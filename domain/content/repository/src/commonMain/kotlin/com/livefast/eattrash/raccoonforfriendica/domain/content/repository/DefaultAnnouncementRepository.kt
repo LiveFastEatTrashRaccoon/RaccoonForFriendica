@@ -25,8 +25,8 @@ class DefaultAnnouncementRepository(private val provider: ServiceProvider) : Ann
             }
         }
         if (cachedValues.isNotEmpty()) {
-            // map to a new immutable list or Compose freaks out
-            return cachedValues.map { it }
+            // map to a new immutable list otherwise Compose freaks out
+            return cachedValues.toList()
         }
 
         return try {

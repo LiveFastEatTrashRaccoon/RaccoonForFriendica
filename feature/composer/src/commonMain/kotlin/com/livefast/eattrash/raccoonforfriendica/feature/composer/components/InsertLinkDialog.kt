@@ -35,8 +35,7 @@ import com.livefast.eattrash.raccoonforfriendica.core.l10n.LocalStrings
 import com.livefast.eattrash.raccoonforfriendica.core.utils.validation.ValidationError
 import com.livefast.eattrash.raccoonforfriendica.core.utils.validation.isValidUrl
 import com.livefast.eattrash.raccoonforfriendica.core.utils.validation.toReadableMessage
-
-data class LinkInfo(val anchor: String, val url: String)
+import com.livefast.eattrash.raccoonforfriendica.feature.composer.data.LinkInfo
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
