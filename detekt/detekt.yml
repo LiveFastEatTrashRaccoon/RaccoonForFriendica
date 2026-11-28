@@ -119,7 +119,7 @@ complexity:
     allowedConstructorParameters: 6
     ignoreDefaultParameters: false
     ignoreDataClasses: true
-    ignoreAnnotated: ['Composable', 'Inject']
+    ignoreAnnotated: ['Composable', 'Inject', 'AssistedInject']
   MethodOverloading:
     active: false
     allowedOverloads: 6
