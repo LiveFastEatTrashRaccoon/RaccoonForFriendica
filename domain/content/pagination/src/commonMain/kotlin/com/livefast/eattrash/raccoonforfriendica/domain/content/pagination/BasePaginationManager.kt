@@ -1,5 +1,6 @@
 package com.livefast.eattrash.raccoonforfriendica.domain.content.pagination
 
+import com.livefast.eattrash.raccoonforfriendica.domain.content.data.ExploreItemModel
 import com.livefast.eattrash.raccoonforfriendica.domain.content.repository.utils.PagedList
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
@@ -17,6 +18,8 @@ abstract class BasePaginationManager<T, S>(private val idSelector: (T) -> String
 
     val canFetchMore: Boolean get() = _canFetchMore
     val history: List<T> get() = _history
+
+    abstract suspend fun loadNextPage(): List<T>
 
     open suspend fun reset(specification: S) {
         mutex.withLock {

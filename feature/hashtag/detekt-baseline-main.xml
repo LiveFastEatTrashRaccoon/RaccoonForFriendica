@@ -8,7 +8,6 @@
     <ID>CyclomaticComplexMethod:HashtagViewModel.kt:HashtagViewModel$override fun reduce</ID>
     <ID>LongMethod:FollowedHashtagsScreen.kt:@Composable fun FollowedHashtagsScreen</ID>
     <ID>LongMethod:HashtagScreen.kt:@OptIn(ExperimentalMaterial3Api::class) @Composable fun HashtagScreen</ID>
-    <ID>LongParameterList:HashtagViewModel.kt:HashtagViewModel</ID>
     <ID>TooGenericExceptionCaught:FollowedHashtagsScreen.kt:e: Exception</ID>
     <ID>TooGenericExceptionCaught:FollowedHashtagsViewModel.kt:FollowedHashtagsViewModel$e: Exception</ID>
     <ID>TooGenericExceptionCaught:HashtagScreen.kt:e: Exception</ID>

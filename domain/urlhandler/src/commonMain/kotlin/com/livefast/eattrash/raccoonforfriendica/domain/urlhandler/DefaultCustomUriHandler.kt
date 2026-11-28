@@ -2,6 +2,7 @@ package com.livefast.eattrash.raccoonforfriendica.domain.urlhandler
 
 import androidx.compose.ui.platform.UriHandler
 import com.livefast.eattrash.raccoonforfriendica.core.navigation.MainRouter
+import com.livefast.eattrash.raccoonforfriendica.core.utils.debug.LogFactory
 import com.livefast.eattrash.raccoonforfriendica.core.utils.url.CustomTabsHelper
 import com.livefast.eattrash.raccoonforfriendica.domain.identity.data.UrlOpeningMode
 import com.livefast.eattrash.raccoonforfriendica.domain.identity.repository.SettingsRepository
@@ -30,8 +31,11 @@ class DefaultCustomUriHandler(
     private val hashtagProcessor: HashtagProcessor,
     private val userProcessor: UserProcessor,
     private val postProcessor: PostProcessor,
+    logFactory: LogFactory,
     dispatcher: CoroutineDispatcher = Dispatchers.IO,
 ) : CustomUriHandler {
+
+    private val log = logFactory.create("DefaultCustomUriHandler")
     private val scope = CoroutineScope(SupervisorJob() + dispatcher)
 
     override fun openUri(uri: String) {
@@ -77,7 +81,7 @@ class DefaultCustomUriHandler(
                     fallbackHandler.openUri(url)
                 } catch (e: Exception) {
                     if (e is CancellationException) throw e
-                    e.printStackTrace()
+                    log.e(e) { "Unable to open external URL" }
                 }
         }
     }

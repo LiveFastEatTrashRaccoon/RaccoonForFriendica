@@ -16,7 +16,5 @@
     <ID>MagicNumber:ListLoadingIndicator.kt:0.25f</ID>
     <ID>MagicNumber:ListLoadingIndicator.kt:0.5f</ID>
     <ID>MagicNumber:ListLoadingIndicator.kt:0.85f</ID>
-    <ID>MatchingDeclarationName:CustomModalBottomSheet.kt:CustomModalBottomSheetItem</ID>
-    <ID>MatchingDeclarationName:SpinnerField.kt:SpinnerValue</ID>
   </CurrentIssues>
 </SmellBaseline>

@@ -12,7 +12,7 @@ import com.livefast.eattrash.raccoonforfriendica.domain.content.data.TagModel
 import com.livefast.eattrash.raccoonforfriendica.domain.content.data.UserModel
 import com.livefast.eattrash.raccoonforfriendica.domain.content.data.Visibility
 import com.livefast.eattrash.raccoonforfriendica.domain.identity.data.MarkupMode
-import com.livefast.eattrash.raccoonforfriendica.feature.composer.components.LinkInfo
+import com.livefast.eattrash.raccoonforfriendica.feature.composer.data.LinkInfo
 
 sealed interface ComposerFieldType {
     data object Spoiler : ComposerFieldType

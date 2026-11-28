@@ -31,8 +31,6 @@ import kotlin.time.Duration.Companion.days
 import kotlin.time.Duration.Companion.hours
 import kotlin.time.Duration.Companion.minutes
 
-data class MuteUserInfo(val duration: Duration, val disableNotifications: Boolean)
-
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun ConfirmMuteUserBottomSheet(

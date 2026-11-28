@@ -374,6 +374,3 @@ fun AlbumDetailScreen(name: String, modifier: Modifier = Modifier) {
 private sealed interface CustomOptions : OptionId.Custom {
     data object Move : CustomOptions
 }
-
-private const val EXPORT_LIST_MIME_TYPE = "text/plain"
-private const val EXPORT_LIST_FILE_NAME = "user_list.txt"

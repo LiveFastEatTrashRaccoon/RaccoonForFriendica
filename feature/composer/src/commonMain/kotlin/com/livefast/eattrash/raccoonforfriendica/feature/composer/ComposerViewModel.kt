@@ -99,7 +99,7 @@ class ComposerViewModel(
     private var draftId: String? = null
     private var mentionSuggestionJob: Job? = null
     private var hashtagSuggestionJob: Job? = null
-    private var newAttachmentIds = mutableListOf<String>()
+    private val newAttachmentIds = mutableListOf<String>()
 
     private val shouldUserPhotoRepository: Boolean by lazy {
         supportedFeatureRepository.features.value.supportsPhotoGallery

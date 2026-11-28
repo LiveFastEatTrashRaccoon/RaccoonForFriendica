@@ -1,6 +1,5 @@
 package com.livefast.eattrash.raccoonforfriendica.core.commonui.components
 
-import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
@@ -31,7 +30,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import com.livefast.eattrash.raccoonforfriendica.core.appearance.theme.ANCILLARY_TEXT_ALPHA
@@ -42,15 +40,7 @@ import com.livefast.eattrash.raccoonforfriendica.core.resources.LocalResources
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
 
-data class CustomModalBottomSheetItem(
-    val leadingContent: @Composable (() -> Unit)? = null,
-    val label: String,
-    val subtitle: String? = null,
-    val customLabelStyle: TextStyle? = null,
-    val trailingContent: @Composable (() -> Unit)? = null,
-)
-
-@OptIn(ExperimentalMaterial3Api::class, ExperimentalFoundationApi::class)
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun CustomModalBottomSheet(
     sheetScope: CoroutineScope = rememberCoroutineScope(),
@@ -81,7 +71,7 @@ fun CustomModalBottomSheet(
     )
 }
 
-@OptIn(ExperimentalMaterial3Api::class, ExperimentalFoundationApi::class)
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun CustomModalBottomSheetContent(
     title: String = "",
