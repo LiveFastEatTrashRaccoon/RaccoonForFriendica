@@ -22,10 +22,13 @@ class DefaultNetworkStateObserverTest {
         mock<Connectivity>(MockMode.autoUnit) {
             every { statusUpdates } returns connectivityStatusUpdates
         }
+    private val connectivityProvider = mock<ConnectivityProvider> {
+        every { provide() } returns connectivity
+    }
 
     private val sut =
         DefaultNetworkStateObserver(
-            connectivity = connectivity,
+            connectivityProvider = connectivityProvider,
             dispatcher = UnconfinedTestDispatcher(),
         )
 

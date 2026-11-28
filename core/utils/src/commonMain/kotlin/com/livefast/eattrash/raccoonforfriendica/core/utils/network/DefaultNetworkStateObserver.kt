@@ -18,9 +18,10 @@ import kotlinx.coroutines.flow.stateIn
 @ContributesBinding(AppScope::class)
 @Inject
 class DefaultNetworkStateObserver(
-    private val connectivity: Connectivity,
+    connectivityProvider: ConnectivityProvider,
     dispatcher: CoroutineDispatcher = Dispatchers.IO,
 ) : NetworkStateObserver {
+    private val connectivity = connectivityProvider.provide()
     private val scope = CoroutineScope(SupervisorJob() + dispatcher)
 
     override val state =
