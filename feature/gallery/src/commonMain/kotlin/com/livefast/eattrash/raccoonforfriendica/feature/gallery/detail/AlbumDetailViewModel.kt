@@ -9,6 +9,8 @@ import com.livefast.eattrash.raccoonforfriendica.core.architecture.removeMatchin
 import com.livefast.eattrash.raccoonforfriendica.core.architecture.updateMatching
 import com.livefast.eattrash.raccoonforfriendica.core.notifications.NotificationCenter
 import com.livefast.eattrash.raccoonforfriendica.core.notifications.events.AlbumsUpdatedEvent
+import com.livefast.eattrash.raccoonforfriendica.core.utils.safeCall
+import com.livefast.eattrash.raccoonforfriendica.core.utils.safeCallSuspend
 import com.livefast.eattrash.raccoonforfriendica.core.utils.uuid.getUuid
 import com.livefast.eattrash.raccoonforfriendica.domain.content.data.AttachmentModel
 import com.livefast.eattrash.raccoonforfriendica.domain.content.pagination.AlbumPhotoPaginationManager
@@ -121,24 +123,23 @@ class AlbumDetailViewModel(
         if (uiState.value.loading) return
 
         updateState { it.copy(loading = true) }
-        try {
-            val wasRefreshing = uiState.value.refreshing
+        safeCallSuspend {
             val items = paginationManager.loadNextPage().filter { it.thumbnail != null }
+            val wasRefreshing = uiState.value.refreshing
             updateState {
                 it.copy(
                     canFetchMore = paginationManager.canFetchMore,
-                    loading = false,
-                    initial = false,
-                    refreshing = false,
                     items = items,
+                    initial = false,
+                    loading = false,
+                    refreshing = false,
                 )
             }
             if (wasRefreshing) {
                 emitEffect(AlbumDetailMvi.Effect.BackToTop)
             }
-        } catch (e: Exception) {
+        } ?: run {
             updateState { it.copy(loading = false, refreshing = false) }
-            if (e is CancellationException) throw e
         }
     }
 

@@ -1,5 +1,6 @@
 package com.livefast.eattrash.raccoonforfriendica.core.utils.datetime
 
+import com.livefast.eattrash.raccoonforfriendica.core.utils.safeCall
 import platform.Foundation.NSCalendar
 import platform.Foundation.NSCalendarIdentifierGregorian
 import platform.Foundation.NSCalendarUnitDay
@@ -40,9 +41,9 @@ private val defaultFormatter = getDateFormatter("yyyy-MM-dd'T'HH:mm:ss.SSSSSS'Z'
 private val backupFormatter = getDateFormatter("yyyy-MM-dd'T'HH:mm:ss.SSS'Z'")
 
 private fun String.tryParse(): NSDate? {
-    var res = try { defaultFormatter.dateFromString(this) } catch (_: Exception) { null }
+    var res = safeCall { defaultFormatter.dateFromString(this) }
     if (res == null) {
-        res = try { backupFormatter.dateFromString(this) } catch (_: Exception) { null }
+        res = safeCall { backupFormatter.dateFromString(this) }
     }
     return res
 }
@@ -135,10 +136,10 @@ actual fun parseDate(value: String, format: String, withLocalTimezone: Boolean):
         format = format,
         withLocalTimezone = withLocalTimezone,
     )
-    return try {
+    return safeCall {
         val date = dateFormatter.dateFromString(value) ?: return ""
         NSISO8601DateFormatter().stringFromDate(date)
-    } catch (_: Exception) { "" }
+    }.orEmpty()
 }
 
 actual fun getPrettyDate(

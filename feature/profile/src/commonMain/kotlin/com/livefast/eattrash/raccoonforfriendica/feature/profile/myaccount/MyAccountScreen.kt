@@ -66,6 +66,7 @@ import com.livefast.eattrash.raccoonforfriendica.core.l10n.LocalStrings
 import com.livefast.eattrash.raccoonforfriendica.core.navigation.BottomNavigationSection
 import com.livefast.eattrash.raccoonforfriendica.core.utils.datetime.prettifyDate
 import com.livefast.eattrash.raccoonforfriendica.core.utils.isNearTheEnd
+import com.livefast.eattrash.raccoonforfriendica.core.utils.safeCallSuspend
 import com.livefast.eattrash.raccoonforfriendica.domain.content.data.FieldModel
 import com.livefast.eattrash.raccoonforfriendica.domain.content.data.PostModel
 import com.livefast.eattrash.raccoonforfriendica.domain.content.data.original
@@ -124,7 +125,7 @@ fun MyAccountScreen(
         }
 
     suspend fun goBackToTop() {
-        try {
+        safeCallSuspend {
             if (lazyListState.firstVisibleItemIndex > 0) {
                 if (uiState.posts.isEmpty()) {
                     lazyListState.scrollToItem(1)
@@ -136,8 +137,6 @@ fun MyAccountScreen(
                 topAppBarState.heightOffset = 0f
                 topAppBarState.contentOffset = 0f
             }
-        } catch (e: Exception) {
-            if (e is CancellationException) throw e
         }
     }
 

@@ -6,6 +6,7 @@ import com.livefast.eattrash.raccoonforfriendica.core.architecture.DefaultMviDel
 import com.livefast.eattrash.raccoonforfriendica.core.architecture.MviDelegate
 import com.livefast.eattrash.raccoonforfriendica.core.utils.debug.CrashReportManager
 import com.livefast.eattrash.raccoonforfriendica.core.utils.debug.CrashReportTag
+import com.livefast.eattrash.raccoonforfriendica.core.utils.safeCallSuspend
 import com.livefast.eattrash.raccoonforfriendica.core.utils.validation.ValidationError
 import com.livefast.eattrash.raccoonforfriendica.core.utils.validation.isValidEmail
 import dev.zacsweers.metro.AppScope
@@ -78,18 +79,14 @@ class UserFeedbackViewModel(private val crashReportManager: CrashReportManager) 
             }
 
             updateState { it.copy(loading = true) }
-            try {
+            safeCallSuspend {
                 crashReportManager.collectUserFeedback(
                     tag = CrashReportTag.ReportFromAbout,
                     email = email.takeIf { it.isNotBlank() },
                     comment = comment,
                 )
                 emitEffect(UserFeedbackMvi.Effect.Success)
-            } catch (e: Exception) {
-                if (e is CancellationException) throw e
-                updateState { it.copy(loading = false) }
-                emitEffect(UserFeedbackMvi.Effect.Failure(e.message))
-            }
+            } ?: emitEffect(UserFeedbackMvi.Effect.Failure())
         }
     }
 }

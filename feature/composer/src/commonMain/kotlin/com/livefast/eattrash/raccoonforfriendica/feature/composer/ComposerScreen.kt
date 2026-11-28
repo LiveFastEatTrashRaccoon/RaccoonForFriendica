@@ -79,6 +79,7 @@ import com.livefast.eattrash.raccoonforfriendica.core.utils.compose.optimizedFor
 import com.livefast.eattrash.raccoonforfriendica.core.utils.compose.safeImePadding
 import com.livefast.eattrash.raccoonforfriendica.core.utils.datetime.epochMillis
 import com.livefast.eattrash.raccoonforfriendica.core.utils.datetime.toEpochMillis
+import com.livefast.eattrash.raccoonforfriendica.core.utils.safeCall
 import com.livefast.eattrash.raccoonforfriendica.domain.content.data.AttachmentModel
 import com.livefast.eattrash.raccoonforfriendica.domain.content.data.PostModel
 import com.livefast.eattrash.raccoonforfriendica.domain.content.data.QuotePolicy
@@ -903,10 +904,8 @@ fun ComposerScreen(
             InsertLinkDialog(
                 initialAnchor =
                 uiState.bodyValue.selection.takeIf { it.length > 0 }?.let { range ->
-                    try {
+                    safeCall {
                         uiState.bodyValue.text.substring(range.start, range.end)
-                    } catch (_: Exception) {
-                        null
                     }
                 },
                 onClose = { link ->

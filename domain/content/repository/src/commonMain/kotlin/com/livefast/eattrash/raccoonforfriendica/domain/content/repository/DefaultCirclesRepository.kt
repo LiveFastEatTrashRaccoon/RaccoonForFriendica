@@ -3,6 +3,7 @@ package com.livefast.eattrash.raccoonforfriendica.domain.content.repository
 import com.livefast.eattrash.raccoonforfriendica.core.api.form.EditListForm
 import com.livefast.eattrash.raccoonforfriendica.core.api.form.EditListMembersForm
 import com.livefast.eattrash.raccoonforfriendica.core.api.provider.ServiceProvider
+import com.livefast.eattrash.raccoonforfriendica.core.utils.safeCallSuspend
 import com.livefast.eattrash.raccoonforfriendica.domain.content.data.CircleModel
 import com.livefast.eattrash.raccoonforfriendica.domain.content.data.CircleReplyPolicy
 import com.livefast.eattrash.raccoonforfriendica.domain.content.data.UserModel
@@ -19,47 +20,36 @@ import io.ktor.utils.io.CancellationException
 @ContributesBinding(AppScope::class)
 @Inject
 class DefaultCirclesRepository(private val provider: ServiceProvider) : CirclesRepository {
-    override suspend fun getAll(): List<CircleModel>? = try {
+    override suspend fun getAll(): List<CircleModel>? = safeCallSuspend {
         provider.list.getAll().map { it.toModel() }
-    } catch (e: Exception) {
-        if (e is CancellationException) throw e
-        null
     }
 
-    override suspend fun get(id: String): CircleModel? = try {
+    override suspend fun get(id: String): CircleModel? = safeCallSuspend {
         provider.list.getBy(id).toModel()
-    } catch (e: Exception) {
-        if (e is CancellationException) throw e
-        null
     }
 
-    override suspend fun getMembers(id: String, pageCursor: String?): PagedList<UserModel>? = try {
+    override suspend fun getMembers(id: String, pageCursor: String?): PagedList<UserModel>? = safeCallSuspend {
         val (elements, cursor) = provider.list.getMembers(id = id, maxId = pageCursor)
         PagedList(list = elements.map { it.toModel() }, cursor = cursor)
-    } catch (e: Exception) {
-        if (e is CancellationException) throw e
-        null
     }
 
-    override suspend fun create(title: String, replyPolicy: CircleReplyPolicy, exclusive: Boolean): CircleModel? = try {
-        val data =
-            EditListForm(
-                title = title,
-                replyPolicy = replyPolicy.toDto(),
-                exclusive = exclusive,
-            )
-        provider.list.create(data).toModel()
-    } catch (e: Exception) {
-        if (e is CancellationException) throw e
-        null
-    }
+    override suspend fun create(title: String, replyPolicy: CircleReplyPolicy, exclusive: Boolean): CircleModel? =
+        safeCallSuspend {
+            val data =
+                EditListForm(
+                    title = title,
+                    replyPolicy = replyPolicy.toDto(),
+                    exclusive = exclusive,
+                )
+            provider.list.create(data).toModel()
+        }
 
     override suspend fun update(
         id: String,
         title: String,
         replyPolicy: CircleReplyPolicy,
         exclusive: Boolean,
-    ): CircleModel? = try {
+    ): CircleModel? = safeCallSuspend {
         val data =
             EditListForm(
                 title = title,
@@ -67,9 +57,6 @@ class DefaultCirclesRepository(private val provider: ServiceProvider) : CirclesR
                 exclusive = exclusive,
             )
         provider.list.update(id = id, data = data).toModel()
-    } catch (e: Exception) {
-        if (e is CancellationException) throw e
-        null
     }
 
     override suspend fun delete(id: String): Boolean = provider.list.delete(id)

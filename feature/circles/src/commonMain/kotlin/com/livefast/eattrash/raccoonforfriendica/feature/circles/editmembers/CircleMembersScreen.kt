@@ -55,6 +55,7 @@ import com.livefast.eattrash.raccoonforfriendica.core.utils.compose.clickableWit
 import com.livefast.eattrash.raccoonforfriendica.core.utils.compose.isWidthSizeClassBelow
 import com.livefast.eattrash.raccoonforfriendica.core.utils.compose.isWidthSizeClassEqualOrAbove
 import com.livefast.eattrash.raccoonforfriendica.core.utils.compose.optimizedForLargeScreens
+import com.livefast.eattrash.raccoonforfriendica.core.utils.safeCallSuspend
 import com.livefast.eattrash.raccoonforfriendica.feature.circles.adduser.CircleAddUserDialog
 import com.livefast.eattrash.raccoonforfriendica.feature.circles.adduser.CircleAddUserMvi
 import com.livefast.eattrash.raccoonforfriendica.feature.circles.adduser.CircleAddUserViewModel
@@ -85,15 +86,11 @@ fun CircleMembersScreen(circleId: String, modifier: Modifier = Modifier, customB
     val customBackCallback by rememberUpdatedState(customBackAction)
     var addUsersDialogOpened by remember { mutableStateOf(false) }
 
-    fun goBackToTop() {
-        try {
-            scope.launch {
-                lazyListState.scrollToItem(0)
-                topAppBarState.heightOffset = 0f
-                topAppBarState.contentOffset = 0f
-            }
-        } catch (e: Exception) {
-            if (e is CancellationException) throw e
+    suspend fun goBackToTop() {
+        safeCallSuspend {
+            lazyListState.scrollToItem(0)
+            topAppBarState.heightOffset = 0f
+            topAppBarState.contentOffset = 0f
         }
     }
 

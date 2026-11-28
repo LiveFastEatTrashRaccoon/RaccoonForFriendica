@@ -2,6 +2,7 @@ package com.livefast.eattrash.raccoonforfriendica.domain.content.repository
 
 import com.livefast.eattrash.raccoonforfriendica.core.api.provider.ServiceProvider
 import com.livefast.eattrash.raccoonforfriendica.core.utils.cache.LruCache
+import com.livefast.eattrash.raccoonforfriendica.core.utils.safeCallSuspend
 import com.livefast.eattrash.raccoonforfriendica.domain.content.data.EmojiModel
 import com.livefast.eattrash.raccoonforfriendica.domain.content.repository.utils.toModel
 import dev.zacsweers.metro.AppScope
@@ -35,7 +36,7 @@ class DefaultEmojiRepository(
         }
     }
 
-    private suspend fun retrieve(node: String?): List<EmojiModel>? = try {
+    private suspend fun retrieve(node: String?): List<EmojiModel>? = safeCallSuspend {
         val res =
             if (node == null) {
                 provider.instance.getCustomEmojis()
@@ -46,8 +47,5 @@ class DefaultEmojiRepository(
                 }
             }
         res.map { it.toModel() }
-    } catch (e: Exception) {
-        if (e is CancellationException) throw e
-        null
     }
 }

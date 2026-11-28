@@ -8,6 +8,7 @@ import com.livefast.eattrash.raccoonforfriendica.core.architecture.removeMatchin
 import com.livefast.eattrash.raccoonforfriendica.core.architecture.updateMatching
 import com.livefast.eattrash.raccoonforfriendica.core.notifications.NotificationCenter
 import com.livefast.eattrash.raccoonforfriendica.core.notifications.events.AlbumsUpdatedEvent
+import com.livefast.eattrash.raccoonforfriendica.core.utils.safeCall
 import com.livefast.eattrash.raccoonforfriendica.domain.content.repository.PhotoAlbumRepository
 import com.livefast.eattrash.raccoonforfriendica.domain.identity.repository.SettingsRepository
 import dev.zacsweers.metro.AppScope
@@ -92,24 +93,23 @@ class GalleryViewModel(
         if (uiState.value.loading) return
 
         updateState { it.copy(loading = true) }
-        try {
+        safeCall {
             val items = albumRepository.getAll().orEmpty()
             val wasRefreshing = uiState.value.refreshing
             updateState {
                 it.copy(
                     items = items,
                     canFetchMore = false,
-                    loading = false,
                     initial = false,
+                    loading = false,
                     refreshing = false,
                 )
             }
             if (wasRefreshing) {
                 emitEffect(GalleryMvi.Effect.BackToTop)
             }
-        } catch (e: Exception) {
+        } ?: run {
             updateState { it.copy(loading = false, refreshing = false) }
-            if (e is CancellationException) throw e
         }
     }
 

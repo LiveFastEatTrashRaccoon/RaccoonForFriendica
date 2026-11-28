@@ -3,6 +3,8 @@ package com.livefast.eattrash.raccoonforfriendica.core.utils.calendar
 import android.content.Context
 import android.content.Intent
 import android.provider.CalendarContract
+import com.livefast.eattrash.raccoonforfriendica.core.utils.safeCall
+import com.livefast.eattrash.raccoonforfriendica.core.utils.safeCallSuspend
 import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.ContributesBinding
 import dev.zacsweers.metro.Inject
@@ -29,10 +31,8 @@ class DefaultCalendarHelper(private val context: Context) : CalendarHelper {
                     putExtra(CalendarContract.EXTRA_EVENT_ALL_DAY, true)
                 }
             }
-        try {
+        safeCall {
             context.startActivity(intent)
-        } catch (e: Exception) {
-            if (e is CancellationException) throw e
         }
     }
 }

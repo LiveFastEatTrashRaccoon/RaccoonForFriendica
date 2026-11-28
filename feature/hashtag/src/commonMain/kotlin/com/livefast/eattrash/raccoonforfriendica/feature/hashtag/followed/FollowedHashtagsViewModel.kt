@@ -8,6 +8,7 @@ import com.livefast.eattrash.raccoonforfriendica.core.architecture.removeMatchin
 import com.livefast.eattrash.raccoonforfriendica.core.architecture.updateMatching
 import com.livefast.eattrash.raccoonforfriendica.core.notifications.NotificationCenter
 import com.livefast.eattrash.raccoonforfriendica.core.notifications.events.TagUpdatedEvent
+import com.livefast.eattrash.raccoonforfriendica.core.utils.safeCallSuspend
 import com.livefast.eattrash.raccoonforfriendica.core.utils.vibrate.HapticFeedback
 import com.livefast.eattrash.raccoonforfriendica.domain.content.pagination.FollowedHashtagsPaginationManager
 import com.livefast.eattrash.raccoonforfriendica.domain.content.repository.FollowedHashtagCache
@@ -115,20 +116,19 @@ class FollowedHashtagsViewModel(
         if (uiState.value.loading) return
 
         updateState { it.copy(loading = true) }
-        try {
+        safeCallSuspend {
             val posts = paginationManager.loadNextPage()
             updateState {
                 it.copy(
                     items = posts,
                     canFetchMore = paginationManager.canFetchMore,
-                    loading = false,
                     initial = false,
+                    loading = false,
                     refreshing = false,
                 )
             }
-        } catch (e: Exception) {
+        } ?: run {
             updateState { it.copy(loading = false, refreshing = false) }
-            if (e is CancellationException) throw e
         }
     }
 

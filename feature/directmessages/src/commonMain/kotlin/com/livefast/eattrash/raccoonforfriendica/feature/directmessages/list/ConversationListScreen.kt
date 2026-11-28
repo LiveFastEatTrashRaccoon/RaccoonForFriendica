@@ -51,6 +51,7 @@ import com.livefast.eattrash.raccoonforfriendica.core.utils.compose.isWidthSizeC
 import com.livefast.eattrash.raccoonforfriendica.core.utils.compose.isWidthSizeClassEqualOrAbove
 import com.livefast.eattrash.raccoonforfriendica.core.utils.compose.optimizedForLargeScreens
 import com.livefast.eattrash.raccoonforfriendica.core.utils.isNearTheEnd
+import com.livefast.eattrash.raccoonforfriendica.core.utils.safeCallSuspend
 import com.livefast.eattrash.raccoonforfriendica.feature.directmessages.components.ConversationItem
 import com.livefast.eattrash.raccoonforfriendica.feature.directmessages.selectuser.SelectUserMvi
 import com.livefast.eattrash.raccoonforfriendica.feature.directmessages.selectuser.SelectUserViewModel
@@ -74,15 +75,11 @@ fun ConversationListScreen(model: ConversationListMvi, modifier: Modifier = Modi
     val scope = rememberCoroutineScope()
     var selectUserToCreateConversationDialogOpen by remember { mutableStateOf(false) }
 
-    fun goBackToTop() {
-        try {
-            scope.launch {
-                lazyListState.scrollToItem(0)
-                topAppBarState.heightOffset = 0f
-                topAppBarState.contentOffset = 0f
-            }
-        } catch (e: Exception) {
-            if (e is CancellationException) throw e
+    suspend fun goBackToTop() {
+        safeCallSuspend {
+            lazyListState.scrollToItem(0)
+            topAppBarState.heightOffset = 0f
+            topAppBarState.contentOffset = 0f
         }
     }
 

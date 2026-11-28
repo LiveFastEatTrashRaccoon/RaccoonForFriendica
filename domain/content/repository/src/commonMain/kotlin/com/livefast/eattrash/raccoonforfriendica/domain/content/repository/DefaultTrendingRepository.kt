@@ -1,6 +1,7 @@
 package com.livefast.eattrash.raccoonforfriendica.domain.content.repository
 
 import com.livefast.eattrash.raccoonforfriendica.core.api.provider.ServiceProvider
+import com.livefast.eattrash.raccoonforfriendica.core.utils.safeCallSuspend
 import com.livefast.eattrash.raccoonforfriendica.domain.content.data.LinkModel
 import com.livefast.eattrash.raccoonforfriendica.domain.content.data.PostModel
 import com.livefast.eattrash.raccoonforfriendica.domain.content.data.TagModel
@@ -26,7 +27,7 @@ class DefaultTrendingRepository(
     private val otherMutex = Mutex()
     private val cachedTags: MutableList<TagModel> = mutableListOf()
 
-    override suspend fun getPosts(offset: Int, otherInstance: String?): List<PostModel>? = try {
+    override suspend fun getPosts(offset: Int, otherInstance: String?): List<PostModel>? = safeCallSuspend {
         withProvider(otherInstance) { provider ->
             val response =
                 provider.trend
@@ -36,9 +37,6 @@ class DefaultTrendingRepository(
                     )
             response.map { it.toModelWithReply() }
         }
-    } catch (e: Exception) {
-        if (e is CancellationException) throw e
-        null
     }
 
     override suspend fun getHashtags(offset: Int, refresh: Boolean, otherInstance: String?): List<TagModel>? =
@@ -51,7 +49,7 @@ class DefaultTrendingRepository(
             if (offset == 0 && cachedTags.isNotEmpty() && otherInstance.isNullOrEmpty()) {
                 cachedTags
             } else {
-                try {
+                safeCallSuspend {
                     val response =
                         provider.trend
                             .getHashtags(
@@ -67,14 +65,11 @@ class DefaultTrendingRepository(
                                 }
                             }
                         }
-                } catch (e: Exception) {
-                    if (e is CancellationException) throw e
-                    null
                 }
             }
         }
 
-    override suspend fun getLinks(offset: Int, otherInstance: String?): List<LinkModel>? = try {
+    override suspend fun getLinks(offset: Int, otherInstance: String?): List<LinkModel>? = safeCallSuspend {
         withProvider(otherInstance) { provider ->
             val response =
                 provider.trend
@@ -84,9 +79,6 @@ class DefaultTrendingRepository(
                     )
             response.map { it.toModel() }
         }
-    } catch (e: Exception) {
-        if (e is CancellationException) throw e
-        null
     }
 
     private suspend fun <T> withProvider(otherInstance: String?, block: suspend (ServiceProvider) -> T): T =

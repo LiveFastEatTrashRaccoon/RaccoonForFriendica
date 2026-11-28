@@ -17,6 +17,7 @@ import com.livefast.eattrash.raccoonforfriendica.core.notifications.events.PostU
 import com.livefast.eattrash.raccoonforfriendica.core.utils.datetime.epochMillis
 import com.livefast.eattrash.raccoonforfriendica.core.utils.datetime.getDurationFromNowToDate
 import com.livefast.eattrash.raccoonforfriendica.core.utils.datetime.toIso8601Timestamp
+import com.livefast.eattrash.raccoonforfriendica.core.utils.safeCallSuspend
 import com.livefast.eattrash.raccoonforfriendica.core.utils.substituteAllOccurrences
 import com.livefast.eattrash.raccoonforfriendica.core.utils.uuid.getUuid
 import com.livefast.eattrash.raccoonforfriendica.domain.content.data.AttachmentModel
@@ -1646,7 +1647,7 @@ class ComposerViewModel(
             updateState { it.copy(loading = true) }
             val editId = editedPostId
             val defaultQuotePolicy = userRepository.getCurrent()?.quotePolicy
-            try {
+            val success = safeCallSuspend {
                 val res =
                     when (publicationType) {
                         is PublicationType.Scheduled -> {
@@ -1752,7 +1753,6 @@ class ComposerViewModel(
                             }
                         }
                     }
-                updateState { it.copy(loading = false) }
                 if (res != null) {
                     when (currentState.publicationType) {
                         is PublicationType.Scheduled -> {
@@ -1796,10 +1796,10 @@ class ComposerViewModel(
                 } else {
                     emitEffect(ComposerMvi.Effect.Failure(null))
                 }
-            } catch (e: Exception) {
-                if (e is CancellationException) throw e
-                updateState { it.copy(loading = false) }
-                emitEffect(ComposerMvi.Effect.Failure(message = e.message))
+            } != null
+            updateState { it.copy(loading = false) }
+            if (!success) {
+                emitEffect(ComposerMvi.Effect.Failure())
             }
         }
     }

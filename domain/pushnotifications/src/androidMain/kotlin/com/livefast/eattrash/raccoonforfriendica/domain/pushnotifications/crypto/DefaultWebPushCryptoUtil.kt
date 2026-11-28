@@ -1,5 +1,6 @@
 package com.livefast.eattrash.raccoonforfriendica.domain.pushnotifications.crypto
 
+import com.livefast.eattrash.raccoonforfriendica.core.utils.safeCall
 import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.ContributesBinding
 import dev.zacsweers.metro.Inject
@@ -88,72 +89,67 @@ class DefaultWebPushCryptoUtil : WebPushCryptoUtil {
         publicKey: String,
         privateKey: String,
         authSecret: String,
-    ): String? {
-        try {
-            // 1. parse the RFC 8291 payload header
-            val payload = WebPushPayloadParser.parse(encryptedPayload) ?: return null
+    ): String? = safeCall {
+        // 1. parse the RFC 8291 payload header
+        val payload = WebPushPayloadParser.parse(encryptedPayload) ?: return null
 
-            // 2. decode the receiver's stored material
-            val receiverPubKeyBytes = Base64.UrlSafe.withPadding(
-                Base64.PaddingOption.ABSENT_OPTIONAL,
-            ).decode(publicKey)
-            val receiverPrivKeyBytes = Base64.UrlSafe.withPadding(
-                Base64.PaddingOption.ABSENT_OPTIONAL,
-            ).decode(privateKey)
-            val authSecretBytes = Base64.UrlSafe.withPadding(
-                Base64.PaddingOption.ABSENT_OPTIONAL,
-            ).decode(authSecret)
+        // 2. decode the receiver's stored material
+        val receiverPubKeyBytes = Base64.UrlSafe.withPadding(
+            Base64.PaddingOption.ABSENT_OPTIONAL,
+        ).decode(publicKey)
+        val receiverPrivKeyBytes = Base64.UrlSafe.withPadding(
+            Base64.PaddingOption.ABSENT_OPTIONAL,
+        ).decode(privateKey)
+        val authSecretBytes = Base64.UrlSafe.withPadding(
+            Base64.PaddingOption.ABSENT_OPTIONAL,
+        ).decode(authSecret)
 
-            // 3. reconstruct JCA keys
-            val params = getECParameterSpec()
-            val receiverPrivateKey = decodePrivateKey(receiverPrivKeyBytes, params)
-            val senderPublicKey = decodePublicKey(payload.senderPublicKey, params)
+        // 3. reconstruct JCA keys
+        val params = getECParameterSpec()
+        val receiverPrivateKey = decodePrivateKey(receiverPrivKeyBytes, params)
+        val senderPublicKey = decodePublicKey(payload.senderPublicKey, params)
 
-            // 4. ECDH key agreement
-            val keyAgreement = KeyAgreement.getInstance(WebPushConstants.KEY_AGREEMENT_ALGORITHM)
-            keyAgreement.init(receiverPrivateKey)
-            keyAgreement.doPhase(senderPublicKey, true)
-            val sharedSecret = keyAgreement.generateSecret()
+        // 4. ECDH key agreement
+        val keyAgreement = KeyAgreement.getInstance(WebPushConstants.KEY_AGREEMENT_ALGORITHM)
+        keyAgreement.init(receiverPrivateKey)
+        keyAgreement.doPhase(senderPublicKey, true)
+        val sharedSecret = keyAgreement.generateSecret()
 
-            // 5. derive keys using HKDF-SHA256 (RFC 8291 Section 3.2 & 3.3)
-            val webPushInfo = WebPushConstants.INFO_WEB_PUSH + receiverPubKeyBytes + payload.senderPublicKey
-            val ikm = hkdf(
-                salt = authSecretBytes,
-                ikm = sharedSecret,
-                info = webPushInfo,
-                length = WebPushConstants.HKDF_IKM_LENGTH,
-            )
+        // 5. derive keys using HKDF-SHA256 (RFC 8291 Section 3.2 & 3.3)
+        val webPushInfo = WebPushConstants.INFO_WEB_PUSH + receiverPubKeyBytes + payload.senderPublicKey
+        val ikm = hkdf(
+            salt = authSecretBytes,
+            ikm = sharedSecret,
+            info = webPushInfo,
+            length = WebPushConstants.HKDF_IKM_LENGTH,
+        )
 
-            val cek = hkdf(
-                salt = payload.salt,
-                ikm = ikm,
-                info = WebPushConstants.INFO_CEK,
-                length = WebPushConstants.AES_KEY_LENGTH,
-            )
+        val cek = hkdf(
+            salt = payload.salt,
+            ikm = ikm,
+            info = WebPushConstants.INFO_CEK,
+            length = WebPushConstants.AES_KEY_LENGTH,
+        )
 
-            val nonce = hkdf(
-                salt = payload.salt,
-                ikm = ikm,
-                info = WebPushConstants.INFO_NONCE,
-                length = WebPushConstants.AES_NONCE_LENGTH,
-            )
+        val nonce = hkdf(
+            salt = payload.salt,
+            ikm = ikm,
+            info = WebPushConstants.INFO_NONCE,
+            length = WebPushConstants.AES_NONCE_LENGTH,
+        )
 
-            // 6. decrypt using AES/GCM/NoPadding
-            val cipher = Cipher.getInstance(WebPushConstants.CIPHER_ALGORITHM)
-            cipher.init(
-                Cipher.DECRYPT_MODE,
-                SecretKeySpec(cek, WebPushConstants.AES_ALGORITHM),
-                GCMParameterSpec(WebPushConstants.GCM_TAG_LENGTH_BITS, nonce),
-            )
-            val decryptedBytes = cipher.doFinal(payload.ciphertext)
+        // 6. decrypt using AES/GCM/NoPadding
+        val cipher = Cipher.getInstance(WebPushConstants.CIPHER_ALGORITHM)
+        cipher.init(
+            Cipher.DECRYPT_MODE,
+            SecretKeySpec(cek, WebPushConstants.AES_ALGORITHM),
+            GCMParameterSpec(WebPushConstants.GCM_TAG_LENGTH_BITS, nonce),
+        )
+        val decryptedBytes = cipher.doFinal(payload.ciphertext)
 
-            // 7. remove RFC 8188 record padding and extract plaintext
-            val plaintextBytes = removePadding(decryptedBytes) ?: return null
-            return String(plaintextBytes, Charsets.UTF_8)
-        } catch (e: Exception) {
-            if (e is CancellationException) throw e
-            return null
-        }
+        // 7. remove RFC 8188 record padding and extract plaintext
+        val plaintextBytes = removePadding(decryptedBytes) ?: return null
+        return String(plaintextBytes, Charsets.UTF_8)
     }
 
     /**

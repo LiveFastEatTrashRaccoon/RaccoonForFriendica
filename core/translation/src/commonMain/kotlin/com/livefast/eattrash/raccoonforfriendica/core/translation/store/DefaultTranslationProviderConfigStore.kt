@@ -2,6 +2,7 @@ package com.livefast.eattrash.raccoonforfriendica.core.translation.store
 
 import com.livefast.eattrash.raccoonforfriendica.core.preferences.store.TemporaryKeyStore
 import com.livefast.eattrash.raccoonforfriendica.core.translation.TranslationProviderConfig
+import com.livefast.eattrash.raccoonforfriendica.core.utils.safeCall
 import com.livefast.eattrash.raccoonforfriendica.core.utils.uuid.getUuid
 import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.ContributesBinding
@@ -34,11 +35,8 @@ class DefaultTranslationProviderConfigStore(private val keyStore: TemporaryKeySt
         val defaultId = getDefaultId()
         val key = getKey(id)
         val rawValue = keyStore.get(key, "{}")
-        return try {
+        return safeCall {
             JsonSerializer.decodeFromString<TranslationProviderConfig>(rawValue)
-        } catch (e: Exception) {
-            if (e is CancellationException) throw e
-            null
         }?.let {
             it.copy(default = it.id == defaultId)
         }

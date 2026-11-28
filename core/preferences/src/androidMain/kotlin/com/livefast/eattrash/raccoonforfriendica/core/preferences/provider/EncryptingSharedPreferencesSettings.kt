@@ -175,21 +175,17 @@ class EncryptingSharedPreferencesSettings(
     override val size: Int
         get() = preferences.all.size
 
-    private fun decrypt(value: String): String = try {
+    private fun decrypt(value: String): String = runCatching {
         if (value.isEmpty()) return ""
         val bytes = encryptionHelper.decodeFromString(value)
         if (bytes.isEmpty()) return ""
         encryptionHelper.decrypt(bytes).orEmpty()
-    } catch (_: Exception) {
-        ""
-    }
+    }.getOrDefault("")
 
-    private fun encrypt(value: String): String = try {
+    private fun encrypt(value: String): String = runCatching {
         val bytes = encryptionHelper.encrypt(value) ?: byteArrayOf()
         encryptionHelper.encodeToString(bytes)
-    } catch (_: Exception) {
-        ""
-    }
+    }.getOrDefault("")
 
     /*
      * Inspired from com.russhwolf.settings.SharedPreferencesSettings#addListener

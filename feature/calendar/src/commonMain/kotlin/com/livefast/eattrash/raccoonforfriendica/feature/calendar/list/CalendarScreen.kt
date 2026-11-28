@@ -46,6 +46,7 @@ import com.livefast.eattrash.raccoonforfriendica.core.utils.compose.isWidthSizeC
 import com.livefast.eattrash.raccoonforfriendica.core.utils.compose.optimizedForLargeScreens
 import com.livefast.eattrash.raccoonforfriendica.core.utils.datetime.toEpochMillis
 import com.livefast.eattrash.raccoonforfriendica.core.utils.isNearTheEnd
+import com.livefast.eattrash.raccoonforfriendica.core.utils.safeCallSuspend
 import com.livefast.eattrash.raccoonforfriendica.domain.urlhandler.openExternally
 import com.livefast.eattrash.raccoonforfriendica.feature.calendar.composables.CalendarHeader
 import com.livefast.eattrash.raccoonforfriendica.feature.calendar.composables.CalendarRow
@@ -67,15 +68,11 @@ fun CalendarScreen(model: CalendarMvi, modifier: Modifier = Modifier) {
     val snackbarHostState = remember { SnackbarHostState() }
     val calendarHelper = LocalUiDeps.current.calendarHelper
 
-    fun goBackToTop() {
-        try {
-            scope.launch {
-                lazyListState.scrollToItem(0)
-                topAppBarState.heightOffset = 0f
-                topAppBarState.contentOffset = 0f
-            }
-        } catch (e: Exception) {
-            if (e is CancellationException) throw e
+    suspend fun goBackToTop() {
+        safeCallSuspend {
+            lazyListState.scrollToItem(0)
+            topAppBarState.heightOffset = 0f
+            topAppBarState.contentOffset = 0f
         }
     }
 

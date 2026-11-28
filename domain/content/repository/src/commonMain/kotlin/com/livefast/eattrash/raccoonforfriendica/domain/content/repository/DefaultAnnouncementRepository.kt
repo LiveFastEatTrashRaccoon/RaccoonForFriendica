@@ -1,6 +1,7 @@
 package com.livefast.eattrash.raccoonforfriendica.domain.content.repository
 
 import com.livefast.eattrash.raccoonforfriendica.core.api.provider.ServiceProvider
+import com.livefast.eattrash.raccoonforfriendica.core.utils.safeCallSuspend
 import com.livefast.eattrash.raccoonforfriendica.domain.content.data.AnnouncementModel
 import com.livefast.eattrash.raccoonforfriendica.domain.content.repository.utils.toModel
 import dev.zacsweers.metro.AppScope
@@ -29,7 +30,7 @@ class DefaultAnnouncementRepository(private val provider: ServiceProvider) : Ann
             return cachedValues.toList()
         }
 
-        return try {
+        return safeCallSuspend {
             val response = provider.announcement.getAll()
             response
                 .map { it.toModel() }
@@ -38,9 +39,6 @@ class DefaultAnnouncementRepository(private val provider: ServiceProvider) : Ann
                         cachedValues.addAll(it)
                     }
                 }
-        } catch (e: Exception) {
-            if (e is CancellationException) throw e
-            null
         }
     }
 

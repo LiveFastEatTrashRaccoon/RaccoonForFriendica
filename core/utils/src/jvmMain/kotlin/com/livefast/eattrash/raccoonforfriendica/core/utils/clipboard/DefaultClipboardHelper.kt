@@ -1,6 +1,7 @@
 package com.livefast.eattrash.raccoonforfriendica.core.utils.clipboard
 
 import androidx.compose.ui.platform.Clipboard
+import com.livefast.eattrash.raccoonforfriendica.core.utils.safeCall
 import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.ContributesBinding
 import dev.zacsweers.metro.Inject
@@ -29,7 +30,7 @@ class DefaultClipboardHelper(private val dispatcher: CoroutineDispatcher = Dispa
         systemClipboard.setContents(selection, selection)
     }
 
-    override suspend fun getText(): String? = try {
+    override suspend fun getText(): String? = safeCall {
         val systemClipboard = Toolkit.getDefaultToolkit().systemClipboard
         val contents = systemClipboard.getContents(null)
 
@@ -40,11 +41,5 @@ class DefaultClipboardHelper(private val dispatcher: CoroutineDispatcher = Dispa
         } else {
             null
         }
-    } catch (_: UnsupportedFlavorException) {
-        null
-    } catch (_: IOException) {
-        null
-    } catch (_: Exception) {
-        null
     }
 }

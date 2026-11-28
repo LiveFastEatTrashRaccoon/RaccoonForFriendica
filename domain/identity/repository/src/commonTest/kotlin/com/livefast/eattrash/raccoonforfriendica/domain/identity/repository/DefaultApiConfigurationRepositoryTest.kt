@@ -107,7 +107,7 @@ class DefaultApiConfigurationRepositoryTest {
 
     // region refresh
     @Test
-    fun `given previous OAuth2 credentials when refresh then result is success`() = runTest {
+    fun `given previous OAuth2 credentials when refresh then result is true`() = runTest {
         val refreshToken = "fake-refresh-token"
         everySuspend { keyStore.get("lastCred2", any<String>()) } returns refreshToken
         everySuspend {
@@ -118,14 +118,14 @@ class DefaultApiConfigurationRepositoryTest {
 
         val res = sut.refresh()
 
-        assertTrue(res.isSuccess)
+        assertTrue(res)
         verifySuspend {
             authManager.performRefresh(refreshToken)
         }
     }
 
     @Test
-    fun `given no previous OAuth2 credentials when refresh then result is failure`() = runTest {
+    fun `given no previous OAuth2 credentials when refresh then result is false`() = runTest {
         everySuspend { keyStore.get("lastCred1", "") } returns ""
         everySuspend { keyStore.get("lastCred2", "") } returns ""
         val credentials =
@@ -134,11 +134,11 @@ class DefaultApiConfigurationRepositoryTest {
 
         val res = sut.refresh()
 
-        assertTrue(res.isFailure)
+        assertFalse(res)
     }
 
     @Test
-    fun `given failure when refresh then result is failure`() = runTest {
+    fun `given failure when refresh then result is false`() = runTest {
         val refreshToken = "fake-refresh-token"
         everySuspend { keyStore.get("lastCred2", any<String>()) } returns refreshToken
         everySuspend { authManager.performRefresh(any()) } returns null
@@ -147,7 +147,7 @@ class DefaultApiConfigurationRepositoryTest {
 
         val res = sut.refresh()
 
-        assertTrue(res.isFailure)
+        assertFalse(res)
         verifySuspend {
             authManager.performRefresh(refreshToken)
         }

@@ -46,6 +46,7 @@ import com.livefast.eattrash.raccoonforfriendica.core.resources.LocalResources
 import com.livefast.eattrash.raccoonforfriendica.core.utils.compose.clickableWithoutFocus
 import com.livefast.eattrash.raccoonforfriendica.core.utils.compose.isWidthSizeClassBelow
 import com.livefast.eattrash.raccoonforfriendica.core.utils.compose.optimizedForLargeScreens
+import com.livefast.eattrash.raccoonforfriendica.core.utils.safeCallSuspend
 import com.livefast.eattrash.raccoonforfriendica.domain.content.data.UnpublishedType
 import com.livefast.eattrash.raccoonforfriendica.domain.content.data.safeKey
 import com.livefast.eattrash.raccoonforfriendica.domain.content.data.toReadableName
@@ -68,12 +69,10 @@ fun UnpublishedScreen(model: UnpublishedMvi, modifier: Modifier = Modifier) {
     var confirmDeletePostId by remember { mutableStateOf<String?>(null) }
 
     suspend fun goBackToTop() {
-        try {
+        safeCallSuspend {
             lazyListState.scrollToItem(0)
             topAppBarState.heightOffset = 0f
             topAppBarState.contentOffset = 0f
-        } catch (e: Exception) {
-            if (e is CancellationException) throw e
         }
     }
 

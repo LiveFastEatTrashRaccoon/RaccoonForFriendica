@@ -1,6 +1,7 @@
 package com.livefast.eattrash.raccoonforfriendica.domain.content.repository
 
 import com.livefast.eattrash.raccoonforfriendica.core.api.provider.ServiceProvider
+import com.livefast.eattrash.raccoonforfriendica.core.utils.safeCallSuspend
 import com.livefast.eattrash.raccoonforfriendica.domain.content.data.PostModel
 import com.livefast.eattrash.raccoonforfriendica.domain.content.data.TranslatedPostModel
 import dev.zacsweers.metro.AppScope
@@ -15,7 +16,7 @@ import io.ktor.utils.io.CancellationException
 @ContributesBinding(AppScope::class)
 @Inject
 class DefaultTranslationRepository(private val provider: ServiceProvider) : TranslationRepository {
-    override suspend fun getTranslation(post: PostModel, targetLang: String): TranslatedPostModel? = try {
+    override suspend fun getTranslation(post: PostModel, targetLang: String): TranslatedPostModel? = safeCallSuspend {
         val res =
             provider.status.translate(
                 id = post.id,
@@ -59,8 +60,5 @@ class DefaultTranslationRepository(private val provider: ServiceProvider) : Tran
             ),
             provider = res.provider,
         )
-    } catch (e: Exception) {
-        if (e is CancellationException) throw e
-        null
     }
 }

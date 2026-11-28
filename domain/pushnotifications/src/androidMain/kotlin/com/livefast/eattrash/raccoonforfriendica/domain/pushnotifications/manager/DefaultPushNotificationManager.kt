@@ -8,6 +8,7 @@ import android.content.Context
 import android.content.Intent
 import com.livefast.eattrash.raccoonforfriendica.core.l10n.Strings
 import com.livefast.eattrash.raccoonforfriendica.core.utils.debug.LogFactory
+import com.livefast.eattrash.raccoonforfriendica.core.utils.safeCallSuspend
 import com.livefast.eattrash.raccoonforfriendica.domain.content.data.NotificationPolicy
 import com.livefast.eattrash.raccoonforfriendica.domain.content.data.NotificationType
 import com.livefast.eattrash.raccoonforfriendica.domain.content.repository.InboxManager
@@ -201,12 +202,10 @@ class DefaultPushNotificationManager(
             return
         }
 
-        val notification = try {
+        val notification = safeCallSuspend {
             notificationRepository.decodeWebPush(decodedPayload)
-        } catch (e: Exception) {
-            log.e(e) { "Unable to parse notification data" }
-            return
-        }
+        } ?: return
+
         val channelId = getChannelId(type = notification.type, account = account)
 
         // specific granular notification

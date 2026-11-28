@@ -76,6 +76,7 @@ import com.livefast.eattrash.raccoonforfriendica.core.utils.compose.isWidthSizeC
 import com.livefast.eattrash.raccoonforfriendica.core.utils.compose.isWidthSizeClassEqualOrAbove
 import com.livefast.eattrash.raccoonforfriendica.core.utils.compose.optimizedForLargeScreens
 import com.livefast.eattrash.raccoonforfriendica.core.utils.datetime.getDurationFromDateToNow
+import com.livefast.eattrash.raccoonforfriendica.core.utils.safeCallSuspend
 import com.livefast.eattrash.raccoonforfriendica.domain.content.data.PostModel
 import com.livefast.eattrash.raccoonforfriendica.domain.content.data.isOldPost
 import com.livefast.eattrash.raccoonforfriendica.domain.content.data.nodeName
@@ -128,15 +129,11 @@ fun PostDetailScreen(
     var lazyListState = rememberLazyListState()
     val isHomeInstance = otherInstance.isNullOrEmpty()
 
-    fun goBackToTop() {
-        try {
-            scope.launch {
-                lazyListState.scrollToItem(0)
-                topAppBarState.heightOffset = 0f
-                topAppBarState.contentOffset = 0f
-            }
-        } catch (e: Exception) {
-            if (e is CancellationException) throw e
+    suspend fun goBackToTop() {
+        safeCallSuspend {
+            lazyListState.scrollToItem(0)
+            topAppBarState.heightOffset = 0f
+            topAppBarState.contentOffset = 0f
         }
     }
 
@@ -145,10 +142,8 @@ fun PostDetailScreen(
             .onEach { event ->
                 when (event) {
                     is PostDetailMvi.Effect.ScrollToItem ->
-                        try {
+                        safeCallSuspend {
                             lazyListState.scrollToItem(event.index)
-                        } catch (e: Exception) {
-                            if (e is CancellationException) throw e
                         }
 
                     PostDetailMvi.Effect.PollVoteFailure -> pollErrorDialogOpened = true

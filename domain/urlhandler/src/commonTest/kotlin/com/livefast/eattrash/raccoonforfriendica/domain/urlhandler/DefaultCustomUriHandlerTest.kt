@@ -47,9 +47,6 @@ class DefaultCustomUriHandlerTest {
         mock<PostProcessor> {
             everySuspend { process(any()) } returns false
         }
-    private val logFactory = mock<LogFactory> {
-        every { create(any()) } returns mock()
-    }
 
     @OptIn(ExperimentalCoroutinesApi::class)
     private val sut =
@@ -61,7 +58,6 @@ class DefaultCustomUriHandlerTest {
             hashtagProcessor = hashtagProcessor,
             userProcessor = userProcessor,
             postProcessor = postProcessor,
-            logFactory = logFactory,
             dispatcher = UnconfinedTestDispatcher(),
         )
 

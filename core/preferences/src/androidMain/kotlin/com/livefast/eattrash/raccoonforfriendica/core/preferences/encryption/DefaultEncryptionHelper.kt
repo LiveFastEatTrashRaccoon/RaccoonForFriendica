@@ -22,8 +22,8 @@ class DefaultEncryptionHelper : EncryptionHelper {
         KeyStore.getInstance(STORE_NAME).apply { load(null) }
     }
 
-    override fun encrypt(input: String): ByteArray? = try {
-        val secretKey = getOrCreateMasterKey() ?: return null
+    override fun encrypt(input: String): ByteArray? = runCatching {
+        val secretKey = getOrCreateMasterKey() ?: return@runCatching null
         val cipher = Cipher.getInstance(CIPHER_ALGORITHM)
         cipher.init(Cipher.ENCRYPT_MODE, secretKey)
 
@@ -31,13 +31,11 @@ class DefaultEncryptionHelper : EncryptionHelper {
         val iv = cipher.iv
 
         iv + data
-    } catch (_: Exception) {
-        null
-    }
+    }.getOrNull()
 
-    override fun decrypt(input: ByteArray): String? = try {
-        val secretKey = getOrCreateMasterKey() ?: return null
-        if (input.size <= IV_SIZE) return null
+    override fun decrypt(input: ByteArray): String? = runCatching {
+        val secretKey = getOrCreateMasterKey() ?: return@runCatching null
+        if (input.size <= IV_SIZE) return@runCatching null
 
         val iv = input.sliceArray(0 until IV_SIZE)
         val data = input.sliceArray(IV_SIZE until input.size)
@@ -46,21 +44,15 @@ class DefaultEncryptionHelper : EncryptionHelper {
         cipher.init(Cipher.DECRYPT_MODE, secretKey, spec)
 
         cipher.doFinal(data).toString(Charsets.UTF_8)
-    } catch (_: Exception) {
-        null
-    }
+    }.getOrNull()
 
-    override fun encodeToString(input: ByteArray): String = try {
+    override fun encodeToString(input: ByteArray): String = runCatching {
         Base64.encode(input)
-    } catch (_: Exception) {
-        ""
-    }
+    }.getOrDefault("")
 
-    override fun decodeFromString(input: String): ByteArray = try {
+    override fun decodeFromString(input: String): ByteArray = runCatching {
         Base64.decode(source = input)
-    } catch (_: Exception) {
-        byteArrayOf()
-    }
+    }.getOrDefault(byteArrayOf())
 
     private fun getOrCreateMasterKey(): SecretKey? {
         val existing = store.containsAlias(ALIAS_NAME)

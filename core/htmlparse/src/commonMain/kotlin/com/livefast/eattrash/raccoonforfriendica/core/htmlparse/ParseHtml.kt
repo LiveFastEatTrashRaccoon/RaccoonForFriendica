@@ -10,6 +10,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.style.TextIndent
 import androidx.compose.ui.unit.sp
+import com.livefast.eattrash.raccoonforfriendica.core.utils.safeCall
 import com.mohamedrejeb.ksoup.entities.KsoupEntities
 import com.mohamedrejeb.ksoup.html.parser.KsoupHtmlHandler
 import com.mohamedrejeb.ksoup.html.parser.KsoupHtmlParser
@@ -128,18 +129,14 @@ fun String.parseHtml(
                     "span", "br", "img" -> Unit
 
                     "b", "strong", "u", "i", "em", "s", "code" ->
-                        try {
+                        safeCall {
                             builder.pop()
-                        } catch (_: Exception) {
-                            // no-op
                         }
 
                     "a" ->
-                        try {
+                        safeCall {
                             builder.pop() // corresponds to pushStyle
                             builder.pop() // corresponds to pushStringAnnotation
-                        } catch (_: Exception) {
-                            // no-op
                         }
 
                     "h1", "h2", "h3", "h4", "h5", "h6" -> {
@@ -156,11 +153,9 @@ fun String.parseHtml(
                     "li" -> builder.appendLine()
 
                     "blockquote" ->
-                        try {
+                        safeCall {
                             builder.pop() // corresponds to pushStyle (ParagraphStyle)
                             builder.pop() // corresponds to pushStyle (SpanStyle)
-                        } catch (_: Exception) {
-                            // no-op
                         }
 
                     else -> println("onCloseTag: Unhandled tag $name")
@@ -179,11 +174,9 @@ fun String.parseHtml(
         end()
     }
 
-    return try {
+    return safeCall {
         builder.toAnnotatedString()
-    } catch (_: Exception) {
-        AnnotatedString(text = "")
-    }
+    } ?: AnnotatedString(text = "")
 }
 
 private fun String.sanitize(requiresHtmlDecode: Boolean): String = run {

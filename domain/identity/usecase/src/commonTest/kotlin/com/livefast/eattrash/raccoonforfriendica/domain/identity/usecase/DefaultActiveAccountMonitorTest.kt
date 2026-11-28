@@ -140,7 +140,7 @@ class DefaultActiveAccountMonitorTest {
 
     @Test
     fun `given started when Unauthorized event occurs then interactions are as expected`() = runTest {
-        everySuspend { apiConfigurationRepository.refresh() } returns Result.success(Unit)
+        everySuspend { apiConfigurationRepository.refresh() } returns true
         val account = AccountModel(id = 1, handle = "user@example.com", remoteId = "fake-user-id")
         everySuspend { accountRepository.getActive() } returns account
 
@@ -158,7 +158,7 @@ class DefaultActiveAccountMonitorTest {
     @Test
     fun `given started and refresh failure when Unauthorized event occurs then interactions are as expected`() =
         runTest {
-            everySuspend { apiConfigurationRepository.refresh() } returns Result.failure(Exception())
+            everySuspend { apiConfigurationRepository.refresh() } returns false
             val account = AccountModel(id = 1, handle = "user@example.com", remoteId = "fake-user-id")
             everySuspend { accountRepository.getActive() } returns account
 
