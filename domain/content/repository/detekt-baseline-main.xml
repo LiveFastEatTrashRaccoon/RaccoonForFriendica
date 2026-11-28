@@ -11,7 +11,6 @@
     <ID>MagicNumber:DefaultEmojiRepository.kt:DefaultEmojiRepository$20</ID>
     <ID>MagicNumber:DefaultReplyHelper.kt:DefaultReplyHelper$100</ID>
     <ID>MagicNumber:Mappings.kt:1970</ID>
-    <ID>RedundantHigherOrderMapUsage:DefaultAnnouncementRepository.kt:DefaultAnnouncementRepository$map</ID>
     <ID>ReturnCount:DefaultEmojiHelper.kt:DefaultEmojiHelper$override suspend fun UserModel.withEmojisIfMissing: UserModel</ID>
     <ID>ReturnCount:DefaultReplyHelper.kt:DefaultReplyHelper$override suspend fun PostModel.withInReplyToIfMissing: PostModel</ID>
     <ID>SpreadOperator:DefaultEmojiHelper.kt:DefaultEmojiHelper$(*pollOptionTexts.toTypedArray())</ID>

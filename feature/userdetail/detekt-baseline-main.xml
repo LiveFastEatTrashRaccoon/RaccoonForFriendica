@@ -10,8 +10,6 @@
     <ID>CyclomaticComplexMethod:UserDetailViewModel.kt:UserDetailViewModel$override fun reduce</ID>
     <ID>LongMethod:ForumListScreen.kt:@OptIn(ExperimentalMaterial3Api::class) @Composable fun ForumListScreen</ID>
     <ID>LongMethod:UserDetailScreen.kt:@OptIn(ExperimentalMaterial3Api::class) @Composable fun UserDetailScreen</ID>
-    <ID>LongParameterList:ForumListViewModel.kt:ForumListViewModel</ID>
-    <ID>LongParameterList:UserDetailViewModel.kt:UserDetailViewModel</ID>
     <ID>MagicNumber:UserDetailScreen.kt:16</ID>
     <ID>MagicNumber:UserDetailScreen.kt:9f</ID>
     <ID>TooGenericExceptionCaught:ForumListScreen.kt:e: Exception</ID>

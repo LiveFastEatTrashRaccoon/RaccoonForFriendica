@@ -2,7 +2,6 @@
 <SmellBaseline>
   <ManuallySuppressedIssues/>
   <CurrentIssues>
-    <ID>AbstractClassCanBeConcreteClass:BasePaginationManager.kt:BasePaginationManager$BasePaginationManager</ID>
     <ID>CyclomaticComplexMethod:DefaultExplorePaginationManager.kt:DefaultExplorePaginationManager$override suspend fun loadNextPage: List&lt;ExploreItemModel&gt;</ID>
     <ID>CyclomaticComplexMethod:DefaultSearchPaginationManager.kt:DefaultSearchPaginationManager$override suspend fun loadNextPage: List&lt;ExploreItemModel&gt;</ID>
     <ID>CyclomaticComplexMethod:DefaultTimelinePaginationManager.kt:DefaultTimelinePaginationManager$override suspend fun loadNextPage: List&lt;PostModel&gt;</ID>
