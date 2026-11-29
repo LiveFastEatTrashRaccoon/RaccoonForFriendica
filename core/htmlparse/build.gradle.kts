@@ -11,6 +11,8 @@ kotlin {
             dependencies {
                 implementation(libs.ksoup.html)
                 implementation(libs.ksoup.entities)
+
+                implementation(projects.core.utils)
             }
         }
     }
