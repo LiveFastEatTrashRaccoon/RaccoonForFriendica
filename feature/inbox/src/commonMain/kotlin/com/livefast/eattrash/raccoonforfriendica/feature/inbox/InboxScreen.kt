@@ -273,15 +273,15 @@ fun InboxScreen(
                         },
                     )
 
-                    val canFetchMore =
-                        !uiState.initial && !uiState.loading && uiState.canFetchMore
+                    val canFetchMore = uiState.run { !initial && !loading && canFetchMore }
                     val isNearTheEnd = idx.isNearTheEnd(uiState.notifications)
                     if (isNearTheEnd && canFetchMore) {
                         model.reduce(InboxMvi.Intent.LoadNextPage)
                     }
                 }
 
-                if (uiState.loading && !uiState.refreshing && uiState.canFetchMore) {
+                val shouldShowLoader = uiState.run { loading && !refreshing && canFetchMore }
+                if (shouldShowLoader) {
                     item {
                         Box(
                             modifier = Modifier.fillMaxWidth(),
@@ -291,11 +291,11 @@ fun InboxScreen(
                         }
                     }
                 }
-                if (!uiState.initial &&
-                    !uiState.loading &&
-                    !uiState.refreshing &&
-                    uiState.notifications.isEmpty()
-                ) {
+
+                val shouldShowEmptyMessage = uiState.run {
+                    !initial && !loading && !refreshing && notifications.isEmpty()
+                }
+                if (shouldShowEmptyMessage) {
                     item {
                         Text(
                             modifier =

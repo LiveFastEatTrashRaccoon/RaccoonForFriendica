@@ -288,7 +288,8 @@ fun CirclesScreen(model: CirclesMvi, modifier: Modifier = Modifier, customOpenAc
                     }
                 }
 
-                if (uiState.loading && !uiState.refreshing) {
+                val shouldShowLoader = uiState.run { loading && !refreshing }
+                if (shouldShowLoader) {
                     item {
                         Box(
                             modifier = Modifier.fillMaxWidth(),
@@ -298,7 +299,9 @@ fun CirclesScreen(model: CirclesMvi, modifier: Modifier = Modifier, customOpenAc
                         }
                     }
                 }
-                if (!uiState.initial && !uiState.refreshing && !uiState.loading && uiState.items.isEmpty()) {
+
+                val shouldShowEmptyMessage = uiState.run { !initial && !refreshing && !loading && items.isEmpty() }
+                if (shouldShowEmptyMessage) {
                     item {
                         Text(
                             modifier = Modifier.fillMaxWidth().padding(top = Spacing.m),

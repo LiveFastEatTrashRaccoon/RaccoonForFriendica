@@ -246,7 +246,8 @@ fun CircleMembersScreen(circleId: String, modifier: Modifier = Modifier, customB
                     Spacer(modifier = Modifier.height(Spacing.s))
                 }
 
-                if (uiState.loading && !uiState.refreshing) {
+                val shouldShowLoader = uiState.run { loading && !refreshing }
+                if (shouldShowLoader) {
                     item {
                         Box(
                             modifier = Modifier.fillMaxWidth(),
@@ -256,7 +257,9 @@ fun CircleMembersScreen(circleId: String, modifier: Modifier = Modifier, customB
                         }
                     }
                 }
-                if (!uiState.initial && !uiState.refreshing && !uiState.loading && uiState.users.isEmpty()) {
+
+                val shouldShowEmptyMessage = uiState.run { !initial && !refreshing && !loading && users.isEmpty() }
+                if (shouldShowEmptyMessage) {
                     item {
                         Text(
                             modifier = Modifier.fillMaxWidth().padding(top = Spacing.m),

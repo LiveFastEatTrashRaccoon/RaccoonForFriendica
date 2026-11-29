@@ -179,7 +179,8 @@ fun UnpublishedScreen(model: UnpublishedMvi, modifier: Modifier = Modifier) {
                     }
                 }
 
-                if (!uiState.initial && !uiState.refreshing && !uiState.loading && uiState.posts.isEmpty()) {
+                val shouldShowEmptyMessage = uiState.run { !initial && !refreshing && !loading && posts.isEmpty() }
+                if (shouldShowEmptyMessage) {
                     item {
                         Text(
                             modifier = Modifier.fillMaxWidth().padding(top = Spacing.m),

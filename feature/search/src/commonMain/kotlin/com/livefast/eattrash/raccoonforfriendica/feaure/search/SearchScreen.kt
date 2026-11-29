@@ -270,12 +270,10 @@ fun SearchScreen(modifier: Modifier = Modifier, model: SearchMvi = metroViewMode
                     }
                 }
 
-                if (!uiState.initial &&
-                    !uiState.refreshing &&
-                    !uiState.loading &&
-                    !uiState.earlyLoading &&
-                    uiState.items.isEmpty()
-                ) {
+                val shouldShowEmptyMessage = uiState.run {
+                    !initial && !refreshing && !loading && !earlyLoading && items.isEmpty()
+                }
+                if (shouldShowEmptyMessage) {
                     if (uiState.query.isEmpty()) {
                         item {
                             val animatingPart = getAnimatedDots()
@@ -615,15 +613,15 @@ fun SearchScreen(modifier: Modifier = Modifier, model: SearchMvi = metroViewMode
                         else -> Unit
                     }
 
-                    val canFetchMore =
-                        !uiState.initial && !uiState.loading && uiState.canFetchMore
+                    val canFetchMore = uiState.run { !initial && !loading && canFetchMore }
                     val isNearTheEnd = idx.isNearTheEnd(uiState.items)
                     if (isNearTheEnd && canFetchMore) {
                         model.reduce(SearchMvi.Intent.LoadNextPage)
                     }
                 }
 
-                if (uiState.loading && !uiState.refreshing && uiState.canFetchMore) {
+                val shouldShowLoader = uiState.run { loading && !refreshing && canFetchMore }
+                if (shouldShowLoader) {
                     item {
                         Box(
                             modifier = Modifier.fillMaxWidth(),

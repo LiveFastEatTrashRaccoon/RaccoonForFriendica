@@ -212,7 +212,8 @@ fun GalleryScreen(model: GalleryMvi, modifier: Modifier = Modifier) {
                     }
                 }
 
-                if (!uiState.initial && !uiState.refreshing && !uiState.loading && uiState.items.isEmpty()) {
+                val shouldShowEmptyMessage = uiState.run { !initial && !refreshing && !loading && items.isEmpty() }
+                if (shouldShowEmptyMessage) {
                     item {
                         Text(
                             modifier = Modifier.fillMaxWidth().padding(top = Spacing.m),
@@ -249,15 +250,15 @@ fun GalleryScreen(model: GalleryMvi, modifier: Modifier = Modifier) {
                         TimelineDivider()
                     }
 
-                    val canFetchMore =
-                        !uiState.initial && !uiState.loading && uiState.canFetchMore
+                    val canFetchMore = uiState.run { !initial && !loading && canFetchMore }
                     val isNearTheEnd = idx.isNearTheEnd(uiState.items)
                     if (isNearTheEnd && canFetchMore) {
                         model.reduce(GalleryMvi.Intent.LoadNextPage)
                     }
                 }
 
-                if (uiState.loading && !uiState.refreshing && uiState.canFetchMore) {
+                val shouldShowLoader = uiState.run { loading && !refreshing && canFetchMore }
+                if (shouldShowLoader) {
                     item {
                         Box(
                             modifier = Modifier.fillMaxWidth(),
