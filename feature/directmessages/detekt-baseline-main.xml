@@ -2,8 +2,6 @@
 <SmellBaseline>
   <ManuallySuppressedIssues/>
   <CurrentIssues>
-    <ID>ComplexCondition:ConversationListScreen.kt:!uiState.initial &amp;&amp; !uiState.refreshing &amp;&amp; !uiState.loading &amp;&amp; uiState.items.isEmpty()</ID>
-    <ID>ComplexCondition:ConversationScreen.kt:!uiState.initial &amp;&amp; !uiState.refreshing &amp;&amp; !uiState.loading &amp;&amp; uiState.items.isEmpty() &amp;&amp; otherUserName.isNotEmpty()</ID>
     <ID>CyclomaticComplexMethod:ConversationListScreen.kt:@Composable fun ConversationListScreen</ID>
     <ID>CyclomaticComplexMethod:ConversationScreen.kt:@Composable fun ConversationScreen</ID>
     <ID>CyclomaticComplexMethod:MessageItem.kt:@Composable fun MessageItem</ID>

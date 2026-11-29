@@ -302,7 +302,8 @@ fun UserListScreen(
                     }
                 }
 
-                if (!uiState.initial && !uiState.refreshing && !uiState.loading && uiState.users.isEmpty()) {
+                val shouldShowEmptyList = uiState.run { !initial && !refreshing && !loading && users.isEmpty() }
+                if (shouldShowEmptyList) {
                     item {
                         Text(
                             modifier = Modifier.fillMaxWidth().padding(top = Spacing.m),
@@ -352,14 +353,14 @@ fun UserListScreen(
                     Spacer(modifier = Modifier.height(Spacing.s))
 
                     val isNearTheEnd = idx.isNearTheEnd(uiState.users)
-                    val canFetchMore =
-                        !uiState.initial && !uiState.loading && uiState.canFetchMore
+                    val canFetchMore = uiState.run { !initial && !loading && canFetchMore }
                     if (isNearTheEnd && canFetchMore) {
                         model.reduce(UserListMvi.Intent.LoadNextPage)
                     }
                 }
 
-                if (uiState.loading && !uiState.refreshing && uiState.canFetchMore) {
+                val shouldShowLoader = uiState.run { loading && !refreshing && canFetchMore }
+                if (shouldShowLoader) {
                     item {
                         Box(
                             modifier = Modifier.fillMaxWidth(),

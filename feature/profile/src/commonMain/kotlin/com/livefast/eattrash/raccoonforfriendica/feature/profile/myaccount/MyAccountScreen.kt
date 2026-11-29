@@ -507,16 +507,16 @@ fun MyAccountScreen(
                     TimelineDivider(layout = uiState.layout)
                 }
 
-                val canFetchMore =
-                    !uiState.initial && !uiState.loading && uiState.canFetchMore
+                val canFetchMore = uiState.run { !initial && !loading && canFetchMore }
                 val isNearTheEnd = idx.isNearTheEnd(uiState.posts)
                 if (isNearTheEnd && canFetchMore) {
                     model.reduce(MyAccountMvi.Intent.LoadNextPage)
                 }
             }
-            if (!uiState.initial && !uiState.refreshing && !uiState.loading && uiState.posts.isEmpty() &&
-                uiState.user != null
-            ) {
+            val shouldShowEmptyMessage = uiState.run {
+                !initial && !refreshing && !loading && posts.isEmpty() && user != null
+            }
+            if (shouldShowEmptyMessage) {
                 item {
                     Text(
                         modifier = Modifier.fillMaxWidth().padding(top = Spacing.m),
@@ -527,7 +527,8 @@ fun MyAccountScreen(
                 }
             }
 
-            if (uiState.loading && !uiState.refreshing && uiState.canFetchMore) {
+            val shouldShowLoader = uiState.run { loading && !refreshing && canFetchMore }
+            if (shouldShowLoader) {
                 item {
                     Box(
                         modifier = Modifier.fillMaxWidth(),

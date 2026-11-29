@@ -62,7 +62,8 @@ class DefaultPostRepository(
                 cachedValues.clear()
             }
         }
-        if (pageCursor == null && cachedValues.isNotEmpty() && enableCache && otherInstance.isNullOrEmpty()) {
+        val isCacheEnabled = pageCursor == null && enableCache && otherInstance.isNullOrEmpty()
+        if (isCacheEnabled && cachedValues.isNotEmpty() && enableCache) {
             cachedValues
         } else {
             safeCallSuspend {
@@ -77,7 +78,7 @@ class DefaultPostRepository(
                         limit = DEFAULT_PAGE_SIZE,
                     ).map { it.toModelWithReply() }
                     .also {
-                        if (pageCursor == null && enableCache && otherInstance.isNullOrEmpty()) {
+                        if (isCacheEnabled) {
                             mutex.withLock {
                                 cachedValues.addAll(it)
                             }

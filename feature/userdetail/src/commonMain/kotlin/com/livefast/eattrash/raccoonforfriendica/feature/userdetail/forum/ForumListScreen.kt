@@ -675,15 +675,15 @@ fun ForumListScreen(id: String, modifier: Modifier = Modifier, otherInstance: St
                         TimelineDivider(layout = uiState.layout)
                     }
 
-                    val canFetchMore =
-                        !uiState.initial && !uiState.loading && uiState.canFetchMore
+                    val canFetchMore = uiState.run { !initial && !loading && canFetchMore }
                     val isNearTheEnd = idx.isNearTheEnd(uiState.posts)
                     if (isNearTheEnd && canFetchMore) {
                         model.reduce(ForumListMvi.Intent.LoadNextPage)
                     }
                 }
 
-                if (!uiState.initial && !uiState.refreshing && !uiState.loading && uiState.posts.isEmpty()) {
+                val shouldShowEmptyMessage = uiState.run { !initial && !refreshing && !loading && posts.isEmpty() }
+                if (shouldShowEmptyMessage) {
                     item {
                         Text(
                             modifier = Modifier.fillMaxWidth().padding(top = Spacing.m),
@@ -694,7 +694,8 @@ fun ForumListScreen(id: String, modifier: Modifier = Modifier, otherInstance: St
                     }
                 }
 
-                if (uiState.loading && !uiState.refreshing && uiState.canFetchMore) {
+                val shouldShowLoader = uiState.run { loading && !refreshing && canFetchMore }
+                if (shouldShowLoader) {
                     item {
                         Box(
                             modifier = Modifier.fillMaxWidth(),

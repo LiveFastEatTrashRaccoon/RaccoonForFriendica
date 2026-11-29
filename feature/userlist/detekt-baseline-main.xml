@@ -2,7 +2,6 @@
 <SmellBaseline>
   <ManuallySuppressedIssues/>
   <CurrentIssues>
-    <ID>ComplexCondition:UserListScreen.kt:!uiState.initial &amp;&amp; !uiState.refreshing &amp;&amp; !uiState.loading &amp;&amp; uiState.users.isEmpty()</ID>
     <ID>CyclomaticComplexMethod:UserListScreen.kt:@Composable fun UserListScreen</ID>
     <ID>LongMethod:UserListScreen.kt:@Composable fun UserListScreen</ID>
     <ID>MagicNumber:UserListScreen.kt:20</ID>

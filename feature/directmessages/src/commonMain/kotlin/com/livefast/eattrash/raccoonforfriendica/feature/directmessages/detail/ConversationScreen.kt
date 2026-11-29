@@ -259,9 +259,10 @@ fun ConversationScreen(otherUserId: String, parentUri: String, modifier: Modifie
                     }
                 }
 
-                if (!uiState.initial && !uiState.refreshing && !uiState.loading && uiState.items.isEmpty() &&
-                    otherUserName.isNotEmpty()
-                ) {
+                val shouldShowEmptyMessage = uiState.run {
+                    !initial && !refreshing && !loading && items.isEmpty() && otherUserName.isNotEmpty()
+                }
+                if (shouldShowEmptyMessage) {
                     item {
                         Box(
                             modifier =
@@ -332,8 +333,7 @@ fun ConversationScreen(otherUserId: String, parentUri: String, modifier: Modifie
                         withDate = isLast,
                     )
 
-                    val canFetchMore =
-                        !uiState.initial && !uiState.loading && uiState.canFetchMore
+                    val canFetchMore = uiState.run { !initial && !loading && canFetchMore }
                     val isNearTheEnd = idx.isNearTheEnd(uiState.items)
                     if (isNearTheEnd && canFetchMore) {
                         model.reduce(ConversationMvi.Intent.LoadNextPage)

@@ -2,7 +2,6 @@
 <SmellBaseline>
   <ManuallySuppressedIssues/>
   <CurrentIssues>
-    <ID>ComplexCondition:InboxScreen.kt:!uiState.initial &amp;&amp; !uiState.loading &amp;&amp; !uiState.refreshing &amp;&amp; uiState.notifications.isEmpty()</ID>
     <ID>CyclomaticComplexMethod:InboxScreen.kt:@Composable fun InboxScreen</ID>
     <ID>LongMethod:InboxScreen.kt:@Composable fun InboxScreen</ID>
     <ID>LongMethod:NotificationItem.kt:@Composable internal fun NotificationItem</ID>
