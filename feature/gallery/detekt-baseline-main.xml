@@ -2,8 +2,6 @@
 <SmellBaseline>
   <ManuallySuppressedIssues/>
   <CurrentIssues>
-    <ID>ComplexCondition:AlbumDetailScreen.kt:!uiState.initial &amp;&amp; !uiState.refreshing &amp;&amp; !uiState.loading &amp;&amp; uiState.items.isEmpty()</ID>
-    <ID>ComplexCondition:GalleryScreen.kt:!uiState.initial &amp;&amp; !uiState.refreshing &amp;&amp; !uiState.loading &amp;&amp; uiState.items.isEmpty()</ID>
     <ID>CyclomaticComplexMethod:AlbumDetailScreen.kt:@OptIn(ExperimentalMaterial3Api::class) @Composable fun AlbumDetailScreen</ID>
     <ID>CyclomaticComplexMethod:GalleryScreen.kt:@Composable fun GalleryScreen</ID>
     <ID>LongMethod:AlbumDetailScreen.kt:@OptIn(ExperimentalMaterial3Api::class) @Composable fun AlbumDetailScreen</ID>

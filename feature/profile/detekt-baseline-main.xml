@@ -2,7 +2,6 @@
 <SmellBaseline>
   <ManuallySuppressedIssues/>
   <CurrentIssues>
-    <ID>ComplexCondition:MyAccountScreen.kt:!uiState.initial &amp;&amp; !uiState.refreshing &amp;&amp; !uiState.loading &amp;&amp; uiState.posts.isEmpty() &amp;&amp; uiState.user != null</ID>
     <ID>CyclomaticComplexMethod:EditProfileMvi.kt:EditProfileMvi.State$override fun equals: Boolean</ID>
     <ID>CyclomaticComplexMethod:EditProfileScreen.kt:@OptIn(ExperimentalMaterial3Api::class) @Composable fun EditProfileScreen</ID>
     <ID>CyclomaticComplexMethod:EditProfileViewModel.kt:EditProfileViewModel$override fun reduce</ID>

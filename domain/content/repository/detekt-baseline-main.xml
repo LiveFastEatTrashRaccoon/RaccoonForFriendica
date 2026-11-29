@@ -2,7 +2,6 @@
 <SmellBaseline>
   <ManuallySuppressedIssues/>
   <CurrentIssues>
-    <ID>ComplexCondition:DefaultPostRepository.kt:DefaultPostRepository$pageCursor == null &amp;&amp; cachedValues.isNotEmpty() &amp;&amp; enableCache &amp;&amp; otherInstance.isNullOrEmpty()</ID>
     <ID>CyclomaticComplexMethod:DefaultUserRepository.kt:DefaultUserRepository$override suspend fun updateProfile</ID>
     <ID>LongParameterList:PostRepository.kt:PostRepository$suspend fun create: PostModel?</ID>
     <ID>LongParameterList:PostRepository.kt:PostRepository$suspend fun getByUser: List&lt;PostModel&gt;?</ID>

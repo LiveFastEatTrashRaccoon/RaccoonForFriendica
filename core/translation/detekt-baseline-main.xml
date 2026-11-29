@@ -1,7 +1,5 @@
 <?xml version="1.0" ?>
 <SmellBaseline>
   <ManuallySuppressedIssues/>
-  <CurrentIssues>
-    <ID>MaxLineLength:LibreTranslateProvider.kt:LibreTranslateProvider$override suspend</ID>
-  </CurrentIssues>
+  <CurrentIssues/>
 </SmellBaseline>
