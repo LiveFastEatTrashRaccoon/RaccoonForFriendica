@@ -12,10 +12,6 @@
     <ID>LongMethod:UserDetailScreen.kt:@OptIn(ExperimentalMaterial3Api::class) @Composable fun UserDetailScreen</ID>
     <ID>MagicNumber:UserDetailScreen.kt:16</ID>
     <ID>MagicNumber:UserDetailScreen.kt:9f</ID>
-    <ID>TooGenericExceptionCaught:ForumListScreen.kt:e: Exception</ID>
-    <ID>TooGenericExceptionCaught:ForumListViewModel.kt:ForumListViewModel$e: Exception</ID>
-    <ID>TooGenericExceptionCaught:UserDetailScreen.kt:e: Exception</ID>
-    <ID>TooGenericExceptionCaught:UserDetailViewModel.kt:UserDetailViewModel$e: Exception</ID>
     <ID>TooManyFunctions:ForumListViewModel.kt:ForumListViewModel : ViewModelMviDelegateForumListMvi</ID>
     <ID>TooManyFunctions:UserDetailViewModel.kt:UserDetailViewModel : ViewModelMviDelegateUserDetailMvi</ID>
   </CurrentIssues>

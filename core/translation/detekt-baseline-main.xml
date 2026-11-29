@@ -2,7 +2,6 @@
 <SmellBaseline>
   <ManuallySuppressedIssues/>
   <CurrentIssues>
-    <ID>TooGenericExceptionCaught:DefaultTranslationProviderConfigStore.kt:DefaultTranslationProviderConfigStore$e: Exception</ID>
-    <ID>TooGenericExceptionCaught:LibreTranslateProvider.kt:LibreTranslateProvider$e: Exception</ID>
+    <ID>MaxLineLength:LibreTranslateProvider.kt:LibreTranslateProvider$override suspend</ID>
   </CurrentIssues>
 </SmellBaseline>

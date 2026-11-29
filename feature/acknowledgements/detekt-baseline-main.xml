@@ -3,6 +3,5 @@
   <ManuallySuppressedIssues/>
   <CurrentIssues>
     <ID>MagicNumber:AcknowledgementsScreen.kt:5</ID>
-    <ID>TooGenericExceptionCaught:DefaultAcknowledgementsRemoteDataSource.kt:DefaultAcknowledgementsRemoteDataSource$e: Exception</ID>
   </CurrentIssues>
 </SmellBaseline>

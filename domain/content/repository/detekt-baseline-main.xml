@@ -16,29 +16,6 @@
     <ID>SpreadOperator:DefaultEmojiHelper.kt:DefaultEmojiHelper$(*pollOptionTexts.toTypedArray())</ID>
     <ID>SpreadOperator:DefaultEmojiHelper.kt:DefaultEmojiHelper$(*texts)</ID>
     <ID>SpreadOperator:DefaultFeedTypeRepository.kt:DefaultFeedTypeRepository$(*entities)</ID>
-    <ID>TooGenericExceptionCaught:DefaultAnnouncementRepository.kt:DefaultAnnouncementRepository$e: Exception</ID>
-    <ID>TooGenericExceptionCaught:DefaultCirclesRepository.kt:DefaultCirclesRepository$e: Exception</ID>
-    <ID>TooGenericExceptionCaught:DefaultDirectMessageRepository.kt:DefaultDirectMessageRepository$e: Exception</ID>
-    <ID>TooGenericExceptionCaught:DefaultDraftRepository.kt:DefaultDraftRepository$e: Exception</ID>
-    <ID>TooGenericExceptionCaught:DefaultEmojiRepository.kt:DefaultEmojiRepository$e: Exception</ID>
-    <ID>TooGenericExceptionCaught:DefaultEventRepository.kt:DefaultEventRepository$e: Exception</ID>
-    <ID>TooGenericExceptionCaught:DefaultFallbackTranslationRepository.kt:DefaultFallbackTranslationRepository$e: Exception</ID>
-    <ID>TooGenericExceptionCaught:DefaultMarkerRepository.kt:DefaultMarkerRepository$e: Exception</ID>
-    <ID>TooGenericExceptionCaught:DefaultMediaRepository.kt:DefaultMediaRepository$e: Exception</ID>
-    <ID>TooGenericExceptionCaught:DefaultNodeInfoRepository.kt:DefaultNodeInfoRepository$e: Exception</ID>
-    <ID>TooGenericExceptionCaught:DefaultNotificationRepository.kt:DefaultNotificationRepository$e: Exception</ID>
-    <ID>TooGenericExceptionCaught:DefaultPhotoAlbumRepository.kt:DefaultPhotoAlbumRepository$e: Exception</ID>
-    <ID>TooGenericExceptionCaught:DefaultPhotoRepository.kt:DefaultPhotoRepository$e: Exception</ID>
-    <ID>TooGenericExceptionCaught:DefaultPostRepository.kt:DefaultPostRepository$e: Exception</ID>
-    <ID>TooGenericExceptionCaught:DefaultPushNotificationRepository.kt:DefaultPushNotificationRepository$e: Exception</ID>
-    <ID>TooGenericExceptionCaught:DefaultScheduledPostRepository.kt:DefaultScheduledPostRepository$e: Exception</ID>
-    <ID>TooGenericExceptionCaught:DefaultSearchRepository.kt:DefaultSearchRepository$e: Exception</ID>
-    <ID>TooGenericExceptionCaught:DefaultTagRepository.kt:DefaultTagRepository$e: Exception</ID>
-    <ID>TooGenericExceptionCaught:DefaultTimelineRepository.kt:DefaultTimelineRepository$e: Exception</ID>
-    <ID>TooGenericExceptionCaught:DefaultTranslationRepository.kt:DefaultTranslationRepository$e: Exception</ID>
-    <ID>TooGenericExceptionCaught:DefaultTrendingRepository.kt:DefaultTrendingRepository$e: Exception</ID>
-    <ID>TooGenericExceptionCaught:DefaultUserRateLimitRepository.kt:DefaultUserRateLimitRepository$e: Exception</ID>
-    <ID>TooGenericExceptionCaught:DefaultUserRepository.kt:DefaultUserRepository$e: Exception</ID>
     <ID>TooManyFunctions:Mappings.kt:com.livefast.eattrash.raccoonforfriendica.domain.content.repository.utils.Mappings.kt</ID>
     <ID>TooManyFunctions:PostRepository.kt:PostRepository</ID>
     <ID>TooManyFunctions:UserRepository.kt:UserRepository</ID>

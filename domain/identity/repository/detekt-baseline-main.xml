@@ -3,9 +3,5 @@
   <ManuallySuppressedIssues/>
   <CurrentIssues>
     <ID>LongParameterList:CredentialsRepository.kt:CredentialsRepository$suspend fun exchangeToken: ApiCredentials?</ID>
-    <ID>TooGenericExceptionCaught:DefaultApiConfigurationRepository.kt:DefaultApiConfigurationRepository$e: Exception</ID>
-    <ID>TooGenericExceptionCaught:DefaultCredentialsRepository.kt:DefaultCredentialsRepository$e: Exception</ID>
-    <ID>TooGenericExceptionCaught:DefaultIdentityRepository.kt:DefaultIdentityRepository$e2: Exception</ID>
-    <ID>TooGenericExceptionCaught:DefaultIdentityRepository.kt:DefaultIdentityRepository$e: Exception</ID>
   </CurrentIssues>
 </SmellBaseline>

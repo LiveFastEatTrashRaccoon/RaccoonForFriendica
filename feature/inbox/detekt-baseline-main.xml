@@ -9,8 +9,6 @@
     <ID>LongMethod:NotificationUserInfo.kt:@Composable fun NotificationUserInfo</ID>
     <ID>MagicNumber:NotificationUserInfo.kt:16</ID>
     <ID>MagicNumber:NotificationUserInfo.kt:5f</ID>
-    <ID>TooGenericExceptionCaught:InboxScreen.kt:e: Exception</ID>
-    <ID>TooGenericExceptionCaught:InboxViewModel.kt:InboxViewModel$e: Exception</ID>
     <ID>TooManyFunctions:InboxViewModel.kt:InboxViewModel : ViewModelMviDelegateInboxMvi</ID>
   </CurrentIssues>
 </SmellBaseline>

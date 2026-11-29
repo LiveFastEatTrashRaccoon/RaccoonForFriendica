@@ -8,9 +8,6 @@
     <ID>LongMethod:ShortcutListScreen.kt:@Composable fun ShortcutListScreen</ID>
     <ID>LongMethod:ShortcutTimelineScreen.kt:@Composable fun ShortcutTimelineScreen</ID>
     <ID>MagicNumber:ShortcutListScreen.kt:10</ID>
-    <ID>TooGenericExceptionCaught:ShortcutListScreen.kt:e: Exception</ID>
-    <ID>TooGenericExceptionCaught:ShortcutTimelineScreen.kt:e: Exception</ID>
-    <ID>TooGenericExceptionCaught:ShortcutTimelineViewModel.kt:ShortcutTimelineViewModel$e: Exception</ID>
     <ID>TooManyFunctions:ShortcutTimelineViewModel.kt:ShortcutTimelineViewModel : ViewModelMviDelegateShortcutTimelineMvi</ID>
   </CurrentIssues>
 </SmellBaseline>
