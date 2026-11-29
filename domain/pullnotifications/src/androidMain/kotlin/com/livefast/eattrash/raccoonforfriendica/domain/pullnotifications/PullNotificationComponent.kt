@@ -8,6 +8,4 @@ interface PullNotificationComponent {
     val inboxManager: InboxManager
 
     val strings: Strings
-
-    val logFactory: LogFactory
 }

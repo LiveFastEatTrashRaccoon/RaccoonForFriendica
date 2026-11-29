@@ -10,6 +10,8 @@ import com.livefast.eattrash.raccoonforfriendica.core.utils.datetime.epochMillis
 import com.livefast.eattrash.raccoonforfriendica.core.utils.gallery.GalleryHelper
 import com.livefast.eattrash.raccoonforfriendica.core.utils.gallery.download
 import com.livefast.eattrash.raccoonforfriendica.core.utils.imageload.ImagePreloadManager
+import com.livefast.eattrash.raccoonforfriendica.core.utils.safeCall
+import com.livefast.eattrash.raccoonforfriendica.core.utils.safeCallSuspend
 import com.livefast.eattrash.raccoonforfriendica.core.utils.share.ShareHelper
 import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.Assisted
@@ -81,7 +83,7 @@ class ImageDetailViewModel(
             updateState { it.copy(loading = true) }
             val currentState = uiState.value
             val url = urls[currentState.currentIndex]
-            try {
+            safeCallSuspend {
                 val bytes = galleryHelper.download(url)
                 val extension = url.extractExtension()
                 withContext(Dispatchers.IO) {
@@ -92,8 +94,7 @@ class ImageDetailViewModel(
                 }
                 updateState { it.copy(loading = false) }
                 emitEffect(ImageDetailMvi.Effect.ShareSuccess)
-            } catch (e: Exception) {
-                if (e is CancellationException) throw e
+            } ?: run {
                 updateState { it.copy(loading = false) }
                 emitEffect(ImageDetailMvi.Effect.ShareFailure)
             }
@@ -103,10 +104,8 @@ class ImageDetailViewModel(
     private fun handleShareAsUrl() {
         val currentState = uiState.value
         val url = urls[currentState.currentIndex]
-        try {
+        safeCall {
             shareHelper.share(url)
-        } catch (e: Exception) {
-            if (e is CancellationException) throw e
         }
     }
 
@@ -118,7 +117,7 @@ class ImageDetailViewModel(
             updateState { it.copy(loading = true) }
             val currentState = uiState.value
             val url = urls[currentState.currentIndex]
-            try {
+            safeCallSuspend {
                 val bytes = galleryHelper.download(url)
                 val extension = url.extractExtension()
                 val path =
@@ -135,8 +134,7 @@ class ImageDetailViewModel(
                 } else {
                     emitEffect(ImageDetailMvi.Effect.ShareFailure)
                 }
-            } catch (e: Exception) {
-                if (e is CancellationException) throw e
+            } ?: run {
                 updateState { it.copy(loading = false) }
                 emitEffect(ImageDetailMvi.Effect.ShareFailure)
             }

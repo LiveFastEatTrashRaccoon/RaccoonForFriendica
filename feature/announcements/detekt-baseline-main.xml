@@ -4,6 +4,5 @@
   <CurrentIssues>
     <ID>CyclomaticComplexMethod:AnnouncementsScreen.kt:@OptIn(ExperimentalMaterial3Api::class) @Composable fun AnnouncementsScreen</ID>
     <ID>LongMethod:AnnouncementsScreen.kt:@OptIn(ExperimentalMaterial3Api::class) @Composable fun AnnouncementsScreen</ID>
-    <ID>TooGenericExceptionCaught:AnnouncementsScreen.kt:e: Exception</ID>
   </CurrentIssues>
 </SmellBaseline>

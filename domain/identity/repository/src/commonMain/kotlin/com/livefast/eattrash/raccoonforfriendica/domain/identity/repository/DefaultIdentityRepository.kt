@@ -3,6 +3,7 @@ package com.livefast.eattrash.raccoonforfriendica.domain.identity.repository
 import com.livefast.eattrash.raccoonforfriendica.core.api.dto.Account
 import com.livefast.eattrash.raccoonforfriendica.core.api.dto.CredentialAccount
 import com.livefast.eattrash.raccoonforfriendica.core.api.provider.ServiceProvider
+import com.livefast.eattrash.raccoonforfriendica.core.utils.safeCall
 import com.livefast.eattrash.raccoonforfriendica.domain.content.data.FieldModel
 import com.livefast.eattrash.raccoonforfriendica.domain.content.data.UserModel
 import dev.zacsweers.metro.AppScope
@@ -23,17 +24,13 @@ class DefaultIdentityRepository(private val provider: ServiceProvider) : Identit
         if (userId.isNullOrEmpty()) {
             currentUser.update { null }
         } else {
-            try {
+            safeCall {
                 val user = provider.user.getById(userId)
                 updateCurrentUser(user)
-            } catch (e: Exception) {
-                if (e is CancellationException) throw e
-                try {
+            } ?: run {
+                safeCall {
                     val user = provider.user.verifyCredentials()
                     updateCurrentUser(user)
-                } catch (e2: Exception) {
-                    if (e2 is CancellationException) throw e2
-                    currentUser.update { null }
                 }
             }
         }

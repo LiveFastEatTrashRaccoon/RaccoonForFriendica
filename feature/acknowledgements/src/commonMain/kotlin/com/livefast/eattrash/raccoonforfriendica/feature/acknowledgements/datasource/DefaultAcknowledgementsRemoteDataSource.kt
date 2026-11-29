@@ -1,5 +1,6 @@
 package com.livefast.eattrash.raccoonforfriendica.feature.acknowledgements.datasource
 
+import com.livefast.eattrash.raccoonforfriendica.core.utils.safeCall
 import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.ContributesBinding
 import dev.zacsweers.metro.Inject
@@ -25,14 +26,11 @@ class DefaultAcknowledgementsRemoteDataSource(engine: HttpClientEngine) : Acknow
             }
         }
 
-    override suspend fun getAcknowledgements(): List<Acknowledgement>? = try {
+    override suspend fun getAcknowledgements(): List<Acknowledgement>? = safeCall {
         client.request(JSON_URL).run {
             val text = bodyAsText()
             Json.decodeFromString<List<Acknowledgement>>(text)
         }
-    } catch (e: Exception) {
-        if (e is CancellationException) throw e
-        null
     }
 
     companion object {

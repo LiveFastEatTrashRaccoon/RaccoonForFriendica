@@ -67,6 +67,7 @@ import com.livefast.eattrash.raccoonforfriendica.core.utils.compose.getAnimatedD
 import com.livefast.eattrash.raccoonforfriendica.core.utils.compose.optimizedForLargeScreens
 import com.livefast.eattrash.raccoonforfriendica.core.utils.datetime.getDurationFromDateToNow
 import com.livefast.eattrash.raccoonforfriendica.core.utils.isNearTheEnd
+import com.livefast.eattrash.raccoonforfriendica.core.utils.safeCallSuspend
 import com.livefast.eattrash.raccoonforfriendica.domain.content.data.ExploreItemModel
 import com.livefast.eattrash.raccoonforfriendica.domain.content.data.PostModel
 import com.livefast.eattrash.raccoonforfriendica.domain.content.data.RelationshipStatusNextAction
@@ -114,12 +115,10 @@ fun SearchScreen(modifier: Modifier = Modifier, model: SearchMvi = metroViewMode
     var seeDetailsPost by remember { mutableStateOf<PostModel?>(null) }
 
     suspend fun goBackToTop() {
-        try {
+        safeCallSuspend {
             lazyListState.scrollToItem(0)
             topAppBarState.heightOffset = 0f
             topAppBarState.contentOffset = 0f
-        } catch (e: Exception) {
-            if (e is CancellationException) throw e
         }
     }
 

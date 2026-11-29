@@ -20,6 +20,18 @@ internal fun Project.configureKotlinMultiplatform(extension: KotlinMultiplatform
     extension.apply {
         applyDefaultHierarchyTemplate()
 
+        compilerOptions {
+            freeCompilerArgs.addAll(
+                buildList {
+                    this += "-Xexpect-actual-classes"
+                    this += "-Xreturn-value-checker=check"
+                    this += "-Xname-based-destructuring=only-syntax"
+                }
+            )
+        }
+
+        jvmToolchain(21)
+
         iosArm64()
         iosSimulatorArm64()
 

@@ -9,6 +9,7 @@ import com.livefast.eattrash.raccoonforfriendica.core.architecture.updateMatchin
 import com.livefast.eattrash.raccoonforfriendica.core.notifications.NotificationCenter
 import com.livefast.eattrash.raccoonforfriendica.core.notifications.events.UserUpdatedEvent
 import com.livefast.eattrash.raccoonforfriendica.core.utils.imageload.ImagePreloadManager
+import com.livefast.eattrash.raccoonforfriendica.core.utils.safeCallSuspend
 import com.livefast.eattrash.raccoonforfriendica.core.utils.vibrate.HapticFeedback
 import com.livefast.eattrash.raccoonforfriendica.domain.content.data.UserListType
 import com.livefast.eattrash.raccoonforfriendica.domain.content.data.UserModel
@@ -167,7 +168,7 @@ class UserListViewModel(
 
         val currentState = uiState.value
         updateState { it.copy(loading = true) }
-        try {
+        safeCallSuspend {
             val users =
                 paginationManager
                     .loadNextPage()
@@ -186,17 +187,16 @@ class UserListViewModel(
                 it.copy(
                     users = users,
                     canFetchMore = paginationManager.canFetchMore,
-                    loading = false,
                     initial = false,
+                    loading = false,
                     refreshing = false,
                 )
             }
             if (wasRefreshing) {
                 emitEffect(UserListMvi.Effect.BackToTop)
             }
-        } catch (e: Exception) {
+        } ?: run {
             updateState { it.copy(loading = false, refreshing = false) }
-            if (e is CancellationException) throw e
         }
     }
 

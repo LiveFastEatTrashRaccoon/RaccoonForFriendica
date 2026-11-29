@@ -79,6 +79,7 @@ import com.livefast.eattrash.raccoonforfriendica.core.resources.LocalResources
 import com.livefast.eattrash.raccoonforfriendica.core.utils.compose.clickableWithoutFocus
 import com.livefast.eattrash.raccoonforfriendica.core.utils.compose.optimizedForLargeScreens
 import com.livefast.eattrash.raccoonforfriendica.core.utils.compose.safeImePadding
+import com.livefast.eattrash.raccoonforfriendica.core.utils.safeCallSuspend
 import com.livefast.eattrash.raccoonforfriendica.domain.content.data.QuotePolicy
 import com.livefast.eattrash.raccoonforfriendica.domain.content.data.toReadableName
 import dev.zacsweers.metrox.viewmodel.metroViewModel
@@ -112,15 +113,11 @@ fun EditProfileScreen(modifier: Modifier = Modifier, model: EditProfileMvi = met
     var quotePolicyBottomSheetOpen by remember { mutableStateOf(false) }
     val navState = rememberNavigationEventState(NavigationEventInfo.None)
 
-    fun goBackToTop() {
-        try {
-            scope.launch {
-                lazyListState.scrollToItem(0)
-                topAppBarState.heightOffset = 0f
-                topAppBarState.contentOffset = 0f
-            }
-        } catch (e: Exception) {
-            if (e is CancellationException) throw e
+    suspend fun goBackToTop() {
+        safeCallSuspend {
+            lazyListState.scrollToItem(0)
+            topAppBarState.heightOffset = 0f
+            topAppBarState.contentOffset = 0f
         }
     }
 

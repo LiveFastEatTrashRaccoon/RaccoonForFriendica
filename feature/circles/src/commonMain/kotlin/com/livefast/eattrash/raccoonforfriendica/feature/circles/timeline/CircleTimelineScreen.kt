@@ -56,6 +56,7 @@ import com.livefast.eattrash.raccoonforfriendica.core.utils.compose.clickableWit
 import com.livefast.eattrash.raccoonforfriendica.core.utils.compose.optimizedForLargeScreens
 import com.livefast.eattrash.raccoonforfriendica.core.utils.datetime.getDurationFromDateToNow
 import com.livefast.eattrash.raccoonforfriendica.core.utils.isNearTheEnd
+import com.livefast.eattrash.raccoonforfriendica.core.utils.safeCallSuspend
 import com.livefast.eattrash.raccoonforfriendica.domain.content.data.PostModel
 import com.livefast.eattrash.raccoonforfriendica.domain.content.data.isOldPost
 import com.livefast.eattrash.raccoonforfriendica.domain.content.data.nodeName
@@ -97,12 +98,10 @@ fun CircleTimelineScreen(id: String, modifier: Modifier = Modifier) {
     var seeDetailsPost by remember { mutableStateOf<PostModel?>(null) }
 
     suspend fun goBackToTop() {
-        try {
+        safeCallSuspend {
             lazyListState.scrollToItem(0)
             topAppBarState.heightOffset = 0f
             topAppBarState.contentOffset = 0f
-        } catch (e: Exception) {
-            if (e is CancellationException) throw e
         }
     }
 

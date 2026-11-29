@@ -4,6 +4,8 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.toArgb
 import com.livefast.eattrash.raccoonforfriendica.core.utils.cache.LruCache
+import com.livefast.eattrash.raccoonforfriendica.core.utils.safeCall
+import com.livefast.eattrash.raccoonforfriendica.core.utils.safeCallSuspend
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.IO
 import kotlinx.coroutines.withContext
@@ -66,11 +68,8 @@ class DefaultBlurHashDecoder(
                     decodeAc(colorEnc, maxAc * punch)
                 }
             }
-        try {
+        safeCallSuspend {
             composeBitmap(width, height, numCompX, numCompY, colors, useCache)
-        } catch (e: Exception) {
-            if (e is CancellationException) throw e
-            null
         }
     }
 

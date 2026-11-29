@@ -11,6 +11,7 @@ import com.livefast.eattrash.raccoonforfriendica.core.notifications.events.PostD
 import com.livefast.eattrash.raccoonforfriendica.core.notifications.events.PostUpdatedEvent
 import com.livefast.eattrash.raccoonforfriendica.core.utils.imageload.BlurHashRepository
 import com.livefast.eattrash.raccoonforfriendica.core.utils.imageload.ImagePreloadManager
+import com.livefast.eattrash.raccoonforfriendica.core.utils.safeCallSuspend
 import com.livefast.eattrash.raccoonforfriendica.core.utils.vibrate.HapticFeedback
 import com.livefast.eattrash.raccoonforfriendica.domain.content.data.PostModel
 import com.livefast.eattrash.raccoonforfriendica.domain.content.data.UserModel
@@ -245,21 +246,20 @@ class MyAccountViewModel(
         if (uiState.value.loading) return
 
         updateState { it.copy(loading = true) }
-        try {
+        safeCallSuspend {
             val posts = paginationManager.loadNextPage().distinctBy { it.safeKey }
             posts.preloadImages()
             updateState {
                 it.copy(
                     posts = posts,
                     canFetchMore = paginationManager.canFetchMore,
-                    loading = false,
                     initial = false,
+                    loading = false,
                     refreshing = false,
                 )
             }
-        } catch (e: Exception) {
+        } ?: run {
             updateState { it.copy(loading = false, refreshing = false) }
-            if (e is CancellationException) throw e
         }
     }
 

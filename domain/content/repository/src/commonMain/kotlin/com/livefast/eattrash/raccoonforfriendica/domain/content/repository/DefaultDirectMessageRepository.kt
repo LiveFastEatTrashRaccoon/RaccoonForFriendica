@@ -1,6 +1,7 @@
 package com.livefast.eattrash.raccoonforfriendica.domain.content.repository
 
 import com.livefast.eattrash.raccoonforfriendica.core.api.provider.ServiceProvider
+import com.livefast.eattrash.raccoonforfriendica.core.utils.safeCallSuspend
 import com.livefast.eattrash.raccoonforfriendica.domain.content.data.DirectMessageModel
 import com.livefast.eattrash.raccoonforfriendica.domain.content.repository.utils.toModel
 import dev.zacsweers.metro.AppScope
@@ -15,30 +16,24 @@ import io.ktor.utils.io.CancellationException
 @ContributesBinding(AppScope::class)
 @Inject
 class DefaultDirectMessageRepository(private val provider: ServiceProvider) : DirectMessageRepository {
-    override suspend fun getAll(page: Int, limit: Int?): List<DirectMessageModel>? = try {
+    override suspend fun getAll(page: Int, limit: Int?): List<DirectMessageModel>? = safeCallSuspend {
         provider.directMessage
             .getAll(
                 page = page,
                 count = limit ?: DEFAULT_PAGE_SIZE,
             ).map { it.toModel() }
-    } catch (e: Exception) {
-        if (e is CancellationException) throw e
-        null
     }
 
-    override suspend fun getReplies(parentUri: String, page: Int): List<DirectMessageModel>? = try {
+    override suspend fun getReplies(parentUri: String, page: Int): List<DirectMessageModel>? = safeCallSuspend {
         provider.directMessage
             .getConversation(
                 uri = parentUri,
                 page = page,
                 count = DEFAULT_PAGE_SIZE,
             ).map { it.toModel() }
-    } catch (e: Exception) {
-        if (e is CancellationException) throw e
-        null
     }
 
-    override suspend fun pollReplies(parentUri: String, minId: String): List<DirectMessageModel>? = try {
+    override suspend fun pollReplies(parentUri: String, minId: String): List<DirectMessageModel>? = safeCallSuspend {
         provider.directMessage
             .getConversation(
                 uri = parentUri,
@@ -46,9 +41,6 @@ class DefaultDirectMessageRepository(private val provider: ServiceProvider) : Di
                 page = 1,
                 count = DEFAULT_PAGE_SIZE,
             ).map { it.toModel() }
-    } catch (e: Exception) {
-        if (e is CancellationException) throw e
-        null
     }
 
     override suspend fun create(
@@ -56,7 +48,7 @@ class DefaultDirectMessageRepository(private val provider: ServiceProvider) : Di
         text: String,
         title: String?,
         inReplyTo: String?,
-    ): DirectMessageModel? = try {
+    ): DirectMessageModel? = safeCallSuspend {
         val data =
             FormDataContent(
                 formData =
@@ -72,26 +64,17 @@ class DefaultDirectMessageRepository(private val provider: ServiceProvider) : Di
                 },
             )
         provider.directMessage.create(data).toModel()
-    } catch (e: Exception) {
-        if (e is CancellationException) throw e
-        null
     }
 
-    override suspend fun delete(id: String): Boolean = try {
+    override suspend fun delete(id: String): Boolean = safeCallSuspend {
         val res = provider.directMessage.delete(id.toLong())
         res.result == RESULT_OK
-    } catch (e: Exception) {
-        if (e is CancellationException) throw e
-        false
-    }
+    } ?: false
 
-    override suspend fun markAsRead(id: String): Boolean = try {
+    override suspend fun markAsRead(id: String): Boolean = safeCallSuspend {
         val res = provider.directMessage.markAsRead(id.toLong())
         res.result == RESULT_OK
-    } catch (e: Exception) {
-        if (e is CancellationException) throw e
-        false
-    }
+    } ?: false
 
     companion object {
         private const val DEFAULT_PAGE_SIZE = 20

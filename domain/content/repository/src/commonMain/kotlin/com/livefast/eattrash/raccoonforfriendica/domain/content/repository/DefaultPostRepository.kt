@@ -8,6 +8,8 @@ import com.livefast.eattrash.raccoonforfriendica.core.api.form.CreateStatusForm
 import com.livefast.eattrash.raccoonforfriendica.core.api.form.SubmitPollVoteForm
 import com.livefast.eattrash.raccoonforfriendica.core.api.provider.ServiceProvider
 import com.livefast.eattrash.raccoonforfriendica.core.utils.datetime.getDurationFromNowToDate
+import com.livefast.eattrash.raccoonforfriendica.core.utils.safeCall
+import com.livefast.eattrash.raccoonforfriendica.core.utils.safeCallSuspend
 import com.livefast.eattrash.raccoonforfriendica.domain.content.data.PollModel
 import com.livefast.eattrash.raccoonforfriendica.domain.content.data.PostModel
 import com.livefast.eattrash.raccoonforfriendica.domain.content.data.QuotePolicy
@@ -63,7 +65,7 @@ class DefaultPostRepository(
         if (pageCursor == null && cachedValues.isNotEmpty() && enableCache && otherInstance.isNullOrEmpty()) {
             cachedValues
         } else {
-            try {
+            safeCallSuspend {
                 provider.user
                     .getStatuses(
                         id = userId,
@@ -81,41 +83,29 @@ class DefaultPostRepository(
                             }
                         }
                     }
-            } catch (e: Exception) {
-                if (e is CancellationException) throw e
-                null
             }
         }
     }
 
-    override suspend fun getById(id: String, otherInstance: String?): PostModel? = try {
+    override suspend fun getById(id: String, otherInstance: String?): PostModel? = safeCall {
         withProvider(otherInstance) { provider ->
             provider.status.get(id = id).toModelWithReply()
         }
-    } catch (e: Exception) {
-        if (e is CancellationException) throw e
-        null
     }
 
-    override suspend fun getSource(id: String, otherInstance: String?): PostModel? = try {
+    override suspend fun getSource(id: String, otherInstance: String?): PostModel? = safeCall {
         withProvider(otherInstance) { provider ->
             provider.status.getSource(id = id).toModel()
         }
-    } catch (e: Exception) {
-        if (e is CancellationException) throw e
-        null
     }
 
-    override suspend fun getContext(id: String, otherInstance: String?): TimelineContextModel? = try {
+    override suspend fun getContext(id: String, otherInstance: String?): TimelineContextModel? = safeCall {
         withProvider(otherInstance) { provider ->
             provider.status.getContext(id = id).toModel()
         }
-    } catch (e: Exception) {
-        if (e is CancellationException) throw e
-        null
     }
 
-    override suspend fun reblog(id: String): PostModel? = try {
+    override suspend fun reblog(id: String): PostModel? = safeCall {
         val data =
             FormDataContent(
                 parameters {
@@ -127,91 +117,61 @@ class DefaultPostRepository(
                 id = id,
                 data = data,
             ).toModelWithReply().original
-    } catch (e: Exception) {
-        if (e is CancellationException) throw e
-        null
     }
 
-    override suspend fun unreblog(id: String): PostModel? = try {
+    override suspend fun unreblog(id: String): PostModel? = safeCall {
         provider.status.unreblog(id).toModelWithReply().original.let { post ->
             post.copy(reblogCount = (post.reblogCount - 1).coerceAtLeast(0))
         }
-    } catch (e: Exception) {
-        if (e is CancellationException) throw e
-        null
     }
 
-    override suspend fun pin(id: String): PostModel? = try {
+    override suspend fun pin(id: String): PostModel? = safeCall {
         provider.status.pin(id).toModel()
-    } catch (e: Exception) {
-        if (e is CancellationException) throw e
-        null
     }
 
-    override suspend fun unpin(id: String): PostModel? = try {
+    override suspend fun unpin(id: String): PostModel? = safeCall {
         provider.status.unpin(id).toModel()
-    } catch (e: Exception) {
-        if (e is CancellationException) throw e
-        null
     }
 
-    override suspend fun favorite(id: String): PostModel? = try {
+    override suspend fun favorite(id: String): PostModel? = safeCall {
         provider.status.favorite(id).toModel()
-    } catch (e: Exception) {
-        if (e is CancellationException) throw e
-        null
     }
 
-    override suspend fun unfavorite(id: String): PostModel? = try {
+    override suspend fun unfavorite(id: String): PostModel? = safeCall {
         provider.status.unfavorite(id).toModel()
-    } catch (e: Exception) {
-        if (e is CancellationException) throw e
-        null
     }
 
-    override suspend fun bookmark(id: String): PostModel? = try {
+    override suspend fun bookmark(id: String): PostModel? = safeCall {
         provider.status.bookmark(id).toModel()
-    } catch (e: Exception) {
-        if (e is CancellationException) throw e
-        null
     }
 
-    override suspend fun unbookmark(id: String): PostModel? = try {
+    override suspend fun unbookmark(id: String): PostModel? = safeCall {
         provider.status.unbookmark(id).toModel()
-    } catch (e: Exception) {
-        if (e is CancellationException) throw e
-        null
     }
 
-    override suspend fun getFavorites(pageCursor: String?): PagedList<PostModel>? = try {
+    override suspend fun getFavorites(pageCursor: String?): PagedList<PostModel>? = safeCall {
         val (elements, cursor) = provider.user
             .getFavorites(
                 maxId = pageCursor,
                 limit = DEFAULT_PAGE_SIZE,
             )
         return PagedList(elements.map { it.toModelWithReply() }, cursor)
-    } catch (e: Exception) {
-        if (e is CancellationException) throw e
-        null
     }
 
-    override suspend fun getBookmarks(pageCursor: String?): PagedList<PostModel>? = try {
+    override suspend fun getBookmarks(pageCursor: String?): PagedList<PostModel>? = safeCall {
         val (elements, cursor) = provider.user
             .getBookmarks(
                 maxId = pageCursor,
                 limit = DEFAULT_PAGE_SIZE,
             )
         return PagedList(elements.map { it.toModelWithReply() }, cursor)
-    } catch (e: Exception) {
-        if (e is CancellationException) throw e
-        null
     }
 
     override suspend fun getUsersWhoFavorited(
         id: String,
         pageCursor: String?,
         otherInstance: String?,
-    ): PagedList<UserModel>? = try {
+    ): PagedList<UserModel>? = safeCall {
         withProvider(otherInstance) { provider ->
             val (elements, cursor) = provider.status
                 .getFavoritedBy(
@@ -221,16 +181,13 @@ class DefaultPostRepository(
                 )
             PagedList(list = elements.map { it.toModel() }, cursor = cursor)
         }
-    } catch (e: Exception) {
-        if (e is CancellationException) throw e
-        null
     }
 
     override suspend fun getUsersWhoReblogged(
         id: String,
         pageCursor: String?,
         otherInstance: String?,
-    ): PagedList<UserModel>? = try {
+    ): PagedList<UserModel>? = safeCall {
         withProvider(otherInstance) { provider ->
             val (elements, cursor) = provider.status
                 .getRebloggedBy(
@@ -240,9 +197,6 @@ class DefaultPostRepository(
                 )
             PagedList(list = elements.map { it.toModel() }, cursor = cursor)
         }
-    } catch (e: Exception) {
-        if (e is CancellationException) throw e
-        null
     }
 
     override suspend fun create(
@@ -261,7 +215,7 @@ class DefaultPostRepository(
         pollOptions: List<String>?,
         pollExpirationDate: String?,
         pollMultiple: Boolean?,
-    ): PostModel? = try {
+    ): PostModel? = safeCall {
         val pollData =
             if (pollOptions != null && pollMultiple != null && pollExpirationDate != null) {
                 val pollDuration =
@@ -302,9 +256,6 @@ class DefaultPostRepository(
                 key = localId,
                 data = data,
             ).toModel()
-    } catch (e: Exception) {
-        if (e is CancellationException) throw e
-        null
     }
 
     override suspend fun update(
@@ -322,7 +273,7 @@ class DefaultPostRepository(
         pollOptions: List<String>?,
         pollExpirationDate: String?,
         pollMultiple: Boolean?,
-    ): PostModel? = try {
+    ): PostModel? = safeCall {
         val pollData =
             if (pollOptions != null && pollMultiple != null && pollExpirationDate != null) {
                 val pollDuration =
@@ -362,14 +313,11 @@ class DefaultPostRepository(
                 id = id,
                 data = data,
             ).toModelWithReply()
-    } catch (e: Exception) {
-        if (e is CancellationException) throw e
-        null
     }
 
     override suspend fun delete(id: String): Boolean = provider.status.delete(id)
 
-    override suspend fun submitPoll(pollId: String, choices: List<Int>): PollModel? = try {
+    override suspend fun submitPoll(pollId: String, choices: List<Int>): PollModel? = safeCall {
         val data =
             SubmitPollVoteForm(
                 choices = choices,
@@ -379,9 +327,6 @@ class DefaultPostRepository(
                 id = pollId,
                 data = data,
             ).toModel()
-    } catch (e: Exception) {
-        if (e is CancellationException) throw e
-        null
     }
 
     override suspend fun dislike(id: String): Boolean {
@@ -405,7 +350,7 @@ class DefaultPostRepository(
     }
 
     override suspend fun getQuotes(id: String, pageCursor: String?, otherInstance: String?): PagedList<PostModel>? =
-        try {
+        safeCall {
             val (elements, cursor) = withProvider(otherInstance) { provider ->
                 provider.status.getQuotes(
                     id = id,
@@ -413,9 +358,6 @@ class DefaultPostRepository(
                 )
             }
             PagedList(list = elements.map { it.toModel() }, cursor = cursor)
-        } catch (e: Exception) {
-            if (e is CancellationException) throw e
-            null
         }
 
     override suspend fun revokeQuote(quotedId: String, quotingId: String): Boolean =

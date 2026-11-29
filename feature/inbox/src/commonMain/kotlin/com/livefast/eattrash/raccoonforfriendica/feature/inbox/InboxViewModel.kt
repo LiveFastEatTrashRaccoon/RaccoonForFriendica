@@ -7,6 +7,7 @@ import com.livefast.eattrash.raccoonforfriendica.core.architecture.MviDelegate
 import com.livefast.eattrash.raccoonforfriendica.core.architecture.updateMatching
 import com.livefast.eattrash.raccoonforfriendica.core.utils.imageload.BlurHashRepository
 import com.livefast.eattrash.raccoonforfriendica.core.utils.imageload.ImagePreloadManager
+import com.livefast.eattrash.raccoonforfriendica.core.utils.safeCallSuspend
 import com.livefast.eattrash.raccoonforfriendica.core.utils.vibrate.HapticFeedback
 import com.livefast.eattrash.raccoonforfriendica.domain.content.data.MarkerType
 import com.livefast.eattrash.raccoonforfriendica.domain.content.data.NotificationModel
@@ -160,9 +161,8 @@ class InboxViewModel(
         if (uiState.value.loading) return
 
         val lastReadId = markerRepository.get(MarkerType.Notifications)?.lastReadId
-        val wasRefreshing = uiState.value.refreshing
         updateState { it.copy(loading = true) }
-        try {
+        safeCallSuspend {
             val notifications =
                 paginationManager
                     .loadNextPage()
@@ -170,21 +170,21 @@ class InboxViewModel(
                     .orEmpty()
                     .map { it.copy(read = it.hasPriorIdThen(lastReadId)) }
             notifications.preloadImages()
+            val wasRefreshing = uiState.value.refreshing
             updateState {
                 it.copy(
                     notifications = notifications,
                     canFetchMore = paginationManager.canFetchMore,
-                    loading = false,
                     initial = false,
+                    loading = false,
                     refreshing = false,
                 )
             }
             if (wasRefreshing) {
                 emitEffect(InboxMvi.Effect.BackToTop)
             }
-        } catch (e: Exception) {
+        } ?: run {
             updateState { it.copy(loading = false, refreshing = false) }
-            if (e is CancellationException) throw e
         }
     }
 

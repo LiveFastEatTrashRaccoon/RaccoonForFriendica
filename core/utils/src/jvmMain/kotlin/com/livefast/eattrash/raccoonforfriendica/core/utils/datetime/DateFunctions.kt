@@ -1,5 +1,6 @@
 package com.livefast.eattrash.raccoonforfriendica.core.utils.datetime
 
+import com.livefast.eattrash.raccoonforfriendica.core.utils.safeCall
 import java.time.Instant
 import java.time.LocalDateTime
 import java.time.OffsetDateTime
@@ -35,9 +36,9 @@ private val backupFormatter = getDateTimeFormatter("yyyy-MM-dd'T'HH:mm:ss.SSS'Z'
 
 private fun String.tryParse(): TemporalAccessor? {
     var res: TemporalAccessor? =
-        try { defaultFormatter.parse(this) } catch (_: Exception) { null }
+        safeCall { defaultFormatter.parse(this) }
     if (res == null) {
-        res = try { backupFormatter.parse(this) } catch (_: Exception) { null }
+        res = safeCall { backupFormatter.parse(this) }
     }
     return res
 }
@@ -106,10 +107,10 @@ actual fun parseDate(value: String, format: String, withLocalTimezone: Boolean):
         pattern = format,
         withLocalTimezone = withLocalTimezone,
     )
-    return try {
+    return safeCall {
         val date = formatter.parse(value)
         defaultFormatter.format(date)
-    } catch (_: Exception) { "" }
+    }.orEmpty()
 }
 
 actual fun getPrettyDate(
@@ -191,19 +192,19 @@ actual fun getPrettyDate(
     }
 }
 
-actual fun getDurationFromNowToDate(iso8601Timestamp: String): Duration? = try {
+actual fun getDurationFromNowToDate(iso8601Timestamp: String): Duration? = safeCall {
     val date = getDateFromIso8601Timestamp(iso8601Timestamp).toOffsetDateTime()
     val now = ZonedDateTime.now()
     val duration = JavaDuration.between(now, date)
     duration.toKotlinDuration()
-} catch (_: Exception) { null }
+}
 
-actual fun getDurationFromDateToNow(iso8601Timestamp: String): Duration? = try {
+actual fun getDurationFromDateToNow(iso8601Timestamp: String): Duration? = safeCall {
     val date = getDateFromIso8601Timestamp(iso8601Timestamp).toOffsetDateTime()
     val now = ZonedDateTime.now()
     val duration = JavaDuration.between(date, now)
     duration.toKotlinDuration()
-} catch (_: Exception) { null }
+}
 
 actual fun isToday(iso8601Timestamp: String): Boolean {
     val millis = iso8601Timestamp.toEpochMillis()

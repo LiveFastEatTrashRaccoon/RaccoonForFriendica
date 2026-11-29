@@ -20,16 +20,6 @@ class KotlinMultiplatformPlugin : Plugin<Project> {
             extensions.configure(KotlinMultiplatformExtension::class.java) {
                 configureKotlinMultiplatform(this)
 
-                compilerOptions {
-                    freeCompilerArgs.addAll(
-                        buildList {
-                            this += "-Xexpect-actual-classes"
-                            this += "-Xreturn-value-checker=check"
-                            this += "-Xname-based-destructuring=only-syntax"
-                        }
-                    )
-                }
-
                 targets.withType(KotlinMultiplatformAndroidLibraryTarget::class.java).configureEach {
                     configureKotlinMultiplatformAndroidLibrary(this)
                 }

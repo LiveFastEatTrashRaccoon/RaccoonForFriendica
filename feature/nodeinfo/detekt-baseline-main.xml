@@ -4,6 +4,5 @@
   <CurrentIssues>
     <ID>LongMethod:NodeInfoScreenContent.kt:@Composable @VisibleForTesting internal fun NodeInfoScreenContent</ID>
     <ID>MagicNumber:NodeInfoScreenContent.kt:5</ID>
-    <ID>TooGenericExceptionCaught:NodeInfoScreenContent.kt:e: Exception</ID>
   </CurrentIssues>
 </SmellBaseline>

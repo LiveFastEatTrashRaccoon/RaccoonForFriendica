@@ -8,7 +8,6 @@
     <ID>LongMethod:ConfigureTimelineTypesScreen.kt:@Composable fun ConfigureTimelineTypesScreen</ID>
     <ID>LongMethod:SettingsScreen.kt:@OptIn(ExperimentalMaterial3Api::class) @Composable fun SettingsScreen</ID>
     <ID>LongMethod:UserFeedbackScreen.kt:@Composable fun UserFeedbackScreen</ID>
-    <ID>TooGenericExceptionCaught:UserFeedbackViewModel.kt:UserFeedbackViewModel$e: Exception</ID>
     <ID>TooManyFunctions:SettingsViewModel.kt:SettingsViewModel : ViewModelMviDelegateSettingsMvi</ID>
   </CurrentIssues>
 </SmellBaseline>

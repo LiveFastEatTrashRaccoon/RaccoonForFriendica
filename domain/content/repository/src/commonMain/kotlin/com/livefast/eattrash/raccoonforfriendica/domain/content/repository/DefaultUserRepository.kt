@@ -5,6 +5,7 @@ import com.livefast.eattrash.raccoonforfriendica.core.api.dto.serialName
 import com.livefast.eattrash.raccoonforfriendica.core.api.form.FollowUserForm
 import com.livefast.eattrash.raccoonforfriendica.core.api.form.MuteUserForm
 import com.livefast.eattrash.raccoonforfriendica.core.api.provider.ServiceProvider
+import com.livefast.eattrash.raccoonforfriendica.core.utils.safeCallSuspend
 import com.livefast.eattrash.raccoonforfriendica.domain.content.data.CircleModel
 import com.livefast.eattrash.raccoonforfriendica.domain.content.data.QuotePolicy
 import com.livefast.eattrash.raccoonforfriendica.domain.content.data.RelationshipModel
@@ -38,14 +39,11 @@ class DefaultUserRepository(
     private val otherMutex = Mutex()
     private var cachedUser: UserModel? = null
 
-    override suspend fun getById(id: String): UserModel? = try {
+    override suspend fun getById(id: String): UserModel? = safeCallSuspend {
         provider.user.getById(id).toModel()
-    } catch (e: Exception) {
-        if (e is CancellationException) throw e
-        null
     }
 
-    override suspend fun search(query: String, offset: Int, following: Boolean): List<UserModel>? = try {
+    override suspend fun search(query: String, offset: Int, following: Boolean): List<UserModel>? = safeCallSuspend {
         provider.user
             .search(
                 query = query,
@@ -53,21 +51,15 @@ class DefaultUserRepository(
                 resolve = true,
                 following = following,
             ).map { it.toModel() }
-    } catch (e: Exception) {
-        if (e is CancellationException) throw e
-        null
     }
 
-    override suspend fun getByHandle(handle: String): UserModel? = try {
+    override suspend fun getByHandle(handle: String): UserModel? = safeCallSuspend {
         provider.user
             .search(
                 query = handle,
                 resolve = true,
             ).first()
             .toModel()
-    } catch (e: Exception) {
-        if (e is CancellationException) throw e
-        null
     }
 
     override suspend fun getCurrent(refresh: Boolean): UserModel? {
@@ -78,37 +70,28 @@ class DefaultUserRepository(
         if (fromCache != null) {
             return fromCache
         }
-        return try {
+        return safeCallSuspend {
             provider.user.verifyCredentials().toModel()
-        } catch (e: Exception) {
-            if (e is CancellationException) throw e
-            null
         }.also {
             cachedUser = it
         }
     }
 
-    override suspend fun getRelationships(ids: List<String>): List<RelationshipModel>? = try {
+    override suspend fun getRelationships(ids: List<String>): List<RelationshipModel>? = safeCallSuspend {
         provider.user
             .getRelationships(ids)
             .map { it.toModel() }
-    } catch (e: Exception) {
-        if (e is CancellationException) throw e
-        null
     }
 
-    override suspend fun getSuggestions(): List<UserModel>? = try {
+    override suspend fun getSuggestions(): List<UserModel>? = safeCallSuspend {
         provider.user
             .getSuggestions(
                 limit = DEFAULT_PAGE_SIZE,
             ).map { it.user.toModel() }
-    } catch (e: Exception) {
-        if (e is CancellationException) throw e
-        null
     }
 
     override suspend fun getFollowers(id: String, pageCursor: String?, otherInstance: String?): PagedList<UserModel>? =
-        try {
+        safeCallSuspend {
             withProvider(otherInstance) { provider ->
                 val (elements, cursor) = provider.user
                     .getFollowers(
@@ -118,13 +101,10 @@ class DefaultUserRepository(
                     )
                 PagedList(list = elements.map { it.toModel() }, cursor = cursor)
             }
-        } catch (e: Exception) {
-            if (e is CancellationException) throw e
-            null
         }
 
     override suspend fun getFollowing(id: String, pageCursor: String?, otherInstance: String?): PagedList<UserModel>? =
-        try {
+        safeCallSuspend {
             withProvider(otherInstance) { provider ->
                 val (elements, cursor) = provider.user
                     .getFollowing(
@@ -134,19 +114,13 @@ class DefaultUserRepository(
                     )
                 PagedList(list = elements.map { it.toModel() }, cursor = cursor)
             }
-        } catch (e: Exception) {
-            if (e is CancellationException) throw e
-            null
         }
 
-    override suspend fun getListsContaining(id: String): List<CircleModel>? = try {
+    override suspend fun getListsContaining(id: String): List<CircleModel>? = safeCallSuspend {
         provider.user.getListsContaining(id).map { it.toModel() }
-    } catch (e: Exception) {
-        if (e is CancellationException) throw e
-        null
     }
 
-    override suspend fun searchMyFollowing(query: String, pageCursor: String?): List<UserModel>? = try {
+    override suspend fun searchMyFollowing(query: String, pageCursor: String?): List<UserModel>? = safeCallSuspend {
         provider.search
             .search(
                 query = query,
@@ -156,100 +130,72 @@ class DefaultUserRepository(
                 limit = DEFAULT_PAGE_SIZE,
             ).accounts
             .map { it.toModel() }
-    } catch (e: Exception) {
-        if (e is CancellationException) throw e
-        null
     }
 
-    override suspend fun follow(id: String, reblogs: Boolean, notifications: Boolean): RelationshipModel? = try {
-        val data =
-            FollowUserForm(
-                reblogs = reblogs,
-                notify = notifications,
-            )
-        provider.user
-            .follow(
-                id = id,
-                data = data,
-            ).toModel()
-    } catch (e: Exception) {
-        if (e is CancellationException) throw e
-        null
-    }
+    override suspend fun follow(id: String, reblogs: Boolean, notifications: Boolean): RelationshipModel? =
+        safeCallSuspend {
+            val data =
+                FollowUserForm(
+                    reblogs = reblogs,
+                    notify = notifications,
+                )
+            provider.user
+                .follow(
+                    id = id,
+                    data = data,
+                ).toModel()
+        }
 
-    override suspend fun unfollow(id: String): RelationshipModel? = try {
+    override suspend fun unfollow(id: String): RelationshipModel? = safeCallSuspend {
         provider.user.unfollow(id).toModel()
-    } catch (e: Exception) {
-        if (e is CancellationException) throw e
-        null
     }
 
-    override suspend fun getFollowRequests(pageCursor: String?): PagedList<UserModel>? = try {
+    override suspend fun getFollowRequests(pageCursor: String?): PagedList<UserModel>? = safeCallSuspend {
         val (elements, cursor) =
             provider.followRequest.getAll(
                 maxId = pageCursor,
                 limit = DEFAULT_PAGE_SIZE,
             )
         PagedList(list = elements.map { it.toModel() }, cursor = cursor)
-    } catch (e: Exception) {
-        if (e is CancellationException) throw e
-        null
     }
 
-    override suspend fun acceptFollowRequest(id: String) = try {
+    override suspend fun acceptFollowRequest(id: String) = safeCallSuspend {
         provider.followRequest.accept(id)
         true
-    } catch (e: Exception) {
-        if (e is CancellationException) throw e
-        false
-    }
+    } ?: false
 
-    override suspend fun rejectFollowRequest(id: String) = try {
+    override suspend fun rejectFollowRequest(id: String) = safeCallSuspend {
         provider.followRequest.reject(id)
         true
-    } catch (e: Exception) {
-        if (e is CancellationException) throw e
-        false
-    }
+    } ?: false
 
-    override suspend fun mute(id: String, durationSeconds: Long, notifications: Boolean): RelationshipModel? = try {
-        val data =
-            MuteUserForm(
-                duration = durationSeconds,
-                notifications = notifications,
-            )
-        provider.user
-            .mute(
-                id = id,
-                data = data,
-            ).toModel()
-    } catch (e: Exception) {
-        if (e is CancellationException) throw e
-        null
-    }
+    override suspend fun mute(id: String, durationSeconds: Long, notifications: Boolean): RelationshipModel? =
+        safeCallSuspend {
+            val data =
+                MuteUserForm(
+                    duration = durationSeconds,
+                    notifications = notifications,
+                )
+            provider.user
+                .mute(
+                    id = id,
+                    data = data,
+                ).toModel()
+        }
 
-    override suspend fun unmute(id: String): RelationshipModel? = try {
+    override suspend fun unmute(id: String): RelationshipModel? = safeCallSuspend {
         provider.user.unmute(id).toModel()
-    } catch (e: Exception) {
-        if (e is CancellationException) throw e
-        null
     }
 
-    override suspend fun block(id: String): RelationshipModel? = try {
+    override suspend fun block(id: String): RelationshipModel? = safeCallSuspend {
         provider.user.block(id).toModel()
-    } catch (e: Exception) {
-        if (e is CancellationException) throw e
-        null
     }
 
-    override suspend fun unblock(id: String): RelationshipModel? = try {
+    override suspend fun unblock(id: String): RelationshipModel? = safeCallSuspend {
         provider.user.unblock(id).toModel()
-    } catch (e: Exception) {
-        if (e is CancellationException) throw e
-        null
     }
 
-    override suspend fun getMuted(pageCursor: String?): PagedList<UserModel>? = try {
+    override suspend fun getMuted(pageCursor: String?): PagedList<UserModel>? = safeCallSuspend {
         val (elements, cursor) =
             provider.user
                 .getMuted(
@@ -257,12 +203,9 @@ class DefaultUserRepository(
                     limit = DEFAULT_PAGE_SIZE,
                 )
         PagedList(list = elements.map { it.toModel() }, cursor = cursor)
-    } catch (e: Exception) {
-        if (e is CancellationException) throw e
-        null
     }
 
-    override suspend fun getBlocked(pageCursor: String?): PagedList<UserModel>? = try {
+    override suspend fun getBlocked(pageCursor: String?): PagedList<UserModel>? = safeCallSuspend {
         val (elements, cursor) =
             provider.user
                 .getBlocked(
@@ -270,9 +213,6 @@ class DefaultUserRepository(
                     limit = DEFAULT_PAGE_SIZE,
                 )
         PagedList(list = elements.map { it.toModel() }, cursor = cursor)
-    } catch (e: Exception) {
-        if (e is CancellationException) throw e
-        null
     }
 
     override suspend fun updateProfile(
@@ -287,7 +227,7 @@ class DefaultUserRepository(
         indexable: Boolean?,
         quotePolicy: QuotePolicy?,
         fields: Map<String, String>?,
-    ) = try {
+    ) = safeCallSuspend {
         var result: Account
 
         // textual data
@@ -379,12 +319,9 @@ class DefaultUserRepository(
             // refresh cached value, just in case
             cachedUser = it
         }
-    } catch (e: Exception) {
-        if (e is CancellationException) throw e
-        null
     }
 
-    override suspend fun updatePersonalNote(id: String, value: String): RelationshipModel? = try {
+    override suspend fun updatePersonalNote(id: String, value: String): RelationshipModel? = safeCallSuspend {
         val data =
             FormDataContent(
                 parameters {
@@ -392,9 +329,6 @@ class DefaultUserRepository(
                 },
             )
         provider.user.updatePersonalNote(id = id, data = data).toModel()
-    } catch (e: Exception) {
-        if (e is CancellationException) throw e
-        null
     }
 
     private suspend fun <T> withProvider(otherInstance: String?, block: suspend (ServiceProvider) -> T): T =

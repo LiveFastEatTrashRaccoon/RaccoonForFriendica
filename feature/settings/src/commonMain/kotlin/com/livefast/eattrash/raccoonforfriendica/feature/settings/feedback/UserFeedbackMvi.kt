@@ -23,6 +23,6 @@ interface UserFeedbackMvi : Mvi<UserFeedbackMvi.Intent, UserFeedbackMvi.State, U
     sealed interface Effect {
         data object Success : Effect
 
-        data class Failure(val message: String?) : Effect
+        data class Failure(val message: String? = null) : Effect
     }
 }

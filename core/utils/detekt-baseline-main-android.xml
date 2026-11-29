@@ -24,9 +24,6 @@
     <ID>MagicNumber:ShimmerEffect.kt:0.5f</ID>
     <ID>ReturnCount:Extensions.kt:fun String?.ellipsize: String</ID>
     <ID>ThrowsCount:DefaultPermissionControllerWrapper.kt:DefaultPermissionControllerWrapper$override suspend fun providePermission</ID>
-    <ID>TooGenericExceptionCaught:DefaultAppInfoRepository.kt:DefaultAppInfoRepository$e: Exception</ID>
-    <ID>TooGenericExceptionCaught:DefaultBlurHashDecoder.kt:DefaultBlurHashDecoder$e: Exception</ID>
-    <ID>TooGenericExceptionCaught:DefaultCalendarHelper.kt:DefaultCalendarHelper$e: Exception</ID>
     <ID>TooManyFunctions:DateFunctions.kt:com.livefast.eattrash.raccoonforfriendica.core.utils.datetime.DateFunctions.kt</ID>
   </CurrentIssues>
 </SmellBaseline>

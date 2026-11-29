@@ -2,6 +2,7 @@ package com.livefast.eattrash.raccoonforfriendica.domain.content.repository
 
 import com.livefast.eattrash.raccoonforfriendica.core.translation.TranslationProviderConfig
 import com.livefast.eattrash.raccoonforfriendica.core.translation.TranslationProviderFactory
+import com.livefast.eattrash.raccoonforfriendica.core.utils.safeCall
 import com.livefast.eattrash.raccoonforfriendica.domain.content.data.PostModel
 import com.livefast.eattrash.raccoonforfriendica.domain.content.data.TranslatedPostModel
 import dev.zacsweers.metro.AppScope
@@ -19,7 +20,7 @@ class DefaultFallbackTranslationRepository(private val translationProviderFactor
         post: PostModel,
         targetLang: String,
         config: TranslationProviderConfig?,
-    ): TranslatedPostModel? = try {
+    ): TranslatedPostModel? = safeCall {
         TranslatedPostModel(
             source = post,
             target =
@@ -89,9 +90,6 @@ class DefaultFallbackTranslationRepository(private val translationProviderFactor
             ),
             provider = config?.name.orEmpty(),
         )
-    } catch (e: Exception) {
-        if (e is CancellationException) throw e
-        null
     }
 
     private suspend fun String.translate(

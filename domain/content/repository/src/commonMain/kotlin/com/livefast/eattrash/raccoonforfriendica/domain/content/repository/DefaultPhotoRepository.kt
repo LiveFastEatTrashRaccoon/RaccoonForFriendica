@@ -1,6 +1,7 @@
 package com.livefast.eattrash.raccoonforfriendica.domain.content.repository
 
 import com.livefast.eattrash.raccoonforfriendica.core.api.provider.ServiceProvider
+import com.livefast.eattrash.raccoonforfriendica.core.utils.safeCallSuspend
 import com.livefast.eattrash.raccoonforfriendica.domain.content.data.AttachmentModel
 import com.livefast.eattrash.raccoonforfriendica.domain.content.repository.utils.toModel
 import dev.zacsweers.metro.AppScope
@@ -17,7 +18,7 @@ import io.ktor.utils.io.CancellationException
 @ContributesBinding(AppScope::class)
 @Inject
 class DefaultPhotoRepository(private val provider: ServiceProvider) : PhotoRepository {
-    override suspend fun create(bytes: ByteArray, album: String, alt: String): AttachmentModel? = try {
+    override suspend fun create(bytes: ByteArray, album: String, alt: String): AttachmentModel? = safeCallSuspend {
         val content =
             MultiPartFormDataContent(
                 formData {
@@ -35,9 +36,6 @@ class DefaultPhotoRepository(private val provider: ServiceProvider) : PhotoRepos
                 },
             )
         provider.photo.create(content = content).toModel()
-    } catch (e: Exception) {
-        if (e is CancellationException) throw e
-        null
     }
 
     override suspend fun update(
@@ -46,7 +44,7 @@ class DefaultPhotoRepository(private val provider: ServiceProvider) : PhotoRepos
         album: String,
         newAlbum: String?,
         alt: String,
-    ): Boolean = try {
+    ): Boolean = safeCallSuspend {
         val content =
             MultiPartFormDataContent(
                 formData {
@@ -74,12 +72,9 @@ class DefaultPhotoRepository(private val provider: ServiceProvider) : PhotoRepos
             )
         val res = provider.photo.update(content = content)
         res.result == "updated"
-    } catch (e: Exception) {
-        if (e is CancellationException) throw e
-        false
-    }
+    } ?: false
 
-    override suspend fun delete(id: String): Boolean = try {
+    override suspend fun delete(id: String): Boolean = safeCallSuspend {
         val content =
             MultiPartFormDataContent(
                 formData {
@@ -88,8 +83,5 @@ class DefaultPhotoRepository(private val provider: ServiceProvider) : PhotoRepos
             )
         val res = provider.photo.delete(content)
         res.result == "deleted"
-    } catch (e: Exception) {
-        if (e is CancellationException) throw e
-        false
-    }
+    } ?: false
 }

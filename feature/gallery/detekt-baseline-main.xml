@@ -10,9 +10,5 @@
     <ID>LongMethod:GalleryScreen.kt:@Composable fun GalleryScreen</ID>
     <ID>LongMethod:MediaAlbumItem.kt:@Composable internal fun MediaAlbumItem</ID>
     <ID>MagicNumber:AlbumDetailScreen.kt:10</ID>
-    <ID>TooGenericExceptionCaught:AlbumDetailScreen.kt:e: Exception</ID>
-    <ID>TooGenericExceptionCaught:AlbumDetailViewModel.kt:AlbumDetailViewModel$e: Exception</ID>
-    <ID>TooGenericExceptionCaught:GalleryScreen.kt:e: Exception</ID>
-    <ID>TooGenericExceptionCaught:GalleryViewModel.kt:GalleryViewModel$e: Exception</ID>
   </CurrentIssues>
 </SmellBaseline>

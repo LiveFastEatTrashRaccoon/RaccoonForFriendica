@@ -4,6 +4,8 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.livefast.eattrash.raccoonforfriendica.core.architecture.DefaultMviDelegate
 import com.livefast.eattrash.raccoonforfriendica.core.architecture.MviDelegate
+import com.livefast.eattrash.raccoonforfriendica.core.utils.safeCall
+import com.livefast.eattrash.raccoonforfriendica.core.utils.safeCallSuspend
 import com.livefast.eattrash.raccoonforfriendica.domain.content.data.ConversationModel
 import com.livefast.eattrash.raccoonforfriendica.domain.content.pagination.DirectMessagesPaginationManager
 import com.livefast.eattrash.raccoonforfriendica.domain.content.pagination.DirectMessagesPaginationSpecification
@@ -118,8 +120,7 @@ class ConversationListViewModel(
 
         updateState { it.copy(loading = true) }
         val currentUserId = uiState.value.currentUserId
-        val wasRefreshing = uiState.value.refreshing
-        try {
+        safeCallSuspend {
             val items =
                 paginationManager
                     .loadNextPage()
@@ -142,21 +143,21 @@ class ConversationListViewModel(
                             )
                         }
                     }
+            val wasRefreshing = uiState.value.refreshing
             updateState {
                 it.copy(
                     items = items,
                     canFetchMore = paginationManager.canFetchMore,
-                    loading = false,
                     initial = false,
+                    loading = false,
                     refreshing = false,
                 )
             }
             if (wasRefreshing) {
                 emitEffect(ConversationListMvi.Effect.BackToTop)
             }
-        } catch (e: Exception) {
+        } ?: run {
             updateState { it.copy(loading = false, refreshing = false) }
-            if (e is CancellationException) throw e
         }
     }
 }

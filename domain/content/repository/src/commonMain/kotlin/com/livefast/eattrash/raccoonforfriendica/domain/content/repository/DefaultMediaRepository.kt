@@ -1,6 +1,7 @@
 package com.livefast.eattrash.raccoonforfriendica.domain.content.repository
 
 import com.livefast.eattrash.raccoonforfriendica.core.api.provider.ServiceProvider
+import com.livefast.eattrash.raccoonforfriendica.core.utils.safeCallSuspend
 import com.livefast.eattrash.raccoonforfriendica.domain.content.data.AttachmentModel
 import com.livefast.eattrash.raccoonforfriendica.domain.content.repository.utils.toModel
 import dev.zacsweers.metro.AppScope
@@ -22,14 +23,11 @@ import kotlin.time.Duration.Companion.seconds
 @ContributesBinding(AppScope::class)
 @Inject
 class DefaultMediaRepository(private val provider: ServiceProvider) : MediaRepository {
-    override suspend fun getBy(id: String): AttachmentModel? = try {
+    override suspend fun getBy(id: String): AttachmentModel? = safeCallSuspend {
         provider.media.getBy(id).toModel()
-    } catch (e: Exception) {
-        if (e is CancellationException) throw e
-        null
     }
 
-    override suspend fun create(bytes: ByteArray, album: String, alt: String): AttachmentModel? = try {
+    override suspend fun create(bytes: ByteArray, album: String, alt: String): AttachmentModel? = safeCallSuspend {
         val content =
             MultiPartFormDataContent(
                 formData {
@@ -60,12 +58,9 @@ class DefaultMediaRepository(private val provider: ServiceProvider) : MediaRepos
                 url
             }.orEmpty()
         res.copy(url = url)
-    } catch (e: Exception) {
-        if (e is CancellationException) throw e
-        null
     }
 
-    override suspend fun update(id: String, alt: String): Boolean = try {
+    override suspend fun update(id: String, alt: String): Boolean = safeCallSuspend {
         val content =
             FormDataContent(
                 parameters {
@@ -74,10 +69,7 @@ class DefaultMediaRepository(private val provider: ServiceProvider) : MediaRepos
             )
         provider.media.update(id = id, content = content)
         true
-    } catch (e: Exception) {
-        if (e is CancellationException) throw e
-        false
-    }
+    } ?: false
 
     override suspend fun delete(id: String): Boolean = provider.media.delete(id = id)
 }

@@ -6,8 +6,5 @@
     <ID>CyclomaticComplexMethod:CalendarScreen.kt:@Composable fun CalendarScreen</ID>
     <ID>LongMethod:CalendarScreen.kt:@Composable fun CalendarScreen</ID>
     <ID>LongMethod:EventDetailScreen.kt:@Composable fun EventDetailScreen</ID>
-    <ID>TooGenericExceptionCaught:CalendarScreen.kt:e: Exception</ID>
-    <ID>TooGenericExceptionCaught:CalendarViewModel.kt:CalendarViewModel$e: Exception</ID>
-    <ID>TooGenericExceptionCaught:EventDetailScreen.kt:e: Exception</ID>
   </CurrentIssues>
 </SmellBaseline>

@@ -1,6 +1,7 @@
 package com.livefast.eattrash.raccoonforfriendica.domain.content.repository
 
 import com.livefast.eattrash.raccoonforfriendica.core.api.provider.ServiceProvider
+import com.livefast.eattrash.raccoonforfriendica.core.utils.safeCallSuspend
 import com.livefast.eattrash.raccoonforfriendica.domain.content.data.PostModel
 import com.livefast.eattrash.raccoonforfriendica.domain.content.repository.utils.PagedList
 import com.livefast.eattrash.raccoonforfriendica.domain.content.repository.utils.toModelWithReply
@@ -33,7 +34,7 @@ class DefaultTimelineRepository(
         if (pageCursor == null && cachedValues.isNotEmpty()) {
             return cachedValues
         }
-        return try {
+        return safeCallSuspend {
             val response =
                 provider.timeline.getPublic(
                     maxId = pageCursor,
@@ -48,9 +49,6 @@ class DefaultTimelineRepository(
                         }
                     }
                 }
-        } catch (e: Exception) {
-            if (e is CancellationException) throw e
-            null
         }
     }
 
@@ -63,7 +61,7 @@ class DefaultTimelineRepository(
         if (pageCursor == null && cachedValues.isNotEmpty()) {
             return cachedValues
         }
-        return try {
+        return safeCallSuspend {
             val response =
                 provider.timeline.getHome(
                     maxId = pageCursor,
@@ -78,9 +76,6 @@ class DefaultTimelineRepository(
                         }
                     }
                 }
-        } catch (e: Exception) {
-            if (e is CancellationException) throw e
-            null
         }
     }
 
@@ -94,7 +89,7 @@ class DefaultTimelineRepository(
             if (pageCursor == null && cachedValues.isNotEmpty() && otherInstance.isNullOrEmpty()) {
                 cachedValues
             } else {
-                try {
+                safeCallSuspend {
                     val response =
                         provider.timeline.getPublic(
                             maxId = pageCursor,
@@ -110,9 +105,6 @@ class DefaultTimelineRepository(
                                 }
                             }
                         }
-                } catch (e: Exception) {
-                    if (e is CancellationException) throw e
-                    null
                 }
             }
         }
@@ -121,7 +113,7 @@ class DefaultTimelineRepository(
         hashtag: String,
         pageCursor: String?,
         otherInstance: String?,
-    ): PagedList<PostModel>? = try {
+    ): PagedList<PostModel>? = safeCallSuspend {
         val (elements, cursor) = withProvider(otherInstance) { provider ->
             provider.timeline.getHashtag(
                 hashtag = hashtag,
@@ -130,12 +122,9 @@ class DefaultTimelineRepository(
             )
         }
         PagedList(list = elements.map { it.toModelWithReply() }, cursor = cursor)
-    } catch (e: Exception) {
-        if (e is CancellationException) throw e
-        null
     }
 
-    override suspend fun getCircle(id: String, pageCursor: String?): List<PostModel>? = try {
+    override suspend fun getCircle(id: String, pageCursor: String?): List<PostModel>? = safeCallSuspend {
         val response =
             provider.timeline.getList(
                 id = id,
@@ -143,9 +132,6 @@ class DefaultTimelineRepository(
                 limit = DEFAULT_PAGE_SIZE,
             )
         response.map { it.toModelWithReply() }
-    } catch (e: Exception) {
-        if (e is CancellationException) throw e
-        null
     }
 
     private suspend fun <T> withProvider(otherInstance: String?, block: suspend (ServiceProvider) -> T): T =

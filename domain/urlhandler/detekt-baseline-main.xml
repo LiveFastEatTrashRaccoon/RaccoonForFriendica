@@ -1,7 +1,5 @@
 <?xml version="1.0" ?>
 <SmellBaseline>
   <ManuallySuppressedIssues/>
-  <CurrentIssues>
-    <ID>TooGenericExceptionCaught:DefaultCustomUriHandler.kt:DefaultCustomUriHandler$e: Exception</ID>
-  </CurrentIssues>
+  <CurrentIssues/>
 </SmellBaseline>

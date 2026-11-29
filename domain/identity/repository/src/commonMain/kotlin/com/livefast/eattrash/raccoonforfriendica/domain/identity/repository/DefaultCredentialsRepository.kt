@@ -6,6 +6,7 @@ import com.livefast.eattrash.raccoonforfriendica.core.api.dto.OAuthToken
 import com.livefast.eattrash.raccoonforfriendica.core.api.form.CreateAppForm
 import com.livefast.eattrash.raccoonforfriendica.core.api.provider.ServiceProvider
 import com.livefast.eattrash.raccoonforfriendica.core.utils.network.provideHttpClientEngine
+import com.livefast.eattrash.raccoonforfriendica.core.utils.safeCallSuspend
 import com.livefast.eattrash.raccoonforfriendica.domain.content.data.UserModel
 import com.livefast.eattrash.raccoonforfriendica.domain.identity.data.ClientApplicationModel
 import dev.zacsweers.metro.AppScope
@@ -44,23 +45,17 @@ class DefaultCredentialsRepository(
             }
         }
 
-    override suspend fun validate(node: String, credentials: ApiCredentials): UserModel? = try {
+    override suspend fun validate(node: String, credentials: ApiCredentials): UserModel? = safeCallSuspend {
         provider.changeNode(node)
         provider.setAuth(credentials.toServiceCredentials())
         provider.user.verifyCredentials().toModel()
-    } catch (e: Exception) {
-        if (e is CancellationException) throw e
-        null
     }
 
-    override suspend fun validateNode(node: String): Boolean = try {
+    override suspend fun validateNode(node: String): Boolean = safeCallSuspend {
         provider.changeNode(node)
         provider.instance.getInfo()
         true
-    } catch (e: Exception) {
-        if (e is CancellationException) throw e
-        false
-    }
+    } ?: false
 
     override suspend fun createApplication(
         node: String,
@@ -68,7 +63,7 @@ class DefaultCredentialsRepository(
         website: String,
         redirectUri: String,
         scopes: String,
-    ): ClientApplicationModel? = try {
+    ): ClientApplicationModel? = safeCallSuspend {
         provider.changeNode(node)
         val data =
             CreateAppForm(
@@ -78,9 +73,6 @@ class DefaultCredentialsRepository(
                 scopes = scopes,
             )
         provider.app.create(data).toModel()
-    } catch (e: Exception) {
-        if (e is CancellationException) throw e
-        null
     }
 
     override suspend fun validateApplicationCredentials(node: String, credentials: ApiCredentials): Boolean =
@@ -88,15 +80,12 @@ class DefaultCredentialsRepository(
             is ApiCredentials.HttpBasic -> true
 
             is ApiCredentials.OAuth2 -> {
-                try {
+                safeCallSuspend {
                     provider.changeNode(node)
                     provider.setAuth(credentials.toServiceCredentials())
                     provider.app.verifyCredentials().toModel()
                     true
-                } catch (e: Exception) {
-                    if (e is CancellationException) throw e
-                    false
-                }
+                } ?: false
             }
         }
 
@@ -108,7 +97,7 @@ class DefaultCredentialsRepository(
         redirectUri: String,
         grantType: String,
         code: String,
-    ): ApiCredentials? = try {
+    ): ApiCredentials? = safeCallSuspend {
         val data =
             FormDataContent(
                 Parameters.build {
@@ -131,9 +120,6 @@ class DefaultCredentialsRepository(
                 .preparePost(url) { setBody(data) }.execute()
                 .bodyAsText()
         json.decodeFromString<OAuthToken>(responseBody).toModel()
-    } catch (e: Exception) {
-        if (e is CancellationException) throw e
-        null
     }
 
     override suspend fun issueNewToken(
@@ -143,7 +129,7 @@ class DefaultCredentialsRepository(
         clientSecret: String,
         grantType: String,
         refreshToken: String,
-    ): ApiCredentials? = try {
+    ): ApiCredentials? = safeCallSuspend {
         val data =
             FormDataContent(
                 Parameters.build {
@@ -169,9 +155,6 @@ class DefaultCredentialsRepository(
         json.decodeFromString<OAuthToken>(responseBody)
             .copy(refreshToken = refreshToken)
             .toModel()
-    } catch (e: Exception) {
-        if (e is CancellationException) throw e
-        null
     }
 
     companion object {

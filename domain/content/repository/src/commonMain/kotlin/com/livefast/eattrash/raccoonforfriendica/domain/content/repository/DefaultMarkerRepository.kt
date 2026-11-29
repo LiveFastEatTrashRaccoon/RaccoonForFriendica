@@ -1,6 +1,7 @@
 package com.livefast.eattrash.raccoonforfriendica.domain.content.repository
 
 import com.livefast.eattrash.raccoonforfriendica.core.api.provider.ServiceProvider
+import com.livefast.eattrash.raccoonforfriendica.core.utils.safeCallSuspend
 import com.livefast.eattrash.raccoonforfriendica.domain.content.data.MarkerModel
 import com.livefast.eattrash.raccoonforfriendica.domain.content.data.MarkerType
 import com.livefast.eattrash.raccoonforfriendica.domain.content.repository.utils.toDto
@@ -23,19 +24,16 @@ class DefaultMarkerRepository(private val provider: ServiceProvider) : MarkerRep
         if (cachedValues.contains(type) && !refresh) {
             cachedValues[type]
         } else {
-            try {
+            safeCallSuspend {
                 provider.marker
                     .get(timelines = listOf(type.toDto()))
                     .toModel()
                     .firstOrNull { it.type == type }
                     ?.also { cachedValues[type] = it }
-            } catch (e: Exception) {
-                if (e is CancellationException) throw e
-                null
             }
         }
 
-    override suspend fun update(type: MarkerType, id: String): MarkerModel? = try {
+    override suspend fun update(type: MarkerType, id: String): MarkerModel? = safeCallSuspend {
         val fieldName = "${type.toDto()}[last_read_id]"
         val data =
             FormDataContent(
@@ -48,8 +46,5 @@ class DefaultMarkerRepository(private val provider: ServiceProvider) : MarkerRep
             .toModel()
             .firstOrNull { it.type == type }
             ?.also { cachedValues[type] = it }
-    } catch (e: Exception) {
-        if (e is CancellationException) throw e
-        null
     }
 }

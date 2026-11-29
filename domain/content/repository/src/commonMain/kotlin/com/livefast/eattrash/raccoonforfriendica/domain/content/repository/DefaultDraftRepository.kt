@@ -3,6 +3,7 @@ package com.livefast.eattrash.raccoonforfriendica.domain.content.repository
 import com.livefast.eattrash.raccoonforfriendica.core.api.provider.ServiceProvider
 import com.livefast.eattrash.raccoonforfriendica.core.persistence.dao.DraftDao
 import com.livefast.eattrash.raccoonforfriendica.core.persistence.entities.DraftEntity
+import com.livefast.eattrash.raccoonforfriendica.core.utils.safeCallSuspend
 import com.livefast.eattrash.raccoonforfriendica.domain.content.data.PollModel
 import com.livefast.eattrash.raccoonforfriendica.domain.content.data.PollOptionModel
 import com.livefast.eattrash.raccoonforfriendica.domain.content.data.PostModel
@@ -20,50 +21,35 @@ import kotlinx.coroutines.CancellationException
 @ContributesBinding(AppScope::class)
 @Inject
 class DefaultDraftRepository(private val draftDao: DraftDao, private val provider: ServiceProvider) : DraftRepository {
-    override suspend fun getAll(page: Int): List<PostModel>? = try {
+    override suspend fun getAll(page: Int): List<PostModel>? = safeCallSuspend {
         draftDao
             .getAll(
                 offset = page * DEFAULT_PAGE_SIZE,
                 limit = DEFAULT_PAGE_SIZE,
             ).map { it.toModel() }
-    } catch (e: Exception) {
-        if (e is CancellationException) throw e
-        null
     }
 
-    override suspend fun getById(id: String): PostModel? = try {
+    override suspend fun getById(id: String): PostModel? = safeCallSuspend {
         draftDao.getBy(id)?.toModel()
-    } catch (e: Exception) {
-        if (e is CancellationException) throw e
-        null
     }
 
-    override suspend fun create(item: PostModel): PostModel? = try {
+    override suspend fun create(item: PostModel): PostModel? = safeCallSuspend {
         val entity = item.toEntity()
         draftDao.insert(entity)
         getById(item.id)
-    } catch (e: Exception) {
-        if (e is CancellationException) throw e
-        null
     }
 
-    override suspend fun update(item: PostModel): PostModel? = try {
+    override suspend fun update(item: PostModel): PostModel? = safeCallSuspend {
         val entity = item.toEntity()
         draftDao.update(entity)
         getById(item.id)
-    } catch (e: Exception) {
-        if (e is CancellationException) throw e
-        null
     }
 
-    override suspend fun delete(id: String): Boolean = try {
+    override suspend fun delete(id: String): Boolean = safeCallSuspend {
         val entity = DraftEntity(id = id)
         draftDao.delete(entity)
         true
-    } catch (e: Exception) {
-        if (e is CancellationException) throw e
-        false
-    }
+    } ?: false
 
     private suspend fun DraftEntity.toModel() = PostModel(
         id = id,
@@ -72,11 +58,8 @@ class DefaultDraftRepository(private val draftDao: DraftDao, private val provide
             ?.split(",")
             ?.filterNot { it.isEmpty() }
             ?.mapNotNull { id ->
-                try {
+                safeCallSuspend {
                     provider.media.getBy(id)
-                } catch (e: Exception) {
-                    if (e is CancellationException) throw e
-                    null
                 }?.toModel()
             }.orEmpty(),
         parentId = inReplyToId,

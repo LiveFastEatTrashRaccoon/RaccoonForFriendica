@@ -2,6 +2,7 @@ package com.livefast.eattrash.raccoonforfriendica.core.utils.fs
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import com.livefast.eattrash.raccoonforfriendica.core.utils.safeCall
 import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.ContributesBinding
 import dev.zacsweers.metro.Inject
@@ -40,16 +41,12 @@ class DefaultFileSystemManager(private val dispatcher: CoroutineDispatcher = Dis
         LaunchedEffect(Unit) {
             val success = withContext(dispatcher) {
                 val file = FileDialogHelper.chooseFile(FileDialog.SAVE, fileName = name)
-                if (file != null) {
-                    try {
+                file?.let {
+                    safeCall {
                         file.writeText(data)
                         true
-                    } catch (_: Exception) {
-                        false
-                    }
-                } else {
-                    false
-                }
+                    } ?: false
+                } ?: false
             }
             callback(success)
         }

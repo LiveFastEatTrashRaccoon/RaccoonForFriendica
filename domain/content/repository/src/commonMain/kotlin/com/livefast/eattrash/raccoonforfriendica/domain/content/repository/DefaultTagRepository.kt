@@ -1,6 +1,7 @@
 package com.livefast.eattrash.raccoonforfriendica.domain.content.repository
 
 import com.livefast.eattrash.raccoonforfriendica.core.api.provider.ServiceProvider
+import com.livefast.eattrash.raccoonforfriendica.core.utils.safeCallSuspend
 import com.livefast.eattrash.raccoonforfriendica.domain.content.data.TagModel
 import com.livefast.eattrash.raccoonforfriendica.domain.content.repository.utils.PagedList
 import com.livefast.eattrash.raccoonforfriendica.domain.content.repository.utils.toModel
@@ -14,35 +15,23 @@ import io.ktor.utils.io.CancellationException
 @ContributesBinding(AppScope::class)
 @Inject
 class DefaultTagRepository(private val provider: ServiceProvider) : TagRepository {
-    override suspend fun getFollowed(pageCursor: String?): PagedList<TagModel>? = try {
+    override suspend fun getFollowed(pageCursor: String?): PagedList<TagModel>? = safeCallSuspend {
         val (elements, cursor) =
             provider.tag.getFollowedTags(
                 maxId = pageCursor,
             )
         PagedList(list = elements.map { it.toModel() }, cursor = cursor)
-    } catch (e: Exception) {
-        if (e is CancellationException) throw e
-        null
     }
 
-    override suspend fun getBy(name: String): TagModel? = try {
+    override suspend fun getBy(name: String): TagModel? = safeCallSuspend {
         provider.tag.get(name).toModel()
-    } catch (e: Exception) {
-        if (e is CancellationException) throw e
-        null
     }
 
-    override suspend fun follow(name: String): TagModel? = try {
+    override suspend fun follow(name: String): TagModel? = safeCallSuspend {
         provider.tag.follow(name).toModel()
-    } catch (e: Exception) {
-        if (e is CancellationException) throw e
-        null
     }
 
-    override suspend fun unfollow(name: String): TagModel? = try {
+    override suspend fun unfollow(name: String): TagModel? = safeCallSuspend {
         provider.tag.unfollow(name).toModel()
-    } catch (e: Exception) {
-        if (e is CancellationException) throw e
-        null
     }
 }

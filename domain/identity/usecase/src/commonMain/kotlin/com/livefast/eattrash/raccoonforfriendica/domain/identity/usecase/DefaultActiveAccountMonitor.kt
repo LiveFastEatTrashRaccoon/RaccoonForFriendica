@@ -3,6 +3,7 @@ package com.livefast.eattrash.raccoonforfriendica.domain.identity.usecase
 import com.livefast.eattrash.raccoonforfriendica.core.api.provider.ServiceProvider
 import com.livefast.eattrash.raccoonforfriendica.core.api.provider.ServiceProviderEvent
 import com.livefast.eattrash.raccoonforfriendica.core.utils.nodeName
+import com.livefast.eattrash.raccoonforfriendica.core.utils.safeCallSuspend
 import com.livefast.eattrash.raccoonforfriendica.domain.content.data.FeedTypeModel
 import com.livefast.eattrash.raccoonforfriendica.domain.content.data.MarkerType
 import com.livefast.eattrash.raccoonforfriendica.domain.content.data.TimelineType
@@ -79,9 +80,9 @@ class DefaultActiveAccountMonitor(
             serviceProvider.events
                 .filterIsInstance<ServiceProviderEvent.Unauthorized>()
                 .onEach {
-                    val result = apiConfigurationRepository.refresh()
+                    val success = apiConfigurationRepository.refresh()
                     // nothing more to do
-                    if (result.isFailure) {
+                    if (!success) {
                         logout()
                     }
                 }.launchIn(this)
@@ -109,25 +110,24 @@ class DefaultActiveAccountMonitor(
                 } ?: defaultSettings
             settingsRepository.changeCurrent(accountSettings)
 
-            try {
+            safeCallSuspend {
                 supportedFeatureRepository.refresh()
-            } catch (_: Exception) {}
-            try {
+            }
+            safeCallSuspend {
                 contentPreloadManager.preload()
-            } catch (_: Exception) {}
-            try {
+            }
+            safeCallSuspend {
                 identityRepository.refreshCurrentUser(null)
-            } catch (_: Exception) {}
-
-            try {
+            }
+            safeCallSuspend {
                 notificationCoordinator.setupAnonymousUser()
-            } catch (_: Exception) {}
-            try {
+            }
+            safeCallSuspend {
                 announcementsManager.clearUnreadCount()
-            } catch (_: Exception) {}
-            try {
+            }
+            safeCallSuspend {
                 followedHashtagCache.clear()
-            } catch (_: Exception) {}
+            }
         } else {
             val defaultNode = apiConfigurationRepository.getDefaultNode()
             val node = account.handle.nodeName ?: defaultNode
@@ -138,35 +138,34 @@ class DefaultActiveAccountMonitor(
             val accountSettings = settingsRepository.get(account.id) ?: defaultSettings
             settingsRepository.changeCurrent(accountSettings)
 
-            try {
+            safeCallSuspend {
                 supportedFeatureRepository.refresh()
-            } catch (_: Exception) {}
-            try {
+            }
+            safeCallSuspend {
                 contentPreloadManager.preload(account.remoteId)
-            } catch (_: Exception) {}
-            try {
+            }
+            safeCallSuspend {
                 identityRepository.refreshCurrentUser(account.remoteId)
-            } catch (_: Exception) {}
-
-            try {
+            }
+            safeCallSuspend {
                 markerRepository.get(type = MarkerType.Notifications, refresh = true)
-            } catch (_: Exception) {}
-            try {
+            }
+            safeCallSuspend {
                 notificationCoordinator.setupLoggedUser()
-            } catch (_: Exception) {}
-            try {
+            }
+            safeCallSuspend {
                 announcementsManager.refreshUnreadCount()
-            } catch (_: Exception) {}
-            try {
+            }
+            safeCallSuspend {
                 followedHashtagCache.refresh()
-            } catch (_: Exception) {}
+            }
 
             configureFeedTypes(account)
         }
     }
 
     private suspend fun configureFeedTypes(account: AccountModel) {
-        try {
+        safeCallSuspend {
             val types = feedTypeRepository.getAll(account.id)
             if (types.isNotEmpty()) {
                 return
@@ -187,7 +186,6 @@ class DefaultActiveAccountMonitor(
                 )
             }
             feedTypeRepository.create(items)
-        } catch (_: Exception) {
         }
     }
 

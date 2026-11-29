@@ -16,9 +16,6 @@
     <ID>MagicNumber:EditProfileScreen.kt:3.5f</ID>
     <ID>MagicNumber:MyAccountScreen.kt:16</ID>
     <ID>MagicNumber:MyAccountScreen.kt:9f</ID>
-    <ID>TooGenericExceptionCaught:EditProfileScreen.kt:e: Exception</ID>
-    <ID>TooGenericExceptionCaught:MyAccountScreen.kt:e: Exception</ID>
-    <ID>TooGenericExceptionCaught:MyAccountViewModel.kt:MyAccountViewModel$e: Exception</ID>
     <ID>TooManyFunctions:EditProfileViewModel.kt:EditProfileViewModel : ViewModelMviDelegateEditProfileMvi</ID>
     <ID>TooManyFunctions:MyAccountViewModel.kt:MyAccountViewModel : ViewModelMviDelegateMyAccountMvi</ID>
   </CurrentIssues>

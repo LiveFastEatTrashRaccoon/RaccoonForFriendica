@@ -29,10 +29,7 @@
     <ID>MagicNumber:ImageUtils.kt:8</ID>
     <ID>MagicNumber:ShimmerEffect.kt:0.5f</ID>
     <ID>ReturnCount:Extensions.kt:fun String?.ellipsize: String</ID>
-    <ID>SwallowedException:DefaultGalleryHelper.kt:DefaultGalleryHelper$e: Exception</ID>
     <ID>SwallowedException:UrlValidation.kt:e: URISyntaxException</ID>
-    <ID>TooGenericExceptionCaught:DefaultBlurHashDecoder.kt:DefaultBlurHashDecoder$e: Exception</ID>
-    <ID>TooGenericExceptionCaught:DefaultGalleryHelper.kt:DefaultGalleryHelper$e: Exception</ID>
     <ID>TooManyFunctions:DateFunctions.kt:com.livefast.eattrash.raccoonforfriendica.core.utils.datetime.DateFunctions.kt</ID>
   </CurrentIssues>
 </SmellBaseline>

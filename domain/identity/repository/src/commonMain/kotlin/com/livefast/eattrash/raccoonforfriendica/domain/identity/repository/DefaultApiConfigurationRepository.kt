@@ -2,6 +2,7 @@ package com.livefast.eattrash.raccoonforfriendica.domain.identity.repository
 
 import com.livefast.eattrash.raccoonforfriendica.core.api.provider.ServiceProvider
 import com.livefast.eattrash.raccoonforfriendica.core.preferences.store.TemporaryKeyStore
+import com.livefast.eattrash.raccoonforfriendica.core.utils.safeCall
 import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.ContributesBinding
 import dev.zacsweers.metro.Inject
@@ -44,23 +45,20 @@ class DefaultApiConfigurationRepository(
 
     override suspend fun hasCachedAuthCredentials(): Boolean = retrieveFromKeyStore() != null
 
-    override suspend fun refresh(): Result<Unit> = try {
+    override suspend fun refresh(): Boolean = safeCall {
         val oldCredentials = retrieveFromKeyStore()
         check(oldCredentials is ApiCredentials.OAuth2) { "Impossible to refresh non-OAuth2 credentials" }
         if (oldCredentials.refreshToken.isEmpty()) {
             // prevent refresh attempt with long-lived tokens, so continue without failing
-            return Result.success(Unit)
+            return true
         }
 
         val newCredentials = authManager.performRefresh(refreshToken = oldCredentials.refreshToken)
         checkNotNull(newCredentials)
 
         setAuth(newCredentials)
-        Result.success(Unit)
-    } catch (e: Exception) {
-        if (e is CancellationException) throw e
-        return Result.failure(e)
-    }
+        true
+    } ?: false
 
     private suspend fun retrieveFromKeyStore(): ApiCredentials? {
         val method = keyStore.get(KEY_METHOD, DEFAULT_METHOD)

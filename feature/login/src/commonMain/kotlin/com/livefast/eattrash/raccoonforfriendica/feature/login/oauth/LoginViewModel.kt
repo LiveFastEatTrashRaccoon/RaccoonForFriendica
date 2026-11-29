@@ -5,6 +5,7 @@ import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.CreationExtras
 import com.livefast.eattrash.raccoonforfriendica.core.architecture.DefaultMviDelegate
 import com.livefast.eattrash.raccoonforfriendica.core.architecture.MviDelegate
+import com.livefast.eattrash.raccoonforfriendica.core.utils.safeCallSuspend
 import com.livefast.eattrash.raccoonforfriendica.core.utils.validation.ValidationError
 import com.livefast.eattrash.raccoonforfriendica.domain.content.data.DefaultFriendicaInstances
 import com.livefast.eattrash.raccoonforfriendica.domain.identity.repository.ApiConfigurationRepository
@@ -139,12 +140,11 @@ class LoginViewModel(
             }
 
             updateState { it.copy(loading = true) }
-            try {
+            safeCallSuspend {
                 val url = authManager.startOAuthFlow(node)
                 emitEffect(LoginMvi.Effect.OpenUrl(url))
-            } catch (e: Exception) {
-                if (e is CancellationException) throw e
-                emitEffect(LoginMvi.Effect.Failure(e.message))
+            } ?: run {
+                emitEffect(LoginMvi.Effect.Failure())
                 updateState { it.copy(loading = false) }
             }
         }
@@ -153,16 +153,15 @@ class LoginViewModel(
     private fun finalizeLogin(credentials: ApiCredentials) {
         val node = uiState.value.nodeName
         viewModelScope.launch {
-            try {
+            safeCallSuspend {
                 loginUseCase(
                     node = node,
                     credentials = credentials,
                 )
                 emitEffect(LoginMvi.Effect.Success)
-            } catch (e: Exception) {
-                if (e is CancellationException) throw e
+            } ?: run {
                 updateState { it.copy(loading = false) }
-                emitEffect(LoginMvi.Effect.Failure(e.message))
+                emitEffect(LoginMvi.Effect.Failure())
             }
         }
     }

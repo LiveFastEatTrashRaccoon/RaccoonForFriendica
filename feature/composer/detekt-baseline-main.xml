@@ -22,7 +22,6 @@
     <ID>LongMethod:UtilsBar.kt:@Composable internal fun UtilsBar</ID>
     <ID>MagicNumber:AttachmentsGrid.kt:0.5f</ID>
     <ID>ReturnCount:ComposerViewModel.kt:ComposerViewModel$private suspend fun validate: Boolean</ID>
-    <ID>TooGenericExceptionCaught:ComposerViewModel.kt:ComposerViewModel$e: Exception</ID>
     <ID>TooManyFunctions:ComposerViewModel.kt:ComposerViewModel : ViewModelMviDelegateComposerMvi</ID>
   </CurrentIssues>
 </SmellBaseline>

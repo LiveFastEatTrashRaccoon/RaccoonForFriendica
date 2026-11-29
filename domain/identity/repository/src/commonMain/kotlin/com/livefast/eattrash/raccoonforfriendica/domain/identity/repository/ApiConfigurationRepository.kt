@@ -14,5 +14,5 @@ interface ApiConfigurationRepository {
 
     suspend fun hasCachedAuthCredentials(): Boolean
 
-    suspend fun refresh(): Result<Unit>
+    suspend fun refresh(): Boolean
 }

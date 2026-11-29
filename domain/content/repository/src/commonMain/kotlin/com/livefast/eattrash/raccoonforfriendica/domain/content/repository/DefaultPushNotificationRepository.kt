@@ -2,6 +2,7 @@ package com.livefast.eattrash.raccoonforfriendica.domain.content.repository
 
 import com.livefast.eattrash.raccoonforfriendica.core.api.dto.serialName
 import com.livefast.eattrash.raccoonforfriendica.core.api.provider.ServiceProvider
+import com.livefast.eattrash.raccoonforfriendica.core.utils.safeCallSuspend
 import com.livefast.eattrash.raccoonforfriendica.domain.content.data.NotificationPolicy
 import com.livefast.eattrash.raccoonforfriendica.domain.content.data.NotificationType
 import com.livefast.eattrash.raccoonforfriendica.domain.content.repository.utils.toDto
@@ -23,7 +24,7 @@ class DefaultPushNotificationRepository(private val provider: ServiceProvider) :
         auth: String,
         types: List<NotificationType>,
         policy: NotificationPolicy,
-    ): String? = try {
+    ): String? = safeCallSuspend {
         val data =
             FormDataContent(
                 parameters {
@@ -43,12 +44,9 @@ class DefaultPushNotificationRepository(private val provider: ServiceProvider) :
                 },
             )
         provider.push.create(data).serverKey
-    } catch (e: Exception) {
-        if (e is CancellationException) throw e
-        null
     }
 
-    override suspend fun update(types: List<NotificationType>, policy: NotificationPolicy): String? = try {
+    override suspend fun update(types: List<NotificationType>, policy: NotificationPolicy): String? = safeCallSuspend {
         val data =
             FormDataContent(
                 parameters {
@@ -64,16 +62,10 @@ class DefaultPushNotificationRepository(private val provider: ServiceProvider) :
                 },
             )
         provider.push.update(data).serverKey
-    } catch (e: Exception) {
-        if (e is CancellationException) throw e
-        null
     }
 
-    override suspend fun delete(): Boolean = try {
+    override suspend fun delete(): Boolean = safeCallSuspend {
         provider.push.delete()
         true
-    } catch (e: Exception) {
-        if (e is CancellationException) throw e
-        false
-    }
+    } ?: false
 }

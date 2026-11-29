@@ -1,5 +1,6 @@
 package com.livefast.eattrash.raccoonforfriendica.core.utils.appinfo
 
+import com.livefast.eattrash.raccoonforfriendica.core.utils.safeCall
 import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.ContributesBinding
 import dev.zacsweers.metro.Inject
@@ -24,7 +25,7 @@ class DefaultAppInfoRepository : AppInfoRepository {
     }
 
     private fun getAppVersion(): String {
-        return try {
+        return safeCall {
             val p = Properties()
             val inputStream = this.javaClass.getResourceAsStream(PROPERTIES_PATH)
             if (inputStream != null) {
@@ -33,9 +34,7 @@ class DefaultAppInfoRepository : AppInfoRepository {
             } else {
                 DEFAULT_VALUE
             }
-        } catch (_: Exception) {
-            DEFAULT_VALUE
-        }
+        } ?:  DEFAULT_VALUE
     }
 
     private fun isDebug(): Boolean {

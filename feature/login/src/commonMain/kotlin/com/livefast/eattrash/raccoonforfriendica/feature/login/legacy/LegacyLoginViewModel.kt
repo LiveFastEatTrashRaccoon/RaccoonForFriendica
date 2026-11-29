@@ -4,6 +4,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.livefast.eattrash.raccoonforfriendica.core.architecture.DefaultMviDelegate
 import com.livefast.eattrash.raccoonforfriendica.core.architecture.MviDelegate
+import com.livefast.eattrash.raccoonforfriendica.core.utils.safeCallSuspend
 import com.livefast.eattrash.raccoonforfriendica.core.utils.validation.ValidationError
 import com.livefast.eattrash.raccoonforfriendica.domain.identity.repository.ApiConfigurationRepository
 import com.livefast.eattrash.raccoonforfriendica.domain.identity.repository.ApiCredentials
@@ -115,7 +116,7 @@ class LegacyLoginViewModel(
             // submit data
             updateState { it.copy(loading = true) }
 
-            try {
+            safeCallSuspend {
                 val credentials = ApiCredentials.HttpBasic(user = user, pass = pass)
                 loginUseCase(
                     node = node,
@@ -123,10 +124,9 @@ class LegacyLoginViewModel(
                 )
                 updateState { it.copy(loading = false) }
                 emitEffect(LegacyLoginMvi.Effect.Success)
-            } catch (e: Exception) {
-                if (e is CancellationException) throw e
+            } ?: run {
                 updateState { it.copy(loading = false) }
-                emitEffect(LegacyLoginMvi.Effect.Failure(e.message))
+                emitEffect(LegacyLoginMvi.Effect.Failure())
             }
         }
     }

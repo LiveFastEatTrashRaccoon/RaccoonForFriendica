@@ -1,6 +1,7 @@
 package com.livefast.eattrash.raccoonforfriendica.domain.content.repository
 
 import com.livefast.eattrash.raccoonforfriendica.core.api.provider.ServiceProvider
+import com.livefast.eattrash.raccoonforfriendica.core.utils.safeCallSuspend
 import com.livefast.eattrash.raccoonforfriendica.domain.content.data.ExploreItemModel
 import com.livefast.eattrash.raccoonforfriendica.domain.content.data.SearchResultType
 import com.livefast.eattrash.raccoonforfriendica.domain.content.repository.utils.toDto
@@ -21,7 +22,7 @@ class DefaultSearchRepository(private val provider: ServiceProvider) : SearchRep
         type: SearchResultType,
         pageCursor: String?,
         resolve: Boolean,
-    ): List<ExploreItemModel>? = try {
+    ): List<ExploreItemModel>? = safeCallSuspend {
         val response =
             provider.search
                 .search(
@@ -47,9 +48,6 @@ class DefaultSearchRepository(private val provider: ServiceProvider) : SearchRep
                     ExploreItemModel.User(it.toModel())
                 }
         }
-    } catch (e: Exception) {
-        if (e is CancellationException) throw e
-        null
     }
 
     companion object {

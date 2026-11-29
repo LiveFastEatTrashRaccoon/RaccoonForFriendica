@@ -6,7 +6,5 @@
     <ID>CyclomaticComplexMethod:UserListScreen.kt:@Composable fun UserListScreen</ID>
     <ID>LongMethod:UserListScreen.kt:@Composable fun UserListScreen</ID>
     <ID>MagicNumber:UserListScreen.kt:20</ID>
-    <ID>TooGenericExceptionCaught:UserListScreen.kt:e: Exception</ID>
-    <ID>TooGenericExceptionCaught:UserListViewModel.kt:UserListViewModel$e: Exception</ID>
   </CurrentIssues>
 </SmellBaseline>

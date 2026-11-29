@@ -3,6 +3,8 @@ package com.livefast.eattrash.raccoonforfriendica.core.utils.gallery
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import com.livefast.eattrash.raccoonforfriendica.core.utils.fs.FileDialogHelper
+import com.livefast.eattrash.raccoonforfriendica.core.utils.safeCall
+import com.livefast.eattrash.raccoonforfriendica.core.utils.safeCallSuspend
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import dev.zacsweers.metro.AppScope
@@ -23,26 +25,22 @@ class DefaultGalleryHelper(private val dispatcher: CoroutineDispatcher = Dispatc
         bytes: ByteArray,
         name: String,
         additionalPathSegment: String?,
-    ): Any? {
-        return try {
-            val userHome = System.getProperty("user.home")
-            val picturesDir = File(userHome, "Downloads")
-            val targetDir = if (additionalPathSegment != null) {
-                File(picturesDir, additionalPathSegment)
-            } else {
-                picturesDir
-            }
-
-            if (!targetDir.exists()) {
-                targetDir.mkdirs()
-            }
-
-            val file = File(targetDir, name)
-            file.writeBytes(bytes)
-            file.absolutePath
-        } catch (e: Exception) {
-            null
+    ): Any? = safeCall {
+        val userHome = System.getProperty("user.home")
+        val picturesDir = File(userHome, "Downloads")
+        val targetDir = if (additionalPathSegment != null) {
+            File(picturesDir, additionalPathSegment)
+        } else {
+            picturesDir
         }
+
+        if (!targetDir.exists()) {
+            targetDir.mkdirs()
+        }
+
+        val file = File(targetDir, name)
+        file.writeBytes(bytes)
+        file.absolutePath
     }
 
     @Composable

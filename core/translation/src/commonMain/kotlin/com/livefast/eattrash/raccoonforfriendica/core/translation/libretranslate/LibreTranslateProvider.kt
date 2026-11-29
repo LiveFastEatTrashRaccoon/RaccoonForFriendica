@@ -4,6 +4,7 @@ import com.livefast.eattrash.raccoonforfriendica.core.translation.TranslationPro
 import com.livefast.eattrash.raccoonforfriendica.core.translation.libretranslate.dto.TranslationRequestBody
 import com.livefast.eattrash.raccoonforfriendica.core.translation.libretranslate.dto.TranslationResponseBody
 import com.livefast.eattrash.raccoonforfriendica.core.utils.network.provideHttpClientEngine
+import com.livefast.eattrash.raccoonforfriendica.core.utils.safeCallSuspend
 import io.ktor.client.HttpClient
 import io.ktor.client.call.body
 import io.ktor.client.engine.HttpClientEngine
@@ -51,29 +52,27 @@ class LibreTranslateProvider(
         }
     }
 
-    override suspend fun translate(sourceText: String, sourceLang: String, targetLang: String): String = try {
-        val response = client.post("$baseUrl/translate") {
-            contentType(ContentType.Application.Json)
-            accept(ContentType.Application.Json)
-            setBody(
-                TranslationRequestBody(
-                    text = sourceText,
-                    source = sourceLang,
-                    target = targetLang,
-                    format = DEFAULT_FORMAT,
-                    apiKey = apiKey.orEmpty(),
-                ),
-            )
-        }
-        if (!response.status.isSuccess()) {
-            return ""
-        }
-        val outputData: TranslationResponseBody = response.body()
-        outputData.text.orEmpty()
-    } catch (e: Exception) {
-        if (e is CancellationException) throw e
-        ""
-    }
+    override suspend fun translate(sourceText: String, sourceLang: String, targetLang: String): String =
+        safeCallSuspend {
+            val response = client.post("$baseUrl/translate") {
+                contentType(ContentType.Application.Json)
+                accept(ContentType.Application.Json)
+                setBody(
+                    TranslationRequestBody(
+                        text = sourceText,
+                        source = sourceLang,
+                        target = targetLang,
+                        format = DEFAULT_FORMAT,
+                        apiKey = apiKey.orEmpty(),
+                    ),
+                )
+            }
+            if (!response.status.isSuccess()) {
+                return ""
+            }
+            val outputData: TranslationResponseBody = response.body()
+            outputData.text.orEmpty()
+        }.orEmpty()
 
     companion object {
         private const val DEFAULT_FORMAT = "text"

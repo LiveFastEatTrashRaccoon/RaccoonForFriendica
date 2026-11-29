@@ -2,6 +2,7 @@ package com.livefast.eattrash.raccoonforfriendica.domain.content.repository
 
 import com.livefast.eattrash.raccoonforfriendica.core.api.dto.WebPush
 import com.livefast.eattrash.raccoonforfriendica.core.api.provider.ServiceProvider
+import com.livefast.eattrash.raccoonforfriendica.core.utils.safeCallSuspend
 import com.livefast.eattrash.raccoonforfriendica.domain.content.data.NotificationModel
 import com.livefast.eattrash.raccoonforfriendica.domain.content.data.NotificationType
 import com.livefast.eattrash.raccoonforfriendica.domain.content.data.PushNotificationModel
@@ -38,7 +39,7 @@ class DefaultNotificationRepository(private val provider: ServiceProvider, priva
         if (pageCursor == null && cachedValues.isNotEmpty()) {
             return PagedList(list = cachedValues, cursor = null) // Simplified for cache
         }
-        return try {
+        return safeCallSuspend {
             val (elements, cursor) =
                 provider.notification.get(
                     types = types.mapNotNull { it.toDto() },
@@ -52,9 +53,6 @@ class DefaultNotificationRepository(private val provider: ServiceProvider, priva
                 }
             }
             PagedList(list = models, cursor = cursor)
-        } catch (e: Exception) {
-            if (e is CancellationException) throw e
-            null
         }
     }
 

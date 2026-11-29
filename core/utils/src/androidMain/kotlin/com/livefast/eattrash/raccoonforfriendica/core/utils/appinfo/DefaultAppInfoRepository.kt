@@ -2,13 +2,13 @@ package com.livefast.eattrash.raccoonforfriendica.core.utils.appinfo
 
 import android.content.Context
 import android.content.pm.ApplicationInfo
+import com.livefast.eattrash.raccoonforfriendica.core.utils.safeCall
 import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.ContributesBinding
 import dev.zacsweers.metro.Inject
 import dev.zacsweers.metro.SingleIn
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
-import kotlin.coroutines.cancellation.CancellationException
 
 @SingleIn(AppScope::class)
 @ContributesBinding(AppScope::class)
@@ -16,7 +16,7 @@ import kotlin.coroutines.cancellation.CancellationException
 class DefaultAppInfoRepository(private val context: Context) : AppInfoRepository {
     override val appInfo: StateFlow<AppInfo?> field = MutableStateFlow(geInfo())
 
-    private fun geInfo(): AppInfo? = try {
+    private fun geInfo(): AppInfo? = safeCall {
         with(context) {
             val packageInfo = packageManager.getPackageInfo(packageName, 0)
             AppInfo(
@@ -30,8 +30,5 @@ class DefaultAppInfoRepository(private val context: Context) : AppInfoRepository
                 isDebug = applicationInfo.flags and ApplicationInfo.FLAG_DEBUGGABLE != 0,
             )
         }
-    } catch (e: Exception) {
-        if (e is CancellationException) throw e
-        null
     }
 }

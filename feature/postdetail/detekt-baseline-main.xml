@@ -9,7 +9,6 @@
     <ID>LongMethod:PostDetailScreen.kt:@Composable fun MainPostContent</ID>
     <ID>LongMethod:PostDetailScreen.kt:@OptIn(ExperimentalMaterial3Api::class) @Composable fun PostDetailScreen</ID>
     <ID>ReturnCount:PostDetailViewModel.kt:PostDetailViewModel$suspend fun buildAncestorsRec: List&lt;PostModel&gt;</ID>
-    <ID>TooGenericExceptionCaught:PostDetailScreen.kt:e: Exception</ID>
     <ID>TooManyFunctions:PostDetailViewModel.kt:PostDetailViewModel : ViewModelMviDelegatePostDetailMvi</ID>
   </CurrentIssues>
 </SmellBaseline>

@@ -14,9 +14,9 @@ import com.livefast.eattrash.raccoonforfriendica.auth.DefaultAuthManager
 import com.livefast.eattrash.raccoonforfriendica.core.navigation.BottomNavigationSection
 import com.livefast.eattrash.raccoonforfriendica.core.navigation.MainRouter
 import com.livefast.eattrash.raccoonforfriendica.core.navigation.NavigationCoordinator
+import com.livefast.eattrash.raccoonforfriendica.core.utils.safeCallSuspend
 import com.livefast.eattrash.raccoonforfriendica.domain.content.repository.InboxManager
 import com.livefast.eattrash.raccoonforfriendica.domain.identity.repository.AuthManager
-import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.onEach
@@ -109,10 +109,8 @@ class MainActivity : ComponentActivity() {
             uri.scheme == DefaultAuthManager.REDIRECT_SCHEME &&
                 uri.host == DefaultAuthManager.REDIRECT_HOST -> {
                 lifecycleScope.launch {
-                    try {
+                    safeCallSuspend {
                         authManager.performTokenExchange(uri.toString())
-                    } catch (e: Exception) {
-                        if (e is CancellationException) throw e
                     }
                 }
             }

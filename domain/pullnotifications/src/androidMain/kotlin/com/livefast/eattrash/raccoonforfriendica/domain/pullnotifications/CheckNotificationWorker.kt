@@ -9,8 +9,11 @@ import androidx.work.CoroutineWorker
 import androidx.work.ForegroundInfo
 import androidx.work.WorkerParameters
 import com.livefast.eattrash.raccoonforfriendica.core.l10n.Strings
+import com.livefast.eattrash.raccoonforfriendica.core.utils.safeCall
+import com.livefast.eattrash.raccoonforfriendica.core.utils.safeCallSuspend
 import com.livefast.eattrash.raccoonforfriendica.domain.content.repository.InboxManager
 import dev.zacsweers.metrox.android.MetroApplication
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.util.Collections.max
@@ -22,8 +25,6 @@ internal class CheckNotificationWorker(private val context: Context, parameters:
             ?: error("PullNotificationComponent not found in MetroApplication")
     private val inboxManager: InboxManager by lazy { component.inboxManager }
     private val strings: Strings by lazy { component.strings }
-
-    private val logger by lazy { component.logFactory.create("CheckNotificationWorker") }
 
     private val notificationManager: NotificationManager
         get() = context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
@@ -48,7 +49,7 @@ internal class CheckNotificationWorker(private val context: Context, parameters:
     }
 
     private suspend fun sendNotification(count: Int) {
-        try {
+        safeCallSuspend {
             val notification =
                 Notification
                     .Builder(context, NotificationConstants.CHANNEL_ID)
@@ -64,8 +65,6 @@ internal class CheckNotificationWorker(private val context: Context, parameters:
                 notificationId,
                 notification,
             )
-        } catch (e: Exception) {
-            logger.e(e) { "Error while sending notification" }
         }
     }
 
