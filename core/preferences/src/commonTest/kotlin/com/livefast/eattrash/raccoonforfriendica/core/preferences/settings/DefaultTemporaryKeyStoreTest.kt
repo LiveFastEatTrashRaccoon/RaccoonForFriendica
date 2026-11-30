@@ -24,7 +24,7 @@ class DefaultTemporaryKeyStoreTest {
     @Test
     fun `given non existing key when contains key then interactions are as expected`() = runTest {
         every { settings.hasKey(any()) } returns false
-        every { settings.keys } returns setOf()
+        every { settings.keys } returns emptySet()
 
         val res = sut.containsKey("key")
 

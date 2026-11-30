@@ -23,7 +23,6 @@ import javax.crypto.KeyAgreement
 import javax.crypto.Mac
 import javax.crypto.spec.GCMParameterSpec
 import javax.crypto.spec.SecretKeySpec
-import kotlin.coroutines.cancellation.CancellationException
 import kotlin.io.encoding.Base64
 
 @SingleIn(AppScope::class)

@@ -7,10 +7,9 @@ import dev.zacsweers.metro.Assisted
 import dev.zacsweers.metro.AssistedFactory
 import dev.zacsweers.metro.AssistedInject
 import dev.zacsweers.metro.ContributesBinding
-import dev.zacsweers.metro.Inject
-import dev.zacsweers.metro.SingleIn
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.update
+
 @AssistedInject
 class DefaultBottomNavigationAdapter(@Assisted private val backStack: NavBackStack<NavKey>) : BottomNavigationAdapter {
 

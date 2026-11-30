@@ -29,7 +29,7 @@ class DefaultContentPreloadManagerTest {
                     enableCache = any(),
                     refresh = any(),
                 )
-            } returns listOf()
+            } returns emptyList()
         }
     private val trendingRepository =
         mock<TrendingRepository> {
@@ -38,7 +38,7 @@ class DefaultContentPreloadManagerTest {
                     offset = any(),
                     refresh = any(),
                 )
-            } returns listOf()
+            } returns emptyList()
         }
     private val notificationRepository =
         mock<NotificationRepository> {

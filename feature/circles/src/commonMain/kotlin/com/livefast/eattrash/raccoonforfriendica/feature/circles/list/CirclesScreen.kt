@@ -67,7 +67,6 @@ import dev.zacsweers.metrox.viewmodel.assistedMetroViewModel
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.launch
-import kotlin.coroutines.cancellation.CancellationException
 
 @Composable
 fun CirclesScreen(model: CirclesMvi, modifier: Modifier = Modifier, customOpenAction: ((String) -> Unit)? = null) {

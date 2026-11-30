@@ -229,12 +229,12 @@ class DefaultSearchPaginationManager(
 
     private companion object {
         private val MASTODON_POST_REGEX =
-            Regex("^https?://[^/]+/@([\\w.\\-]+)/(\\d+)/?$", RegexOption.IGNORE_CASE)
+            Regex("""^https?://[^/]+/@([\w.\-]+)/(\d+)/?$""", RegexOption.IGNORE_CASE)
         private val MASTODON_USER_REGEX =
-            Regex("^https?://[^/]+/@([\\w.\\-]+)/?$", RegexOption.IGNORE_CASE)
+            Regex("""^https?://[^/]+/@([\w.\-]+)/?$""", RegexOption.IGNORE_CASE)
         private val FRIENDICA_POST_REGEX =
-            Regex("^https?://[^/]+/display/([\\w.\\-]+)/?$", RegexOption.IGNORE_CASE)
+            Regex("""^https?://[^/]+/display/([\w.\-]+)/?$""", RegexOption.IGNORE_CASE)
         private val FRIENDICA_USER_REGEX =
-            Regex("^https?://[^/]+/contact/(\\d+)(/.*)?$", RegexOption.IGNORE_CASE)
+            Regex("""^https?://[^/]+/contact/(\d+)(/.*)?$""", RegexOption.IGNORE_CASE)
     }
 }

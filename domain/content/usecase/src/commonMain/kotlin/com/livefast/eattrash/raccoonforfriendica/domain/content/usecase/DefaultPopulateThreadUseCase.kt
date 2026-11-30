@@ -8,7 +8,7 @@ import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.ContributesBinding
 import dev.zacsweers.metro.Inject
 
-private data class ConversationNode(val post: PostModel, var children: List<ConversationNode> = listOf())
+private data class ConversationNode(val post: PostModel, var children: List<ConversationNode> = emptyList())
 
 @ContributesBinding(AppScope::class)
 @Inject

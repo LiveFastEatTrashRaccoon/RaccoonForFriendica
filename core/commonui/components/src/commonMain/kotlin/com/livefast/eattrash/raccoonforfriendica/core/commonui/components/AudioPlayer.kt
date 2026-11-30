@@ -219,8 +219,8 @@ private fun AudioPlayerPreview() {
     PreviewWrapper {
         AudioPlayer(
             modifier = Modifier.height(250.dp),
-            urls = listOf(),
-            titles = listOf(),
+            urls = emptyList(),
+            titles = emptyList(),
             autoplay = false,
         )
     }

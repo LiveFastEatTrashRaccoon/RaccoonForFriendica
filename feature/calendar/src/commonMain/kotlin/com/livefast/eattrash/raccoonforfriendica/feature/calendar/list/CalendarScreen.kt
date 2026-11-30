@@ -52,7 +52,6 @@ import com.livefast.eattrash.raccoonforfriendica.feature.calendar.composables.Ca
 import com.livefast.eattrash.raccoonforfriendica.feature.calendar.composables.CalendarRow
 import com.livefast.eattrash.raccoonforfriendica.feature.calendar.composables.CalendarRowPlaceholder
 import kotlinx.coroutines.launch
-import kotlin.coroutines.cancellation.CancellationException
 
 @Composable
 fun CalendarScreen(model: CalendarMvi, modifier: Modifier = Modifier) {

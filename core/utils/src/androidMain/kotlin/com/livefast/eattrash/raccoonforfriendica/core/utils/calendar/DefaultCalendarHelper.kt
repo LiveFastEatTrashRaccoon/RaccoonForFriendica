@@ -4,11 +4,9 @@ import android.content.Context
 import android.content.Intent
 import android.provider.CalendarContract
 import com.livefast.eattrash.raccoonforfriendica.core.utils.safeCall
-import com.livefast.eattrash.raccoonforfriendica.core.utils.safeCallSuspend
 import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.ContributesBinding
 import dev.zacsweers.metro.Inject
-import kotlin.coroutines.cancellation.CancellationException
 
 @ContributesBinding(AppScope::class)
 @Inject

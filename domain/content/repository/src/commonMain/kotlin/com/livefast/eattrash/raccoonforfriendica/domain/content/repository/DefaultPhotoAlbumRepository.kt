@@ -11,7 +11,6 @@ import dev.zacsweers.metro.Inject
 import dev.zacsweers.metro.SingleIn
 import io.ktor.client.request.forms.FormDataContent
 import io.ktor.http.Parameters
-import kotlinx.coroutines.CancellationException
 
 @SingleIn(AppScope::class)
 @ContributesBinding(AppScope::class)
@@ -50,7 +49,7 @@ class DefaultPhotoAlbumRepository(private val provider: ServiceProvider) : Photo
         safeCallSuspend {
             if (!pageCursor.isNullOrEmpty()) {
                 // no pagination
-                return listOf()
+                return emptyList()
             }
             provider.photo.getAll().filter { it.album == album }.map { it.toModel() }
         }

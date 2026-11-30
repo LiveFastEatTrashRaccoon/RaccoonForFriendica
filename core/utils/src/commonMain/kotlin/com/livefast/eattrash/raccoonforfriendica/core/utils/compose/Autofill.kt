@@ -1,7 +1,6 @@
 package com.livefast.eattrash.raccoonforfriendica.core.utils.compose
 
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.autofill.ContentType
 import androidx.compose.ui.semantics.contentType

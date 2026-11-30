@@ -25,7 +25,6 @@ import io.ktor.http.Parameters
 import io.ktor.http.URLBuilder
 import io.ktor.http.URLProtocol
 import io.ktor.http.path
-import kotlinx.coroutines.CancellationException
 import kotlinx.serialization.json.Json
 
 @SingleIn(AppScope::class)

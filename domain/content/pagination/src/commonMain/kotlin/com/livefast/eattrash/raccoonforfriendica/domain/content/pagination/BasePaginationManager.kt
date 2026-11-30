@@ -1,6 +1,5 @@
 package com.livefast.eattrash.raccoonforfriendica.domain.content.pagination
 
-import com.livefast.eattrash.raccoonforfriendica.domain.content.data.ExploreItemModel
 import com.livefast.eattrash.raccoonforfriendica.domain.content.repository.utils.PagedList
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
