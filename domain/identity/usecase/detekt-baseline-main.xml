@@ -1,5 +1,10 @@
 <?xml version="1.0" ?>
 <SmellBaseline>
   <ManuallySuppressedIssues/>
-  <CurrentIssues/>
+  <CurrentIssues>
+    <ID>UnusedImport:DefaultActiveAccountMonitor.kt:import kotlinx.coroutines.IO</ID>
+    <ID>UnusedImport:DefaultContentPreloadManager.kt:import kotlinx.coroutines.IO</ID>
+    <ID>UnusedImport:DefaultExportSettingsUseCase.kt:import kotlinx.coroutines.IO</ID>
+    <ID>UnusedImport:DefaultImportSettingsUseCase.kt:import kotlinx.coroutines.IO</ID>
+  </CurrentIssues>
 </SmellBaseline>

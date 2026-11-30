@@ -3,5 +3,7 @@
   <ManuallySuppressedIssues/>
   <CurrentIssues>
     <ID>LongParameterList:CredentialsRepository.kt:CredentialsRepository$suspend fun exchangeToken: ApiCredentials?</ID>
+    <ID>LongParameterList:CredentialsRepository.kt:CredentialsRepository$suspend fun issueNewToken: ApiCredentials?</ID>
+    <ID>UnusedImport:DefaultImageAutoloadObserver.kt:import kotlinx.coroutines.IO</ID>
   </CurrentIssues>
 </SmellBaseline>

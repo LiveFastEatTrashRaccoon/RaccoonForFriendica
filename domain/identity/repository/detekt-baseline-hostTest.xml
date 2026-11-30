@@ -4,5 +4,6 @@
   <CurrentIssues>
     <ID>IgnoredReturnValue:DefaultAccountRepositoryTest.kt:DefaultAccountRepositoryTest$getActiveAsFlow()</ID>
     <ID>IgnoredReturnValue:DefaultAccountRepositoryTest.kt:DefaultAccountRepositoryTest$getAllAsFlow()</ID>
+    <ID>UseEmptyCounterpart:DefaultAccountRepositoryTest.kt:DefaultAccountRepositoryTest$listOf()</ID>
   </CurrentIssues>
 </SmellBaseline>

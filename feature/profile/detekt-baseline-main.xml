@@ -17,5 +17,6 @@
     <ID>MagicNumber:MyAccountScreen.kt:9f</ID>
     <ID>TooManyFunctions:EditProfileViewModel.kt:EditProfileViewModel : ViewModelMviDelegateEditProfileMvi</ID>
     <ID>TooManyFunctions:MyAccountViewModel.kt:MyAccountViewModel : ViewModelMviDelegateMyAccountMvi</ID>
+    <ID>UnusedImport:EditProfileViewModel.kt:import kotlinx.coroutines.IO</ID>
   </CurrentIssues>
 </SmellBaseline>

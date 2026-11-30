@@ -6,6 +6,7 @@
     <ID>LongParameterList:PostRepository.kt:PostRepository$suspend fun create: PostModel?</ID>
     <ID>LongParameterList:PostRepository.kt:PostRepository$suspend fun getByUser: List&lt;PostModel&gt;?</ID>
     <ID>LongParameterList:PostRepository.kt:PostRepository$suspend fun update: PostModel?</ID>
+    <ID>LongParameterList:ReportRepository.kt:ReportRepository$suspend fun create: Boolean</ID>
     <ID>LongParameterList:UserRepository.kt:UserRepository$suspend fun updateProfile: UserModel?</ID>
     <ID>MagicNumber:DefaultEmojiRepository.kt:DefaultEmojiRepository$20</ID>
     <ID>MagicNumber:DefaultReplyHelper.kt:DefaultReplyHelper$100</ID>

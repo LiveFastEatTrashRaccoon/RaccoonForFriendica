@@ -6,6 +6,7 @@
     <ID>ReturnCount:DefaultPushNotificationManager.kt:DefaultPushNotificationManager$override suspend fun refreshState</ID>
     <ID>ReturnCount:DefaultPushNotificationManager.kt:DefaultPushNotificationManager$override suspend fun startup</ID>
     <ID>ReturnCount:WebPushPayloadParser.kt:WebPushPayloadParser$fun parse: WebPushPayload?</ID>
+    <ID>UnusedImport:DefaultNotificationCoordinator.kt:import kotlinx.coroutines.IO</ID>
     <ID>UseRequire:DefaultWebPushCryptoUtil.kt:DefaultWebPushCryptoUtil$throw IllegalArgumentException("BigInteger byte array is too large")</ID>
   </CurrentIssues>
 </SmellBaseline>

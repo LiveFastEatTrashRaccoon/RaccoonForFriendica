@@ -31,5 +31,8 @@
     <ID>ReturnCount:Extensions.kt:fun String?.ellipsize: String</ID>
     <ID>SwallowedException:UrlValidation.kt:e: URISyntaxException</ID>
     <ID>TooManyFunctions:DateFunctions.kt:com.livefast.eattrash.raccoonforfriendica.core.utils.datetime.DateFunctions.kt</ID>
+    <ID>UnusedImport:DefaultBlurHashDecoder.kt:import kotlinx.coroutines.IO</ID>
+    <ID>UnusedImport:DefaultNetworkStateObserver.kt:import kotlinx.coroutines.IO</ID>
+    <ID>UnusedImport:GalleryHelper.kt:import kotlinx.coroutines.IO</ID>
   </CurrentIssues>
 </SmellBaseline>
