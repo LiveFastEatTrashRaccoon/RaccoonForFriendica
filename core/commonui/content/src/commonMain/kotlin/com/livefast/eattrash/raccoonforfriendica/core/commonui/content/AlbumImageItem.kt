@@ -253,7 +253,7 @@ fun AlbumImageItem(
 
 private data class AlbumImageItemPreviewParameter(
     val attachment: AttachmentModel,
-    val options: List<Option> = listOf(),
+    val options: List<Option> = emptyList(),
 )
 
 private class AlbumImageItemPreviewParameterProvider : PreviewParameterProvider<AlbumImageItemPreviewParameter> {

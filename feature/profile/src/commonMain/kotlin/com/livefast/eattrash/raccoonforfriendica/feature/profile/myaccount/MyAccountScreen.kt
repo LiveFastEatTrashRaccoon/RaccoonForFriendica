@@ -75,7 +75,6 @@ import com.livefast.eattrash.raccoonforfriendica.domain.urlhandler.openExternall
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.launch
-import kotlin.coroutines.cancellation.CancellationException
 
 @Composable
 fun MyAccountScreen(

@@ -4,14 +4,13 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import com.livefast.eattrash.raccoonforfriendica.core.utils.fs.FileDialogHelper
 import com.livefast.eattrash.raccoonforfriendica.core.utils.safeCall
-import com.livefast.eattrash.raccoonforfriendica.core.utils.safeCallSuspend
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.withContext
 import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.ContributesBinding
 import dev.zacsweers.metro.Inject
 import dev.zacsweers.metro.SingleIn
 import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import java.awt.FileDialog
 import java.io.File
 

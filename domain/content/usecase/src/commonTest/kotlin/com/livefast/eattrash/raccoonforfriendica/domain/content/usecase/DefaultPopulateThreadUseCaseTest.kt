@@ -46,7 +46,7 @@ class DefaultPopulateThreadUseCaseTest {
             )
         everySuspend {
             postRepository.getContext(any())
-        } returns TimelineContextModel(descendants = listOf())
+        } returns TimelineContextModel(descendants = emptyList())
 
         val res = sut.invoke(root)
 

@@ -2,13 +2,11 @@ package com.livefast.eattrash.raccoonforfriendica.core.utils.imageload
 
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
-import android.os.Build
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asImageBitmap
 import coil3.annotation.ExperimentalCoilApi
 import coil3.decode.Decoder
 import coil3.gif.AnimatedImageDecoder
-import coil3.gif.GifDecoder
 import coil3.network.NetworkFetcher
 import coil3.network.ktor3.KtorNetworkFetcherFactory
 import com.livefast.eattrash.raccoonforfriendica.core.utils.network.provideHttpClientEngine

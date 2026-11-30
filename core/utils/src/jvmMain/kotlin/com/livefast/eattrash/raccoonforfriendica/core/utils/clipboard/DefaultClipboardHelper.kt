@@ -11,8 +11,6 @@ import kotlinx.coroutines.withContext
 import java.awt.Toolkit
 import java.awt.datatransfer.DataFlavor
 import java.awt.datatransfer.StringSelection
-import java.awt.datatransfer.UnsupportedFlavorException
-import java.io.IOException
 
 @ContributesBinding(AppScope::class)
 @Inject

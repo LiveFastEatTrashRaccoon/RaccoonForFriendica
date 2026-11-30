@@ -11,7 +11,6 @@ import io.ktor.client.plugins.HttpTimeout
 import io.ktor.client.request.request
 import io.ktor.client.statement.bodyAsText
 import kotlinx.serialization.json.Json
-import kotlin.coroutines.cancellation.CancellationException
 
 @SingleIn(AppScope::class)
 @ContributesBinding(AppScope::class)

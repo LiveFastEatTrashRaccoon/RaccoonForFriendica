@@ -8,5 +8,10 @@
     <ID>CyclomaticComplexMethod:DefaultUserPaginationManager.kt:DefaultUserPaginationManager$override suspend fun loadNextPage: List&lt;UserModel&gt;</ID>
     <ID>LongMethod:DefaultTimelinePaginationManager.kt:DefaultTimelinePaginationManager$override suspend fun loadNextPage: List&lt;PostModel&gt;</ID>
     <ID>LongMethod:DefaultUserPaginationManager.kt:DefaultUserPaginationManager$override suspend fun loadNextPage: List&lt;UserModel&gt;</ID>
+    <ID>UnusedImport:DefaultExplorePaginationManager.kt:import kotlinx.coroutines.IO</ID>
+    <ID>UnusedImport:DefaultSearchPaginationManager.kt:import kotlinx.coroutines.IO</ID>
+    <ID>UnusedImport:DefaultTimelinePaginationManager.kt:import kotlinx.coroutines.IO</ID>
+    <ID>UnusedImport:DefaultUnpublishedPaginationManager.kt:import kotlinx.coroutines.IO</ID>
+    <ID>UnusedImport:DefaultUserPaginationManager.kt:import kotlinx.coroutines.IO</ID>
   </CurrentIssues>
 </SmellBaseline>

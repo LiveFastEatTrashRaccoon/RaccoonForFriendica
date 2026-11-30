@@ -1,7 +1,6 @@
 package com.livefast.eattrash.raccoonforfriendica.core.preferences.store
 
 import com.livefast.eattrash.raccoonforfriendica.core.preferences.provider.SettingsProvider
-import com.russhwolf.settings.Settings
 import com.russhwolf.settings.get
 import com.russhwolf.settings.set
 import dev.zacsweers.metro.AppScope

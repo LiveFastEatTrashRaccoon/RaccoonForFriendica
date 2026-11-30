@@ -53,7 +53,6 @@ import com.livefast.eattrash.raccoonforfriendica.domain.content.data.toReadableN
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.launch
-import kotlin.coroutines.cancellation.CancellationException
 
 @Composable
 fun UnpublishedScreen(model: UnpublishedMvi, modifier: Modifier = Modifier) {

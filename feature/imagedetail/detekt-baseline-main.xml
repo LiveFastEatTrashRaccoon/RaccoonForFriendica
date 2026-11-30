@@ -5,5 +5,6 @@
     <ID>CyclomaticComplexMethod:ImageDetailScreen.kt:@OptIn(ExperimentalMaterial3Api::class) @Composable fun ImageDetailScreen</ID>
     <ID>InjectDispatcher:ImageDetailViewModel.kt:ImageDetailViewModel$IO</ID>
     <ID>LongMethod:ImageDetailScreen.kt:@OptIn(ExperimentalMaterial3Api::class) @Composable fun ImageDetailScreen</ID>
+    <ID>UnusedImport:ImageDetailViewModel.kt:import kotlinx.coroutines.IO</ID>
   </CurrentIssues>
 </SmellBaseline>

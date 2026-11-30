@@ -12,7 +12,6 @@ import dev.zacsweers.metro.Inject
 import dev.zacsweers.metro.SingleIn
 import io.ktor.client.request.forms.FormDataContent
 import io.ktor.http.parameters
-import kotlin.coroutines.cancellation.CancellationException
 
 @SingleIn(AppScope::class)
 @ContributesBinding(AppScope::class)

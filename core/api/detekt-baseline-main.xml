@@ -3,6 +3,9 @@
   <ManuallySuppressedIssues/>
   <CurrentIssues>
     <ID>CyclomaticComplexMethod:DefaultServiceFactory.kt:DefaultServiceFactory$override fun &lt;T : Any&gt; create: T</ID>
+    <ID>LongParameterList:DirectMessageService.kt:DirectMessageService$suspend fun getConversation: List&lt;FriendicaPrivateMessage&gt;</ID>
+    <ID>LongParameterList:NotificationService.kt:NotificationService$suspend fun get: Page&lt;Notification&gt;</ID>
+    <ID>LongParameterList:SearchService.kt:SearchService$suspend fun search: Search</ID>
     <ID>LongParameterList:UserService.kt:UserService$suspend fun getStatuses: List&lt;Status&gt;</ID>
     <ID>TooManyFunctions:StatusService.kt:StatusService</ID>
     <ID>TooManyFunctions:UserService.kt:UserService</ID>

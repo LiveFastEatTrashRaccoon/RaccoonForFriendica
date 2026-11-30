@@ -5,7 +5,6 @@ import androidx.room.Delete
 import androidx.room.Insert
 import androidx.room.Query
 import androidx.room.Update
-import com.livefast.eattrash.raccoonforfriendica.core.persistence.entities.AccountEntity
 import com.livefast.eattrash.raccoonforfriendica.core.persistence.entities.FeedTypeEntity
 import kotlinx.coroutines.flow.Flow
 
