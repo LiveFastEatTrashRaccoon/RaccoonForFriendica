@@ -32,6 +32,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.livefast.eattrash.raccoonforfriendica.core.appearance.theme.Spacing
 import com.livefast.eattrash.raccoonforfriendica.core.appearance.theme.toWindowInsets
 import com.livefast.eattrash.raccoonforfriendica.core.commonui.content.CustomConfirmDialog
+import com.livefast.eattrash.raccoonforfriendica.core.commonui.content.conditionalCallback
 import com.livefast.eattrash.raccoonforfriendica.core.di.utils.LocalUiDeps
 import com.livefast.eattrash.raccoonforfriendica.core.l10n.LocalStrings
 import com.livefast.eattrash.raccoonforfriendica.core.resources.LocalResources
@@ -150,13 +151,15 @@ fun ManageUserCirclesScreen(userId: String, modifier: Modifier = Modifier) {
                         circle = item.circle,
                         belonging = item.belonging,
                         pending = item.pending,
-                        onToggleBelonging = { newValue: Boolean ->
+                        onToggleBelonging = conditionalCallback(
+                            item.circle.type == CircleType.UserDefined,
+                        ) { newValue ->
                             if (newValue) {
                                 confirmAddItemId = item.circle.id
                             } else {
                                 confirmRemoveItemId = item.circle.id
                             }
-                        }.takeIf { item.circle.type == CircleType.UserDefined },
+                        },
                     )
                 }
 

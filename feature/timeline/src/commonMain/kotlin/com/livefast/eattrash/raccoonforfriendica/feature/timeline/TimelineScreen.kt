@@ -62,6 +62,7 @@ import com.livefast.eattrash.raccoonforfriendica.core.commonui.content.PostDetai
 import com.livefast.eattrash.raccoonforfriendica.core.commonui.content.TimelineDivider
 import com.livefast.eattrash.raccoonforfriendica.core.commonui.content.TimelineItem
 import com.livefast.eattrash.raccoonforfriendica.core.commonui.content.TimelineItemPlaceholder
+import com.livefast.eattrash.raccoonforfriendica.core.commonui.content.conditionalCallback
 import com.livefast.eattrash.raccoonforfriendica.core.commonui.content.toOption
 import com.livefast.eattrash.raccoonforfriendica.core.di.utils.LocalUiDeps
 import com.livefast.eattrash.raccoonforfriendica.core.l10n.LocalStrings
@@ -360,8 +361,7 @@ fun TimelineScreen(
                                 videoIndices = videoIndices,
                             )
                         },
-                        onReblog =
-                        { p: PostModel ->
+                        onReblog = conditionalCallback(post.original.actionPermissions.canReblog) { p ->
                             val timeSinceCreation =
                                 p.created?.run {
                                     getDurationFromDateToNow(this)
@@ -375,28 +375,23 @@ fun TimelineScreen(
                                         TimelineMvi.Intent.ToggleReblog(p),
                                     )
                             }
-                        }.takeIf { post.original.actionPermissions.canReblog },
-                        onBookmark =
-                        { p: PostModel ->
+                        },
+                        onBookmark = conditionalCallback(post.original.actionPermissions.canBookmark) { p ->
                             model.reduce(TimelineMvi.Intent.ToggleBookmark(p))
-                        }.takeIf { post.original.actionPermissions.canBookmark },
-                        onFavorite =
-                        { p: PostModel ->
+                        },
+                        onFavorite = conditionalCallback(post.original.actionPermissions.canFavorite) { p ->
                             model.reduce(TimelineMvi.Intent.ToggleFavorite(p))
-                        }.takeIf { post.original.actionPermissions.canFavorite },
-                        onDislike =
-                        { p: PostModel ->
+                        },
+                        onDislike = conditionalCallback(post.original.actionPermissions.canDislike) { p ->
                             model.reduce(TimelineMvi.Intent.ToggleDislike(p))
-                        }.takeIf { post.original.actionPermissions.canDislike },
-                        onReply =
-                        { p: PostModel ->
+                        },
+                        onReply = conditionalCallback(post.original.actionPermissions.canReply) { p ->
                             mainRouter.openComposer(
                                 inReplyTo = p,
                                 inReplyToUser = p.creator,
                             )
-                        }.takeIf { post.original.actionPermissions.canReply },
-                        onPollVote =
-                        uiState.currentUserId?.let {
+                        },
+                        onPollVote = uiState.currentUserId?.let {
                             { p, choices ->
                                 model.reduce(
                                     TimelineMvi.Intent.SubmitPollVote(
@@ -414,8 +409,7 @@ fun TimelineScreen(
                         onOpenQuote = { p ->
                             mainRouter.openPostDetail(p)
                         },
-                        options =
-                        buildList {
+                        options = buildList {
                             if (post.original.actionPermissions.canShare) {
                                 this += OptionId.Share.toOption()
                                 this += OptionId.CopyUrl.toOption()

@@ -64,6 +64,7 @@ import com.livefast.eattrash.raccoonforfriendica.core.commonui.content.TimelineD
 import com.livefast.eattrash.raccoonforfriendica.core.commonui.content.TimelineItem
 import com.livefast.eattrash.raccoonforfriendica.core.commonui.content.TimelineItemPlaceholder
 import com.livefast.eattrash.raccoonforfriendica.core.commonui.content.TimelineReplyItem
+import com.livefast.eattrash.raccoonforfriendica.core.commonui.content.conditionalCallback
 import com.livefast.eattrash.raccoonforfriendica.core.commonui.content.toOption
 import com.livefast.eattrash.raccoonforfriendica.core.di.utils.LocalUiDeps
 import com.livefast.eattrash.raccoonforfriendica.core.l10n.LocalStrings
@@ -321,18 +322,21 @@ fun ThreadScreen(
                                             videoIndices = videoIndices,
                                         )
                                     },
-                                    onBookmark =
-                                    { p: PostModel ->
+                                    onBookmark = conditionalCallback(
+                                        mp.original.actionPermissions.canBookmark && isHomeInstance,
+                                    ) { p ->
                                         model.reduce(ThreadMvi.Intent.ToggleBookmark(p))
-                                    }.takeIf { mp.original.actionPermissions.canBookmark && isHomeInstance },
-                                    onFavorite =
-                                    { p: PostModel ->
+                                    },
+                                    onFavorite = conditionalCallback(
+                                        mp.original.actionPermissions.canFavorite && isHomeInstance,
+                                    ) { p ->
                                         model.reduce(ThreadMvi.Intent.ToggleFavorite(p))
-                                    }.takeIf { mp.original.actionPermissions.canFavorite && isHomeInstance },
-                                    onDislike =
-                                    { p: PostModel ->
+                                    },
+                                    onDislike = conditionalCallback(
+                                        mp.original.actionPermissions.canDislike && isHomeInstance,
+                                    ) { p ->
                                         model.reduce(ThreadMvi.Intent.ToggleDislike(p))
-                                    }.takeIf { mp.original.actionPermissions.canDislike && isHomeInstance },
+                                    },
                                     onOpenUsersFavorite = { p ->
                                         mainRouter.openPostUsersFavorite(
                                             postId = p.id,
@@ -347,8 +351,7 @@ fun ThreadScreen(
                                             otherInstance = otherInstance,
                                         )
                                     },
-                                    onPollVote =
-                                    uiState.currentUserId?.let {
+                                    onPollVote = uiState.currentUserId?.let {
                                         { p, choices ->
                                             model.reduce(
                                                 ThreadMvi.Intent.SubmitPollVote(
@@ -364,8 +367,7 @@ fun ThreadScreen(
                                         )
                                     },
 
-                                    options =
-                                    buildList {
+                                    options = buildList {
                                         if (mp.original.actionPermissions.canShare) {
                                             this += OptionId.Share.toOption()
                                             this += OptionId.CopyUrl.toOption()
@@ -507,41 +509,41 @@ fun ThreadScreen(
                                     videoIndices = videoIndices,
                                 )
                             },
-                            onReblog =
-                            { p: PostModel ->
+                            onReblog = conditionalCallback(
+                                post.original.actionPermissions.canReblog && isHomeInstance,
+                            ) { p ->
                                 val timeSinceCreation =
-                                    p.created?.run {
-                                        getDurationFromDateToNow(this)
+                                    p.created?.let {
+                                        getDurationFromDateToNow(it)
                                     } ?: Duration.ZERO
                                 when {
-                                    !p.reblogged && timeSinceCreation.isOldPost ->
-                                        confirmReblogPost = p
-
-                                    else ->
-                                        model.reduce(
-                                            ThreadMvi.Intent.ToggleReblog(p),
-                                        )
+                                    !p.reblogged && timeSinceCreation.isOldPost -> confirmReblogPost = p
+                                    else -> model.reduce(ThreadMvi.Intent.ToggleReblog(p))
                                 }
-                            }.takeIf { post.original.actionPermissions.canReblog && isHomeInstance },
-                            onBookmark =
-                            { p: PostModel ->
+                            },
+                            onBookmark = conditionalCallback(
+                                post.original.actionPermissions.canBookmark && isHomeInstance,
+                            ) { p ->
                                 model.reduce(ThreadMvi.Intent.ToggleBookmark(p))
-                            }.takeIf { post.original.actionPermissions.canBookmark && isHomeInstance },
-                            onFavorite =
-                            { p: PostModel ->
+                            },
+                            onFavorite = conditionalCallback(
+                                post.original.actionPermissions.canFavorite && isHomeInstance,
+                            ) { p ->
                                 model.reduce(ThreadMvi.Intent.ToggleFavorite(p))
-                            }.takeIf { post.original.actionPermissions.canFavorite && isHomeInstance },
-                            onDislike =
-                            { p: PostModel ->
+                            },
+                            onDislike = conditionalCallback(
+                                post.original.actionPermissions.canDislike && isHomeInstance,
+                            ) { p ->
                                 model.reduce(ThreadMvi.Intent.ToggleDislike(p))
-                            }.takeIf { post.original.actionPermissions.canDislike && isHomeInstance },
-                            onReply =
-                            { p: PostModel ->
+                            },
+                            onReply = conditionalCallback(
+                                post.original.actionPermissions.canReply && isHomeInstance,
+                            ) { p ->
                                 mainRouter.openComposer(
                                     inReplyTo = p,
                                     inReplyToUser = p.creator,
                                 )
-                            }.takeIf { post.original.actionPermissions.canReply && isHomeInstance },
+                            },
                             onShowOriginal = {
                                 model.reduce(
                                     ThreadMvi.Intent.ToggleTranslation(post.original),
@@ -550,8 +552,7 @@ fun ThreadScreen(
                             onOpenQuote = { p ->
                                 mainRouter.openPostDetail(p)
                             },
-                            options =
-                            buildList {
+                            options = buildList {
                                 if (post.original.actionPermissions.canShare && isHomeInstance) {
                                     this += OptionId.Share.toOption()
                                     this += OptionId.CopyUrl.toOption()
