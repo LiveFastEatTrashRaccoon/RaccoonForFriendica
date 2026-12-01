@@ -67,7 +67,12 @@ class DefaultMainRouter(
         navigationCoordinator.replace(Destination.ForumList(userId = user.id, otherInstance = otherInstance))
     }
 
-    override fun openPostDetail(post: PostModel, replaceTop: Boolean, swipeNavigationEnabled: Boolean, otherInstance: String?) {
+    override fun openPostDetail(
+        post: PostModel,
+        replaceTop: Boolean,
+        swipeNavigationEnabled: Boolean,
+        otherInstance: String?,
+    ) {
         scope.launch {
             postCache.put(post.id, post)
         }
