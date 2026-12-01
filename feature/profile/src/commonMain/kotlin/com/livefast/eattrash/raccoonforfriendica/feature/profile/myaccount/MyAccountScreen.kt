@@ -59,6 +59,7 @@ import com.livefast.eattrash.raccoonforfriendica.core.commonui.content.TimelineI
 import com.livefast.eattrash.raccoonforfriendica.core.commonui.content.UserFields
 import com.livefast.eattrash.raccoonforfriendica.core.commonui.content.UserHeader
 import com.livefast.eattrash.raccoonforfriendica.core.commonui.content.UserSection
+import com.livefast.eattrash.raccoonforfriendica.core.commonui.content.conditionalCallback
 import com.livefast.eattrash.raccoonforfriendica.core.commonui.content.toOption
 import com.livefast.eattrash.raccoonforfriendica.core.commonui.content.toReadableName
 import com.livefast.eattrash.raccoonforfriendica.core.di.utils.LocalUiDeps
@@ -392,27 +393,22 @@ fun MyAccountScreen(
                             videoIndices = videoIndices,
                         )
                     },
-                    onBookmark =
-                    { p: PostModel ->
+                    onBookmark = conditionalCallback(post.original.actionPermissions.canBookmark) { p ->
                         model.reduce(MyAccountMvi.Intent.ToggleBookmark(p))
-                    }.takeIf { post.original.actionPermissions.canBookmark },
-                    onFavorite =
-                    { p: PostModel ->
+                    },
+                    onFavorite = conditionalCallback(post.original.actionPermissions.canFavorite) { p ->
                         model.reduce(MyAccountMvi.Intent.ToggleFavorite(p))
-                    }.takeIf { post.original.actionPermissions.canFavorite },
-                    onDislike =
-                    { p: PostModel ->
+                    },
+                    onDislike = conditionalCallback(post.original.actionPermissions.canDislike) { p ->
                         model.reduce(MyAccountMvi.Intent.ToggleDislike(p))
-                    }.takeIf { post.original.actionPermissions.canDislike },
-                    onReply =
-                    { p: PostModel ->
+                    },
+                    onReply = conditionalCallback(post.original.actionPermissions.canReply) { p ->
                         mainRouter.openComposer(
                             inReplyTo = p,
                             inReplyToUser = p.creator,
                         )
-                    }.takeIf { post.original.actionPermissions.canReply },
-                    options =
-                    buildList {
+                    },
+                    options = buildList {
                         if (post.original.actionPermissions.canShare) {
                             this += OptionId.Share.toOption()
                             this += OptionId.CopyUrl.toOption()

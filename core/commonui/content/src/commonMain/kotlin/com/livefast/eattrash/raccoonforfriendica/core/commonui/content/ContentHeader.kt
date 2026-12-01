@@ -44,7 +44,7 @@ fun ContentHeader(
     isEdited: Boolean = false,
     autoloadImages: Boolean = true,
     iconSize: Dp = IconSize.l,
-    onOpenUser: ((UserModel) -> Unit)? = null,
+    onOpenUser: UserCallback? = null,
 ) {
     val creatorName = user?.let { it.displayName ?: it.handle }.orEmpty()
     val creatorAvatar = user?.avatar.orEmpty()

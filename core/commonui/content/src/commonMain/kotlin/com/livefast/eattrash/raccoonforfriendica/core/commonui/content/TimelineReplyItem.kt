@@ -28,7 +28,6 @@ import com.livefast.eattrash.raccoonforfriendica.core.appearance.theme.Spacing
 import com.livefast.eattrash.raccoonforfriendica.core.di.utils.LocalUiDeps
 import com.livefast.eattrash.raccoonforfriendica.core.l10n.LocalStrings
 import com.livefast.eattrash.raccoonforfriendica.domain.content.data.PostModel
-import com.livefast.eattrash.raccoonforfriendica.domain.content.data.UserModel
 import com.livefast.eattrash.raccoonforfriendica.domain.content.data.original
 
 @Composable
@@ -42,21 +41,21 @@ fun TimelineReplyItem(
     autoloadImages: Boolean = true,
     layout: TimelineLayout = TimelineLayout.Full,
     options: List<Option> = emptyList(),
-    onOpenUrl: ((String, Boolean) -> Unit)? = null,
-    onClick: ((PostModel) -> Unit)? = null,
-    onOpenUser: ((UserModel) -> Unit)? = null,
-    onReply: ((PostModel) -> Unit)? = null,
-    onReblog: ((PostModel) -> Unit)? = null,
-    onFavorite: ((PostModel) -> Unit)? = null,
-    onDislike: ((PostModel) -> Unit)? = null,
-    onBookmark: ((PostModel) -> Unit)? = null,
-    onOpenUsersFavorite: ((PostModel) -> Unit)? = null,
-    onOpenUsersReblog: ((PostModel) -> Unit)? = null,
-    onOpenImage: ((List<String>, Int, List<Int>) -> Unit)? = null,
-    onSelectOption: ((OptionId) -> Unit)? = null,
-    onPollVote: ((PostModel, List<Int>) -> Unit)? = null,
+    onOpenUrl: OpenUrlCallback? = null,
+    onClick: PostCallback? = null,
+    onOpenUser: UserCallback? = null,
+    onReply: PostCallback? = null,
+    onReblog: PostCallback? = null,
+    onFavorite: PostCallback? = null,
+    onDislike: PostCallback? = null,
+    onBookmark: PostCallback? = null,
+    onOpenUsersFavorite: PostCallback? = null,
+    onOpenUsersReblog: PostCallback? = null,
+    onOpenImage: OpenImageCallback? = null,
+    onSelectOption: OptionCallback? = null,
+    onPollVote: PollVoteCallback? = null,
     onShowOriginal: (() -> Unit)? = null,
-    onOpenQuote: ((PostModel) -> Unit)? = null,
+    onOpenQuote: PostCallback? = null,
 ) {
     val postToDisplay = post.original
     val depthZeroBased = (post.depth - 1).coerceAtLeast(0)

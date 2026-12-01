@@ -67,7 +67,7 @@ fun AlbumImageItem(
     maxHeight: Dp = Dp.Unspecified,
     onOpen: (() -> Unit)? = null,
     options: List<Option> = emptyList(),
-    onSelectOption: ((OptionId) -> Unit)? = null,
+    onSelectOption: OptionCallback? = null,
 ) {
     var showingAltText by remember { mutableStateOf(false) }
     var popupOffset by remember { mutableStateOf(Offset.Zero) }

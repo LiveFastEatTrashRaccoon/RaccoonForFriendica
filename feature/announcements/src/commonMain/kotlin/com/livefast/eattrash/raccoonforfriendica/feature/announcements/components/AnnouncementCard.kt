@@ -19,6 +19,7 @@ import com.livefast.eattrash.raccoonforfriendica.core.appearance.theme.ANCILLARY
 import com.livefast.eattrash.raccoonforfriendica.core.appearance.theme.IconSize
 import com.livefast.eattrash.raccoonforfriendica.core.appearance.theme.Spacing
 import com.livefast.eattrash.raccoonforfriendica.core.commonui.content.ContentBody
+import com.livefast.eattrash.raccoonforfriendica.core.commonui.content.OpenUrlCallback
 import com.livefast.eattrash.raccoonforfriendica.core.utils.datetime.prettifyDate
 import com.livefast.eattrash.raccoonforfriendica.domain.content.data.AnnouncementModel
 
@@ -27,7 +28,7 @@ internal fun AnnouncementCard(
     announcement: AnnouncementModel,
     modifier: Modifier = Modifier,
     autoloadImages: Boolean = true,
-    onOpenUrl: ((String, Boolean) -> Unit)? = null,
+    onOpenUrl: OpenUrlCallback? = null,
     onAddNewReaction: (() -> Unit)? = null,
     onAddReaction: ((String) -> Unit)? = null,
     onRemoveReaction: ((String) -> Unit)? = null,

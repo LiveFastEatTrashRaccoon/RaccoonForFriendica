@@ -77,6 +77,7 @@ import com.livefast.eattrash.raccoonforfriendica.core.commonui.content.TimelineI
 import com.livefast.eattrash.raccoonforfriendica.core.commonui.content.UserFields
 import com.livefast.eattrash.raccoonforfriendica.core.commonui.content.UserHeader
 import com.livefast.eattrash.raccoonforfriendica.core.commonui.content.UserSection
+import com.livefast.eattrash.raccoonforfriendica.core.commonui.content.conditionalCallback
 import com.livefast.eattrash.raccoonforfriendica.core.commonui.content.toOption
 import com.livefast.eattrash.raccoonforfriendica.core.commonui.content.toReadableName
 import com.livefast.eattrash.raccoonforfriendica.core.di.utils.LocalUiDeps
@@ -502,7 +503,7 @@ fun UserDetailScreen(id: String, modifier: Modifier = Modifier, otherInstance: S
                             onOpenImage = { url ->
                                 mainRouter.openImageDetail(url)
                             },
-                            onRelationshipClick = { nextAction: RelationshipStatusNextAction ->
+                            onRelationshipClick = conditionalCallback(isHomeInstance) { nextAction ->
                                 when (nextAction) {
                                     RelationshipStatusNextAction.AcceptRequest -> {
                                         mainRouter.openFollowRequests()
@@ -524,7 +525,7 @@ fun UserDetailScreen(id: String, modifier: Modifier = Modifier, otherInstance: S
                                         model.reduce(UserDetailMvi.Intent.Unfollow)
                                     }
                                 }
-                            }.takeIf { isHomeInstance },
+                            },
                             onNotificationsClick = { nextAction ->
                                 when (nextAction) {
                                     NotificationStatusNextAction.Disable -> {
@@ -668,8 +669,9 @@ fun UserDetailScreen(id: String, modifier: Modifier = Modifier, otherInstance: S
                                 videoIndices = videoIndices,
                             )
                         },
-                        onReblog =
-                        { p: PostModel ->
+                        onReblog = conditionalCallback(
+                            post.original.actionPermissions.canReblog && isHomeInstance,
+                        ) { p ->
                             val timeSinceCreation =
                                 p.created?.run {
                                     getDurationFromDateToNow(this)
@@ -683,28 +685,31 @@ fun UserDetailScreen(id: String, modifier: Modifier = Modifier, otherInstance: S
                                         UserDetailMvi.Intent.ToggleReblog(p),
                                     )
                             }
-                        }.takeIf { post.original.actionPermissions.canReblog && isHomeInstance },
-                        onBookmark =
-                        { p: PostModel ->
+                        },
+                        onBookmark = conditionalCallback(
+                            post.original.actionPermissions.canBookmark && isHomeInstance,
+                        ) { p ->
                             model.reduce(UserDetailMvi.Intent.ToggleBookmark(p))
-                        }.takeIf { post.original.actionPermissions.canBookmark && isHomeInstance },
-                        onFavorite =
-                        { p: PostModel ->
+                        },
+                        onFavorite = conditionalCallback(
+                            post.original.actionPermissions.canFavorite && isHomeInstance,
+                        ) { p ->
                             model.reduce(UserDetailMvi.Intent.ToggleFavorite(p))
-                        }.takeIf { post.original.actionPermissions.canFavorite && isHomeInstance },
-                        onDislike =
-                        { p: PostModel ->
+                        },
+                        onDislike = conditionalCallback(
+                            post.original.actionPermissions.canDislike && isHomeInstance,
+                        ) { p ->
                             model.reduce(UserDetailMvi.Intent.ToggleDislike(p))
-                        }.takeIf { post.original.actionPermissions.canDislike && isHomeInstance },
-                        onReply =
-                        { p: PostModel ->
+                        },
+                        onReply = conditionalCallback(
+                            post.original.actionPermissions.canReply && isHomeInstance,
+                        ) { p ->
                             mainRouter.openComposer(
                                 inReplyTo = p,
                                 inReplyToUser = p.creator,
                             )
-                        }.takeIf { post.original.actionPermissions.canReply && isHomeInstance },
-                        onPollVote =
-                        uiState.currentUserId?.let {
+                        },
+                        onPollVote = uiState.currentUserId?.let {
                             { p, choices ->
                                 model.reduce(
                                     UserDetailMvi.Intent.SubmitPollVote(
@@ -722,8 +727,7 @@ fun UserDetailScreen(id: String, modifier: Modifier = Modifier, otherInstance: S
                         onOpenQuote = { p ->
                             mainRouter.openPostDetail(p)
                         },
-                        options =
-                        buildList {
+                        options = buildList {
                             if (post.original.actionPermissions.canShare && isHomeInstance) {
                                 this += OptionId.Share.toOption()
                                 this += OptionId.CopyUrl.toOption()

@@ -46,7 +46,7 @@ fun ContentFooter(
     dislikeCount: Int = 0,
     options: List<Option> = emptyList(),
     optionsMenuOpen: Boolean = false,
-    onSelectOption: ((OptionId) -> Unit)? = null,
+    onSelectOption: OptionCallback? = null,
     onToggleOptionsMenu: ((Boolean) -> Unit)? = null,
     onReply: (() -> Unit)? = null,
     onReblog: (() -> Unit)? = null,

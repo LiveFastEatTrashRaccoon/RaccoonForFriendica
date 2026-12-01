@@ -67,6 +67,7 @@ import com.livefast.eattrash.raccoonforfriendica.core.commonui.content.TimelineD
 import com.livefast.eattrash.raccoonforfriendica.core.commonui.content.TimelineItem
 import com.livefast.eattrash.raccoonforfriendica.core.commonui.content.TimelineItemPlaceholder
 import com.livefast.eattrash.raccoonforfriendica.core.commonui.content.TimelineReplyItem
+import com.livefast.eattrash.raccoonforfriendica.core.commonui.content.conditionalCallback
 import com.livefast.eattrash.raccoonforfriendica.core.commonui.content.toOption
 import com.livefast.eattrash.raccoonforfriendica.core.di.utils.LocalUiDeps
 import com.livefast.eattrash.raccoonforfriendica.core.l10n.LocalStrings
@@ -520,8 +521,9 @@ fun PostDetailScreen(
                                                 videoIndices = videoIndices,
                                             )
                                         },
-                                        onReblog =
-                                        { p: PostModel ->
+                                        onReblog = conditionalCallback(
+                                            post.original.actionPermissions.canReblog && isHomeInstance,
+                                        ) { p ->
                                             val timeSinceCreation =
                                                 p.created?.run {
                                                     getDurationFromDateToNow(this)
@@ -537,31 +539,34 @@ fun PostDetailScreen(
                                                         ),
                                                     )
                                             }
-                                        }.takeIf { post.original.actionPermissions.canReblog && isHomeInstance },
-                                        onBookmark =
-                                        { p: PostModel ->
+                                        },
+                                        onBookmark = conditionalCallback(
+                                            post.original.actionPermissions.canBookmark && isHomeInstance,
+                                        ) { p ->
                                             model.reduce(
                                                 PostDetailMvi.Intent.ToggleBookmark(
                                                     p,
                                                 ),
                                             )
-                                        }.takeIf { post.original.actionPermissions.canBookmark && isHomeInstance },
-                                        onFavorite =
-                                        { p: PostModel ->
+                                        },
+                                        onFavorite = conditionalCallback(
+                                            post.original.actionPermissions.canFavorite && isHomeInstance,
+                                        ) { p ->
                                             model.reduce(
                                                 PostDetailMvi.Intent.ToggleFavorite(
                                                     p,
                                                 ),
                                             )
-                                        }.takeIf { post.original.actionPermissions.canFavorite && isHomeInstance },
-                                        onDislike =
-                                        { p: PostModel ->
+                                        },
+                                        onDislike = conditionalCallback(
+                                            post.original.actionPermissions.canDislike && isHomeInstance,
+                                        ) { p ->
                                             model.reduce(
                                                 PostDetailMvi.Intent.ToggleDislike(
                                                     p,
                                                 ),
                                             )
-                                        }.takeIf { post.original.actionPermissions.canDislike && isHomeInstance },
+                                        },
                                         onOpenUsersFavorite = { p ->
                                             mainRouter.openPostUsersFavorite(
                                                 postId = p.id,
@@ -576,15 +581,15 @@ fun PostDetailScreen(
                                                 otherInstance = otherInstance,
                                             )
                                         },
-                                        onReply =
-                                        { p: PostModel ->
+                                        onReply = conditionalCallback(
+                                            post.original.actionPermissions.canReply && isHomeInstance,
+                                        ) { p ->
                                             mainRouter.openComposer(
                                                 inReplyTo = p,
                                                 inReplyToUser = p.creator,
                                             )
-                                        }.takeIf { post.original.actionPermissions.canReply && isHomeInstance },
-                                        onPollVote =
-                                        uiState.currentUserId?.let {
+                                        },
+                                        onPollVote = uiState.currentUserId?.let {
                                             { p, choices ->
                                                 model.reduce(
                                                     PostDetailMvi.Intent.SubmitPollVote(
@@ -664,8 +669,9 @@ fun PostDetailScreen(
                                             videoIndices = videoIndices,
                                         )
                                     },
-                                    onReblog =
-                                    { p: PostModel ->
+                                    onReblog = conditionalCallback(
+                                        post.original.actionPermissions.canReblog && isHomeInstance,
+                                    ) { p ->
                                         val timeSinceCreation =
                                             p.created?.run {
                                                 getDurationFromDateToNow(this)
@@ -679,19 +685,22 @@ fun PostDetailScreen(
                                                     PostDetailMvi.Intent.ToggleReblog(p),
                                                 )
                                         }
-                                    }.takeIf { post.original.actionPermissions.canReblog && isHomeInstance },
-                                    onBookmark =
-                                    { p: PostModel ->
+                                    },
+                                    onBookmark = conditionalCallback(
+                                        post.original.actionPermissions.canBookmark && isHomeInstance,
+                                    ) { p ->
                                         model.reduce(PostDetailMvi.Intent.ToggleBookmark(p))
-                                    }.takeIf { post.original.actionPermissions.canBookmark && isHomeInstance },
-                                    onFavorite =
-                                    { p: PostModel ->
+                                    },
+                                    onFavorite = conditionalCallback(
+                                        post.original.actionPermissions.canFavorite && isHomeInstance,
+                                    ) { p ->
                                         model.reduce(PostDetailMvi.Intent.ToggleFavorite(p))
-                                    }.takeIf { post.original.actionPermissions.canFavorite && isHomeInstance },
-                                    onDislike =
-                                    { p: PostModel ->
+                                    },
+                                    onDislike = conditionalCallback(
+                                        post.original.actionPermissions.canDislike && isHomeInstance,
+                                    ) { p ->
                                         model.reduce(PostDetailMvi.Intent.ToggleDislike(p))
-                                    }.takeIf { post.original.actionPermissions.canDislike && isHomeInstance },
+                                    },
                                     onOpenUsersFavorite = { p ->
                                         mainRouter.openPostUsersFavorite(
                                             postId = p.id,
@@ -706,15 +715,15 @@ fun PostDetailScreen(
                                             otherInstance = otherInstance,
                                         )
                                     },
-                                    onReply =
-                                    { p: PostModel ->
+                                    onReply = conditionalCallback(
+                                        post.original.actionPermissions.canReply && isHomeInstance,
+                                    ) { p ->
                                         mainRouter.openComposer(
                                             inReplyTo = p,
                                             inReplyToUser = p.creator,
                                         )
-                                    }.takeIf { post.original.actionPermissions.canReply && isHomeInstance },
-                                    onPollVote =
-                                    uiState.currentUserId?.let {
+                                    },
+                                    onPollVote = uiState.currentUserId?.let {
                                         { p, choices ->
                                             model.reduce(
                                                 PostDetailMvi.Intent.SubmitPollVote(

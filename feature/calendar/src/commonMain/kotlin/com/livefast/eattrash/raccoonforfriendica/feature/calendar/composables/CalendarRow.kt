@@ -30,8 +30,9 @@ import com.livefast.eattrash.raccoonforfriendica.core.appearance.theme.IconSize
 import com.livefast.eattrash.raccoonforfriendica.core.appearance.theme.Spacing
 import com.livefast.eattrash.raccoonforfriendica.core.commonui.components.CustomDropDown
 import com.livefast.eattrash.raccoonforfriendica.core.commonui.content.ContentTitle
+import com.livefast.eattrash.raccoonforfriendica.core.commonui.content.OpenUrlCallback
 import com.livefast.eattrash.raccoonforfriendica.core.commonui.content.Option
-import com.livefast.eattrash.raccoonforfriendica.core.commonui.content.OptionId
+import com.livefast.eattrash.raccoonforfriendica.core.commonui.content.OptionCallback
 import com.livefast.eattrash.raccoonforfriendica.core.l10n.LocalStrings
 import com.livefast.eattrash.raccoonforfriendica.core.resources.LocalResources
 import com.livefast.eattrash.raccoonforfriendica.domain.content.data.EventModel
@@ -41,9 +42,9 @@ fun CalendarRow(
     event: EventModel,
     modifier: Modifier = Modifier,
     options: List<Option> = emptyList(),
-    onOpenUrl: ((String, Boolean) -> Unit)? = null,
+    onOpenUrl: OpenUrlCallback? = null,
     onClick: (() -> Unit)? = null,
-    onSelectOption: ((OptionId) -> Unit)? = null,
+    onSelectOption: OptionCallback? = null,
 ) {
     var optionsOffset by remember { mutableStateOf(Offset.Zero) }
     var optionsMenuOpen by remember { mutableStateOf(false) }

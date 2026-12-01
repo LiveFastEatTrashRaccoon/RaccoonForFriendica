@@ -48,6 +48,7 @@ import com.livefast.eattrash.raccoonforfriendica.core.commonui.content.CustomCon
 import com.livefast.eattrash.raccoonforfriendica.core.commonui.content.OptionId
 import com.livefast.eattrash.raccoonforfriendica.core.commonui.content.UserItem
 import com.livefast.eattrash.raccoonforfriendica.core.commonui.content.UserItemPlaceholder
+import com.livefast.eattrash.raccoonforfriendica.core.commonui.content.conditionalCallback
 import com.livefast.eattrash.raccoonforfriendica.core.commonui.content.toOption
 import com.livefast.eattrash.raccoonforfriendica.core.di.utils.LocalUiDeps
 import com.livefast.eattrash.raccoonforfriendica.core.l10n.LocalStrings
@@ -325,7 +326,7 @@ fun UserListScreen(
                         onClick = {
                             mainRouter.openUserDetail(user = user, otherInstance = otherInstance)
                         },
-                        onRelationshipClick = { nextAction: RelationshipStatusNextAction ->
+                        onRelationshipClick = conditionalCallback(isHomeInstance) { nextAction ->
                             when (nextAction) {
                                 RelationshipStatusNextAction.AcceptRequest -> {
                                     mainRouter.openFollowRequests()
@@ -347,7 +348,7 @@ fun UserListScreen(
                                     model.reduce(UserListMvi.Intent.Unfollow(user.id))
                                 }
                             }
-                        }.takeIf { isHomeInstance },
+                        },
                     )
                     Spacer(modifier = Modifier.height(Spacing.s))
 

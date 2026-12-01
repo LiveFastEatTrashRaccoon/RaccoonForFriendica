@@ -45,7 +45,7 @@ fun ContentVisualAttachments(
     autoloadImages: Boolean = true,
     sensitive: Boolean = false,
     cornerSize: Dp = CornerSize.xl,
-    onOpenImage: ((List<String>, Int, List<Int>) -> Unit)? = null,
+    onOpenImage: OpenImageCallback? = null,
 ) {
     val isDesktop = isWidthSizeClassEqualOrAbove(WindowWidthSizeClass.Expanded)
     val pagerState =

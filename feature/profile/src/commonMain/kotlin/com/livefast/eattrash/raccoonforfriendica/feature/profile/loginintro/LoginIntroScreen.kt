@@ -52,6 +52,7 @@ import com.livefast.eattrash.raccoonforfriendica.core.appearance.theme.IconSize
 import com.livefast.eattrash.raccoonforfriendica.core.appearance.theme.Spacing
 import com.livefast.eattrash.raccoonforfriendica.core.commonui.components.CustomDropDown
 import com.livefast.eattrash.raccoonforfriendica.core.commonui.content.Option
+import com.livefast.eattrash.raccoonforfriendica.core.commonui.content.OptionCallback
 import com.livefast.eattrash.raccoonforfriendica.core.commonui.content.OptionId
 import com.livefast.eattrash.raccoonforfriendica.core.commonui.content.toOption
 import com.livefast.eattrash.raccoonforfriendica.core.l10n.LocalStrings
@@ -266,7 +267,7 @@ private fun PlatformLink(
     underline: Boolean = true,
     onClick: (() -> Unit)? = null,
     options: List<Option> = emptyList(),
-    onSelectOption: ((OptionId) -> Unit)? = null,
+    onSelectOption: OptionCallback? = null,
 ) {
     Row(
         modifier =

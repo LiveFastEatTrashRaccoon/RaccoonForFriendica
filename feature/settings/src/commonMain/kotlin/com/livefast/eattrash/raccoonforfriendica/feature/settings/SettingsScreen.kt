@@ -77,6 +77,7 @@ import com.livefast.eattrash.raccoonforfriendica.core.commonui.content.SettingsH
 import com.livefast.eattrash.raccoonforfriendica.core.commonui.content.SettingsMultiColorRow
 import com.livefast.eattrash.raccoonforfriendica.core.commonui.content.SettingsRow
 import com.livefast.eattrash.raccoonforfriendica.core.commonui.content.SettingsSwitchRow
+import com.livefast.eattrash.raccoonforfriendica.core.commonui.content.conditionalCallback
 import com.livefast.eattrash.raccoonforfriendica.core.commonui.content.toOption
 import com.livefast.eattrash.raccoonforfriendica.core.di.utils.LocalUiDeps
 import com.livefast.eattrash.raccoonforfriendica.core.l10n.LocalStrings
@@ -380,12 +381,10 @@ fun SettingsScreen(modifier: Modifier = Modifier) {
                             SettingsRow(
                                 title = LocalStrings.current.settingsItemPushNotificationState,
                                 value = uiState.pushNotificationState.toReadableName(),
-                                onTap =
-                                {
+                                onTap = conditionalCallback(
+                                    uiState.pushNotificationState == PushNotificationManagerState.NoDistributorSelected,
+                                ) {
                                     pushNotificationDistributorBottomSheetOpened = true
-                                }.takeIf {
-                                    uiState.pushNotificationState ==
-                                        PushNotificationManagerState.NoDistributorSelected
                                 },
                             )
                         }

@@ -59,6 +59,7 @@ import com.livefast.eattrash.raccoonforfriendica.core.commonui.content.TimelineI
 import com.livefast.eattrash.raccoonforfriendica.core.commonui.content.TimelineItemPlaceholder
 import com.livefast.eattrash.raccoonforfriendica.core.commonui.content.UserItem
 import com.livefast.eattrash.raccoonforfriendica.core.commonui.content.UserItemPlaceholder
+import com.livefast.eattrash.raccoonforfriendica.core.commonui.content.conditionalCallback
 import com.livefast.eattrash.raccoonforfriendica.core.commonui.content.toOption
 import com.livefast.eattrash.raccoonforfriendica.core.di.utils.LocalUiDeps
 import com.livefast.eattrash.raccoonforfriendica.core.l10n.LocalStrings
@@ -343,43 +344,45 @@ fun SearchScreen(modifier: Modifier = Modifier, model: SearchMvi = metroViewMode
                                         videoIndices = videoIndices,
                                     )
                                 },
-                                onReblog =
-                                { post: PostModel ->
+                                onReblog = conditionalCallback(
+                                    item.post.original.actionPermissions.canReblog,
+                                ) { p ->
                                     val timeSinceCreation =
-                                        post.created?.run {
+                                        p.created?.run {
                                             getDurationFromDateToNow(this)
                                         } ?: Duration.ZERO
                                     when {
-                                        !post.reblogged && timeSinceCreation.isOldPost ->
-                                            confirmReblogPost = post
+                                        !p.reblogged && timeSinceCreation.isOldPost ->
+                                            confirmReblogPost = p
 
                                         else ->
                                             model.reduce(
-                                                SearchMvi.Intent.ToggleReblog(post),
+                                                SearchMvi.Intent.ToggleReblog(p),
                                             )
                                     }
-                                }.takeIf { item.post.original.actionPermissions.canReblog },
-                                onBookmark =
-                                { post: PostModel ->
-                                    model.reduce(SearchMvi.Intent.ToggleBookmark(post))
-                                }.takeIf { item.post.original.actionPermissions.canBookmark },
-                                onFavorite =
-                                { post: PostModel ->
-                                    model.reduce(SearchMvi.Intent.ToggleFavorite(post))
-                                }.takeIf { item.post.original.actionPermissions.canFavorite },
-                                onDislike =
-                                { post: PostModel ->
-                                    model.reduce(SearchMvi.Intent.ToggleDislike(post))
-                                }.takeIf { item.post.original.actionPermissions.canDislike },
-                                onReply =
-                                { post: PostModel ->
+                                },
+                                onBookmark = conditionalCallback(
+                                    item.post.original.actionPermissions.canBookmark,
+                                ) { p ->
+                                    model.reduce(SearchMvi.Intent.ToggleBookmark(p))
+                                },
+                                onFavorite = conditionalCallback(
+                                    item.post.original.actionPermissions.canFavorite,
+                                ) { p ->
+                                    model.reduce(SearchMvi.Intent.ToggleFavorite(p))
+                                },
+                                onDislike = conditionalCallback(
+                                    item.post.original.actionPermissions.canDislike,
+                                ) { p ->
+                                    model.reduce(SearchMvi.Intent.ToggleDislike(p))
+                                },
+                                onReply = conditionalCallback(item.post.original.actionPermissions.canReply) { p ->
                                     mainRouter.openComposer(
-                                        inReplyTo = post,
-                                        inReplyToUser = post.creator,
+                                        inReplyTo = p,
+                                        inReplyToUser = p.creator,
                                     )
-                                }.takeIf { item.post.original.actionPermissions.canReply },
-                                onPollVote =
-                                uiState.currentUserId?.let {
+                                },
+                                onPollVote = uiState.currentUserId?.let {
                                     { post, choices ->
                                         model.reduce(
                                             SearchMvi.Intent.SubmitPollVote(
@@ -396,11 +399,10 @@ fun SearchScreen(modifier: Modifier = Modifier, model: SearchMvi = metroViewMode
                                         ),
                                     )
                                 },
-                                onOpenQuote = { post ->
-                                    mainRouter.openPostDetail(post)
+                                onOpenQuote = { p ->
+                                    mainRouter.openPostDetail(p)
                                 },
-                                options =
-                                buildList {
+                                options = buildList {
                                     val post = item.post
                                     if (post.original.actionPermissions.canShare) {
                                         this += OptionId.Share.toOption()

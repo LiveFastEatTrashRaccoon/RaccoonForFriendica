@@ -38,7 +38,6 @@ import com.livefast.eattrash.raccoonforfriendica.core.commonui.components.Custom
 import com.livefast.eattrash.raccoonforfriendica.core.commonui.components.PlaceholderImage
 import com.livefast.eattrash.raccoonforfriendica.core.l10n.LocalStrings
 import com.livefast.eattrash.raccoonforfriendica.core.resources.LocalResources
-import com.livefast.eattrash.raccoonforfriendica.domain.content.data.RelationshipStatusNextAction
 import com.livefast.eattrash.raccoonforfriendica.domain.content.data.UserModel
 
 @Composable
@@ -49,8 +48,8 @@ fun UserItem(
     withSubtitle: Boolean = true,
     options: List<Option> = emptyList(),
     onClick: (() -> Unit)? = null,
-    onRelationshipClick: ((RelationshipStatusNextAction) -> Unit)? = null,
-    onSelectOption: ((OptionId) -> Unit)? = null,
+    onRelationshipClick: RelationshipStatusCallback? = null,
+    onSelectOption: OptionCallback? = null,
 ) {
     val avatar = user.avatar.orEmpty()
     val avatarSize = IconSize.l

@@ -30,7 +30,7 @@ fun UserFields(
     modifier: Modifier = Modifier,
     fields: List<FieldModel> = emptyList(),
     autoloadImages: Boolean = true,
-    onOpenUrl: ((String, Boolean) -> Unit)? = null,
+    onOpenUrl: OpenUrlCallback? = null,
 ) {
     val ancillaryColor = MaterialTheme.colorScheme.onBackground.copy(ANCILLARY_TEXT_ALPHA)
 

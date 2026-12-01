@@ -17,7 +17,6 @@ import com.livefast.eattrash.raccoonforfriendica.core.appearance.theme.IconSize
 import com.livefast.eattrash.raccoonforfriendica.core.appearance.theme.Spacing
 import com.livefast.eattrash.raccoonforfriendica.core.commonui.components.CustomProgressIndicator
 import com.livefast.eattrash.raccoonforfriendica.domain.content.data.RelationshipStatus
-import com.livefast.eattrash.raccoonforfriendica.domain.content.data.RelationshipStatusNextAction
 import com.livefast.eattrash.raccoonforfriendica.domain.content.data.getNextAction
 import com.livefast.eattrash.raccoonforfriendica.domain.content.data.isProminent
 import com.livefast.eattrash.raccoonforfriendica.domain.content.data.toReadableName
@@ -28,7 +27,7 @@ fun UserRelationshipButton(
     modifier: Modifier = Modifier,
     locked: Boolean = false,
     pending: Boolean = false,
-    onClick: ((RelationshipStatusNextAction) -> Unit)? = null,
+    onClick: RelationshipStatusCallback? = null,
 ) {
     val buttonContent = @Composable {
         Row(
