@@ -15,7 +15,6 @@ import com.livefast.eattrash.raccoonforfriendica.core.appearance.theme.ANCILLARY
 import com.livefast.eattrash.raccoonforfriendica.core.commonui.components.CustomProgressIndicator
 import com.livefast.eattrash.raccoonforfriendica.core.l10n.LocalStrings
 import com.livefast.eattrash.raccoonforfriendica.domain.content.data.NotificationStatus
-import com.livefast.eattrash.raccoonforfriendica.domain.content.data.NotificationStatusNextAction
 import com.livefast.eattrash.raccoonforfriendica.domain.content.data.getNextAction
 import com.livefast.eattrash.raccoonforfriendica.domain.content.data.toIcon
 
@@ -24,7 +23,7 @@ fun UserNotificationButton(
     status: NotificationStatus,
     modifier: Modifier = Modifier,
     pending: Boolean = false,
-    onClick: ((NotificationStatusNextAction) -> Unit)? = null,
+    onClick: NotificationStatusCallback? = null,
 ) {
     Box(
         modifier = modifier,

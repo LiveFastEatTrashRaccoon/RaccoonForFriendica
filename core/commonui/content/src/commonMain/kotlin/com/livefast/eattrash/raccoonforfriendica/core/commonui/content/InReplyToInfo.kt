@@ -35,7 +35,7 @@ internal fun InReplyToInfo(
     modifier: Modifier = Modifier,
     autoloadImages: Boolean = true,
     iconSize: Dp = IconSize.s,
-    onOpenUser: ((UserModel) -> Unit)? = null,
+    onOpenUser: UserCallback? = null,
 ) {
     val creatorName = user?.let { it.displayName ?: it.handle }.orEmpty()
     val creatorAvatar = user?.avatar.orEmpty()

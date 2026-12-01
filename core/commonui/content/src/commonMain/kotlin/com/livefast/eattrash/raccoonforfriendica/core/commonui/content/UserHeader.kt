@@ -38,9 +38,7 @@ import com.livefast.eattrash.raccoonforfriendica.core.di.utils.LocalUiDeps
 import com.livefast.eattrash.raccoonforfriendica.core.l10n.LocalStrings
 import com.livefast.eattrash.raccoonforfriendica.core.utils.compose.isWidthSizeClassEqualOrAbove
 import com.livefast.eattrash.raccoonforfriendica.domain.content.data.NotificationStatus
-import com.livefast.eattrash.raccoonforfriendica.domain.content.data.NotificationStatusNextAction
 import com.livefast.eattrash.raccoonforfriendica.domain.content.data.RelationshipStatus
-import com.livefast.eattrash.raccoonforfriendica.domain.content.data.RelationshipStatusNextAction
 import com.livefast.eattrash.raccoonforfriendica.domain.content.data.UserModel
 
 @Composable
@@ -52,9 +50,9 @@ fun UserHeader(
     onOpenImage: ((String) -> Unit)? = null,
     onOpenFollowers: (() -> Unit)? = null,
     onOpenFollowing: (() -> Unit)? = null,
-    onOpenUrl: ((String, Boolean) -> Unit)? = null,
-    onRelationshipClick: ((RelationshipStatusNextAction) -> Unit)? = null,
-    onNotificationsClick: ((NotificationStatusNextAction) -> Unit)? = null,
+    onOpenUrl: OpenUrlCallback? = null,
+    onRelationshipClick: RelationshipStatusCallback? = null,
+    onNotificationsClick: NotificationStatusCallback? = null,
     onEditClick: (() -> Unit)? = null,
 ) {
     val banner = user?.header.orEmpty()

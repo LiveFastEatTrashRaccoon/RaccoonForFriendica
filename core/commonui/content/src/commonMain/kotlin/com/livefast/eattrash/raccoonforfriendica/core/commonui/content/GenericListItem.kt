@@ -45,7 +45,7 @@ fun GenericListItem(
     subtitle: String? = null,
     options: List<Option> = emptyList(),
     onClick: (() -> Unit)? = null,
-    onSelectOption: ((OptionId) -> Unit)? = null,
+    onSelectOption: OptionCallback? = null,
 ) {
     val fullColor = MaterialTheme.colorScheme.onBackground
     val ancillaryColor = MaterialTheme.colorScheme.onBackground.copy(ANCILLARY_TEXT_ALPHA)

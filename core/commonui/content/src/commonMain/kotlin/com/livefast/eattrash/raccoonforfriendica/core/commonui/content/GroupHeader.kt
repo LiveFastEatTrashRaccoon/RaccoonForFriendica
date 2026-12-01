@@ -32,7 +32,6 @@ import com.livefast.eattrash.raccoonforfriendica.core.di.utils.LocalUiDeps
 import com.livefast.eattrash.raccoonforfriendica.core.l10n.LocalStrings
 import com.livefast.eattrash.raccoonforfriendica.domain.content.data.NotificationStatus
 import com.livefast.eattrash.raccoonforfriendica.domain.content.data.RelationshipStatus
-import com.livefast.eattrash.raccoonforfriendica.domain.content.data.RelationshipStatusNextAction
 import com.livefast.eattrash.raccoonforfriendica.domain.content.data.UserModel
 
 @Composable
@@ -42,8 +41,8 @@ fun GroupHeader(
     autoloadImages: Boolean = true,
     onOpenImage: ((String) -> Unit)? = null,
     onOpenFollowers: (() -> Unit)? = null,
-    onOpenUrl: ((String, Boolean) -> Unit)? = null,
-    onRelationshipClick: ((RelationshipStatusNextAction) -> Unit)? = null,
+    onOpenUrl: OpenUrlCallback? = null,
+    onRelationshipClick: RelationshipStatusCallback? = null,
 ) {
     val avatar = user?.avatar.orEmpty()
     val avatarSize = 50.dp
