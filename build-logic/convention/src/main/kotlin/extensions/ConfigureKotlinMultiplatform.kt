@@ -74,8 +74,14 @@ internal fun Project.configureKotlinMultiplatformAndroidLibrary(target: KotlinMu
         val moduleName = path.split(":").drop(1).joinToString(".")
         namespace = if (moduleName.isNotEmpty()) "$PACKAGE_PREFIX.$moduleName" else PACKAGE_PREFIX
 
-        compileSdk = (project.findProperty("android.compileSdk") as? String)?.toInt()
-        minSdk = (project.findProperty("android.minSdk") as? String)?.toInt()
+        compileSdk {
+            version = release(project.findProperty("android.compileSdk").toString().toInt()) {
+                minorApiLevel = project.findProperty("android.compileSdkMinor").toString().toInt()
+            }
+        }
+        minSdk {
+            version = release(project.findProperty("android.minSdk").toString().toInt())
+        }
 
         packaging {
             resources {

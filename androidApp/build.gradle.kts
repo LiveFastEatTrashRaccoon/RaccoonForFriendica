@@ -9,13 +9,23 @@ plugins {
 
 android {
     namespace = "com.livefast.eattrash.raccoonforfriendica"
-    compileSdk = (project.findProperty("android.compileSdk") as? String)?.toInt()
+
+    compileSdk {
+        version =
+            release(project.findProperty("android.compileSdk").toString().toInt()) {
+                minorApiLevel = project.findProperty("android.compileSdkMinor").toString().toInt()
+            }
+    }
 
     defaultConfig {
         applicationId = "com.livefast.eattrash.raccoonforfriendica"
-        minSdk = (project.findProperty("android.minSdk") as? String)?.toInt()
-        targetSdk = (project.findProperty("android.targetSdk") as? String)?.toInt()
-        versionCode = (project.findProperty("buildNumber") as? String)?.toInt() ?: 1
+        minSdk {
+            version = release(project.findProperty("android.minSdk").toString().toInt())
+        }
+        targetSdk {
+            release(project.findProperty("android.targetSdk").toString().toInt())
+        }
+        versionCode = project.findProperty("buildNumber").toString().toInt()
         versionName = project.findProperty("versionName") as? String ?: "1.0.0"
     }
     base.archivesName = "RaccoonForFriendica"
