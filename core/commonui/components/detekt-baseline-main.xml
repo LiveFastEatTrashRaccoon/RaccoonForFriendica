@@ -13,26 +13,11 @@
     <ID>LongMethod:SectionSelector.kt:@Composable fun SectionSelector</ID>
     <ID>LongMethod:SpinnerField.kt:@Composable fun SpinnerField</ID>
     <ID>LongMethod:ZoomableImage.kt:@Composable fun ZoomableImage</ID>
-    <ID>LongParameterList:CustomColorPickerDialog.kt:@Composable private fun CustomColorPickerDialogContent</ID>
-    <ID>LongParameterList:CustomImage.kt:@Composable fun CustomImage</ID>
-    <ID>LongParameterList:CustomModalBottomSheet.kt:@OptIn(ExperimentalMaterial3Api::class) @Composable fun CustomModalBottomSheet</ID>
-    <ID>LongParameterList:CustomModalBottomSheet.kt:@OptIn(ExperimentalMaterial3Api::class) @Composable private fun CustomModalBottomSheetContent</ID>
-    <ID>LongParameterList:EditTextualInfoDialog.kt:@Composable private fun EditTextualInfoDialogContent</ID>
-    <ID>LongParameterList:EditTextualInfoDialog.kt:@OptIn(ExperimentalMaterial3Api::class) @Composable fun EditTextualInfoDialog</ID>
-    <ID>LongParameterList:EditTwoTextualInfosDialog.kt:@Composable private fun EditTwoTextualInfosDialogContent</ID>
-    <ID>LongParameterList:EditTwoTextualInfosDialog.kt:@OptIn(ExperimentalMaterial3Api::class) @Composable fun EditTwoTextualInfosDialog</ID>
-    <ID>LongParameterList:SearchField.kt:@Composable fun SearchField</ID>
-    <ID>LongParameterList:SpinnerField.kt:@Composable fun SpinnerField</ID>
     <ID>MagicNumber:AudioPlayer.kt:0.05f</ID>
     <ID>MagicNumber:AudioPlayer.kt:0.25f</ID>
     <ID>MagicNumber:AudioPlayer.kt:0.5f</ID>
     <ID>MagicNumber:AudioPlayer.kt:0.7f</ID>
     <ID>MagicNumber:AudioPlayer.kt:0.8f</ID>
-    <ID>MagicNumber:CustomColorPickerDialog.kt:16</ID>
-    <ID>MagicNumber:CustomColorPickerDialog.kt:6</ID>
-    <ID>MagicNumber:CustomColorPickerDialog.kt:8</ID>
-    <ID>MagicNumber:CustomImage.kt:100f</ID>
-    <ID>MagicNumber:ListLoadingIndicator.kt:0.25f</ID>
     <ID>MagicNumber:ListLoadingIndicator.kt:0.5f</ID>
     <ID>MagicNumber:ListLoadingIndicator.kt:0.85f</ID>
   </CurrentIssues>

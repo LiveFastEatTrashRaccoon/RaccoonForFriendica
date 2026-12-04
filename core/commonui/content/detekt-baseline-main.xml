@@ -25,8 +25,8 @@
     <ID>LongMethod:DistractionFreeTimelineItem.kt:@Composable internal fun DistractionFreeTimelineItem</ID>
     <ID>LongMethod:FullTimelineItem.kt:@Composable internal fun FullTimelineItem</ID>
     <ID>LongMethod:LinkItem.kt:@Composable fun LinkItem</ID>
-    <ID>LongMethod:PostDetailDialog.kt:@OptIn(ExperimentalMaterial3Api::class) @Composable fun PostDetailDialog</ID>
-    <ID>LongMethod:SelectUserDialog.kt:@OptIn(ExperimentalMaterial3Api::class, FlowPreview::class) @Composable fun SelectUserDialog</ID>
+    <ID>LongMethod:PostDetailDialog.kt:@Composable fun PostDetailDialog</ID>
+    <ID>LongMethod:SelectUserDialog.kt:@OptIn(FlowPreview::class) @Composable fun SelectUserDialog</ID>
     <ID>LongMethod:TimelineItem.kt:@Composable fun TimelineItem</ID>
     <ID>LongMethod:TimelineReplyItem.kt:@Composable fun TimelineReplyItem</ID>
     <ID>LongMethod:UserHeader.kt:@Composable fun UserHeader</ID>
@@ -35,16 +35,12 @@
     <ID>MagicNumber:ContentHeader.kt:30</ID>
     <ID>MagicNumber:ContentPreview.kt:0.9f</ID>
     <ID>MagicNumber:ContentVisualAttachments.kt:0.75f</ID>
-    <ID>MagicNumber:HashtagItem.kt:0.25f</ID>
     <ID>MagicNumber:HashtagItem.kt:3f</ID>
     <ID>MagicNumber:LinkItem.kt:0.45f</ID>
-    <ID>MagicNumber:LinkItem.kt:0.5f</ID>
     <ID>MagicNumber:PollCard.kt:0.1f</ID>
     <ID>MagicNumber:PollCard.kt:10</ID>
     <ID>MagicNumber:PollCard.kt:1000</ID>
     <ID>MagicNumber:PollCard.kt:10f</ID>
-    <ID>MagicNumber:SelectUserDialog.kt:0.5f</ID>
-    <ID>MagicNumber:UserFields.kt:0.5f</ID>
     <ID>MagicNumber:UserFields.kt:350</ID>
     <ID>MagicNumber:UserHeader.kt:16</ID>
     <ID>MagicNumber:UserHeader.kt:4f</ID>

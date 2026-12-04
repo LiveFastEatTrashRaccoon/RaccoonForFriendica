@@ -8,7 +8,6 @@
     <ID>MagicNumber:DefaultBlurHashDecoder.kt:DefaultBlurHashDecoder$0.0031308f</ID>
     <ID>MagicNumber:DefaultBlurHashDecoder.kt:DefaultBlurHashDecoder$0.04045f</ID>
     <ID>MagicNumber:DefaultBlurHashDecoder.kt:DefaultBlurHashDecoder$0.055f</ID>
-    <ID>MagicNumber:DefaultBlurHashDecoder.kt:DefaultBlurHashDecoder$0.5f</ID>
     <ID>MagicNumber:DefaultBlurHashDecoder.kt:DefaultBlurHashDecoder$1.055f</ID>
     <ID>MagicNumber:DefaultBlurHashDecoder.kt:DefaultBlurHashDecoder$12.92f</ID>
     <ID>MagicNumber:DefaultBlurHashDecoder.kt:DefaultBlurHashDecoder$2.4f</ID>
@@ -26,7 +25,6 @@
     <ID>MagicNumber:ImageUtils.kt:3</ID>
     <ID>MagicNumber:ImageUtils.kt:4</ID>
     <ID>MagicNumber:ImageUtils.kt:8</ID>
-    <ID>MagicNumber:ShimmerEffect.kt:0.5f</ID>
     <ID>ReturnCount:Extensions.kt:fun String?.ellipsize: String</ID>
     <ID>SwallowedException:UrlValidation.kt:e: URISyntaxException</ID>
     <ID>TooManyFunctions:DateFunctions.kt:com.livefast.eattrash.raccoonforfriendica.core.utils.datetime.DateFunctions.kt</ID>

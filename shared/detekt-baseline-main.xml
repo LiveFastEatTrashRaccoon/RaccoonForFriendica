@@ -8,7 +8,6 @@
     <ID>LongParameterList:BottomGetEntryProvider.kt:@Composable internal fun bottomGetEntryProvider: (NavKey) -&gt; NavEntry&lt;NavKey&gt;</ID>
     <ID>LongParameterList:DefaultMainRouter.kt:DefaultMainRouter</ID>
     <ID>LongParameterList:GetEntryProvider.kt:@OptIn(ExperimentalMaterial3AdaptiveApi::class) internal fun getEntryProvider: (NavKey) -&gt; NavEntry&lt;NavKey&gt;</ID>
-    <ID>LongParameterList:MainScreen.kt:@Composable fun MainScreen</ID>
     <ID>LongParameterList:RootViewModel.kt:RootViewModel</ID>
     <ID>MagicNumber:EmbeddedRedirectServer.kt:EmbeddedRedirectServer$1000</ID>
     <ID>MagicNumber:EmbeddedRedirectServer.kt:EmbeddedRedirectServer$2000</ID>

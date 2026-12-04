@@ -4,6 +4,5 @@
   <CurrentIssues>
     <ID>CyclomaticComplexMethod:UserListScreen.kt:@Composable fun UserListScreen</ID>
     <ID>LongMethod:UserListScreen.kt:@Composable fun UserListScreen</ID>
-    <ID>MagicNumber:UserListScreen.kt:20</ID>
   </CurrentIssues>
 </SmellBaseline>

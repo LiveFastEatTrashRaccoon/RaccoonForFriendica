@@ -12,9 +12,6 @@
     <ID>LongMethod:CircleTimelineScreen.kt:@OptIn(ExperimentalMaterial3Api::class) @Composable fun CircleTimelineScreen</ID>
     <ID>LongMethod:CirclesScreen.kt:@Composable fun CirclesScreen</ID>
     <ID>LongMethod:ManageUserCirclesScreen.kt:@Composable fun ManageUserCirclesScreen</ID>
-    <ID>MagicNumber:CircleMembersScreen.kt:20</ID>
-    <ID>MagicNumber:CirclesScreen.kt:20</ID>
-    <ID>MagicNumber:ManageUserCirclesScreen.kt:20</ID>
     <ID>TooManyFunctions:CircleTimelineViewModel.kt:CircleTimelineViewModel : ViewModelMviDelegateCircleTimelineMvi</ID>
   </CurrentIssues>
 </SmellBaseline>

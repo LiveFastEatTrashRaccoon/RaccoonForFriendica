@@ -7,6 +7,5 @@
     <ID>LongMethod:AlbumDetailScreen.kt:@OptIn(ExperimentalMaterial3Api::class) @Composable fun AlbumDetailScreen</ID>
     <ID>LongMethod:GalleryScreen.kt:@Composable fun GalleryScreen</ID>
     <ID>LongMethod:MediaAlbumItem.kt:@Composable internal fun MediaAlbumItem</ID>
-    <ID>MagicNumber:AlbumDetailScreen.kt:10</ID>
   </CurrentIssues>
 </SmellBaseline>
