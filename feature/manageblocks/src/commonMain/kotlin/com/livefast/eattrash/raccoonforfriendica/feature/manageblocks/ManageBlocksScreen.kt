@@ -251,7 +251,8 @@ fun ManageBlocksScreen(
                 }
 
                 if (uiState.initial) {
-                    items(20) {
+                    val placeholderCount = 20
+                    items(placeholderCount) {
                         UserItemPlaceholder(
                             modifier = Modifier.fillMaxWidth(),
                             withRelationshipButton = false,

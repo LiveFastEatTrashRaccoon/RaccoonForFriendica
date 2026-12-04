@@ -137,7 +137,8 @@ fun ManageUserCirclesScreen(userId: String, modifier: Modifier = Modifier) {
                 state = lazyListState,
             ) {
                 if (uiState.initial) {
-                    items(20) {
+                    val placeholderCount = 20
+                    items(placeholderCount) {
                         CircleItemPlaceholder(modifier = Modifier.fillMaxWidth())
                         Spacer(modifier = Modifier.height(Spacing.s))
                     }

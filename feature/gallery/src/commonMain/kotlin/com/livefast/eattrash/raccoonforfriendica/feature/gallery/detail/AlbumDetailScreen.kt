@@ -229,7 +229,8 @@ fun AlbumDetailScreen(name: String, modifier: Modifier = Modifier) {
                 verticalItemSpacing = Spacing.s,
             ) {
                 if (uiState.initial) {
-                    items(10) {
+                    val placeholderCount = 10
+                    items(placeholderCount) {
                         GenericPlaceholder(
                             height = 180.dp,
                             modifier = Modifier.clip(RoundedCornerShape(CornerSize.xxl)),

@@ -52,12 +52,13 @@ fun CustomImage(
     onSuccess: @Composable (BoxScope.() -> Unit)? = null,
 ) {
     if (LocalInspectionMode.current) {
+        val baseOffset = 100f
         Box(
             modifier = modifier.background(
                 brush = Brush.linearGradient(
                     colors = listOf(Color.Black, Color.DarkGray, Color.Black),
-                    start = Offset(100f, Float.POSITIVE_INFINITY),
-                    end = Offset(Float.POSITIVE_INFINITY, 100f),
+                    start = Offset(baseOffset, Float.POSITIVE_INFINITY),
+                    end = Offset(Float.POSITIVE_INFINITY, baseOffset),
                 ),
             ),
             contentAlignment = Alignment.Center,
