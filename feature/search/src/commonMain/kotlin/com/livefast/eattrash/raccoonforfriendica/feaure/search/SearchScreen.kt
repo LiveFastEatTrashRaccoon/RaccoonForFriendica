@@ -162,9 +162,6 @@ fun SearchScreen(modifier: Modifier = Modifier, model: SearchMvi = metroViewMode
                         modifier = Modifier.focusRequester(searchFieldFocusRequester),
                         value = uiState.query,
                         hint = LocalStrings.current.searchPlaceholder,
-                        onClear = {
-                            model.reduce(SearchMvi.Intent.SetSearch(""))
-                        },
                         onValueChange = {
                             model.reduce(SearchMvi.Intent.SetSearch(it))
                         },
