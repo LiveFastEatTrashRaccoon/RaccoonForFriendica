@@ -9,6 +9,8 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.text.input.TextFieldLineLimits
+import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.material3.BasicAlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
@@ -17,16 +19,11 @@ import androidx.compose.material3.TextField
 import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.material3.surfaceColorAtElevation
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.input.KeyboardType
-import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.livefast.eattrash.raccoonforfriendica.core.appearance.theme.CornerSize
@@ -76,9 +73,7 @@ private fun EditTextualInfoDialogContent(
     singleLine: Boolean = false,
     onClose: ((String?) -> Unit)? = null,
 ) {
-    var textFieldValue by remember {
-        mutableStateOf(TextFieldValue(text = value))
-    }
+    val textFieldState = rememberTextFieldState(initialText = value)
 
     Column(
         modifier =
@@ -97,12 +92,13 @@ private fun EditTextualInfoDialogContent(
 
         TextField(
             modifier = Modifier.fillMaxWidth(),
-            minLines = minLines,
-            maxLines = maxLines,
-            singleLine = singleLine,
+            lineLimits = if (singleLine) {
+                TextFieldLineLimits.SingleLine
+            } else {
+                TextFieldLineLimits.MultiLine(minHeightInLines = minLines, maxHeightInLines = maxLines)
+            },
             isError = isError,
-            colors =
-            TextFieldDefaults.colors(
+            colors = TextFieldDefaults.colors(
                 focusedContainerColor = Color.Transparent,
                 unfocusedContainerColor = Color.Transparent,
                 disabledContainerColor = Color.Transparent,
@@ -114,20 +110,16 @@ private fun EditTextualInfoDialogContent(
                 )
             },
             textStyle = MaterialTheme.typography.bodyMedium,
-            value = textFieldValue,
-            keyboardOptions =
-            KeyboardOptions(
+            state = textFieldState,
+            keyboardOptions = KeyboardOptions(
                 keyboardType = KeyboardType.Text,
             ),
-            onValueChange = { v ->
-                textFieldValue = v
-            },
         )
 
         Spacer(modifier = Modifier.height(Spacing.xs))
         Button(
             onClick = {
-                onClose?.invoke(textFieldValue.text)
+                onClose?.invoke(textFieldState.text.toString())
             },
         ) {
             Text(text = LocalStrings.current.buttonConfirm)

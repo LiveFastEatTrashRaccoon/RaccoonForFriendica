@@ -9,6 +9,8 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.text.input.TextFieldLineLimits
+import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.material3.BasicAlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
@@ -17,17 +19,12 @@ import androidx.compose.material3.TextField
 import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.material3.surfaceColorAtElevation
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.input.KeyboardType
-import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.unit.dp
 import com.livefast.eattrash.raccoonforfriendica.core.appearance.theme.CornerSize
 import com.livefast.eattrash.raccoonforfriendica.core.appearance.theme.Spacing
@@ -41,9 +38,7 @@ fun EditAttachmentDescriptionDialog(
     modifier: Modifier = Modifier,
     onClose: ((String?) -> Unit)? = null,
 ) {
-    var textFieldValue by remember {
-        mutableStateOf(TextFieldValue(text = attachment.description.orEmpty()))
-    }
+    val textFieldState = rememberTextFieldState(initialText = attachment.description.orEmpty())
 
     BasicAlertDialog(
         modifier = modifier.clip(RoundedCornerShape(CornerSize.xxl)),
@@ -77,9 +72,8 @@ fun EditAttachmentDescriptionDialog(
 
             TextField(
                 modifier = Modifier.fillMaxWidth(),
-                maxLines = 4,
-                colors =
-                TextFieldDefaults.colors(
+                lineLimits = TextFieldLineLimits.MultiLine(maxHeightInLines = 4),
+                colors = TextFieldDefaults.colors(
                     focusedContainerColor = Color.Transparent,
                     unfocusedContainerColor = Color.Transparent,
                     disabledContainerColor = Color.Transparent,
@@ -91,20 +85,17 @@ fun EditAttachmentDescriptionDialog(
                     )
                 },
                 textStyle = MaterialTheme.typography.bodyMedium,
-                value = textFieldValue,
-                keyboardOptions =
-                KeyboardOptions(
+                state = textFieldState,
+                keyboardOptions = KeyboardOptions(
                     keyboardType = KeyboardType.Text,
                 ),
-                onValueChange = { value ->
-                    textFieldValue = value
-                },
             )
 
             Spacer(modifier = Modifier.height(Spacing.xs))
+
             Button(
                 onClick = {
-                    onClose?.invoke(textFieldValue.text)
+                    onClose?.invoke(textFieldState.text.toString())
                 },
             ) {
                 Text(text = LocalStrings.current.buttonConfirm)
