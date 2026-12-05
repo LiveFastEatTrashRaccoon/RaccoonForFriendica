@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.text.input.TextFieldLineLimits
 import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -30,6 +31,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.toSize
 import com.livefast.eattrash.raccoonforfriendica.core.appearance.theme.ANCILLARY_TEXT_ALPHA
 import com.livefast.eattrash.raccoonforfriendica.core.appearance.theme.Spacing
+import com.livefast.eattrash.raccoonforfriendica.core.commonui.components.rememberBridgedTextFieldState
+import com.livefast.eattrash.raccoonforfriendica.core.commonui.components.toKeyboardActionHandler
 
 @Composable
 fun SpoilerTextField(
@@ -45,18 +48,17 @@ fun SpoilerTextField(
 ) {
     var contentHeightPx by remember { mutableFloatStateOf(0f) }
     val contentHeightDp = with(LocalDensity.current) { contentHeightPx.toDp() }
+    val state = rememberBridgedTextFieldState(value = value, onValueChange = onValueChange)
 
     BasicTextField(
         modifier = modifier,
-        value = value,
-        onValueChange = onValueChange,
+        state = state,
         keyboardOptions = keyboardOptions,
-        keyboardActions = keyboardActions,
-        maxLines = 1,
+        lineLimits = TextFieldLineLimits.SingleLine,
         cursorBrush = SolidColor(MaterialTheme.colorScheme.onBackground),
         textStyle = textStyle.copy(color = MaterialTheme.colorScheme.onBackground),
-        decorationBox =
-        { innerTextField ->
+        onKeyboardAction = keyboardActions.toKeyboardActionHandler(keyboardOptions),
+        decorator = { innerTextField ->
             Row(
                 modifier = Modifier.background(color = backgroundColor),
                 verticalAlignment = Alignment.CenterVertically,
@@ -76,7 +78,7 @@ fun SpoilerTextField(
                 ) {
                     innerTextField()
 
-                    if (value.text.isEmpty() && hint != null) {
+                    if (state.text.isEmpty() && hint != null) {
                         Text(
                             text = hint,
                             color =
