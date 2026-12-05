@@ -41,6 +41,8 @@ import androidx.compose.ui.autofill.ContentType
 import androidx.compose.ui.focus.FocusDirection
 import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.semantics.contentType
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
@@ -55,7 +57,6 @@ import com.livefast.eattrash.raccoonforfriendica.core.commonui.components.Spinne
 import com.livefast.eattrash.raccoonforfriendica.core.di.utils.LocalUiDeps
 import com.livefast.eattrash.raccoonforfriendica.core.l10n.LocalStrings
 import com.livefast.eattrash.raccoonforfriendica.core.resources.LocalResources
-import com.livefast.eattrash.raccoonforfriendica.core.utils.compose.autofill
 import com.livefast.eattrash.raccoonforfriendica.core.utils.compose.optimizedForLargeScreens
 import com.livefast.eattrash.raccoonforfriendica.core.utils.compose.safeImePadding
 import com.livefast.eattrash.raccoonforfriendica.core.utils.validation.toReadableMessage
@@ -205,8 +206,11 @@ fun LegacyLoginScreen(modifier: Modifier = Modifier, model: LegacyLoginMvi = met
             // user name
             TextField(
                 modifier =
-                Modifier.fillMaxWidth()
-                    .autofill(contentTypes = listOf(ContentType.Username, ContentType.EmailAddress)),
+                Modifier
+                    .fillMaxWidth()
+                    .semantics {
+                        contentType = ContentType.Username + ContentType.EmailAddress
+                    },
                 label = {
                     Text(text = LocalStrings.current.fieldUsername)
                 },
@@ -244,10 +248,11 @@ fun LegacyLoginScreen(modifier: Modifier = Modifier, model: LegacyLoginMvi = met
                 mutableStateOf(PasswordVisualTransformation())
             }
             TextField(
-                modifier =
-                Modifier
+                modifier = Modifier
                     .fillMaxWidth()
-                    .autofill(contentTypes = listOf(ContentType.Password)),
+                    .semantics {
+                        contentType = ContentType.Password
+                    },
                 label = {
                     Text(text = LocalStrings.current.fieldPassword)
                 },
