@@ -852,18 +852,14 @@ fun ExploreScreen(
 
     if (selectForeignInstanceOpened) {
         ChangeInstanceDialog(
-            nodeName = uiState.selectForeignInstanceName,
             validationInProgress = uiState.selectForeignInstanceValidationInProgress,
             validationError = uiState.selectForeignInstanceNameError,
             exclusions = uiState.currentNode?.let { listOf(it) }.orEmpty(),
             onClose = {
                 selectForeignInstanceOpened = false
             },
-            onNodeChange = { value ->
-                model.reduce(ExploreMvi.Intent.SetSelectForeignInstanceName(value))
-            },
-            onSubmit = {
-                model.reduce(ExploreMvi.Intent.SubmitSelectForeignInstanceName)
+            onSubmit = { value ->
+                model.reduce(ExploreMvi.Intent.SubmitSelectForeignInstanceName(value))
             },
         )
     }

@@ -6,9 +6,7 @@ import com.livefast.eattrash.raccoonforfriendica.domain.content.data.NodeInfoMod
 
 interface NodeInfoMvi : Mvi<NodeInfoMvi.Intent, NodeInfoMvi.State, NodeInfoMvi.Effect> {
     sealed interface Intent {
-        data class SetAnonymousChangeNode(val nodeName: String) : Intent
-
-        data object SubmitAnonymousChangeNode : Intent
+        data class SubmitAnonymousChangeNode(val nodeName: String) : Intent
     }
 
     data class State(
@@ -16,7 +14,6 @@ interface NodeInfoMvi : Mvi<NodeInfoMvi.Intent, NodeInfoMvi.State, NodeInfoMvi.E
         val info: NodeInfoModel? = null,
         val autoloadImages: Boolean = true,
         val hideNavigationBarWhileScrolling: Boolean = true,
-        val anonymousChangeNodeName: String = "",
         val anonymousChangeNodeValidationInProgress: Boolean = false,
         val anonymousChangeNodeNameError: ValidationError? = null,
     )

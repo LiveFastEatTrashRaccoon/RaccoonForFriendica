@@ -199,9 +199,7 @@ class ExploreViewModel(
 
             ExploreMvi.Intent.ResetOtherInstance -> handleResetOtherInstance()
 
-            is ExploreMvi.Intent.SetSelectForeignInstanceName -> handleSetSelectForeignInstanceName(intent.name)
-
-            ExploreMvi.Intent.SubmitSelectForeignInstanceName -> handleSubmitSelectForeignInstanceName()
+            is ExploreMvi.Intent.SubmitSelectForeignInstanceName -> handleSubmitSelectForeignInstanceName(intent.name)
         }
     }
 
@@ -233,12 +231,6 @@ class ExploreViewModel(
             updateState { it.copy(otherInstance = null, refreshing = true) }
             refreshAvailableSections()
             refresh()
-        }
-    }
-
-    private fun handleSetSelectForeignInstanceName(name: String) {
-        viewModelScope.launch {
-            updateState { it.copy(selectForeignInstanceName = name) }
         }
     }
 
@@ -665,20 +657,19 @@ class ExploreViewModel(
         }
     }
 
-    private fun handleSubmitSelectForeignInstanceName() {
+    private fun handleSubmitSelectForeignInstanceName(nodeName: String) {
         viewModelScope.launch {
-            val newNode = uiState.value.selectForeignInstanceName
-            if (apiConfigurationRepository.node.value == newNode) {
+            if (apiConfigurationRepository.node.value == nodeName) {
                 return@launch
             }
 
             // validate fields
             val nodeNameError =
-                if (newNode.isBlank()) {
+                if (nodeName.isBlank()) {
                     ValidationError.MissingField
                 } else {
                     updateState { it.copy(selectForeignInstanceValidationInProgress = true) }
-                    val isNodeValid = credentialsRepository.validateNode(newNode)
+                    val isNodeValid = credentialsRepository.validateNode(nodeName)
                     if (!isNodeValid) {
                         ValidationError.InvalidField
                     } else {
@@ -696,7 +687,7 @@ class ExploreViewModel(
             if (!isValid) {
                 return@launch
             }
-            updateState { it.copy(otherInstance = newNode, selectForeignInstanceName = "", refreshing = true) }
+            updateState { it.copy(otherInstance = nodeName, refreshing = true) }
             refreshAvailableSections()
             emitEffect(ExploreMvi.Effect.SelectForeignInstanceSuccess)
             emitEffect(ExploreMvi.Effect.BackToTop)

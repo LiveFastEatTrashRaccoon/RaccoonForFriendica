@@ -31,40 +31,31 @@ class SwitchInstanceViewModel(
 
     override fun reduce(intent: SwitchInstanceMvi.Intent) {
         when (intent) {
-            is SwitchInstanceMvi.Intent.SetInstanceName -> handleSetInstanceName(intent.name)
-            SwitchInstanceMvi.Intent.Submit -> handleSubmit()
+            is SwitchInstanceMvi.Intent.Submit -> handleSubmit(intent.name)
             SwitchInstanceMvi.Intent.Reset -> handleReset()
-        }
-    }
-
-    private fun handleSetInstanceName(name: String) {
-        viewModelScope.launch {
-            updateState { it.copy(node = name) }
         }
     }
 
     private fun handleReset() {
         viewModelScope.launch {
-            updateState { it.copy(node = "", validationInProgress = false, nodeError = null) }
+            updateState { it.copy(validationInProgress = false, nodeError = null) }
         }
     }
 
-    private fun handleSubmit() {
+    private fun handleSubmit(nodeName: String) {
         val isLogged = apiConfigurationRepository.isLogged.value
         if (isLogged) {
             return
         }
 
         viewModelScope.launch {
-            val newNode = uiState.value.node
-
             // validate fields
             val nodeNameError =
-                if (newNode.isBlank()) {
+                if (nodeName.isBlank()) {
                     ValidationError.MissingField
                 } else {
                     updateState { it.copy(validationInProgress = true) }
-                    val isNodeValid = credentialsRepository.validateNode(newNode)
+                    val isNodeValid = credentialsRepository.validateNode(nodeName)
                     if (!isNodeValid) {
                         ValidationError.InvalidField
                     } else {
@@ -83,9 +74,8 @@ class SwitchInstanceViewModel(
                 return@launch
             }
 
-            apiConfigurationRepository.changeNode(newNode)
+            apiConfigurationRepository.changeNode(nodeName)
             supportedFeatureRepository.refresh()
-            updateState { it.copy(node = "") }
             emitEffect(SwitchInstanceMvi.Effect.ChangeInstanceSuccess)
         }
     }
