@@ -23,7 +23,6 @@ kotlin {
         commonMain {
             dependencies {
                 implementation(libs.compose.material)
-                implementation(libs.compose.ui)
                 implementation(libs.coil)
                 implementation(libs.compose.multiplatform.media.player)
                 implementation(libs.ktor.client.core)
