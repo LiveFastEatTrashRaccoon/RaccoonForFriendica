@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.material3.BasicAlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
@@ -26,7 +27,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.input.KeyboardType
-import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.unit.dp
 import com.livefast.eattrash.raccoonforfriendica.core.appearance.theme.CornerSize
 import com.livefast.eattrash.raccoonforfriendica.core.appearance.theme.Spacing
@@ -42,22 +42,9 @@ fun InsertLinkDialog(
     initialAnchor: String? = null,
     onClose: ((LinkInfo?) -> Unit)? = null,
 ) {
-    var anchorTextFieldValue by remember {
-        mutableStateOf(
-            TextFieldValue(
-                text =
-                if (!initialAnchor.isNullOrBlank()) {
-                    initialAnchor
-                } else {
-                    ""
-                },
-            ),
-        )
-    }
+    val anchorTextFieldState = rememberTextFieldState(initialText = initialAnchor?.trim().orEmpty())
     var anchorError by remember { mutableStateOf<ValidationError?>(null) }
-    var urlTextFieldValue by remember {
-        mutableStateOf(TextFieldValue(text = ""))
-    }
+    val urlTextFieldState = rememberTextFieldState()
     var urlError by remember { mutableStateOf<ValidationError?>(null) }
 
     BasicAlertDialog(
@@ -83,8 +70,7 @@ fun InsertLinkDialog(
 
             TextField(
                 modifier = Modifier.fillMaxWidth(),
-                colors =
-                TextFieldDefaults.colors(
+                colors = TextFieldDefaults.colors(
                     focusedContainerColor = Color.Transparent,
                     unfocusedContainerColor = Color.Transparent,
                     disabledContainerColor = Color.Transparent,
@@ -106,14 +92,10 @@ fun InsertLinkDialog(
                     }
                 },
                 textStyle = MaterialTheme.typography.bodyMedium,
-                value = anchorTextFieldValue,
-                keyboardOptions =
-                KeyboardOptions(
+                state = anchorTextFieldState,
+                keyboardOptions = KeyboardOptions(
                     keyboardType = KeyboardType.Text,
                 ),
-                onValueChange = { value ->
-                    anchorTextFieldValue = value
-                },
             )
 
             TextField(
@@ -141,21 +123,18 @@ fun InsertLinkDialog(
                     }
                 },
                 textStyle = MaterialTheme.typography.bodyMedium,
-                value = urlTextFieldValue,
-                keyboardOptions =
-                KeyboardOptions(
+                state = urlTextFieldState,
+                keyboardOptions = KeyboardOptions(
                     keyboardType = KeyboardType.Uri,
                 ),
-                onValueChange = { value ->
-                    urlTextFieldValue = value
-                },
             )
 
             Spacer(modifier = Modifier.height(Spacing.xs))
+
             Button(
                 onClick = {
-                    val anchor = anchorTextFieldValue.text
-                    val url = urlTextFieldValue.text
+                    val anchor = anchorTextFieldState.text.toString()
+                    val url = urlTextFieldState.text.toString()
                     anchorError =
                         if (anchor.isEmpty()) {
                             ValidationError.MissingField

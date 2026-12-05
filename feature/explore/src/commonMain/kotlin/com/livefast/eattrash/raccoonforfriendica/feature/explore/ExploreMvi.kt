@@ -53,9 +53,7 @@ interface ExploreMvi : Mvi<ExploreMvi.Intent, ExploreMvi.State, ExploreMvi.Effec
 
         data object ResetOtherInstance : Intent
 
-        data class SetSelectForeignInstanceName(val name: String) : Intent
-
-        data object SubmitSelectForeignInstanceName : Intent
+        data class SubmitSelectForeignInstanceName(val name: String) : Intent
     }
 
     data class State(
@@ -74,7 +72,6 @@ interface ExploreMvi : Mvi<ExploreMvi.Intent, ExploreMvi.State, ExploreMvi.Effec
         val layout: TimelineLayout = TimelineLayout.Full,
         val lang: String? = null,
         val currentNode: String? = null,
-        val selectForeignInstanceName: String = "",
         val selectForeignInstanceValidationInProgress: Boolean = false,
         val selectForeignInstanceNameError: ValidationError? = null,
         val otherInstance: String? = null,

@@ -313,18 +313,14 @@ fun DrawerContent(modifier: Modifier = Modifier, model: DrawerMvi = metroViewMod
             }
 
             ChangeInstanceDialog(
-                nodeName = dialogUiState.node,
                 validationInProgress = dialogUiState.validationInProgress,
                 validationError = dialogUiState.nodeError,
                 onClose = {
                     switchInstanceModel.reduce(SwitchInstanceMvi.Intent.Reset)
                     changeInstanceDialogOpened = false
                 },
-                onNodeChange = { value ->
-                    switchInstanceModel.reduce(SwitchInstanceMvi.Intent.SetInstanceName(value))
-                },
-                onSubmit = {
-                    switchInstanceModel.reduce(SwitchInstanceMvi.Intent.Submit)
+                onSubmit = { value ->
+                    switchInstanceModel.reduce(SwitchInstanceMvi.Intent.Submit(value))
                 },
             )
         }

@@ -9,8 +9,9 @@ import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.text.input.TextFieldLineLimits
+import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.Icon
@@ -29,6 +30,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalFocusManager
@@ -58,6 +60,7 @@ import com.livefast.eattrash.raccoonforfriendica.domain.content.data.DefaultFrie
 import com.livefast.eattrash.raccoonforfriendica.domain.identity.repository.toLoginType
 import com.livefast.eattrash.raccoonforfriendica.domain.urlhandler.openExternally
 import dev.zacsweers.metrox.viewmodel.assistedMetroViewModel
+import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.onEach
 
@@ -67,6 +70,7 @@ fun LoginScreen(loginType: Int, modifier: Modifier = Modifier) {
         extras = LoginViewModel.getExtras(type = loginType.toLoginType()),
     )
     val uiState by model.uiState.collectAsStateWithLifecycle()
+    val nodeNameState = rememberTextFieldState(initialText = uiState.nodeName)
     val topAppBarState = rememberTopAppBarState()
     val scrollBehavior = TopAppBarDefaults.enterAlwaysScrollBehavior(topAppBarState)
     val snackbarHostState = remember { SnackbarHostState() }
@@ -76,6 +80,12 @@ fun LoginScreen(loginType: Int, modifier: Modifier = Modifier) {
     val focusManager = LocalFocusManager.current
     val genericError = LocalStrings.current.messageGenericError
     val successMessage = LocalStrings.current.messageSuccess
+
+    LaunchedEffect(nodeNameState) {
+        snapshotFlow { nodeNameState.text.toString() }.drop(1).collect {
+            model.reduce(LoginMvi.Intent.SetNodeName(it))
+        }
+    }
 
     LaunchedEffect(model) {
         model.effects
@@ -158,17 +168,6 @@ fun LoginScreen(loginType: Int, modifier: Modifier = Modifier) {
                     autoCorrectEnabled = false,
                     imeAction = ImeAction.Done,
                 )
-            val keyboardActions =
-                KeyboardActions(
-                    onNext = {
-                        model.reduce(LoginMvi.Intent.Submit)
-                    },
-                )
-            val label = @Composable {
-                Text(
-                    text = LocalStrings.current.fieldNodeName,
-                )
-            }
             val supportingText = @Composable {
                 val error = uiState.nodeNameError
                 if (error != null) {
@@ -181,7 +180,9 @@ fun LoginScreen(loginType: Int, modifier: Modifier = Modifier) {
             if (uiState.useDropDown) {
                 SpinnerField(
                     modifier = Modifier.fillMaxWidth().padding(top = Spacing.s),
-                    label = label,
+                    label = {
+                        Text(text = LocalStrings.current.fieldNodeName)
+                    },
                     placeholder = {
                         Text(
                             text =
@@ -206,21 +207,21 @@ fun LoginScreen(loginType: Int, modifier: Modifier = Modifier) {
                         }
                         this += SpinnerValue(title = LocalStrings.current.itemOther, value = "")
                     },
-                    value = uiState.nodeName,
+                    state = nodeNameState,
                     isError = uiState.nodeNameError != null,
                     keyboardOptions = keyboardOptions,
-                    keyboardActions =
-                    keyboardActions,
-                    onValueChange = { value ->
-                        model.reduce(LoginMvi.Intent.SetNodeName(value))
+                    onKeyboardAction = {
+                        model.reduce(LoginMvi.Intent.Submit)
                     },
                     supportingText = supportingText,
                 )
             } else {
                 OutlinedTextField(
                     modifier = Modifier.fillMaxWidth().padding(top = Spacing.s),
-                    value = uiState.nodeName,
-                    label = label,
+                    state = nodeNameState,
+                    label = {
+                        Text(text = LocalStrings.current.fieldNodeName)
+                    },
                     placeholder = {
                         Text(
                             text =
@@ -232,13 +233,11 @@ fun LoginScreen(loginType: Int, modifier: Modifier = Modifier) {
                         )
                     },
                     supportingText = supportingText,
-                    singleLine = true,
+                    lineLimits = TextFieldLineLimits.SingleLine,
                     isError = uiState.nodeNameError != null,
-                    keyboardOptions =
-                    keyboardOptions,
-                    keyboardActions = keyboardActions,
-                    onValueChange = { value ->
-                        model.reduce(LoginMvi.Intent.SetNodeName(value))
+                    keyboardOptions = keyboardOptions,
+                    onKeyboardAction = {
+                        model.reduce(LoginMvi.Intent.Submit)
                     },
                 )
             }

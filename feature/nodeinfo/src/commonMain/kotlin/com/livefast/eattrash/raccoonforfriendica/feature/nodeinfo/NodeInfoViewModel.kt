@@ -86,33 +86,24 @@ class NodeInfoViewModel(
 
     override fun reduce(intent: NodeInfoMvi.Intent) {
         when (intent) {
-            is NodeInfoMvi.Intent.SetAnonymousChangeNode -> handleSetAnonymousChangeNode(intent.nodeName)
-            NodeInfoMvi.Intent.SubmitAnonymousChangeNode -> handleSubmitAnonymousChangeNode()
+            is NodeInfoMvi.Intent.SubmitAnonymousChangeNode -> handleSubmitAnonymousChangeNode(intent.nodeName)
         }
     }
 
-    private fun handleSetAnonymousChangeNode(name: String) {
-        viewModelScope.launch {
-            updateState { it.copy(anonymousChangeNodeName = name) }
-        }
-    }
-
-    private fun handleSubmitAnonymousChangeNode() {
+    private fun handleSubmitAnonymousChangeNode(nodeName: String) {
         val isLogged = apiConfigurationRepository.isLogged.value
         if (isLogged) {
             return
         }
 
         viewModelScope.launch {
-            val newNode = uiState.value.anonymousChangeNodeName
-
             // validate fields
             val nodeNameError =
-                if (newNode.isBlank()) {
+                if (nodeName.isBlank()) {
                     ValidationError.MissingField
                 } else {
                     updateState { it.copy(anonymousChangeNodeValidationInProgress = true) }
-                    val isNodeValid = credentialsRepository.validateNode(newNode)
+                    val isNodeValid = credentialsRepository.validateNode(nodeName)
                     if (!isNodeValid) {
                         ValidationError.InvalidField
                     } else {
@@ -131,7 +122,7 @@ class NodeInfoViewModel(
                 return@launch
             }
 
-            apiConfigurationRepository.changeNode(newNode)
+            apiConfigurationRepository.changeNode(nodeName)
             supportedFeatureRepository.refresh()
             loadInfo()
             emitEffect(NodeInfoMvi.Effect.AnonymousChangeNodeSuccess)

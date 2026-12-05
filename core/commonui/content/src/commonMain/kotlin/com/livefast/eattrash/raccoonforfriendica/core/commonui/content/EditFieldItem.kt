@@ -4,14 +4,19 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.text.input.TextFieldLineLimits
+import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusDirection
 import androidx.compose.ui.platform.LocalFocusManager
@@ -21,6 +26,7 @@ import com.livefast.eattrash.raccoonforfriendica.core.appearance.theme.Spacing
 import com.livefast.eattrash.raccoonforfriendica.core.l10n.LocalStrings
 import com.livefast.eattrash.raccoonforfriendica.core.resources.LocalResources
 import com.livefast.eattrash.raccoonforfriendica.domain.content.data.FieldModel
+import kotlinx.coroutines.flow.drop
 
 @Composable
 fun EditFieldItem(
@@ -30,6 +36,17 @@ fun EditFieldItem(
     onDelete: (() -> Unit)? = null,
 ) {
     val focusManager = LocalFocusManager.current
+    val keyState = rememberTextFieldState(initialText = field.key)
+    val valueState = rememberTextFieldState(initialText = field.value)
+    val currentOnValueChange by rememberUpdatedState(onValueChange)
+
+    LaunchedEffect(keyState, valueState) {
+        snapshotFlow {
+            keyState.text.toString() to valueState.text.toString()
+        }.drop(1).collect { pair ->
+            currentOnValueChange?.invoke(pair.first, pair.second)
+        }
+    }
 
     Column(
         modifier = modifier,
@@ -41,21 +58,14 @@ fun EditFieldItem(
                 Text(text = LocalStrings.current.editProfileItemFieldKey)
             },
             textStyle = MaterialTheme.typography.bodySmall,
-            maxLines = 1,
-            value = field.key,
-            keyboardOptions =
-            KeyboardOptions(
+            lineLimits = TextFieldLineLimits.SingleLine,
+            state = keyState,
+            keyboardOptions = KeyboardOptions(
                 imeAction = ImeAction.Next,
                 keyboardType = KeyboardType.Text,
             ),
-            keyboardActions =
-            KeyboardActions(
-                onNext = {
-                    focusManager.moveFocus(FocusDirection.Down)
-                },
-            ),
-            onValueChange = {
-                onValueChange?.invoke(it, field.value)
+            onKeyboardAction = {
+                focusManager.moveFocus(FocusDirection.Down)
             },
             trailingIcon = {
                 IconButton(onClick = { onDelete?.invoke() }) {
@@ -72,21 +82,14 @@ fun EditFieldItem(
                 Text(text = LocalStrings.current.editProfileItemFieldValue)
             },
             textStyle = MaterialTheme.typography.bodySmall,
-            maxLines = 1,
-            value = field.value,
-            keyboardOptions =
-            KeyboardOptions(
+            lineLimits = TextFieldLineLimits.SingleLine,
+            state = valueState,
+            keyboardOptions = KeyboardOptions(
                 imeAction = ImeAction.Next,
                 keyboardType = KeyboardType.Text,
             ),
-            keyboardActions =
-            KeyboardActions(
-                onNext = {
-                    focusManager.moveFocus(FocusDirection.Down)
-                },
-            ),
-            onValueChange = {
-                onValueChange?.invoke(field.key, it)
+            onKeyboardAction = {
+                focusManager.moveFocus(FocusDirection.Down)
             },
         )
     }

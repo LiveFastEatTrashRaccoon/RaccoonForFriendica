@@ -28,7 +28,7 @@ class LegacyLoginViewModel(
     private val loginUseCase: LoginUseCase,
 ) : ViewModel(),
     MviDelegate<LegacyLoginMvi.Intent, LegacyLoginMvi.State, LegacyLoginMvi.Effect>
-    by DefaultMviDelegate(initialState = LegacyLoginMvi.State()),
+    by DefaultMviDelegate(initialState = LegacyLoginMvi.State(nodeName = apiConfigurationRepository.node.value)),
     LegacyLoginMvi {
 
     init {

@@ -43,17 +43,13 @@ fun NodeInfoScreen(model: NodeInfoMvi, modifier: Modifier = Modifier) {
 
     if (changeInstanceDialogOpened) {
         ChangeInstanceDialog(
-            nodeName = uiState.anonymousChangeNodeName,
             validationInProgress = uiState.anonymousChangeNodeValidationInProgress,
             validationError = uiState.anonymousChangeNodeNameError,
             onClose = {
                 changeInstanceDialogOpened = false
             },
-            onNodeChange = { value ->
-                model.reduce(NodeInfoMvi.Intent.SetAnonymousChangeNode(value))
-            },
-            onSubmit = {
-                model.reduce(NodeInfoMvi.Intent.SubmitAnonymousChangeNode)
+            onSubmit = { value ->
+                model.reduce(NodeInfoMvi.Intent.SubmitAnonymousChangeNode(value))
             },
         )
     }

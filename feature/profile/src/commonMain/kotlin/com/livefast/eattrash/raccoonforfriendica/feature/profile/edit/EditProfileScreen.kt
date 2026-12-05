@@ -9,7 +9,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardActions
@@ -417,21 +417,24 @@ fun EditProfileScreen(modifier: Modifier = Modifier, model: EditProfileMvi = met
                     },
                 )
             }
-            itemsIndexed(uiState.fields) { idx, field ->
+            items(
+                items = uiState.fields,
+                key = { it.id },
+            ) { item ->
                 EditFieldItem(
                     modifier = Modifier.padding(horizontal = Spacing.s),
-                    field = field,
+                    field = item.field,
                     onValueChange = { key, value ->
                         model.reduce(
                             EditProfileMvi.Intent.EditField(
-                                index = idx,
+                                id = item.id,
                                 key = key,
                                 value = value,
                             ),
                         )
                     },
                     onDelete = {
-                        model.reduce(EditProfileMvi.Intent.RemoveField(idx))
+                        model.reduce(EditProfileMvi.Intent.RemoveField(item.id))
                     },
                 )
             }

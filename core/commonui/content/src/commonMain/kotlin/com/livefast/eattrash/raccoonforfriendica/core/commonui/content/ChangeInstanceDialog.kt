@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.material3.BasicAlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
@@ -35,15 +36,15 @@ import com.livefast.eattrash.raccoonforfriendica.domain.content.data.DefaultFrie
 
 @Composable
 fun ChangeInstanceDialog(
-    nodeName: String,
     modifier: Modifier = Modifier,
     validationInProgress: Boolean = false,
     validationError: ValidationError? = null,
     exclusions: List<String> = emptyList(),
     onClose: (() -> Unit)? = null,
-    onNodeChange: ((String) -> Unit)? = null,
-    onSubmit: (() -> Unit)? = null,
+    onSubmit: ((String) -> Unit)? = null,
 ) {
+    val nodeState = rememberTextFieldState()
+
     BasicAlertDialog(
         modifier = modifier.clip(RoundedCornerShape(CornerSize.xxl)),
         onDismissRequest = {
@@ -82,8 +83,7 @@ fun ChangeInstanceDialog(
                         )
                     }
                 },
-                values =
-                buildList {
+                values = buildList {
                     for (instance in DefaultFriendicaInstances.filter { it.node !in exclusions }) {
                         this += SpinnerValue(
                             title = buildString {
@@ -96,20 +96,17 @@ fun ChangeInstanceDialog(
                     }
                     this += SpinnerValue(title = LocalStrings.current.itemOther, value = "")
                 },
-                value = nodeName,
-                keyboardOptions =
-                KeyboardOptions(
+                state = nodeState,
+                keyboardOptions = KeyboardOptions(
                     keyboardType = KeyboardType.Text,
                 ),
-                onValueChange = { value ->
-                    onNodeChange?.invoke(value)
-                },
             )
 
             Spacer(modifier = Modifier.height(Spacing.xs))
+
             Button(
                 onClick = {
-                    onSubmit?.invoke()
+                    onSubmit?.invoke(nodeState.text.toString())
                 },
             ) {
                 Row(
