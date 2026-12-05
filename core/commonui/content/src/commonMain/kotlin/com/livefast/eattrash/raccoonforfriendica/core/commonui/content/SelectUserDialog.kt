@@ -99,9 +99,6 @@ fun SelectUserDialog(
                 onValueChange = {
                     onSearch?.invoke(it)
                 },
-                onClear = {
-                    onSearch?.invoke((""))
-                },
             )
             Spacer(modifier = Modifier.height(Spacing.xs))
 

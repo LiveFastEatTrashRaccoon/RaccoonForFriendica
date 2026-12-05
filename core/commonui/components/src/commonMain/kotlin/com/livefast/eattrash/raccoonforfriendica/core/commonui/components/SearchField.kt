@@ -11,17 +11,16 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.text.input.TextFieldLineLimits
+import androidx.compose.foundation.text.input.clearText
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.surfaceColorAtElevation
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -32,7 +31,6 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
-import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewParameter
 import androidx.compose.ui.tooling.preview.PreviewParameterProvider
@@ -54,41 +52,26 @@ fun SearchField(
     backgroundColor: Color = MaterialTheme.colorScheme.surfaceColorAtElevation(5.dp),
     hint: String? = null,
     hintTextStyle: TextStyle = MaterialTheme.typography.bodyMedium,
-    onClear: (() -> Unit)? = null,
     keyboardOptions: KeyboardOptions =
         KeyboardOptions(
             keyboardType = KeyboardType.Text,
             imeAction = ImeAction.Search,
         ),
 ) {
+    val state = rememberBridgedTextFieldState(value = value, onValueChange = onValueChange)
     val textColor = MaterialTheme.colorScheme.onBackground
-    var textFieldValue by remember {
-        mutableStateOf(
-            TextFieldValue(text = value),
-        )
-    }
-    val valueChangedCallback by rememberUpdatedState(onValueChange)
-
-    LaunchedEffect(textFieldValue) {
-        valueChangedCallback(textFieldValue.text)
-    }
     var height by remember { mutableFloatStateOf(0f) }
 
     BasicTextField(
-        modifier =
-        modifier.onGloballyPositioned {
+        modifier = modifier.onGloballyPositioned {
             height = it.size.toSize().height
         },
-        value = textFieldValue,
-        onValueChange = { newValue ->
-            textFieldValue = newValue
-        },
+        state = state,
         keyboardOptions = keyboardOptions,
-        singleLine = true,
+        lineLimits = TextFieldLineLimits.SingleLine,
         cursorBrush = SolidColor(textColor),
         textStyle = textStyle.copy(color = textColor),
-        decorationBox =
-        { innerTextField ->
+        decorator = { innerTextField ->
             Row(
                 modifier =
                 Modifier
@@ -118,7 +101,7 @@ fun SearchField(
                 ) {
                     innerTextField()
 
-                    if (textFieldValue.text.isEmpty() && hint != null) {
+                    if (state.text.isEmpty() && hint != null) {
                         Text(
                             text = hint,
                             color = textColor.copy(ANCILLARY_TEXT_ALPHA),
@@ -127,13 +110,13 @@ fun SearchField(
                     }
                 }
 
-                if (textFieldValue.text.isNotEmpty() && onClear != null) {
+                if (state.text.isNotEmpty()) {
                     Icon(
                         modifier =
                         Modifier
                             .size(IconSize.s)
                             .clickable {
-                                textFieldValue = TextFieldValue()
+                                state.clearText()
                             },
                         imageVector = LocalResources.current.cancel,
                         contentDescription = LocalStrings.current.actionClear,
@@ -164,7 +147,6 @@ private fun SearchFieldPreview(
             hint = LocalStrings.current.actionSearch,
             value = param.value,
             onValueChange = {},
-            onClear = {},
         )
     }
 }

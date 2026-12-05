@@ -75,9 +75,6 @@ fun AddTimelineTypeDialog(
                 onValueChange = {
                     onSearch?.invoke(it)
                 },
-                onClear = {
-                    onSearch?.invoke((""))
-                },
             )
             Spacer(modifier = Modifier.height(Spacing.xs))
             LazyColumn(
