@@ -1357,25 +1357,27 @@ class ComposerViewModel(
     private fun getNewTextFieldValue(value: TextFieldValue, additionalPart: String, offsetAfter: Int): TextFieldValue {
         val text = value.text
         val selection = value.selection
+        val start = selection.min.coerceIn(0, text.length)
+        val end = selection.max.coerceIn(0, text.length)
         val newText =
             buildString {
-                append(text.substring(0, selection.start))
+                append(text.substring(0, start))
                 append(additionalPart)
                 append(
                     text.substring(
-                        selection.end,
+                        end,
                         text.length,
                     ),
                 )
             }
 
         val newSelection =
-            if (selection.collapsed) {
-                TextRange(index = selection.start + offsetAfter)
+            if (selection.collapsed || offsetAfter == additionalPart.length) {
+                TextRange(index = (start + offsetAfter).coerceIn(0, newText.length))
             } else {
                 TextRange(
-                    start = selection.start + offsetAfter,
-                    end = selection.end + offsetAfter,
+                    start = (start + offsetAfter).coerceIn(0, newText.length),
+                    end = (end + offsetAfter).coerceIn(0, newText.length),
                 )
             }
         return value.copy(text = newText, selection = newSelection)
