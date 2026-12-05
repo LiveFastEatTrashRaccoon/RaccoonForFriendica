@@ -7,7 +7,6 @@ import com.mohamedrejeb.ksoup.html.parser.KsoupHtmlParser
 
 fun String.prettifyHtml(requiresHtmlDecode: Boolean = true): String {
     val builder = AnnotatedString.Builder()
-
     var nestingIndent = 0
     val handler =
         KsoupHtmlHandler
