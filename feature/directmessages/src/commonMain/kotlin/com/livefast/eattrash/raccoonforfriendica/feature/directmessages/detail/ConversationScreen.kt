@@ -243,7 +243,8 @@ fun ConversationScreen(otherUserId: String, parentUri: String, modifier: Modifie
                 verticalArrangement = Arrangement.spacedBy(Spacing.xxs),
             ) {
                 if (uiState.initial) {
-                    items(10) { idx ->
+                    val placeholderCount = 10
+                    items(placeholderCount) { idx ->
                         MessageItemPlaceholder(
                             isMyMessage = idx % 2 == 0,
                             height =

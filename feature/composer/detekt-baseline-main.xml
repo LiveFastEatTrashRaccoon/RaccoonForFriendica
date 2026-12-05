@@ -17,10 +17,9 @@
     <ID>LongMethod:ComposerViewModel.kt:ComposerViewModel$private fun handleSubmit</ID>
     <ID>LongMethod:CreatePostHeader.kt:@Composable internal fun CreatePostHeader</ID>
     <ID>LongMethod:GalleryPickerDialog.kt:@OptIn(ExperimentalMaterial3Api::class) @Composable fun GalleryPickerDialog</ID>
-    <ID>LongMethod:InsertLinkDialog.kt:@OptIn(ExperimentalMaterial3Api::class) @Composable fun InsertLinkDialog</ID>
+    <ID>LongMethod:InsertLinkDialog.kt:@Composable fun InsertLinkDialog</ID>
     <ID>LongMethod:PollForm.kt:@Composable internal fun PollForm</ID>
     <ID>LongMethod:UtilsBar.kt:@Composable internal fun UtilsBar</ID>
-    <ID>MagicNumber:AttachmentsGrid.kt:0.5f</ID>
     <ID>ReturnCount:ComposerViewModel.kt:ComposerViewModel$private suspend fun validate: Boolean</ID>
     <ID>TooManyFunctions:ComposerViewModel.kt:ComposerViewModel : ViewModelMviDelegateComposerMvi</ID>
     <ID>UnusedImport:AttachmentsGrid.kt:import androidx.compose.ui.unit.dp</ID>

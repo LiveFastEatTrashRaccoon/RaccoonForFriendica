@@ -296,7 +296,8 @@ fun UserListScreen(
                 state = lazyListState,
             ) {
                 if (uiState.initial) {
-                    items(20) {
+                    val placeholderCount = 20
+                    items(placeholderCount) {
                         UserItemPlaceholder(modifier = Modifier.fillMaxWidth())
                         Spacer(modifier = Modifier.height(Spacing.s))
                     }

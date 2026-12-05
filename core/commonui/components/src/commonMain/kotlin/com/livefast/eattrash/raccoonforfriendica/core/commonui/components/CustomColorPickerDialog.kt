@@ -14,7 +14,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.material3.BasicAlertDialog
 import androidx.compose.material3.Button
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilledIconButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -42,7 +41,6 @@ import com.livefast.eattrash.raccoonforfriendica.core.commonui.components.di.Pre
 import com.livefast.eattrash.raccoonforfriendica.core.l10n.LocalStrings
 import com.livefast.eattrash.raccoonforfriendica.core.resources.LocalResources
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun CustomColorPickerDialog(
     initialValue: Color,
@@ -227,6 +225,9 @@ private fun CustomColorPickerDialogContentPreview() {
     }
 }
 
+private val VALID_NUMBER_LENGTHS = listOf(6, 8)
+private const val HEX_BASE = 16
+
 private fun String.toColor(): Color? {
     val sanitized =
         if (startsWith("#")) {
@@ -235,8 +236,8 @@ private fun String.toColor(): Color? {
             this
         }
     return when {
-        sanitized.length == 6 || sanitized.length == 8 ->
-            sanitized.toLongOrNull(16)?.let { Color(it) }
+        sanitized.length in VALID_NUMBER_LENGTHS ->
+            sanitized.toLongOrNull(HEX_BASE)?.let { Color(it) }
 
         else -> null
     }

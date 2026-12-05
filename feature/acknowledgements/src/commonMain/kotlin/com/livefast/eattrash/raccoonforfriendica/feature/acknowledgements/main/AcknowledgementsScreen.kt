@@ -96,7 +96,8 @@ fun AcknowledgementsScreen(
                 verticalArrangement = Arrangement.spacedBy(Spacing.xs),
             ) {
                 if (uiState.initial) {
-                    items(5) {
+                    val placeholderCount = 10
+                    items(placeholderCount) {
                         AcknowledgementItemPlaceholder()
                     }
                 }

@@ -147,7 +147,8 @@ fun ShortcutListScreen(model: ShortcutListMvi, modifier: Modifier = Modifier) {
                 verticalArrangement = Arrangement.spacedBy(Spacing.xs),
             ) {
                 if (uiState.initial) {
-                    items(10) {
+                    val placeholderCount = 20
+                    items(placeholderCount) {
                         GenericPlaceholder(
                             modifier = Modifier.fillMaxWidth(),
                         )

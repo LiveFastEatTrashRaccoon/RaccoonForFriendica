@@ -212,7 +212,8 @@ fun CircleMembersScreen(circleId: String, modifier: Modifier = Modifier, customB
                 state = lazyListState,
             ) {
                 if (uiState.initial) {
-                    items(20) {
+                    val placeholderCount = 20
+                    items(placeholderCount) {
                         UserItemPlaceholder(
                             modifier = Modifier.fillMaxWidth(),
                             withRelationshipButton = false,

@@ -4,6 +4,5 @@
   <CurrentIssues>
     <ID>CyclomaticComplexMethod:ManageBlocksScreen.kt:@OptIn(ExperimentalMaterial3Api::class) @Composable fun ManageBlocksScreen</ID>
     <ID>LongMethod:ManageBlocksScreen.kt:@OptIn(ExperimentalMaterial3Api::class) @Composable fun ManageBlocksScreen</ID>
-    <ID>MagicNumber:ManageBlocksScreen.kt:20</ID>
   </CurrentIssues>
 </SmellBaseline>

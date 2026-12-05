@@ -6,7 +6,6 @@
     <ID>CyclomaticComplexMethod:ShortcutTimelineScreen.kt:@Composable fun ShortcutTimelineScreen</ID>
     <ID>LongMethod:ShortcutListScreen.kt:@Composable fun ShortcutListScreen</ID>
     <ID>LongMethod:ShortcutTimelineScreen.kt:@Composable fun ShortcutTimelineScreen</ID>
-    <ID>MagicNumber:ShortcutListScreen.kt:10</ID>
     <ID>TooManyFunctions:ShortcutTimelineViewModel.kt:ShortcutTimelineViewModel : ViewModelMviDelegateShortcutTimelineMvi</ID>
   </CurrentIssues>
 </SmellBaseline>
