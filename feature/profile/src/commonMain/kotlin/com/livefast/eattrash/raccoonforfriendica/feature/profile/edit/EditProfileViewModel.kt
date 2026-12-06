@@ -1,12 +1,9 @@
 package com.livefast.eattrash.raccoonforfriendica.feature.profile.edit
 
-import androidx.compose.ui.text.TextRange
-import androidx.compose.ui.text.input.TextFieldValue
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.livefast.eattrash.raccoonforfriendica.core.architecture.DefaultMviDelegate
 import com.livefast.eattrash.raccoonforfriendica.core.architecture.MviDelegate
-import com.livefast.eattrash.raccoonforfriendica.domain.content.data.EmojiModel
 import com.livefast.eattrash.raccoonforfriendica.domain.content.data.FieldModel
 import com.livefast.eattrash.raccoonforfriendica.domain.content.data.QuotePolicy
 import com.livefast.eattrash.raccoonforfriendica.domain.content.repository.EmojiRepository
@@ -25,12 +22,6 @@ import kotlinx.coroutines.IO
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.launch
-
-sealed interface EditProfilerFieldType {
-    data object DisplayName : EditProfilerFieldType
-
-    data object Bio : EditProfilerFieldType
-}
 
 @ContributesIntoMap(
     scope = AppScope::class,
@@ -68,12 +59,14 @@ class EditProfileViewModel(
                 updateState { it.copy(canSetQuotePolicy = features.supportsQuotePolicies) }
             }.launchIn(this)
 
-            userRepository.getCurrent(refresh = true)?.also { currentUser ->
-                updateState {
+            val currentUser = userRepository.getCurrent(refresh = true)
+            updateState {
+                if (currentUser != null) {
                     it.copy(
-                        displayName = TextFieldValue(text = currentUser.displayName.orEmpty()),
+                        initial = false,
+                        displayName = currentUser.displayName.orEmpty(),
                         avatar = currentUser.avatar,
-                        bio = TextFieldValue(text = currentUser.bio.orEmpty()),
+                        bio = currentUser.bio.orEmpty(),
                         bot = currentUser.bot,
                         header = currentUser.header,
                         locked = currentUser.locked,
@@ -89,6 +82,8 @@ class EditProfileViewModel(
                         },
                         canAddFields = currentUser.fields.size < 4,
                     )
+                } else {
+                    it.copy(initial = false)
                 }
             }
 
@@ -127,11 +122,6 @@ class EditProfileViewModel(
 
             is EditProfileMvi.Intent.HeaderSelected -> handleHeaderSelected(intent.bytes)
 
-            is EditProfileMvi.Intent.InsertCustomEmoji -> handleInsertCustomEmoji(
-                fieldType = intent.fieldType,
-                emoji = intent.emoji,
-            )
-
             EditProfileMvi.Intent.DeleteAccount -> handleDeleteAccount()
 
             is EditProfileMvi.Intent.ChangeQuotePolicy -> handleChangeQuotePolicy(intent.policy)
@@ -140,13 +130,17 @@ class EditProfileViewModel(
         }
     }
 
-    private fun handleChangeBio(value: TextFieldValue) {
+    private fun handleChangeBio(value: String) {
         viewModelScope.launch {
             updateState {
-                it.copy(
-                    bio = value,
-                    hasUnsavedChanges = true,
-                )
+                if (it.bio == value) {
+                    it
+                } else {
+                    it.copy(
+                        bio = value,
+                        hasUnsavedChanges = true,
+                    )
+                }
             }
         }
     }
@@ -173,13 +167,17 @@ class EditProfileViewModel(
         }
     }
 
-    private fun handleChangeDisplayName(value: TextFieldValue) {
+    private fun handleChangeDisplayName(value: String) {
         viewModelScope.launch {
             updateState {
-                it.copy(
-                    displayName = value,
-                    hasUnsavedChanges = true,
-                )
+                if (it.displayName == value) {
+                    it
+                } else {
+                    it.copy(
+                        displayName = value,
+                        hasUnsavedChanges = true,
+                    )
+                }
             }
         }
     }
@@ -314,63 +312,6 @@ class EditProfileViewModel(
         }
     }
 
-    private fun getNewTextFieldValue(value: TextFieldValue, additionalPart: String, offsetAfter: Int): TextFieldValue {
-        val (text, selection) = value.let { it.text to it.selection }
-        val newText =
-            buildString {
-                append(text.substring(0, selection.start))
-                append(additionalPart)
-                append(
-                    text.substring(
-                        selection.end,
-                        text.length,
-                    ),
-                )
-            }
-
-        val newSelection =
-            if (selection.collapsed) {
-                TextRange(index = selection.start + offsetAfter)
-            } else {
-                TextRange(
-                    start = selection.start + offsetAfter,
-                    end = selection.end + offsetAfter,
-                )
-            }
-        return value.copy(text = newText, selection = newSelection)
-    }
-
-    private fun handleInsertCustomEmoji(fieldType: EditProfilerFieldType, emoji: EmojiModel) {
-        viewModelScope.launch {
-            val value =
-                when (fieldType) {
-                    EditProfilerFieldType.DisplayName ->
-                        uiState.value.displayName
-
-                    EditProfilerFieldType.Bio ->
-                        uiState.value.bio
-                }
-            val additionalPart =
-                buildString {
-                    append(":")
-                    append(emoji.code)
-                    append(":")
-                }
-            val newValue =
-                getNewTextFieldValue(
-                    value = value,
-                    additionalPart = additionalPart,
-                    offsetAfter = additionalPart.length,
-                )
-            updateState {
-                when (fieldType) {
-                    EditProfilerFieldType.DisplayName -> it.copy(displayName = newValue)
-                    EditProfilerFieldType.Bio -> it.copy(bio = newValue)
-                }
-            }
-        }
-    }
-
     private fun handleSubmit() {
         val currentState = uiState.value
         if (currentState.loading) {
@@ -390,8 +331,8 @@ class EditProfileViewModel(
 
             val res =
                 userRepository.updateProfile(
-                    displayName = currentState.displayName.text,
-                    note = currentState.bio.text,
+                    displayName = currentState.displayName,
+                    note = currentState.bio,
                     bot = currentState.bot,
                     locked = currentState.locked,
                     indexable = !currentState.noIndex,
