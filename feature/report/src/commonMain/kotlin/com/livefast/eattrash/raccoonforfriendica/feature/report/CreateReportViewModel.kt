@@ -1,6 +1,5 @@
 package com.livefast.eattrash.raccoonforfriendica.feature.report
 
-import androidx.compose.ui.text.input.TextFieldValue
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.CreationExtras
@@ -70,8 +69,7 @@ class CreateReportViewModel(
             is CreateReportMvi.Intent.ChangeCategory -> handleChangeCategory(intent.category)
             is CreateReportMvi.Intent.ChangeForward -> handleChangeForward(intent.forward)
             is CreateReportMvi.Intent.ChangeViolatedRules -> handleChangeViolatedRules(intent.ruleIds)
-            is CreateReportMvi.Intent.SetComment -> handleSetComment(intent.value)
-            CreateReportMvi.Intent.Submit -> handleSubmit()
+            is CreateReportMvi.Intent.Submit -> handleSubmit(intent.comment)
         }
     }
 
@@ -93,13 +91,7 @@ class CreateReportViewModel(
         }
     }
 
-    private fun handleSetComment(value: TextFieldValue) {
-        viewModelScope.launch {
-            updateState { it.copy(commentValue = value) }
-        }
-    }
-
-    private fun handleSubmit() {
+    private fun handleSubmit(comment: String) {
         // validate and submit
         val currentState = uiState.value
         val category = currentState.category
@@ -117,7 +109,7 @@ class CreateReportViewModel(
                     userId = userId,
                     postIds = postId?.let { listOf(it) },
                     category = category,
-                    comment = currentState.commentValue.text,
+                    comment = comment,
                     forward = currentState.forward,
                     ruleIds = ruleIds.takeIf { category == ReportCategory.Violation },
                 )

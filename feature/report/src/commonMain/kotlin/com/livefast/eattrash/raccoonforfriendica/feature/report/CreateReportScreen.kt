@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilledIconButton
@@ -61,6 +62,7 @@ fun CreateReportScreen(userId: String, postId: String?, modifier: Modifier = Mod
         extras = CreateReportViewModel.getExtras(userId = userId, postId = postId),
     )
     val uiState by model.uiState.collectAsStateWithLifecycle()
+    val textFieldState = rememberTextFieldState()
     val topAppBarState = rememberTopAppBarState()
     val scrollBehavior = TopAppBarDefaults.enterAlwaysScrollBehavior(topAppBarState)
     val snackbarHostState = remember { SnackbarHostState() }
@@ -131,7 +133,9 @@ fun CreateReportScreen(userId: String, postId: String?, modifier: Modifier = Mod
                 actions = {
                     FilledIconButton(
                         onClick = {
-                            model.reduce(CreateReportMvi.Intent.Submit)
+                            model.reduce(
+                                CreateReportMvi.Intent.Submit(textFieldState.text.toString()),
+                            )
                         },
                     ) {
                         Icon(
@@ -198,19 +202,12 @@ fun CreateReportScreen(userId: String, postId: String?, modifier: Modifier = Mod
                         text = LocalStrings.current.createReportCommentPlaceholder,
                     )
                 },
-                value = uiState.commentValue,
+                state = textFieldState,
                 keyboardOptions =
                 KeyboardOptions(
                     keyboardType = KeyboardType.Text,
                     capitalization = KeyboardCapitalization.Sentences,
                 ),
-                onValueChange = { value ->
-                    model.reduce(
-                        CreateReportMvi.Intent.SetComment(
-                            value = value,
-                        ),
-                    )
-                },
             )
 
             // forward switch
