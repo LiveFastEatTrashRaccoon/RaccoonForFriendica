@@ -17,6 +17,9 @@ import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.text.input.TextFieldLineLimits
+import androidx.compose.foundation.text.input.clearText
+import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.material3.FilledIconButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -80,6 +83,7 @@ fun ConversationScreen(otherUserId: String, parentUri: String, modifier: Modifie
         ),
     )
     val uiState by model.uiState.collectAsStateWithLifecycle()
+    val textFieldState = rememberTextFieldState()
     val navigationCoordinator = LocalUiDeps.current.navigationCoordinator
     val canPopState by navigationCoordinator.canPop.collectAsStateWithLifecycle()
     val topAppBarState = rememberTopAppBarState()
@@ -104,12 +108,9 @@ fun ConversationScreen(otherUserId: String, parentUri: String, modifier: Modifie
             .onEach { event ->
                 when (event) {
                     ConversationMvi.Effect.BackToTop -> goBackToTop()
-
-                    ConversationMvi.Effect.Failure ->
-                        snackbarHostState.showSnackbar(genericError)
-
-                    ConversationMvi.Effect.FollowUserRequired ->
-                        snackbarHostState.showSnackbar(followRequiredMessage)
+                    ConversationMvi.Effect.Failure -> snackbarHostState.showSnackbar(genericError)
+                    ConversationMvi.Effect.FollowUserRequired -> snackbarHostState.showSnackbar(followRequiredMessage)
+                    ConversationMvi.Effect.Success -> textFieldState.clearText()
                 }
             }.launchIn(this)
     }
@@ -202,20 +203,16 @@ fun ConversationScreen(otherUserId: String, parentUri: String, modifier: Modifie
             ) {
                 OutlinedTextField(
                     modifier = Modifier.weight(1f),
-                    keyboardOptions =
-                    KeyboardOptions(
+                    keyboardOptions = KeyboardOptions(
                         keyboardType = KeyboardType.Text,
                     ),
-                    value = uiState.newMessageValue,
+                    state = textFieldState,
                     textStyle = MaterialTheme.typography.bodyMedium,
-                    maxLines = 3,
-                    onValueChange = {
-                        model.reduce(ConversationMvi.Intent.SetNewMessageValue(it))
-                    },
+                    lineLimits = TextFieldLineLimits.MultiLine(maxHeightInLines = 3),
                 )
                 FilledIconButton(
                     onClick = {
-                        model.reduce(ConversationMvi.Intent.Submit)
+                        model.reduce(ConversationMvi.Intent.Submit(textFieldState.text.toString()))
                     },
                 ) {
                     Icon(

@@ -1,6 +1,5 @@
 package com.livefast.eattrash.raccoonforfriendica.feature.directmessages.detail
 
-import androidx.compose.ui.text.input.TextFieldValue
 import com.livefast.eattrash.raccoonforfriendica.core.architecture.Mvi
 import com.livefast.eattrash.raccoonforfriendica.domain.content.data.DirectMessageModel
 import com.livefast.eattrash.raccoonforfriendica.domain.content.data.UserModel
@@ -11,9 +10,7 @@ interface ConversationMvi : Mvi<ConversationMvi.Intent, ConversationMvi.State, C
 
         data object LoadNextPage : Intent
 
-        data class SetNewMessageValue(val value: TextFieldValue) : Intent
-
-        data object Submit : Intent
+        data class Submit(val message: String) : Intent
     }
 
     data class State(
@@ -26,7 +23,6 @@ interface ConversationMvi : Mvi<ConversationMvi.Intent, ConversationMvi.State, C
         val canFetchMore: Boolean = true,
         val autoloadImages: Boolean = true,
         val items: List<DirectMessageModel> = emptyList(),
-        val newMessageValue: TextFieldValue = TextFieldValue(),
     )
 
     sealed interface Effect {
@@ -35,5 +31,6 @@ interface ConversationMvi : Mvi<ConversationMvi.Intent, ConversationMvi.State, C
         data object Failure : Effect
 
         data object FollowUserRequired : Effect
+        data object Success : Effect
     }
 }
