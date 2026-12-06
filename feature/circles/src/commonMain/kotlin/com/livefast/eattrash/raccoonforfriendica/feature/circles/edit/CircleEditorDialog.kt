@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.material3.BasicAlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
@@ -18,6 +19,10 @@ import androidx.compose.material3.TextField
 import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.material3.surfaceColorAtElevation
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -28,6 +33,7 @@ import com.livefast.eattrash.raccoonforfriendica.core.appearance.theme.CornerSiz
 import com.livefast.eattrash.raccoonforfriendica.core.appearance.theme.Spacing
 import com.livefast.eattrash.raccoonforfriendica.core.l10n.LocalStrings
 import com.livefast.eattrash.raccoonforfriendica.core.utils.validation.toReadableMessage
+import kotlinx.coroutines.flow.drop
 
 @Composable
 internal fun CircleEditorDialog(
@@ -42,6 +48,17 @@ internal fun CircleEditorDialog(
             onClose?.invoke(false)
         },
     ) {
+        val titleState = rememberTextFieldState(initialText = data.title)
+        val currentOnDataChange by rememberUpdatedState(onDataChange)
+        val currentData by rememberUpdatedState(data)
+
+        LaunchedEffect(titleState) {
+            snapshotFlow { titleState.text.toString() }.drop(1).collect {
+                val newData = currentData.copy(title = it)
+                currentOnDataChange?.invoke(newData)
+            }
+        }
+
         Column(
             modifier =
             Modifier
@@ -60,12 +77,12 @@ internal fun CircleEditorDialog(
                 style = MaterialTheme.typography.titleMedium,
                 color = MaterialTheme.colorScheme.onBackground,
             )
+
             Spacer(modifier = Modifier.height(Spacing.s))
 
             TextField(
                 modifier = Modifier.fillMaxWidth(),
-                colors =
-                TextFieldDefaults.colors(
+                colors = TextFieldDefaults.colors(
                     focusedContainerColor = Color.Transparent,
                     unfocusedContainerColor = Color.Transparent,
                     disabledContainerColor = Color.Transparent,
@@ -77,9 +94,8 @@ internal fun CircleEditorDialog(
                     )
                 },
                 textStyle = MaterialTheme.typography.bodyMedium,
-                value = data.title,
-                keyboardOptions =
-                KeyboardOptions(
+                state = titleState,
+                keyboardOptions = KeyboardOptions(
                     keyboardType = KeyboardType.Text,
                 ),
                 isError = data.titleError != null,
@@ -92,10 +108,6 @@ internal fun CircleEditorDialog(
                         )
                     }
                 },
-                onValueChange = { value ->
-                    val newData = data.copy(title = value)
-                    onDataChange?.invoke(newData)
-                },
             )
 
             Spacer(modifier = Modifier.height(Spacing.xs))
@@ -104,6 +116,7 @@ internal fun CircleEditorDialog(
                 horizontalArrangement = Arrangement.spacedBy(Spacing.s),
             ) {
                 Spacer(modifier = Modifier.weight(1f))
+
                 Button(
                     onClick = {
                         onClose?.invoke(false)
