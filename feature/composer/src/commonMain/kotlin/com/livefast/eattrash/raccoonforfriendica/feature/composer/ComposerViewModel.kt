@@ -25,8 +25,6 @@ import com.livefast.eattrash.raccoonforfriendica.domain.content.data.CircleType
 import com.livefast.eattrash.raccoonforfriendica.domain.content.data.ContentRegexes
 import com.livefast.eattrash.raccoonforfriendica.domain.content.data.EmojiModel
 import com.livefast.eattrash.raccoonforfriendica.domain.content.data.ExploreItemModel
-import com.livefast.eattrash.raccoonforfriendica.domain.content.data.PollModel
-import com.livefast.eattrash.raccoonforfriendica.domain.content.data.PollOptionModel
 import com.livefast.eattrash.raccoonforfriendica.domain.content.data.PostModel
 import com.livefast.eattrash.raccoonforfriendica.domain.content.data.QuotePolicy
 import com.livefast.eattrash.raccoonforfriendica.domain.content.data.SearchResultType
@@ -100,6 +98,7 @@ class ComposerViewModel(
     private var mentionSuggestionJob: Job? = null
     private var hashtagSuggestionJob: Job? = null
     private val newAttachmentIds = mutableListOf<String>()
+    private var nextPollOptionId = 0L
 
     private val shouldUserPhotoRepository: Boolean by lazy {
         supportedFeatureRepository.features.value.supportsPhotoGallery
@@ -265,9 +264,9 @@ class ComposerViewModel(
 
             is ComposerMvi.Intent.AddPollOption -> handleAddPollOption()
 
-            is ComposerMvi.Intent.RemovePollOption -> handleRemovePollOption(intent.index)
+            is ComposerMvi.Intent.RemovePollOption -> handleRemovePollOption(intent.id)
 
-            is ComposerMvi.Intent.EditPollOption -> handleEditPollOption(index = intent.index, title = intent.title)
+            is ComposerMvi.Intent.EditPollOption -> handleEditPollOption(id = intent.id, title = intent.title)
 
             ComposerMvi.Intent.RemovePoll -> handleRemovePoll()
 
@@ -458,12 +457,11 @@ class ComposerViewModel(
             updateState {
                 it.copy(
                     poll =
-                    PollModel(
-                        id = "",
+                    EditablePoll(
                         options =
                         buildList {
-                            this += PollOptionModel(title = "")
-                            this += PollOptionModel(title = "")
+                            this += EditablePollOption(id = nextPollOptionId++)
+                            this += EditablePollOption(id = nextPollOptionId++)
                         },
                     ),
                     hasUnsavedChanges = true,
@@ -504,7 +502,7 @@ class ComposerViewModel(
                             options =
                             buildList {
                                 addAll(p.options)
-                                this += PollOptionModel(title = "")
+                                this += EditablePollOption(id = nextPollOptionId++)
                             },
                         )
                     },
@@ -514,14 +512,13 @@ class ComposerViewModel(
         }
     }
 
-    private fun handleRemovePollOption(index: Int) {
+    private fun handleRemovePollOption(id: Long) {
         viewModelScope.launch {
             updateState {
                 it.copy(
-                    poll =
-                    it.poll?.let { p ->
+                    poll = it.poll?.let { p ->
                         p.copy(
-                            options = p.options.filterIndexed { idx, _ -> idx != index },
+                            options = p.options.filterNot { option -> option.id == id },
                         )
                     },
                     hasUnsavedChanges = true,
@@ -530,16 +527,14 @@ class ComposerViewModel(
         }
     }
 
-    private fun handleEditPollOption(index: Int, title: String) {
+    private fun handleEditPollOption(id: Long, title: String) {
         viewModelScope.launch {
             updateState {
                 it.copy(
-                    poll =
-                    it.poll?.let { p ->
+                    poll = it.poll?.let { p ->
                         p.copy(
-                            options =
-                            p.options.mapIndexed { idx, option ->
-                                if (idx != index) {
+                            options = p.options.map { option ->
+                                if (option.id != id) {
                                     option
                                 } else {
                                     option.copy(title = title)
@@ -1444,7 +1439,16 @@ class ComposerViewModel(
                 hasSpoiler = !reference.spoiler.isNullOrEmpty(),
                 titleValue = TextFieldValue(reference.title.orEmpty()),
                 hasTitle = !reference.title.isNullOrEmpty(),
-                poll = post.poll,
+                poll = post.poll?.let { p ->
+                    EditablePoll(
+                        id = p.id,
+                        expiresAt = p.expiresAt,
+                        multiple = p.multiple,
+                        options = p.options.map { option ->
+                            EditablePollOption(id = nextPollOptionId++, title = option.title)
+                        },
+                    )
+                },
                 loading = false,
             )
         }
@@ -1458,23 +1462,20 @@ class ComposerViewModel(
             val post =
                 PostModel(
                     creator = currentState.author,
-                    spoiler =
-                    currentState.spoilerValue.text
+                    spoiler = currentState.spoilerValue.text
                         .takeIf { currentState.hasSpoiler }
                         ?.let {
                             prepareForPreview(text = it, mode = currentState.markupMode)
                         },
-                    title =
-                    currentState.titleValue.text
+                    title = currentState.titleValue.text
                         .takeIf { currentState.hasTitle }
                         ?.let {
                             prepareForPreview(text = it, mode = currentState.markupMode)
                         },
-                    content =
-                    currentState.bodyValue.text.let {
+                    content = currentState.bodyValue.text.let {
                         prepareForPreview(text = it, mode = currentState.markupMode)
                     },
-                    poll = currentState.poll,
+                    poll = currentState.poll?.toModel(),
                     attachments = currentState.attachments,
                     id = localId,
                     inReplyTo = inReplyTo,
@@ -1745,7 +1746,7 @@ class ComposerViewModel(
                                     attachmentIds.map {
                                         AttachmentModel(id = it, url = "")
                                     },
-                                    poll = poll,
+                                    poll = poll?.toModel(),
                                 )
                             if (draftId != null) {
                                 draftRepository.update(post)

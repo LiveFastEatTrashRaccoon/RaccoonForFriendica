@@ -10,6 +10,9 @@ import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.text.input.TextFieldLineLimits
+import androidx.compose.foundation.text.input.clearText
+import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.FilledIconButton
 import androidx.compose.material3.Icon
@@ -28,6 +31,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.input.KeyboardCapitalization
@@ -44,6 +48,7 @@ import com.livefast.eattrash.raccoonforfriendica.core.utils.compose.optimizedFor
 import com.livefast.eattrash.raccoonforfriendica.core.utils.compose.safeImePadding
 import com.livefast.eattrash.raccoonforfriendica.core.utils.validation.toReadableMessage
 import dev.zacsweers.metrox.viewmodel.metroViewModel
+import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.onEach
 
@@ -56,6 +61,8 @@ fun UserFeedbackScreen(
     val topAppBarState = rememberTopAppBarState()
     val scrollBehavior = TopAppBarDefaults.enterAlwaysScrollBehavior(topAppBarState)
     val snackbarHostState = remember { SnackbarHostState() }
+    val emailTextState = rememberTextFieldState()
+    val commentState = rememberTextFieldState()
     val navigationCoordinator = LocalUiDeps.current.navigationCoordinator
     val canPopState by navigationCoordinator.canPop.collectAsStateWithLifecycle()
     val genericError = LocalStrings.current.messageGenericError
@@ -73,6 +80,16 @@ fun UserFeedbackScreen(
                     }
                 }
             }.launchIn(this)
+    }
+    LaunchedEffect(emailTextState, model) {
+        snapshotFlow { emailTextState.text.toString() }.drop(1).collect {
+            model.reduce(UserFeedbackMvi.Intent.SetEmail(it))
+        }
+    }
+    LaunchedEffect(commentState, model) {
+        snapshotFlow { commentState.text.toString() }.drop(1).collect {
+            model.reduce(UserFeedbackMvi.Intent.SetComment(it))
+        }
     }
 
     Scaffold(
@@ -145,22 +162,19 @@ fun UserFeedbackScreen(
             verticalArrangement = Arrangement.spacedBy(Spacing.s),
         ) {
             Spacer(modifier = Modifier.height(Spacing.s))
+
             OutlinedTextField(
                 modifier = Modifier.fillMaxWidth(),
                 label = {
                     Text(text = LocalStrings.current.userFeedbackFieldEmail)
                 },
-                singleLine = true,
-                value = uiState.email,
+                state = emailTextState,
+                lineLimits = TextFieldLineLimits.SingleLine,
                 isError = uiState.emailError != null,
-                keyboardOptions =
-                KeyboardOptions(
+                keyboardOptions = KeyboardOptions(
                     keyboardType = KeyboardType.Email,
                     autoCorrectEnabled = false,
                 ),
-                onValueChange = { value ->
-                    model.reduce(UserFeedbackMvi.Intent.SetEmail(value))
-                },
                 supportingText = {
                     val error = uiState.emailError
                     if (error != null) {
@@ -174,7 +188,9 @@ fun UserFeedbackScreen(
                     if (uiState.email.isNotEmpty()) {
                         IconButton(
                             onClick = {
-                                model.reduce(UserFeedbackMvi.Intent.SetEmail(""))
+                                if (emailTextState.text.isNotEmpty()) {
+                                    emailTextState.clearText()
+                                }
                             },
                         ) {
                             Icon(
@@ -191,10 +207,9 @@ fun UserFeedbackScreen(
                 label = {
                     Text(text = LocalStrings.current.userFeedbackFieldComment)
                 },
-                value = uiState.comment,
+                state = commentState,
                 isError = uiState.commentError != null,
-                keyboardOptions =
-                KeyboardOptions(
+                keyboardOptions = KeyboardOptions(
                     keyboardType = KeyboardType.Text,
                     capitalization = KeyboardCapitalization.Sentences,
                 ),
@@ -202,9 +217,6 @@ fun UserFeedbackScreen(
                     Text(
                         text = LocalStrings.current.userFeedbackCommentPlaceholder,
                     )
-                },
-                onValueChange = { value ->
-                    model.reduce(UserFeedbackMvi.Intent.SetComment(value))
                 },
                 supportingText = {
                     val error = uiState.commentError

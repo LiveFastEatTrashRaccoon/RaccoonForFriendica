@@ -13,8 +13,9 @@ import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.text.input.TextFieldLineLimits
+import androidx.compose.foundation.text.input.TextObfuscationMode
 import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
@@ -22,6 +23,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SecureTextField
 import androidx.compose.material3.Snackbar
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
@@ -47,8 +49,6 @@ import androidx.compose.ui.semantics.contentType
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
-import androidx.compose.ui.text.input.PasswordVisualTransformation
-import androidx.compose.ui.text.input.VisualTransformation
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.livefast.eattrash.raccoonforfriendica.core.appearance.theme.IconSize
 import com.livefast.eattrash.raccoonforfriendica.core.appearance.theme.Spacing
@@ -75,11 +75,25 @@ fun LegacyLoginScreen(modifier: Modifier = Modifier, model: LegacyLoginMvi = met
     val topAppBarState = rememberTopAppBarState()
     val scrollBehavior = TopAppBarDefaults.enterAlwaysScrollBehavior(topAppBarState)
     val snackbarHostState = remember { SnackbarHostState() }
+    val usernameTextFieldState = rememberTextFieldState()
+    val passwordTextFieldState = rememberTextFieldState()
+    var isPasswordVisible by remember { mutableStateOf(false) }
     val navigationCoordinator = LocalUiDeps.current.navigationCoordinator
     val canPopState by navigationCoordinator.canPop.collectAsStateWithLifecycle()
     val genericError = LocalStrings.current.messageGenericError
     val successMessage = LocalStrings.current.messageSuccess
     val focusManager = LocalFocusManager.current
+
+    LaunchedEffect(usernameTextFieldState, model) {
+        snapshotFlow { usernameTextFieldState.text.toString() }.drop(1).collect {
+            model.reduce(LegacyLoginMvi.Intent.SetUsername(it))
+        }
+    }
+    LaunchedEffect(passwordTextFieldState, model) {
+        snapshotFlow { passwordTextFieldState.text.toString() }.drop(1).collect {
+            model.reduce(LegacyLoginMvi.Intent.SetPassword(it))
+        }
+    }
 
     LaunchedEffect(model) {
         model.effects
@@ -207,8 +221,7 @@ fun LegacyLoginScreen(modifier: Modifier = Modifier, model: LegacyLoginMvi = met
 
             // user name
             TextField(
-                modifier =
-                Modifier
+                modifier = Modifier
                     .fillMaxWidth()
                     .semantics {
                         contentType = ContentType.Username + ContentType.EmailAddress
@@ -216,23 +229,16 @@ fun LegacyLoginScreen(modifier: Modifier = Modifier, model: LegacyLoginMvi = met
                 label = {
                     Text(text = LocalStrings.current.fieldUsername)
                 },
-                singleLine = true,
-                value = uiState.username,
+                state = usernameTextFieldState,
+                lineLimits = TextFieldLineLimits.SingleLine,
                 isError = uiState.usernameError != null,
-                keyboardActions =
-                KeyboardActions(
-                    onNext = {
-                        focusManager.moveFocus(FocusDirection.Down)
-                    },
-                ),
-                keyboardOptions =
-                KeyboardOptions(
+                keyboardOptions = KeyboardOptions(
                     keyboardType = KeyboardType.Email,
                     autoCorrectEnabled = false,
                     imeAction = ImeAction.Next,
                 ),
-                onValueChange = { value ->
-                    model.reduce(LegacyLoginMvi.Intent.SetUsername(value))
+                onKeyboardAction = {
+                    focusManager.moveFocus(FocusDirection.Down)
                 },
                 supportingText = {
                     val error = uiState.usernameError
@@ -246,10 +252,7 @@ fun LegacyLoginScreen(modifier: Modifier = Modifier, model: LegacyLoginMvi = met
             )
 
             // password
-            var transformation: VisualTransformation by remember {
-                mutableStateOf(PasswordVisualTransformation())
-            }
-            TextField(
+            SecureTextField(
                 modifier = Modifier
                     .fillMaxWidth()
                     .semantics {
@@ -258,37 +261,27 @@ fun LegacyLoginScreen(modifier: Modifier = Modifier, model: LegacyLoginMvi = met
                 label = {
                     Text(text = LocalStrings.current.fieldPassword)
                 },
-                singleLine = true,
-                value = uiState.password,
+                state = passwordTextFieldState,
+                textObfuscationMode = if (isPasswordVisible) {
+                    TextObfuscationMode.Visible
+                } else {
+                    TextObfuscationMode.RevealLastTyped
+                },
                 isError = uiState.passwordError != null,
-                keyboardOptions =
-                KeyboardOptions(
+                keyboardOptions = KeyboardOptions(
                     keyboardType = KeyboardType.Password,
                     imeAction = ImeAction.Done,
                 ),
-                keyboardActions =
-                KeyboardActions(
-                    onDone = {
-                        model.reduce(LegacyLoginMvi.Intent.Submit)
-                    },
-                ),
-                onValueChange = { value ->
-                    model.reduce(LegacyLoginMvi.Intent.SetPassword(value))
+                onKeyboardAction = {
+                    model.reduce(LegacyLoginMvi.Intent.Submit)
                 },
-                visualTransformation = transformation,
                 trailingIcon = {
                     Image(
                         modifier =
                         Modifier.clickable {
-                            transformation =
-                                if (transformation == VisualTransformation.None) {
-                                    PasswordVisualTransformation()
-                                } else {
-                                    VisualTransformation.None
-                                }
+                            isPasswordVisible = !isPasswordVisible
                         },
-                        imageVector =
-                        if (transformation == VisualTransformation.None) {
+                        imageVector = if (isPasswordVisible) {
                             LocalResources.current.visibilityOff
                         } else {
                             LocalResources.current.visibility

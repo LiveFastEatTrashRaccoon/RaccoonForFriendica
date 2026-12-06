@@ -22,16 +22,8 @@ class CircleEditorViewModel(
     private val circlesRepository: CirclesRepository,
 ) : ViewModel(),
     MviDelegate<CircleEditorMvi.Intent, CircleEditorMvi.State, CircleEditorMvi.Effect>
-    by DefaultMviDelegate(initialState = CircleEditorMvi.State()),
+    by DefaultMviDelegate(initialState = CircleEditorMvi.State(data = data)),
     CircleEditorMvi {
-
-    init {
-        viewModelScope.launch {
-            updateState {
-                it.copy(data = data)
-            }
-        }
-    }
 
     override fun reduce(intent: CircleEditorMvi.Intent) {
         when (intent) {
