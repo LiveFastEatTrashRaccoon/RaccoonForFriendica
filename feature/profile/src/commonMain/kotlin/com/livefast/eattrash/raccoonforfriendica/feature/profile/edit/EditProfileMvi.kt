@@ -24,9 +24,9 @@ interface EditProfileMvi : Mvi<EditProfileMvi.Intent, EditProfileMvi.State, Edit
 
         data object AddField : Intent
 
-        data class EditField(val index: Int, val key: String, val value: String) : Intent
+        data class EditField(val id: Long, val key: String, val value: String) : Intent
 
-        data class RemoveField(val index: Int) : Intent
+        data class RemoveField(val id: Long) : Intent
 
         data class AvatarSelected(val bytes: ByteArray) : Intent {
             override fun equals(other: Any?): Boolean {
@@ -63,6 +63,8 @@ interface EditProfileMvi : Mvi<EditProfileMvi.Intent, EditProfileMvi.State, Edit
         data object Submit : Intent
     }
 
+    data class EditableField(val id: Long, val field: FieldModel)
+
     data class State(
         val loading: Boolean = false,
         val hasUnsavedChanges: Boolean = false,
@@ -79,7 +81,7 @@ interface EditProfileMvi : Mvi<EditProfileMvi.Intent, EditProfileMvi.State, Edit
         val noIndex: Boolean = false,
         val canSetQuotePolicy: Boolean = false,
         val quotePolicy: QuotePolicy? = null,
-        val fields: List<FieldModel> = emptyList(),
+        val fields: List<EditableField> = emptyList(),
         val canAddFields: Boolean = false,
         val availableEmojis: List<EmojiModel> = emptyList(),
         val autoloadImages: Boolean = true,

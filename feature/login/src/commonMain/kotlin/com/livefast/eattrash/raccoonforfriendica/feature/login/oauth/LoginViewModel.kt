@@ -38,7 +38,16 @@ class LoginViewModel(
     private val loginUseCase: LoginUseCase,
 ) : ViewModel(),
     MviDelegate<LoginMvi.Intent, LoginMvi.State, LoginMvi.Effect>
-    by DefaultMviDelegate(initialState = LoginMvi.State()),
+    by DefaultMviDelegate(
+        initialState = LoginMvi.State(
+            useDropDown = type == LoginType.Friendica,
+            nodeName = apiConfigurationRepository.node.value
+                .takeIf { currentNode ->
+                    type == LoginType.Friendica &&
+                        DefaultFriendicaInstances.any { it.node == currentNode }
+                }.orEmpty(),
+        ),
+    ),
     LoginMvi {
 
     init {
@@ -48,15 +57,6 @@ class LoginViewModel(
                 .onEach { credentials ->
                     finalizeLogin(credentials)
                 }.launchIn(this)
-            val currentNode = apiConfigurationRepository.node.value
-            val shouldUseDropDown = type == LoginType.Friendica
-            val isCurrentNodeInDropDown = DefaultFriendicaInstances.any { it.node == currentNode }
-            updateState {
-                it.copy(
-                    useDropDown = shouldUseDropDown,
-                    nodeName = currentNode.takeIf { shouldUseDropDown && isCurrentNodeInDropDown }.orEmpty(),
-                )
-            }
         }
     }
 

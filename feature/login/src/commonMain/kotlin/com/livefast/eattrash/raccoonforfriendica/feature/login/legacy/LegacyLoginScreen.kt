@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.Icon
@@ -35,6 +36,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.autofill.ContentType
@@ -62,12 +64,14 @@ import com.livefast.eattrash.raccoonforfriendica.core.utils.compose.safeImePaddi
 import com.livefast.eattrash.raccoonforfriendica.core.utils.validation.toReadableMessage
 import com.livefast.eattrash.raccoonforfriendica.domain.content.data.DefaultFriendicaInstances
 import dev.zacsweers.metrox.viewmodel.metroViewModel
+import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.onEach
 
 @Composable
 fun LegacyLoginScreen(modifier: Modifier = Modifier, model: LegacyLoginMvi = metroViewModel<LegacyLoginViewModel>()) {
     val uiState by model.uiState.collectAsStateWithLifecycle()
+    val nodeNameState = rememberTextFieldState(initialText = uiState.nodeName)
     val topAppBarState = rememberTopAppBarState()
     val scrollBehavior = TopAppBarDefaults.enterAlwaysScrollBehavior(topAppBarState)
     val snackbarHostState = remember { SnackbarHostState() }
@@ -91,6 +95,11 @@ fun LegacyLoginScreen(modifier: Modifier = Modifier, model: LegacyLoginMvi = met
                     }
                 }
             }.launchIn(this)
+    }
+    LaunchedEffect(model, nodeNameState) {
+        snapshotFlow { nodeNameState.text.toString() }.drop(1).collect {
+            model.reduce(LegacyLoginMvi.Intent.SetNodeName(it))
+        }
     }
 
     Scaffold(
@@ -175,23 +184,16 @@ fun LegacyLoginScreen(modifier: Modifier = Modifier, model: LegacyLoginMvi = met
                     }
                     this += SpinnerValue(title = LocalStrings.current.itemOther, value = "")
                 },
-                value = uiState.nodeName,
+                state = nodeNameState,
                 isError = uiState.nodeNameError != null,
-                keyboardActions =
-                KeyboardActions(
-                    onNext = {
-                        focusManager.moveFocus(FocusDirection.Down)
-                    },
-                ),
-                keyboardOptions =
-                KeyboardOptions(
+                onKeyboardAction = {
+                    focusManager.moveFocus(FocusDirection.Down)
+                },
+                keyboardOptions = KeyboardOptions(
                     keyboardType = KeyboardType.Email,
                     autoCorrectEnabled = false,
                     imeAction = ImeAction.Next,
                 ),
-                onValueChange = { value ->
-                    model.reduce(LegacyLoginMvi.Intent.SetNodeName(value))
-                },
                 supportingText = {
                     val error = uiState.nodeNameError
                     if (error != null) {

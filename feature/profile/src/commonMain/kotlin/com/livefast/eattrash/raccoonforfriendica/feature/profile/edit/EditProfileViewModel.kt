@@ -49,6 +49,8 @@ class EditProfileViewModel(
     by DefaultMviDelegate(initialState = EditProfileMvi.State()),
     EditProfileMvi {
 
+    private var nextFieldId: Long = 0L
+
     init {
         viewModelScope.launch {
             imageAutoloadObserver.enabled.onEach { autoloadImages ->
@@ -78,7 +80,13 @@ class EditProfileViewModel(
                         noIndex = currentUser.noIndex,
                         discoverable = currentUser.discoverable,
                         quotePolicy = currentUser.quotePolicy,
-                        fields = currentUser.fields,
+                        fields =
+                        currentUser.fields.map { field ->
+                            EditProfileMvi.EditableField(
+                                id = nextFieldId++,
+                                field = field,
+                            )
+                        },
                         canAddFields = currentUser.fields.size < 4,
                     )
                 }
@@ -107,10 +115,10 @@ class EditProfileViewModel(
 
             EditProfileMvi.Intent.AddField -> handleAddField()
 
-            is EditProfileMvi.Intent.RemoveField -> handleRemoveField(intent.index)
+            is EditProfileMvi.Intent.RemoveField -> handleRemoveField(intent.id)
 
             is EditProfileMvi.Intent.EditField -> handleEditField(
-                index = intent.index,
+                id = intent.id,
                 key = intent.key,
                 value = intent.value,
             )
@@ -231,7 +239,12 @@ class EditProfileViewModel(
     private fun handleAddField() {
         viewModelScope.launch {
             updateState {
-                val newFields = it.fields + FieldModel("", "")
+                val newFields =
+                    it.fields +
+                        EditProfileMvi.EditableField(
+                            id = nextFieldId++,
+                            field = FieldModel("", ""),
+                        )
                 it.copy(
                     fields = newFields,
                     hasUnsavedChanges = true,
@@ -241,15 +254,15 @@ class EditProfileViewModel(
         }
     }
 
-    private fun handleEditField(index: Int, key: String, value: String) {
+    private fun handleEditField(id: Long, key: String, value: String) {
         viewModelScope.launch {
             updateState {
                 val newFields =
-                    it.fields.mapIndexed { idx, field ->
-                        if (idx == index) {
-                            field.copy(key = key, value = value)
+                    it.fields.map { item ->
+                        if (item.id == id) {
+                            item.copy(field = item.field.copy(key = key, value = value))
                         } else {
-                            field
+                            item
                         }
                     }
                 it.copy(
@@ -260,10 +273,10 @@ class EditProfileViewModel(
         }
     }
 
-    private fun handleRemoveField(index: Int) {
+    private fun handleRemoveField(id: Long) {
         viewModelScope.launch {
             updateState {
-                val newFields = it.fields.filterIndexed { idx, _ -> idx != index }
+                val newFields = it.fields.filterNot { item -> item.id == id }
                 it.copy(
                     fields = newFields,
                     hasUnsavedChanges = true,
@@ -366,7 +379,7 @@ class EditProfileViewModel(
 
         val fieldMap =
             currentState.fields.fold(mutableMapOf<String, String>()) { res, item ->
-                res[item.key] = item.value
+                res[item.field.key] = item.field.value
                 res
             }
 

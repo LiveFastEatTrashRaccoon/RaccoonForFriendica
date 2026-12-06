@@ -9,14 +9,19 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.wrapContentWidth
-import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.text.input.KeyboardActionHandler
+import androidx.compose.foundation.text.input.TextFieldLineLimits
+import androidx.compose.foundation.text.input.TextFieldState
+import androidx.compose.foundation.text.input.rememberTextFieldState
+import androidx.compose.foundation.text.input.setTextAndPlaceCursorAtEnd
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextFieldLabelScope
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
@@ -39,16 +44,15 @@ import com.livefast.eattrash.raccoonforfriendica.core.resources.LocalResources
 
 @Composable
 fun SpinnerField(
+    state: TextFieldState,
     modifier: Modifier = Modifier,
-    value: String = "",
-    label: @Composable (() -> Unit)? = null,
+    label: @Composable (TextFieldLabelScope.() -> Unit)? = null,
     supportingText: @Composable (() -> Unit)? = null,
     placeholder: @Composable (() -> Unit)? = null,
     isError: Boolean = false,
     keyboardOptions: KeyboardOptions = KeyboardOptions.Default,
-    keyboardActions: KeyboardActions = KeyboardActions.Default,
+    onKeyboardAction: KeyboardActionHandler? = null,
     values: List<SpinnerValue> = emptyList(),
-    onValueChange: ((String) -> Unit)? = null,
 ) {
     val focusRequester = remember { FocusRequester() }
     var readOnly by remember { mutableStateOf(true) }
@@ -67,14 +71,14 @@ fun SpinnerField(
                     .onGloballyPositioned {
                         availableWidthPx = it.size.toSize().width
                     }.focusRequester(focusRequester),
-                value = value,
+                state = state,
                 label = label,
                 placeholder = placeholder,
                 supportingText = supportingText,
-                singleLine = true,
+                lineLimits = TextFieldLineLimits.SingleLine,
                 isError = isError,
                 keyboardOptions = keyboardOptions,
-                keyboardActions = keyboardActions,
+                onKeyboardAction = onKeyboardAction,
                 trailingIcon = {
                     IconButton(
                         onClick = {
@@ -88,9 +92,6 @@ fun SpinnerField(
                     }
                 },
                 readOnly = readOnly,
-                onValueChange = {
-                    onValueChange?.invoke(it)
-                },
             )
             CustomDropDown(
                 modifier = Modifier.width(availableWidth),
@@ -102,7 +103,7 @@ fun SpinnerField(
                 values.forEach { v ->
                     DropdownMenuItem(
                         onClick = {
-                            onValueChange?.invoke(v.value)
+                            state.setTextAndPlaceCursorAtEnd(v.value)
                             expanded = false
                             val isCustom = v.value.isBlank()
                             if (isCustom) {
@@ -146,6 +147,7 @@ private fun SpinnerFieldPreview() {
                 .padding(Spacing.xs),
         ) {
             SpinnerField(
+                state = rememberTextFieldState(),
                 label = {
                     Text("Title")
                 },

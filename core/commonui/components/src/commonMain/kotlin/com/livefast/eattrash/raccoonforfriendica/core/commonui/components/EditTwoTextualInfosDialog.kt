@@ -9,6 +9,8 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.text.input.TextFieldLineLimits
+import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.material3.BasicAlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
@@ -17,16 +19,11 @@ import androidx.compose.material3.TextField
 import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.material3.surfaceColorAtElevation
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.input.KeyboardType
-import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.livefast.eattrash.raccoonforfriendica.core.appearance.theme.CornerSize
@@ -51,7 +48,7 @@ fun EditTwoTextualInfosDialog(
     keyboardType2: KeyboardType = KeyboardType.Text,
     isError2: Boolean = false,
     singleLine: Boolean = false,
-    onClose: ((String?, String?) -> Unit)? = null,
+    onClose: ((value1: String?, value2: String?) -> Unit)? = null,
 ) {
     BasicAlertDialog(
         modifier = modifier.clip(RoundedCornerShape(CornerSize.xxl)),
@@ -97,11 +94,12 @@ private fun EditTwoTextualInfosDialogContent(
     singleLine: Boolean = false,
     onClose: ((String?, String?) -> Unit)? = null,
 ) {
-    var textFieldValue1 by remember {
-        mutableStateOf(TextFieldValue(text = value1))
-    }
-    var textFieldValue2 by remember {
-        mutableStateOf(TextFieldValue(text = value2))
+    val textFieldState1 = rememberTextFieldState(initialText = value1)
+    val textFieldState2 = rememberTextFieldState(initialText = value2)
+    val lineLimits = if (singleLine) {
+        TextFieldLineLimits.SingleLine
+    } else {
+        TextFieldLineLimits.MultiLine(minHeightInLines = minLines, maxHeightInLines = maxLines)
     }
 
     Column(
@@ -117,16 +115,14 @@ private fun EditTwoTextualInfosDialogContent(
             style = MaterialTheme.typography.titleMedium,
             color = MaterialTheme.colorScheme.onBackground,
         )
+
         Spacer(modifier = Modifier.height(Spacing.s))
 
         TextField(
             modifier = Modifier.fillMaxWidth(),
-            minLines = minLines,
-            maxLines = maxLines,
-            singleLine = singleLine,
+            lineLimits = lineLimits,
             isError = isError1,
-            colors =
-            TextFieldDefaults.colors(
+            colors = TextFieldDefaults.colors(
                 focusedContainerColor = Color.Transparent,
                 unfocusedContainerColor = Color.Transparent,
                 disabledContainerColor = Color.Transparent,
@@ -138,22 +134,16 @@ private fun EditTwoTextualInfosDialogContent(
                 )
             },
             textStyle = MaterialTheme.typography.bodyMedium,
-            value = textFieldValue1,
+            state = textFieldState1,
             placeholder = placeHolder1?.let { { Text(text = it) } },
-            keyboardOptions =
-            KeyboardOptions(
+            keyboardOptions = KeyboardOptions(
                 keyboardType = keyboardType1,
             ),
-            onValueChange = { value ->
-                textFieldValue1 = value
-            },
         )
 
         TextField(
             modifier = Modifier.fillMaxWidth(),
-            minLines = minLines,
-            maxLines = maxLines,
-            singleLine = singleLine,
+            lineLimits = lineLimits,
             isError = isError2,
             colors =
             TextFieldDefaults.colors(
@@ -168,21 +158,18 @@ private fun EditTwoTextualInfosDialogContent(
                 )
             },
             textStyle = MaterialTheme.typography.bodyMedium,
-            value = textFieldValue2,
+            state = textFieldState2,
             placeholder = placeHolder2?.let { { Text(text = it) } },
-            keyboardOptions =
-            KeyboardOptions(
+            keyboardOptions = KeyboardOptions(
                 keyboardType = keyboardType2,
             ),
-            onValueChange = { value ->
-                textFieldValue2 = value
-            },
         )
 
         Spacer(modifier = Modifier.height(Spacing.xs))
+
         Button(
             onClick = {
-                onClose?.invoke(textFieldValue1.text, textFieldValue2.text)
+                onClose?.invoke(textFieldState1.text.toString(), textFieldState2.text.toString())
             },
         ) {
             Text(text = LocalStrings.current.buttonConfirm)
