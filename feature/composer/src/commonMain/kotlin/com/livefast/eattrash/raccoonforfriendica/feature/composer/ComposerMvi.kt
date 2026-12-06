@@ -6,6 +6,7 @@ import com.livefast.eattrash.raccoonforfriendica.domain.content.data.AttachmentM
 import com.livefast.eattrash.raccoonforfriendica.domain.content.data.CircleModel
 import com.livefast.eattrash.raccoonforfriendica.domain.content.data.EmojiModel
 import com.livefast.eattrash.raccoonforfriendica.domain.content.data.PollModel
+import com.livefast.eattrash.raccoonforfriendica.domain.content.data.PollOptionModel
 import com.livefast.eattrash.raccoonforfriendica.domain.content.data.PostModel
 import com.livefast.eattrash.raccoonforfriendica.domain.content.data.QuotePolicy
 import com.livefast.eattrash.raccoonforfriendica.domain.content.data.TagModel
@@ -28,6 +29,22 @@ sealed interface PublicationType {
     data class Scheduled(val date: String) : PublicationType
 
     data object Draft : PublicationType
+}
+
+data class EditablePollOption(val id: Long, val title: String = "")
+
+data class EditablePoll(
+    val id: String = "",
+    val expiresAt: String? = null,
+    val multiple: Boolean = false,
+    val options: List<EditablePollOption> = emptyList(),
+) {
+    fun toModel(): PollModel = PollModel(
+        id = id,
+        expiresAt = expiresAt,
+        multiple = multiple,
+        options = options.map { PollOptionModel(title = it.title) },
+    )
 }
 
 interface ComposerMvi : Mvi<ComposerMvi.Intent, ComposerMvi.State, ComposerMvi.Effect> {
@@ -119,9 +136,9 @@ interface ComposerMvi : Mvi<ComposerMvi.Intent, ComposerMvi.State, ComposerMvi.E
 
         data object AddPollOption : Intent
 
-        data class EditPollOption(val index: Int, val title: String) : Intent
+        data class EditPollOption(val id: Long, val title: String) : Intent
 
-        data class RemovePollOption(val index: Int) : Intent
+        data class RemovePollOption(val id: Long) : Intent
 
         data class SetPollMultiple(val multiple: Boolean) : Intent
 
@@ -148,7 +165,7 @@ interface ComposerMvi : Mvi<ComposerMvi.Intent, ComposerMvi.State, ComposerMvi.E
         val availableVisibilities: List<Visibility> = emptyList(),
         val sensitive: Boolean = false,
         val attachments: List<AttachmentModel> = emptyList(),
-        val poll: PollModel? = null,
+        val poll: EditablePoll? = null,
         val loading: Boolean = false,
         val availableCircles: List<CircleModel> = emptyList(),
         val hasSpoiler: Boolean = false,

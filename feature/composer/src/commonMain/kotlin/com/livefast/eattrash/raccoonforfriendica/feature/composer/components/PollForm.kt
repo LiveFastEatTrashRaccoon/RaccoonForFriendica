@@ -4,14 +4,20 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.text.input.TextFieldLineLimits
+import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
+import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusDirection
@@ -24,16 +30,17 @@ import com.livefast.eattrash.raccoonforfriendica.core.commonui.content.SettingsS
 import com.livefast.eattrash.raccoonforfriendica.core.l10n.LocalStrings
 import com.livefast.eattrash.raccoonforfriendica.core.resources.LocalResources
 import com.livefast.eattrash.raccoonforfriendica.core.utils.datetime.getFormattedDate
-import com.livefast.eattrash.raccoonforfriendica.domain.content.data.PollModel
+import com.livefast.eattrash.raccoonforfriendica.feature.composer.EditablePoll
+import kotlinx.coroutines.flow.drop
 
 @Composable
 internal fun PollForm(
-    poll: PollModel,
+    poll: EditablePoll,
     optionLimit: Int = Int.MAX_VALUE,
     onChangeMultiple: ((Boolean) -> Unit)? = null,
     onAddOption: (() -> Unit)? = null,
-    onRemoveOption: ((Int) -> Unit)? = null,
-    onEditOption: ((Int, String) -> Unit)? = null,
+    onRemoveOption: ((Long) -> Unit)? = null,
+    onEditOption: ((Long, String) -> Unit)? = null,
     onEditExpirationDate: (() -> Unit)? = null,
 ) {
     val focusManager = LocalFocusManager.current
@@ -62,53 +69,56 @@ internal fun PollForm(
         }
     }
     poll.options.forEachIndexed { idx, option ->
-        OutlinedTextField(
-            modifier =
-            Modifier
-                .fillMaxWidth()
-                .padding(
-                    vertical = Spacing.xs,
-                    horizontal = Spacing.s,
+        key(option.id) {
+            val titleState = rememberTextFieldState(option.title)
+            val currentOnEditOption by rememberUpdatedState(onEditOption)
+            LaunchedEffect(titleState) {
+                snapshotFlow { titleState.text.toString() }.drop(1).collect {
+                    currentOnEditOption?.invoke(option.id, it)
+                }
+            }
+
+            OutlinedTextField(
+                modifier =
+                Modifier
+                    .fillMaxWidth()
+                    .padding(
+                        vertical = Spacing.xs,
+                        horizontal = Spacing.s,
+                    ),
+                label = {
+                    Text(
+                        text =
+                        buildString {
+                            append(LocalStrings.current.createPostPollOptionLabel)
+                            append(" ${idx + 1}")
+                        },
+                    )
+                },
+                textStyle = MaterialTheme.typography.bodySmall,
+                lineLimits = TextFieldLineLimits.SingleLine,
+                state = titleState,
+                keyboardOptions = KeyboardOptions(
+                    keyboardType = KeyboardType.Text,
+                    imeAction = ImeAction.Next,
                 ),
-            label = {
-                Text(
-                    text =
-                    buildString {
-                        append(LocalStrings.current.createPostPollOptionLabel)
-                        append(" ${idx + 1}")
-                    },
-                )
-            },
-            textStyle = MaterialTheme.typography.bodySmall,
-            maxLines = 1,
-            value = option.title,
-            onValueChange = {
-                onEditOption?.invoke(idx, it)
-            },
-            keyboardOptions =
-            KeyboardOptions(
-                keyboardType = KeyboardType.Text,
-                imeAction = ImeAction.Next,
-            ),
-            keyboardActions =
-            KeyboardActions(
-                onNext = {
+                onKeyboardAction = {
                     focusManager.moveFocus(FocusDirection.Down)
                 },
-            ),
-            trailingIcon = {
-                IconButton(
-                    onClick = {
-                        onRemoveOption?.invoke(idx)
-                    },
-                ) {
-                    Icon(
-                        imageVector = LocalResources.current.close,
-                        contentDescription = LocalStrings.current.buttonClose,
-                    )
-                }
-            },
-        )
+                trailingIcon = {
+                    IconButton(
+                        onClick = {
+                            onRemoveOption?.invoke(option.id)
+                        },
+                    ) {
+                        Icon(
+                            imageVector = LocalResources.current.close,
+                            contentDescription = LocalStrings.current.buttonClose,
+                        )
+                    }
+                },
+            )
+        }
     }
     SettingsSwitchRow(
         title = LocalStrings.current.createPostPollItemMultiple,
@@ -126,7 +136,7 @@ internal fun PollForm(
             } else {
                 append(
                     getFormattedDate(
-                        iso8601Timestamp = poll.expiresAt.orEmpty(),
+                        iso8601Timestamp = poll.expiresAt,
                         format = "dd/MM/yy HH:mm",
                     ),
                 )

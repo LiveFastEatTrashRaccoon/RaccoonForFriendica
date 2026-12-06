@@ -879,11 +879,11 @@ fun ComposerScreen(
                     onAddOption = {
                         model.reduce(ComposerMvi.Intent.AddPollOption)
                     },
-                    onEditOption = { idx, text ->
-                        model.reduce(ComposerMvi.Intent.EditPollOption(idx, text))
+                    onEditOption = { id, text ->
+                        model.reduce(ComposerMvi.Intent.EditPollOption(id = id, title = text))
                     },
-                    onRemoveOption = { idx ->
-                        model.reduce(ComposerMvi.Intent.RemovePollOption(idx))
+                    onRemoveOption = { id ->
+                        model.reduce(ComposerMvi.Intent.RemovePollOption(id))
                     },
                     onEditExpirationDate = {
                         pollExpirationMillis =
