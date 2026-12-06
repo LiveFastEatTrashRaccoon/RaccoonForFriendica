@@ -17,6 +17,7 @@ captures
 !*.xcodeproj/project.xcworkspace/
 !*.xcworkspace/contents.xcworkspacedata
 **/xcshareddata/WorkspaceSettings.xcsettings
-
+.agents/NOTES.md
+analysis/
 # ignore .properties with private configs
 build.properties

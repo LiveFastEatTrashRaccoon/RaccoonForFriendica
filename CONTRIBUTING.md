@@ -5,29 +5,25 @@ with the Kotlin Multiplatform plugin installed, which will automatically detect 
 download the necessary dependencies for you.
 
 The project uses Gradle with the Android Gradle Plugin (AGP), so please make sure you use a
-compatible version of Android Studio — you can have a look
-[here](https://developer.android.com/build/releases/gradle-plugin?hl=en#android_gradle_plugin_and_android_studio_compatibility)
-for the compatibility matrix between versions of Gradle, AGP and Android Studio and
-[here](https://kotlinlang.org/docs/multiplatform-compatibility-guide.html)
-for the compatibility between the Kotlin Multiplatform plugin, Kotlin, Gradle and AGP.
-Alternatively, you can try and use IntelliJ IDEA but some extra steps may be needed to ensure
-everything fits and runs together.
+compatible version of Android Studio or IntelliJ IDEA.
 
-In order for Gradle to build, you will need to have a JDK installed on your local development
-machine, if you are using stock Android Studio it ships with the default JetBrains runtime, you
-could have a look in the Settings dialog under the section "Build, Execution, Deployment" > "Build
-Tools" > "Gradle" in the "Gradle JDK" location drop-down menu.
+You can have a look [here](https://kotlinlang.org/docs/multiplatform-compatibility-guide.html)
+for the compatibility between the Kotlin Multiplatform plugin, Kotlin, Gradle and AGP.
+
+In order for Gradle to build, you will need to have a JDK installed on your local machine,
+if you are using stock Android Studio or IJ, you could have a look in the Settings dialog under the
+section "Build, Execution, Deployment" > "Build Tools" > "Gradle" in the "Gradle JDK" drop-down.
 
 If you want to use a custom JDK (e.g. under Linux you want to try OpenJDK instead), please make
-sure that it has a suitable version, according
-to [this page](https://docs.gradle.org/current/userguide/compatibility.html).
+sure that it has a suitable version, according to
+[this page](https://docs.gradle.org/current/userguide/compatibility.html).
 
 Since building this project requires quite a lot of RAM due to its multi-module structure
-and to the fact that it is quite a complex project, please make sure that the `gradle.properties`
-file in the root folder contains proper memory settings for the JVM and the Kotlin compile daemon:
+and to its inherent complexity, please make sure that the `gradle.properties` in the root folder
+contains proper memory settings for JVM and compile daemon:
 
 ```properties
-org.gradle.jvmargs=-Xmx4096M -Dfile.encoding=UTF-8 -Dkotlin.daemon.jvm.options\="-Xmx8192M"
+org.gradle.jvmargs=-Xmx8192M -Dfile.encoding=UTF-8 -Dkotlin.daemon.jvm.options\="-Xmx8192M"
 ```
 
 Finally, this app uses Sentry for crash reporting, but its configuration is not committed in the
@@ -38,7 +34,24 @@ empty `build.properties` file in the `core/utils` directory with the following c
 sentry_dsn=dummy_dsn
 ```
 
-## Release checklists
+## How to submit a PR
+
+Make the purpose of the PR clear (ideally linking it to an open issue) to justify the "why" it
+should be merged. You can also use the labels to indicate its type.
+
+In the PR description, please include a summary of the interventions to make the "how"
+understandable. You can list the files which were impacted or include synthetic commit descriptions.
+
+If possible, split your changes into isolated and meaningful commits, so that they can be reviewed
+one by one in chronological order, with no rewrites of the same lines in different changesets.
+
+New code should be covered by tests and, before submitting, make sure to run verification tasks
+(spotlessCheck, detekt and check).
+
+In this project we have no strong opinions about AI, except in that AI-assisted contributions should
+be reviewed and understood by the author.
+
+## How to publish a release
 
 Symbols used in version numbers:
 
@@ -52,7 +65,7 @@ Symbols used in version numbers:
 
 #### Beta releases
 
-In order to create version `α.β.γ-betaδ`
+Checklist to create version `α.β.γ-betaδ`:
 
 - [ ] checkout the `master` branch
 - [ ] increment `buildNumber` (ε) and `versionName` (α.β.γ-betaδ) in `gradle.properties`
@@ -66,7 +79,7 @@ In order to create version `α.β.γ-betaδ`
 
 #### Stable releases
 
-In order to create version `α.β.γ`
+Checklist to create version `α.β.γ`:
 
 - [ ] checkout the `master` branch
 - [ ] increment `buildNumber` (ε) and `versionName` (α.β.γ-betaδ) in `gradle.properties`
