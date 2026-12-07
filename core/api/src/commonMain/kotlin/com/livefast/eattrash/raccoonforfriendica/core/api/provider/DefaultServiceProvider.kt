@@ -207,6 +207,7 @@ class DefaultServiceProvider(
                         Json {
                             isLenient = true
                             ignoreUnknownKeys = true
+                            coerceInputValues = true
                         },
                     )
                 }

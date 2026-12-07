@@ -5,6 +5,7 @@ import kotlinx.serialization.Serializable
 
 @Serializable
 data class Instance(
+    @SerialName("api_versions") val apiVersions: Map<String, Int> = emptyMap(),
     @SerialName("configuration") val configuration: InstanceConfiguration? = null,
     @SerialName("contact") val contact: InstanceContact? = null,
     @SerialName("description") val description: String? = null,

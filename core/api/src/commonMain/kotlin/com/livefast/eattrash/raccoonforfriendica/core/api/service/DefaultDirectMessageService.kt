@@ -14,8 +14,6 @@ import io.ktor.client.request.get
 import io.ktor.client.request.parameter
 import io.ktor.client.request.post
 import io.ktor.client.request.setBody
-import io.ktor.http.ContentType
-import io.ktor.http.contentType
 
 @AssistedInject
 class DefaultDirectMessageService(@Assisted private val baseUrl: String, @Assisted private val client: HttpClient) :
@@ -47,7 +45,6 @@ class DefaultDirectMessageService(@Assisted private val baseUrl: String, @Assist
 
     override suspend fun create(data: FormDataContent): FriendicaPrivateMessage =
         client.post("$baseUrl/direct_messages/new") {
-            contentType(ContentType.Application.Json)
             setBody(data)
         }.body()
 

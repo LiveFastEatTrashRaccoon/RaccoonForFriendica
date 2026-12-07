@@ -21,7 +21,17 @@ data class CredentialAccount(
     @SerialName("noindex") val noIndex: Boolean = false,
     @SerialName("note") val note: String? = null,
     @SerialName("source") val source: AccountSource? = null,
+    @SerialName("state") val state: AccountState? = null,
     @SerialName("statuses_count") val statusesCount: Int = 0,
     @SerialName("url") val url: String? = null,
     @SerialName("username") val username: String,
+)
+
+@Serializable
+data class AccountState(
+    @SerialName("approved") val approved: Boolean = false,
+    @SerialName("confirmed") val confirmed: Boolean = false,
+    @SerialName("functional") val functional: Boolean = false,
+    @SerialName("error") val error: String? = null,
+    @SerialName("error_code") val errorCode: String? = null,
 )

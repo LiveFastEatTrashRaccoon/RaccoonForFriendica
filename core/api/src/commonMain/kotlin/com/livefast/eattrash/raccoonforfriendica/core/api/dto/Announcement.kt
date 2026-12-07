@@ -13,6 +13,7 @@ data class Announcement(
     @SerialName("mentions") val mentions: List<StatusMention> = emptyList(),
     @SerialName("published_at") val publishedAt: String? = null,
     @SerialName("reactions") val reactions: List<StatusReaction> = emptyList(),
+    @SerialName("reactions_allowed") val reactionsAllowed: Boolean? = null,
     @SerialName("read") val read: Boolean = false,
     @SerialName("starts_at") val startsAt: String? = null,
     @SerialName("statuses") val statuses: List<StatusReference> = emptyList(),

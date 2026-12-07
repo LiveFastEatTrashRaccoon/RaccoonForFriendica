@@ -32,8 +32,10 @@ import io.ktor.http.contentType
 class DefaultUserService(@Assisted private val baseUrl: String, @Assisted private val client: HttpClient) :
     UserService {
 
-    override suspend fun verifyCredentials(): CredentialAccount =
-        client.get("$baseUrl/v1/accounts/verify_credentials").body()
+    override suspend fun verifyCredentials(allowNonFunctional: Boolean?): CredentialAccount =
+        client.get("$baseUrl/v1/accounts/verify_credentials") {
+            parameter("allow_nonfunctional", allowNonFunctional)
+        }.body()
 
     override suspend fun getById(id: String): Account = client.get("$baseUrl/v1/accounts/$id").body()
 
@@ -167,19 +169,16 @@ class DefaultUserService(@Assisted private val baseUrl: String, @Assisted privat
 
     override suspend fun updateProfile(content: FormDataContent): Account =
         client.patch("$baseUrl/v1/accounts/update_credentials") {
-            contentType(ContentType.Application.Json)
             setBody(content)
         }.body()
 
     override suspend fun updateProfileImage(content: MultiPartFormDataContent): Account =
         client.patch("$baseUrl/v1/accounts/update_credentials") {
-            contentType(ContentType.Application.Json)
             setBody(content)
         }.body()
 
     override suspend fun updatePersonalNote(id: String, data: FormDataContent): Relationship =
         client.post("$baseUrl/v1/accounts/$id/note") {
-            contentType(ContentType.Application.Json)
             setBody(data)
         }.body()
 

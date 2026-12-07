@@ -73,13 +73,15 @@ internal fun AnnouncementCard(
         }
 
         // reactions
-        AnnouncementReactions(
-            modifier = Modifier.fillMaxWidth().padding(top = Spacing.s),
-            reactions = announcement.reactions,
-            onAddNew = onAddNewReaction,
-            onAdd = onAddReaction,
-            onRemove = onRemoveReaction,
-        )
+        if (announcement.reactionsAllowed) {
+            AnnouncementReactions(
+                modifier = Modifier.fillMaxWidth().padding(top = Spacing.s),
+                reactions = announcement.reactions,
+                onAddNew = onAddNewReaction,
+                onAdd = onAddReaction,
+                onRemove = onRemoveReaction,
+            )
+        }
 
         // publish date
         Row {

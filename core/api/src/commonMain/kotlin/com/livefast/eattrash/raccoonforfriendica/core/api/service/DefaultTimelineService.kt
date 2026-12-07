@@ -25,12 +25,20 @@ class DefaultTimelineService(@Assisted private val baseUrl: String, @Assisted pr
             parameter("local", local)
         }.body()
 
-    override suspend fun getHome(maxId: String?, minId: String?, limit: Int): List<Status> =
-        client.get("$baseUrl/v1/timelines/home") {
-            parameter("max_id", maxId)
-            parameter("min_id", minId)
-            parameter("limit", limit)
-        }.body()
+    override suspend fun getHome(
+        maxId: String?,
+        minId: String?,
+        limit: Int,
+        filter: HomeTimelineFilter?,
+    ): List<Status> = client.get("$baseUrl/v1/timelines/home") {
+        parameter("max_id", maxId)
+        parameter("min_id", minId)
+        parameter("limit", limit)
+        parameter("exclude_direct", filter?.excludeDirect)
+        parameter("exclude_reblogs", filter?.excludeReblogs)
+        parameter("exclude_quotes", filter?.excludeQuotes)
+        parameter("exclude_replies", filter?.excludeReplies)
+    }.body()
 
     override suspend fun getHashtag(hashtag: String, maxId: String?, minId: String?, limit: Int): Page<Status> {
         val response = client.get("$baseUrl/v1/timelines/tag/$hashtag") {

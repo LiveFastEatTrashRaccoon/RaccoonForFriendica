@@ -15,8 +15,6 @@ import io.ktor.client.request.get
 import io.ktor.client.request.post
 import io.ktor.client.request.put
 import io.ktor.client.request.setBody
-import io.ktor.http.ContentType
-import io.ktor.http.contentType
 import io.ktor.http.isSuccess
 
 @AssistedInject
@@ -25,13 +23,11 @@ class DefaultMediaService(@Assisted private val baseUrl: String, @Assisted priva
     override suspend fun getBy(id: String): MediaAttachment = client.get("$baseUrl/v1/media/$id").body()
 
     override suspend fun create(content: MultiPartFormDataContent): MediaAttachment = client.post("$baseUrl/v2/media") {
-        contentType(ContentType.Application.Json)
         setBody(content)
     }.body()
 
     override suspend fun update(id: String, content: FormDataContent): MediaAttachment =
         client.put("$baseUrl/v1/media/$id") {
-            contentType(ContentType.Application.Json)
             setBody(content)
         }.body()
 

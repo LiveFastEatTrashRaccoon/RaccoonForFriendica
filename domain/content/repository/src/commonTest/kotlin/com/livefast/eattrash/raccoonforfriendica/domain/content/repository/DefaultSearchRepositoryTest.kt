@@ -48,6 +48,13 @@ class DefaultSearchRepositoryTest {
     }
 
     @Test
+    fun `given blank query when search then return empty list without calling service`() = runTest {
+        val result = sut.search("   ", SearchResultType.Posts)
+
+        assertEquals(emptyList(), result)
+    }
+
+    @Test
     fun `given posts type when search then return posts`() = runTest {
         everySuspend {
             searchService.search(
