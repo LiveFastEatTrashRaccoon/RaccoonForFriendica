@@ -46,6 +46,14 @@ enum class NotificationType {
 
     @SerialName("moderation_warning")
     MODERATION_WARNING,
+
+    @SerialName("added_to_collection")
+    ADDED_TO_COLLECTION,
+
+    @SerialName("collection_update")
+    COLLECTION_UPDATE,
+
+    UNKNOWN,
 }
 
 val NotificationType.serialName: String

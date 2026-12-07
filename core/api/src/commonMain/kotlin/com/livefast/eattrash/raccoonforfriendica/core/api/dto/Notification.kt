@@ -10,5 +10,5 @@ data class Notification(
     @SerialName("dismissed") val dismissed: Boolean = false,
     @SerialName("id") val id: String,
     @SerialName("status") val status: Status? = null,
-    @SerialName("type") val type: NotificationType,
+    @SerialName("type") val type: NotificationType = NotificationType.UNKNOWN,
 )
