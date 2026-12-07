@@ -12,7 +12,9 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.text.input.TextFieldLineLimits
+import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.foundation.text.input.clearText
+import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -32,8 +34,6 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.tooling.preview.Preview
-import androidx.compose.ui.tooling.preview.PreviewParameter
-import androidx.compose.ui.tooling.preview.PreviewParameterProvider
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.toSize
 import com.livefast.eattrash.raccoonforfriendica.core.appearance.theme.ANCILLARY_TEXT_ALPHA
@@ -45,8 +45,7 @@ import com.livefast.eattrash.raccoonforfriendica.core.resources.LocalResources
 
 @Composable
 fun SearchField(
-    value: String,
-    onValueChange: (String) -> Unit,
+    textFieldState: TextFieldState,
     modifier: Modifier = Modifier,
     textStyle: TextStyle = MaterialTheme.typography.bodyMedium,
     backgroundColor: Color = MaterialTheme.colorScheme.surfaceColorAtElevation(5.dp),
@@ -58,7 +57,6 @@ fun SearchField(
             imeAction = ImeAction.Search,
         ),
 ) {
-    val state = rememberBridgedTextFieldState(value = value, onValueChange = onValueChange)
     val textColor = MaterialTheme.colorScheme.onBackground
     var height by remember { mutableFloatStateOf(0f) }
 
@@ -66,7 +64,7 @@ fun SearchField(
         modifier = modifier.onGloballyPositioned {
             height = it.size.toSize().height
         },
-        state = state,
+        state = textFieldState,
         keyboardOptions = keyboardOptions,
         lineLimits = TextFieldLineLimits.SingleLine,
         cursorBrush = SolidColor(textColor),
@@ -101,7 +99,7 @@ fun SearchField(
                 ) {
                     innerTextField()
 
-                    if (state.text.isEmpty() && hint != null) {
+                    if (textFieldState.text.isEmpty() && hint != null) {
                         Text(
                             text = hint,
                             color = textColor.copy(ANCILLARY_TEXT_ALPHA),
@@ -110,13 +108,13 @@ fun SearchField(
                     }
                 }
 
-                if (state.text.isNotEmpty()) {
+                if (textFieldState.text.isNotEmpty()) {
                     Icon(
                         modifier =
                         Modifier
                             .size(IconSize.s)
                             .clickable {
-                                state.clearText()
+                                textFieldState.clearText()
                             },
                         imageVector = LocalResources.current.cancel,
                         contentDescription = LocalStrings.current.actionClear,
@@ -128,25 +126,13 @@ fun SearchField(
     )
 }
 
-private data class SearchFieldPreviewParameter(val value: String)
-
-private class SearchFieldPreviewParameterProvider : PreviewParameterProvider<SearchFieldPreviewParameter> {
-    override val values = sequenceOf(
-        SearchFieldPreviewParameter(value = ""),
-        SearchFieldPreviewParameter(value = "Text"),
-    )
-}
-
 @Composable
 @Preview
-private fun SearchFieldPreview(
-    @PreviewParameter(SearchFieldPreviewParameterProvider::class) param: SearchFieldPreviewParameter,
-) {
+private fun SearchFieldPreview() {
     PreviewWrapper {
         SearchField(
             hint = LocalStrings.current.actionSearch,
-            value = param.value,
-            onValueChange = {},
+            textFieldState = rememberTextFieldState(initialText = "Text"),
         )
     }
 }

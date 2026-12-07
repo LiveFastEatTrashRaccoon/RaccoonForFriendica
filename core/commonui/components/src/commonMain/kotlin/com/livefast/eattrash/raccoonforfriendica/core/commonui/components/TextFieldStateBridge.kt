@@ -6,7 +6,6 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.text.input.KeyboardActionHandler
 import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.foundation.text.input.rememberTextFieldState
-import androidx.compose.foundation.text.input.setTextAndPlaceCursorAtEnd
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -73,40 +72,6 @@ fun rememberBridgedTextFieldState(value: TextFieldValue, onValueChange: (TextFie
                             end = value.selection.end.coerceIn(0, length),
                         )
                 }
-            }
-        }
-    }
-
-    return state
-}
-
-@Composable
-fun rememberBridgedTextFieldState(value: String, onValueChange: (String) -> Unit): TextFieldState {
-    val state = rememberTextFieldState(initialText = value)
-    val valueChangeCallback by rememberUpdatedState(onValueChange)
-    val currentValue by rememberUpdatedState(value)
-    val pendingEmitted = remember(state) { ArrayDeque<String>() }
-
-    LaunchedEffect(state) {
-        snapshotFlow { state.text.toString() }.drop(1).collect { emitted ->
-            if (emitted != currentValue) {
-                if (pendingEmitted.size >= MAX_PENDING_EMISSIONS) {
-                    pendingEmitted.removeFirst()
-                }
-                pendingEmitted.addLast(emitted)
-                valueChangeCallback(emitted)
-            }
-        }
-    }
-
-    LaunchedEffect(state, value) {
-        val echoIndex = pendingEmitted.indexOfFirst { it == value }
-        if (echoIndex >= 0) {
-            repeat(echoIndex + 1) { pendingEmitted.removeFirst() }
-        } else {
-            pendingEmitted.clear()
-            if (state.text.toString() != value) {
-                state.setTextAndPlaceCursorAtEnd(value)
             }
         }
     }

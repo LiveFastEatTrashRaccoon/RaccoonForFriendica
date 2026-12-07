@@ -15,12 +15,12 @@ import dev.zacsweers.metro.ContributesIntoMap
 import dev.zacsweers.metrox.viewmodel.ViewModelAssistedFactory
 import dev.zacsweers.metrox.viewmodel.ViewModelAssistedFactoryKey
 import kotlinx.coroutines.FlowPreview
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.debounce
-import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.flow.launchIn
-import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.onEach
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlin.time.Duration.Companion.milliseconds
 
@@ -34,13 +34,12 @@ class AddTimelineTypeViewModel(
     by DefaultMviDelegate(initialState = AddTimelineTypeMvi.State()),
     AddTimelineTypeMvi {
 
+    private val queryFlow = MutableStateFlow("")
     private var circles: List<CircleModel> = emptyList()
 
     init {
         viewModelScope.launch {
-            uiState
-                .map { it.query }
-                .distinctUntilChanged()
+            queryFlow
                 .drop(1)
                 .debounce(750.milliseconds)
                 .onEach { query ->
@@ -58,11 +57,7 @@ class AddTimelineTypeViewModel(
     }
 
     private fun handleSetQuery(query: String) {
-        viewModelScope.launch {
-            viewModelScope.launch {
-                updateState { it.copy(query = query) }
-            }
-        }
+        queryFlow.update { query }
     }
 
     private suspend fun populate() {

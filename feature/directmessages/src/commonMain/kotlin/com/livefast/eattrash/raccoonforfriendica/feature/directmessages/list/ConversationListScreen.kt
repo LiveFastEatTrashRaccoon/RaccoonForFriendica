@@ -261,7 +261,6 @@ fun ConversationListScreen(model: ConversationListMvi, modifier: Modifier = Modi
         val dialogUiState by selectUserModel.uiState.collectAsStateWithLifecycle()
 
         SelectUserDialog(
-            query = dialogUiState.query,
             users = dialogUiState.users,
             autoloadImages = uiState.autoloadImages,
             loading = dialogUiState.loading,
