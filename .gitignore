@@ -18,6 +18,7 @@ captures
 !*.xcworkspace/contents.xcworkspacedata
 **/xcshareddata/WorkspaceSettings.xcsettings
 .agents/NOTES.md
+.agents/skills/
 analysis/
 # ignore .properties with private configs
 build.properties

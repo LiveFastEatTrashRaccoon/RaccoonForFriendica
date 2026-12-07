@@ -54,56 +54,57 @@ import kotlin.reflect.cast
 @ContributesBinding(AppScope::class)
 @Inject
 class DefaultServiceFactory(
-    private val announcementServiceFactory: AnnouncementServiceFactory,
-    private val appServiceFactory: AppServiceFactory,
-    private val collectionServiceFactory: CollectionServiceFactory,
-    private val directMessageServiceFactory: DirectMessageServiceFactory,
-    private val eventServiceFactory: EventServiceFactory,
-    private val followRequestServiceFactory: FollowRequestServiceFactory,
-    private val instanceServiceFactory: InstanceServiceFactory,
-    private val listServiceFactory: ListServiceFactory,
-    private val markerServiceFactory: MarkerServiceFactory,
-    private val mediaServiceFactory: MediaServiceFactory,
-    private val notificationServiceFactory: NotificationServiceFactory,
-    private val photoAlbumServiceFactory: PhotoAlbumServiceFactory,
-    private val photoServiceFactory: PhotoServiceFactory,
-    private val pollServiceFactory: PollServiceFactory,
-    private val pushServiceFactory: PushServiceFactory,
-    private val reportServiceFactory: ReportServiceFactory,
-    private val searchServiceFactory: SearchServiceFactory,
-    private val statusServiceFactory: StatusServiceFactory,
-    private val tagsServiceFactory: TagsServiceFactory,
-    private val timelineServiceFactory: TimelineServiceFactory,
-    private val trendsServiceFactory: TrendsServiceFactory,
-    private val userServiceFactory: UserServiceFactory,
+    announcementServiceFactory: AnnouncementServiceFactory,
+    appServiceFactory: AppServiceFactory,
+    collectionServiceFactory: CollectionServiceFactory,
+    directMessageServiceFactory: DirectMessageServiceFactory,
+    eventServiceFactory: EventServiceFactory,
+    followRequestServiceFactory: FollowRequestServiceFactory,
+    instanceServiceFactory: InstanceServiceFactory,
+    listServiceFactory: ListServiceFactory,
+    markerServiceFactory: MarkerServiceFactory,
+    mediaServiceFactory: MediaServiceFactory,
+    notificationServiceFactory: NotificationServiceFactory,
+    photoAlbumServiceFactory: PhotoAlbumServiceFactory,
+    photoServiceFactory: PhotoServiceFactory,
+    pollServiceFactory: PollServiceFactory,
+    pushServiceFactory: PushServiceFactory,
+    reportServiceFactory: ReportServiceFactory,
+    searchServiceFactory: SearchServiceFactory,
+    statusServiceFactory: StatusServiceFactory,
+    tagsServiceFactory: TagsServiceFactory,
+    timelineServiceFactory: TimelineServiceFactory,
+    trendsServiceFactory: TrendsServiceFactory,
+    userServiceFactory: UserServiceFactory,
 ) : ServiceFactory {
 
+    private val factoryMap: Map<KClass<*>, (String, HttpClient) -> Any> = mapOf(
+        AnnouncementService::class to announcementServiceFactory::create,
+        AppService::class to appServiceFactory::create,
+        CollectionService::class to collectionServiceFactory::create,
+        DirectMessageService::class to directMessageServiceFactory::create,
+        EventService::class to eventServiceFactory::create,
+        FollowRequestService::class to followRequestServiceFactory::create,
+        InstanceService::class to instanceServiceFactory::create,
+        ListService::class to listServiceFactory::create,
+        MarkerService::class to markerServiceFactory::create,
+        MediaService::class to mediaServiceFactory::create,
+        NotificationService::class to notificationServiceFactory::create,
+        PhotoAlbumService::class to photoAlbumServiceFactory::create,
+        PhotoService::class to photoServiceFactory::create,
+        PollService::class to pollServiceFactory::create,
+        PushService::class to pushServiceFactory::create,
+        ReportService::class to reportServiceFactory::create,
+        SearchService::class to searchServiceFactory::create,
+        StatusService::class to statusServiceFactory::create,
+        TagsService::class to tagsServiceFactory::create,
+        TimelineService::class to timelineServiceFactory::create,
+        TrendsService::class to trendsServiceFactory::create,
+        UserService::class to userServiceFactory::create,
+    )
+
     override fun <T : Any> create(clazz: KClass<T>, baseUrl: String, client: HttpClient): T {
-        val service = when (clazz) {
-            AnnouncementService::class -> announcementServiceFactory.create(baseUrl, client)
-            AppService::class -> appServiceFactory.create(baseUrl, client)
-            CollectionService::class -> collectionServiceFactory.create(baseUrl, client)
-            DirectMessageService::class -> directMessageServiceFactory.create(baseUrl, client)
-            EventService::class -> eventServiceFactory.create(baseUrl, client)
-            FollowRequestService::class -> followRequestServiceFactory.create(baseUrl, client)
-            InstanceService::class -> instanceServiceFactory.create(baseUrl, client)
-            ListService::class -> listServiceFactory.create(baseUrl, client)
-            MarkerService::class -> markerServiceFactory.create(baseUrl, client)
-            MediaService::class -> mediaServiceFactory.create(baseUrl, client)
-            NotificationService::class -> notificationServiceFactory.create(baseUrl, client)
-            PhotoAlbumService::class -> photoAlbumServiceFactory.create(baseUrl, client)
-            PhotoService::class -> photoServiceFactory.create(baseUrl, client)
-            PollService::class -> pollServiceFactory.create(baseUrl, client)
-            PushService::class -> pushServiceFactory.create(baseUrl, client)
-            ReportService::class -> reportServiceFactory.create(baseUrl, client)
-            SearchService::class -> searchServiceFactory.create(baseUrl, client)
-            StatusService::class -> statusServiceFactory.create(baseUrl, client)
-            TagsService::class -> tagsServiceFactory.create(baseUrl, client)
-            TimelineService::class -> timelineServiceFactory.create(baseUrl, client)
-            TrendsService::class -> trendsServiceFactory.create(baseUrl, client)
-            UserService::class -> userServiceFactory.create(baseUrl, client)
-            else -> throw IllegalArgumentException("Unknown service class: ${clazz.simpleName}")
-        }
-        return clazz.cast(service)
+        val creator = requireNotNull(factoryMap[clazz]) { "Unknown service class: ${clazz.simpleName}" }
+        return clazz.cast(creator(baseUrl, client))
     }
 }
