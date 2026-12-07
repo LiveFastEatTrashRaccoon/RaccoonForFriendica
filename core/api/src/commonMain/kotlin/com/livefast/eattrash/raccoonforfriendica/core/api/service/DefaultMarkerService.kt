@@ -13,8 +13,6 @@ import io.ktor.client.request.get
 import io.ktor.client.request.parameter
 import io.ktor.client.request.post
 import io.ktor.client.request.setBody
-import io.ktor.http.ContentType
-import io.ktor.http.contentType
 
 @AssistedInject
 class DefaultMarkerService(@Assisted private val baseUrl: String, @Assisted private val client: HttpClient) :
@@ -27,7 +25,6 @@ class DefaultMarkerService(@Assisted private val baseUrl: String, @Assisted priv
     }.body()
 
     override suspend fun update(data: FormDataContent): Markers = client.post("$baseUrl/v1/markers") {
-        contentType(ContentType.Application.Json)
         setBody(data)
     }.body()
 }

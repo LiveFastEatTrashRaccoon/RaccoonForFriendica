@@ -9,8 +9,6 @@ import io.ktor.client.HttpClient
 import io.ktor.client.request.forms.FormDataContent
 import io.ktor.client.request.post
 import io.ktor.client.request.setBody
-import io.ktor.http.ContentType
-import io.ktor.http.contentType
 import io.ktor.http.isSuccess
 
 @AssistedInject
@@ -18,7 +16,6 @@ class DefaultReportService(@Assisted private val baseUrl: String, @Assisted priv
     ReportService {
 
     override suspend fun create(data: FormDataContent) = client.post("$baseUrl/v1/reports") {
-        contentType(ContentType.Application.Json)
         setBody(data)
     }.status.isSuccess()
 }

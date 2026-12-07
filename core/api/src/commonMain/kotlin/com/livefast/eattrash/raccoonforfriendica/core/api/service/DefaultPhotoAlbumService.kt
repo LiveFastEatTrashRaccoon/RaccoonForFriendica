@@ -11,8 +11,6 @@ import io.ktor.client.call.body
 import io.ktor.client.request.forms.FormDataContent
 import io.ktor.client.request.post
 import io.ktor.client.request.setBody
-import io.ktor.http.ContentType
-import io.ktor.http.contentType
 
 @AssistedInject
 class DefaultPhotoAlbumService(@Assisted private val baseUrl: String, @Assisted private val client: HttpClient) :
@@ -20,7 +18,6 @@ class DefaultPhotoAlbumService(@Assisted private val baseUrl: String, @Assisted 
 
     override suspend fun update(data: FormDataContent): FriendicaApiResult =
         client.post("$baseUrl/friendica/photoalbum/update") {
-            contentType(ContentType.Application.Json)
             setBody(data)
         }.body()
 
