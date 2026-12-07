@@ -646,6 +646,7 @@ internal fun Announcement.toModel() = AnnouncementModel(
     emojis = emojis.map { it.toModel() },
     published = publishedAt,
     reactions = reactions.map { it.toModel() },
+    reactionsAllowed = reactionsAllowed ?: true,
     read = read,
     updated = updatedAt,
 )

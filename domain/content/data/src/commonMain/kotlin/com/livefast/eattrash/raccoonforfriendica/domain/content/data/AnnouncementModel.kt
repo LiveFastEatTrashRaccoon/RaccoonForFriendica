@@ -8,4 +8,5 @@ data class AnnouncementModel(
     val updated: String? = null,
     val published: String? = null,
     val reactions: List<ReactionModel> = emptyList(),
+    val reactionsAllowed: Boolean = true,
 )
