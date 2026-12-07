@@ -15,156 +15,42 @@ import com.mohamedrejeb.ksoup.entities.KsoupEntities
 import com.mohamedrejeb.ksoup.html.parser.KsoupHtmlHandler
 import com.mohamedrejeb.ksoup.html.parser.KsoupHtmlParser
 
+private const val PARAGRAPH_BREAK_NEWLINES = 2
+private const val LIST_START_NEWLINES = 1
+private val QUOTE_INDENT = 8.sp
+private val HEADING_TAGS = setOf("h1", "h2", "h3", "h4", "h5", "h6")
+private val INLINE_SPAN_STYLES =
+    mapOf(
+        "b" to SpanStyle(fontWeight = FontWeight.Bold),
+        "strong" to SpanStyle(fontWeight = FontWeight.Bold),
+        "u" to SpanStyle(textDecoration = TextDecoration.Underline),
+        "i" to SpanStyle(fontStyle = FontStyle.Italic),
+        "em" to SpanStyle(fontStyle = FontStyle.Italic),
+        "s" to SpanStyle(textDecoration = TextDecoration.LineThrough),
+        "code" to SpanStyle(fontFamily = FontFamily.Monospace),
+    )
+
 fun String.parseHtml(
     linkColor: Color,
     quoteColor: Color,
     requiresHtmlDecode: Boolean = true,
     hideInlineQuotes: Boolean = false,
 ): AnnotatedString {
-    val builder = AnnotatedString.Builder()
-    var inOrderedList = false
-    var inInlineQuote = false
-    var orderedListIndex = 0
+    val context =
+        HtmlParseContext(
+            linkColor = linkColor,
+            quoteColor = quoteColor,
+            hideInlineQuotes = hideInlineQuotes,
+        )
     val handler =
         KsoupHtmlHandler
             .Builder()
             .onOpenTag { name, attributes, _ ->
-                when (name) {
-                    "p" -> {
-                        inInlineQuote = attributes["class"]?.contains("quote-inline") == true
-                        if (builder.length != 0) {
-                            // separate paragraphs with a blank line
-                            builder.appendLine().appendLine()
-                        }
-                    }
-
-                    "span" -> Unit
-
-                    "br" -> builder.appendLine()
-
-                    "a" -> {
-                        builder.pushStringAnnotation(
-                            tag = "link",
-                            annotation = attributes["href"].orEmpty(),
-                        )
-                        builder.pushStyle(
-                            SpanStyle(
-                                color = linkColor,
-                                textDecoration = TextDecoration.Underline,
-                            ),
-                        )
-                    }
-
-                    "h1", "h2", "h3", "h4", "h5", "h6" -> {
-                        builder.pushStyle(SpanStyle(fontWeight = FontWeight.Bold))
-                        if (builder.length != 0) {
-                            // separate paragraphs with a blank line
-                            builder.appendLine().appendLine()
-                        }
-                    }
-
-                    "b", "strong" -> builder.pushStyle(SpanStyle(fontWeight = FontWeight.Bold))
-
-                    "u" -> builder.pushStyle(SpanStyle(textDecoration = TextDecoration.Underline))
-
-                    "i", "em" -> builder.pushStyle(SpanStyle(fontStyle = FontStyle.Italic))
-
-                    "s" -> builder.pushStyle(SpanStyle(textDecoration = TextDecoration.LineThrough))
-
-                    "ul" -> builder.appendLine()
-
-                    "ol" -> {
-                        builder.appendLine()
-                        inOrderedList = true
-                    }
-
-                    "li" ->
-                        if (inOrderedList) {
-                            orderedListIndex++
-                            builder.append(" $orderedListIndex. ")
-                        } else {
-                            builder.append(" • ")
-                        }
-
-                    "code" -> builder.pushStyle(SpanStyle(fontFamily = FontFamily.Monospace))
-
-                    "blockquote" -> {
-                        builder.pushStyle(
-                            ParagraphStyle(
-                                textIndent =
-                                TextIndent(
-                                    firstLine = 8.sp,
-                                    restLine = 8.sp,
-                                ),
-                            ),
-                        )
-                        builder.pushStyle(
-                            SpanStyle(
-                                color = quoteColor,
-                                fontStyle = FontStyle.Italic,
-                            ),
-                        )
-                    }
-
-                    "img" -> {
-                        val url = attributes["src"]
-                        val alt = attributes["alt"]
-                        builder.append("<img src=\"$url\"")
-                        if (!alt.isNullOrBlank()) {
-                            builder.append(" alt=\"$alt\"")
-                        }
-                        builder.append(" />")
-                    }
-
-                    else -> println("onOpenTag: Unhandled tag $name")
-                }
+                context.onOpenTag(name, attributes)
             }.onCloseTag { name, _ ->
-                when (name) {
-                    "p" -> {
-                        if (inInlineQuote) {
-                            inInlineQuote = false
-                        }
-                    }
-
-                    "span", "br", "img" -> Unit
-
-                    "b", "strong", "u", "i", "em", "s", "code" ->
-                        safeCall {
-                            builder.pop()
-                        }
-
-                    "a" ->
-                        safeCall {
-                            builder.pop() // corresponds to pushStyle
-                            builder.pop() // corresponds to pushStringAnnotation
-                        }
-
-                    "h1", "h2", "h3", "h4", "h5", "h6" -> {
-                        builder.pop()
-                    }
-
-                    "ul" -> Unit
-
-                    "ol" -> {
-                        orderedListIndex = 0
-                        inOrderedList = false
-                    }
-
-                    "li" -> builder.appendLine()
-
-                    "blockquote" ->
-                        safeCall {
-                            builder.pop() // corresponds to pushStyle (ParagraphStyle)
-                            builder.pop() // corresponds to pushStyle (SpanStyle)
-                        }
-
-                    else -> println("onCloseTag: Unhandled tag $name")
-                }
+                context.onCloseTag(name)
             }.onText { text ->
-                if (!inInlineQuote) {
-                    // remove any elements with the quote-inline CSS class
-                    builder.append(text)
-                }
+                context.onText(text)
             }.build()
 
     val html = sanitize(requiresHtmlDecode)
@@ -175,8 +61,174 @@ fun String.parseHtml(
     }
 
     return safeCall {
-        builder.toAnnotatedString()
+        context.builder.toAnnotatedString()
     } ?: AnnotatedString(text = "")
+}
+
+private class HtmlParseContext(
+    private val linkColor: Color,
+    private val quoteColor: Color,
+    private val hideInlineQuotes: Boolean,
+) {
+    val builder = AnnotatedString.Builder()
+    private var inOrderedList = false
+    private var inInlineQuote = false
+    private var orderedListIndex = 0
+    private var trailingNewlines = 0
+
+    private val shouldShowContent: Boolean
+        get() = !(hideInlineQuotes && inInlineQuote)
+
+    fun onOpenTag(name: String, attributes: Map<String, String>) {
+        val inlineStyle = INLINE_SPAN_STYLES[name]
+        if (inlineStyle != null) {
+            builder.pushStyle(inlineStyle)
+            return
+        }
+
+        when (name) {
+            "p" -> handleOpenParagraph(attributes)
+
+            "span" -> Unit
+
+            "br" -> appendText("\n")
+
+            "ul" -> ensureNewlines(LIST_START_NEWLINES)
+
+            "a" -> {
+                builder.pushStringAnnotation(
+                    tag = "link",
+                    annotation = attributes["href"].orEmpty(),
+                )
+                builder.pushStyle(
+                    SpanStyle(
+                        color = linkColor,
+                        textDecoration = TextDecoration.Underline,
+                    ),
+                )
+            }
+
+            in HEADING_TAGS -> {
+                builder.pushStyle(SpanStyle(fontWeight = FontWeight.Bold))
+                ensureNewlines(PARAGRAPH_BREAK_NEWLINES)
+            }
+
+            "ol" -> {
+                ensureNewlines(LIST_START_NEWLINES)
+                inOrderedList = true
+            }
+
+            "li" -> appendListItemMarker()
+
+            "blockquote" -> {
+                builder.pushStyle(
+                    ParagraphStyle(
+                        textIndent =
+                        TextIndent(
+                            firstLine = QUOTE_INDENT,
+                            restLine = QUOTE_INDENT,
+                        ),
+                    ),
+                )
+                builder.pushStyle(
+                    SpanStyle(
+                        color = quoteColor,
+                        fontStyle = FontStyle.Italic,
+                    ),
+                )
+            }
+
+            "img" -> appendImageTag(attributes)
+
+            else -> println("onOpenTag: Unhandled tag $name")
+        }
+    }
+
+    fun onCloseTag(name: String) {
+        when (name) {
+            "p" -> inInlineQuote = false
+
+            "span", "br", "img", "ul" -> Unit
+
+            in INLINE_SPAN_STYLES ->
+                safeCall {
+                    builder.pop()
+                }
+
+            "a" ->
+                safeCall {
+                    builder.pop() // corresponds to pushStyle
+                    builder.pop() // corresponds to pushStringAnnotation
+                }
+
+            in HEADING_TAGS -> builder.pop()
+
+            "ol" -> {
+                orderedListIndex = 0
+                inOrderedList = false
+            }
+
+            "li" -> appendText("\n")
+
+            "blockquote" ->
+                safeCall {
+                    builder.pop() // corresponds to pushStyle (ParagraphStyle)
+                    builder.pop() // corresponds to pushStyle (SpanStyle)
+                }
+
+            else -> println("onCloseTag: Unhandled tag $name")
+        }
+    }
+
+    fun onText(text: String) {
+        // remove any elements with the quote-inline CSS class when hideInlineQuotes is enabled
+        if (shouldShowContent) {
+            appendText(text)
+        }
+    }
+
+    private fun handleOpenParagraph(attributes: Map<String, String>) {
+        inInlineQuote = attributes["class"]?.contains("quote-inline") == true
+        if (shouldShowContent) {
+            ensureNewlines(PARAGRAPH_BREAK_NEWLINES)
+        }
+    }
+
+    private fun ensureNewlines(count: Int) {
+        if (builder.length == 0) return
+        val missing = (count - trailingNewlines).coerceAtLeast(0)
+        repeat(missing) {
+            appendText("\n")
+        }
+    }
+
+    private fun appendText(text: String) {
+        builder.append(text)
+        val trailing = text.takeLastWhile { it in "\r\n" }
+        val newlineCount = trailing.count { it == '\n' }
+        trailingNewlines =
+            if (trailing.length == text.length) {
+                trailingNewlines + newlineCount
+            } else {
+                newlineCount
+            }
+    }
+
+    private fun appendListItemMarker() {
+        if (inOrderedList) {
+            orderedListIndex++
+            appendText(" $orderedListIndex. ")
+        } else {
+            appendText(" • ")
+        }
+    }
+
+    private fun appendImageTag(attributes: Map<String, String>) {
+        val url = attributes["src"]
+        val alt = attributes["alt"]
+        val altAttr = if (!alt.isNullOrBlank()) " alt=\"$alt\"" else ""
+        appendText("<img src=\"$url\"$altAttr />")
+    }
 }
 
 private fun String.sanitize(requiresHtmlDecode: Boolean): String = run {
