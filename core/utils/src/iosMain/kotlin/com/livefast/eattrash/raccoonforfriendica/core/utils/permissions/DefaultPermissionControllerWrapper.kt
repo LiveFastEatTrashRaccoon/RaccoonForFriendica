@@ -28,14 +28,18 @@ class DefaultPermissionControllerWrapper(override val controller: PermissionsCon
         val libPermission = when (permission) {
             PermissionType.PushNotification -> Permission.REMOTE_NOTIFICATION
         }
-        try {
+        val mappedError = try {
             controller.providePermission(libPermission)
+            null
         } catch (_: LibDeniedAlwaysException) {
-            throw DeniedAlwaysException()
+            DeniedAlwaysException()
         } catch (_: LibDeniedException) {
-            throw DeniedException()
+            DeniedException()
         } catch (_: LibDRequestCanceledException) {
-            throw RequestCanceledException()
+            RequestCanceledException()
+        }
+        if (mappedError != null) {
+            throw mappedError
         }
     }
 
