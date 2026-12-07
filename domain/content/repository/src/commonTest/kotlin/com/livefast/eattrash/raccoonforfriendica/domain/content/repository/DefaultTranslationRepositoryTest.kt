@@ -1,9 +1,9 @@
 package com.livefast.eattrash.raccoonforfriendica.domain.content.repository
 
-import com.livefast.eattrash.raccoonforfriendica.core.api.dto.MediaAttachment
-import com.livefast.eattrash.raccoonforfriendica.core.api.dto.Poll
-import com.livefast.eattrash.raccoonforfriendica.core.api.dto.PollOption
 import com.livefast.eattrash.raccoonforfriendica.core.api.dto.Translation
+import com.livefast.eattrash.raccoonforfriendica.core.api.dto.TranslationAttachment
+import com.livefast.eattrash.raccoonforfriendica.core.api.dto.TranslationPoll
+import com.livefast.eattrash.raccoonforfriendica.core.api.dto.TranslationPollOption
 import com.livefast.eattrash.raccoonforfriendica.core.api.provider.ServiceProvider
 import com.livefast.eattrash.raccoonforfriendica.core.api.service.StatusService
 import com.livefast.eattrash.raccoonforfriendica.domain.content.data.AttachmentModel
@@ -25,7 +25,6 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNotNull
 import kotlin.test.assertNull
-import com.livefast.eattrash.raccoonforfriendica.core.api.dto.MediaType as DtoMediaType
 
 class DefaultTranslationRepositoryTest {
     private val statusService = mock<StatusService>()
@@ -92,11 +91,11 @@ class DefaultTranslationRepositoryTest {
                 content = targetContent,
                 provider = provider,
                 poll =
-                Poll(
+                TranslationPoll(
                     id = "1",
                     options =
                     listOf(
-                        PollOption(title = targetOption),
+                        TranslationPollOption(title = targetOption),
                     ),
                 ),
             )
@@ -159,9 +158,8 @@ class DefaultTranslationRepositoryTest {
                 provider = provider,
                 attachments =
                 listOf(
-                    MediaAttachment(
+                    TranslationAttachment(
                         id = "1",
-                        type = DtoMediaType.IMAGE,
                         description = targetDescription,
                     ),
                 ),

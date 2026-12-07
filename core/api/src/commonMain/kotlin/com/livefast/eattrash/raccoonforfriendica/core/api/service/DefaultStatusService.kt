@@ -40,13 +40,12 @@ class DefaultStatusService(@Assisted private val baseUrl: String, @Assisted priv
 
     override suspend fun reblog(id: String, data: FormDataContent): Status =
         client.post("$baseUrl/v1/statuses/$id/reblog") {
-            contentType(ContentType.Application.Json)
             setBody(data)
         }.body()
 
     override suspend fun unreblog(id: String): Status = client.post("$baseUrl/v1/statuses/$id/unreblog").body()
 
-    override suspend fun pin(id: String): Status = client.post("$baseUrl/1/statuses/$id/pin").body()
+    override suspend fun pin(id: String): Status = client.post("$baseUrl/v1/statuses/$id/pin").body()
 
     override suspend fun unpin(id: String): Status = client.post("$baseUrl/v1/statuses/$id/unpin").body()
 
@@ -103,7 +102,6 @@ class DefaultStatusService(@Assisted private val baseUrl: String, @Assisted priv
 
     override suspend fun updateScheduled(id: String, data: FormDataContent): ScheduledStatus =
         client.put("$baseUrl/v1/scheduled_statuses/$id") {
-            contentType(ContentType.Application.Json)
             setBody(data)
         }.body()
 
@@ -111,15 +109,18 @@ class DefaultStatusService(@Assisted private val baseUrl: String, @Assisted priv
         client.delete("$baseUrl/v1/scheduled_statuses/$id").status.isSuccess()
 
     override suspend fun dislike(data: FormDataContent): Boolean = client.post("$baseUrl/friendica/activity/dislike") {
-        contentType(ContentType.Application.Json)
         setBody(data)
     }.status.isSuccess()
 
     override suspend fun undislike(data: FormDataContent): Boolean =
-        client.post("$baseUrl/friendica/activity/undislike").status.isSuccess()
+        client.post("$baseUrl/friendica/activity/undislike") {
+            setBody(data)
+        }.status.isSuccess()
 
     override suspend fun translate(id: String, data: FormDataContent): Translation =
-        client.post("$baseUrl/v1/statuses/$id/translate").body()
+        client.post("$baseUrl/v1/statuses/$id/translate") {
+            setBody(data)
+        }.body()
 
     override suspend fun getQuotes(id: String, maxId: String?, limit: Int): Page<Status> {
         val response = client.get("$baseUrl/v1/statuses/$id/quotes") {

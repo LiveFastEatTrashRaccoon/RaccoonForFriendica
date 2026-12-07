@@ -8,13 +8,12 @@ import dev.zacsweers.metro.AssistedInject
 import dev.zacsweers.metro.ContributesBinding
 import io.ktor.client.HttpClient
 import io.ktor.client.call.body
+import io.ktor.client.request.delete
 import io.ktor.client.request.forms.FormDataContent
 import io.ktor.client.request.get
 import io.ktor.client.request.post
 import io.ktor.client.request.put
 import io.ktor.client.request.setBody
-import io.ktor.http.ContentType
-import io.ktor.http.contentType
 import io.ktor.http.isSuccess
 
 @AssistedInject
@@ -25,16 +24,14 @@ class DefaultPushService(@Assisted private val baseUrl: String, @Assisted privat
 
     override suspend fun create(data: FormDataContent): PushSubscription =
         client.post("$baseUrl/v1/push/subscription") {
-            contentType(ContentType.Application.Json)
             setBody(data)
         }.body()
 
     override suspend fun update(data: FormDataContent): PushSubscription = client.put("$baseUrl/v1/push/subscription") {
-        contentType(ContentType.Application.Json)
         setBody(data)
     }.body()
 
-    override suspend fun delete() = client.post("$baseUrl/").status.isSuccess()
+    override suspend fun delete() = client.delete("$baseUrl/v1/push/subscription").status.isSuccess()
 }
 
 @ContributesBinding(AppScope::class)

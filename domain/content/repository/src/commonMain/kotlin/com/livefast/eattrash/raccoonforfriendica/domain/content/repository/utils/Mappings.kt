@@ -31,6 +31,7 @@ import com.livefast.eattrash.raccoonforfriendica.core.api.dto.QuoteApproval
 import com.livefast.eattrash.raccoonforfriendica.core.api.dto.QuotePolicyForCurrentUser
 import com.livefast.eattrash.raccoonforfriendica.core.api.dto.QuoteState
 import com.livefast.eattrash.raccoonforfriendica.core.api.dto.Relationship
+import com.livefast.eattrash.raccoonforfriendica.core.api.dto.ScheduledPollParams
 import com.livefast.eattrash.raccoonforfriendica.core.api.dto.ScheduledStatus
 import com.livefast.eattrash.raccoonforfriendica.core.api.dto.Status
 import com.livefast.eattrash.raccoonforfriendica.core.api.dto.StatusContext
@@ -537,6 +538,12 @@ internal fun SearchResultType.toDto(): String = when (this) {
     SearchResultType.Hashtags -> "hashtags"
     SearchResultType.Users -> "accounts"
 }
+
+internal fun ScheduledPollParams.toModel() = PollModel(
+    id = "",
+    multiple = multiple,
+    options = options.map { PollOptionModel(title = it) },
+)
 
 internal fun ScheduledStatus.toModel() = PostModel(
     attachments = attachments.map { it.toModel() },
