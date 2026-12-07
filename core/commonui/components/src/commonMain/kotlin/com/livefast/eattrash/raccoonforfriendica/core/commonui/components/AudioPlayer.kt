@@ -27,7 +27,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.max
 import chaintech.videoplayer.host.MediaPlayerHost
@@ -38,6 +40,10 @@ import com.livefast.eattrash.raccoonforfriendica.core.appearance.theme.CornerSiz
 import com.livefast.eattrash.raccoonforfriendica.core.commonui.components.di.PreviewWrapper
 import com.livefast.eattrash.raccoonforfriendica.core.l10n.LocalStrings
 import com.livefast.eattrash.raccoonforfriendica.core.resources.LocalResources
+
+private const val ALBUM_ART_BOTTOM_SPACER_WEIGHT = 0.05f
+private const val ALBUM_ART_HEIGHT_FRACTION = 0.7f
+private const val ALBUM_ART_ICON_FRACTION = 0.8f
 
 @Composable
 fun AudioPlayer(urls: List<String>, titles: List<String>, modifier: Modifier = Modifier, autoplay: Boolean = false) {
@@ -97,90 +103,23 @@ private fun FakeAudioPlayerComposable(
                     .padding(bottom = audioPlayerConfig.controlsBottomPadding),
                 verticalArrangement = Arrangement.spacedBy(30.dp),
             ) {
-                Column(
+                FakeAlbumArt(
                     modifier =
                     Modifier
                         .fillMaxWidth()
-                        .weight(0.5f)
-                        .padding(horizontal = 25.dp),
-                    verticalArrangement = Arrangement.Center,
-                ) {
-                    Spacer(modifier = Modifier.weight(0.25f))
-                    // fake AlbumArt
-                    Box(
-                        modifier =
-                        Modifier
-                            .fillMaxWidth()
-                            .fillMaxHeight(0.7f)
-                            .clip(RoundedCornerShape(CornerSize.l))
-                            .background(
-                                color = audioPlayerConfig.coverBackground,
-                                shape = RoundedCornerShape(CornerSize.l),
-                            ),
-                        contentAlignment = Alignment.Center,
-                    ) {
-                        Icon(
-                            imageVector = LocalResources.current.musicNote,
-                            contentDescription = "",
-                            tint = Color.White,
-                            modifier = Modifier.fillMaxSize(0.8f), // Scale down the icon size
-                        )
-                    }
-                    Spacer(modifier = Modifier.weight(0.05f))
-                }
+                        .weight(0.5f),
+                    coverBackground = audioPlayerConfig.coverBackground,
+                )
 
                 if (audioPlayerConfig.isControlsVisible) {
-                    Row(
-                        modifier =
-                        Modifier
-                            .fillMaxWidth()
-                            .padding(horizontal = 16.dp),
-                        verticalAlignment = Alignment.Top,
-                    ) {
-                        Column(
-                            modifier = Modifier.weight(1f),
-                        ) {
-                            Slider(
-                                modifier =
-                                Modifier
-                                    .fillMaxWidth()
-                                    .height(25.dp)
-                                    .clearAndSetSemantics { },
-                                enabled = false,
-                                value = 0f,
-                                onValueChange = {},
-                                colors =
-                                SliderDefaults.colors(
-                                    thumbColor = audioPlayerConfig.seekBarThumbColor,
-                                    inactiveTrackColor = audioPlayerConfig.seekBarInactiveTrackColor,
-                                    activeTrackColor = audioPlayerConfig.seekBarActiveTrackColor,
-                                ),
-                            )
-
-                            // fake TimeDetails
-                            Row(
-                                modifier =
-                                Modifier
-                                    .fillMaxWidth()
-                                    .padding(top = 5.dp),
-                                horizontalArrangement = Arrangement.SpaceBetween,
-                            ) {
-                                Text(
-                                    text = "--:--",
-                                    color = audioPlayerConfig.fontColor,
-                                    style = audioPlayerConfig.durationTextStyle,
-                                )
-
-                                Spacer(modifier = Modifier.weight(1f))
-
-                                Text(
-                                    text = "--:--",
-                                    color = audioPlayerConfig.fontColor,
-                                    style = audioPlayerConfig.durationTextStyle,
-                                )
-                            }
-                        }
-                    }
+                    FakeAudioSeekBar(
+                        modifier = Modifier.fillMaxWidth(),
+                        thumbColor = audioPlayerConfig.seekBarThumbColor,
+                        inactiveTrackColor = audioPlayerConfig.seekBarInactiveTrackColor,
+                        activeTrackColor = audioPlayerConfig.seekBarActiveTrackColor,
+                        durationColor = audioPlayerConfig.fontColor,
+                        durationTextStyle = audioPlayerConfig.durationTextStyle,
+                    )
 
                     val controlPanelHeight =
                         max(
@@ -188,27 +127,129 @@ private fun FakeAudioPlayerComposable(
                             audioPlayerConfig.previousNextIconSize,
                         )
 
-                    Row(
-                        modifier =
-                        Modifier
-                            .fillMaxWidth()
-                            .height(controlPanelHeight),
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.SpaceAround,
-                    ) {
-                        IconButton(
-                            onClick = onPlay,
-                        ) {
-                            Icon(
-                                imageVector = LocalResources.current.playArrow,
-                                contentDescription = LocalStrings.current.actionPlay,
-                                tint = audioPlayerConfig.iconsTintColor,
-                                modifier = Modifier.fillMaxSize(),
-                            )
-                        }
-                    }
+                    FakeAudioPlayControl(
+                        modifier = Modifier.fillMaxWidth(),
+                        panelHeight = controlPanelHeight,
+                        iconTintColor = audioPlayerConfig.iconsTintColor,
+                        onPlay = onPlay,
+                    )
                 }
             }
+        }
+    }
+}
+
+@Composable
+private fun FakeAlbumArt(coverBackground: Color, modifier: Modifier = Modifier) {
+    Column(
+        modifier = modifier.padding(horizontal = 25.dp),
+        verticalArrangement = Arrangement.Center,
+    ) {
+        Spacer(modifier = Modifier.weight(0.25f))
+        // fake AlbumArt
+        Box(
+            modifier =
+            Modifier
+                .fillMaxWidth()
+                .fillMaxHeight(ALBUM_ART_HEIGHT_FRACTION)
+                .clip(RoundedCornerShape(CornerSize.l))
+                .background(
+                    color = coverBackground,
+                    shape = RoundedCornerShape(CornerSize.l),
+                ),
+            contentAlignment = Alignment.Center,
+        ) {
+            Icon(
+                imageVector = LocalResources.current.musicNote,
+                contentDescription = "",
+                tint = Color.White,
+                modifier = Modifier.fillMaxSize(ALBUM_ART_ICON_FRACTION), // Scale down the icon size
+            )
+        }
+        Spacer(modifier = Modifier.weight(ALBUM_ART_BOTTOM_SPACER_WEIGHT))
+    }
+}
+
+@Composable
+private fun FakeAudioSeekBar(
+    thumbColor: Color,
+    inactiveTrackColor: Color,
+    activeTrackColor: Color,
+    durationColor: Color,
+    durationTextStyle: TextStyle,
+    modifier: Modifier = Modifier,
+) {
+    Row(
+        modifier = modifier.padding(horizontal = 16.dp),
+        verticalAlignment = Alignment.Top,
+    ) {
+        Column(
+            modifier = Modifier.weight(1f),
+        ) {
+            Slider(
+                modifier =
+                Modifier
+                    .fillMaxWidth()
+                    .height(25.dp)
+                    .clearAndSetSemantics { },
+                enabled = false,
+                value = 0f,
+                onValueChange = {},
+                colors =
+                SliderDefaults.colors(
+                    thumbColor = thumbColor,
+                    inactiveTrackColor = inactiveTrackColor,
+                    activeTrackColor = activeTrackColor,
+                ),
+            )
+
+            // fake TimeDetails
+            Row(
+                modifier =
+                Modifier
+                    .fillMaxWidth()
+                    .padding(top = 5.dp),
+                horizontalArrangement = Arrangement.SpaceBetween,
+            ) {
+                Text(
+                    text = "--:--",
+                    color = durationColor,
+                    style = durationTextStyle,
+                )
+
+                Spacer(modifier = Modifier.weight(1f))
+
+                Text(
+                    text = "--:--",
+                    color = durationColor,
+                    style = durationTextStyle,
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun FakeAudioPlayControl(
+    panelHeight: Dp,
+    iconTintColor: Color,
+    onPlay: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    Row(
+        modifier = modifier.height(panelHeight),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.SpaceAround,
+    ) {
+        IconButton(
+            onClick = onPlay,
+        ) {
+            Icon(
+                imageVector = LocalResources.current.playArrow,
+                contentDescription = LocalStrings.current.actionPlay,
+                tint = iconTintColor,
+                modifier = Modifier.fillMaxSize(),
+            )
         }
     }
 }
