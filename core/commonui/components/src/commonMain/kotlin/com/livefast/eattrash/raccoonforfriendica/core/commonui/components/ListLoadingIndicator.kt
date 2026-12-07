@@ -33,6 +33,8 @@ import com.livefast.eattrash.raccoonforfriendica.core.appearance.theme.IconSize
 import com.livefast.eattrash.raccoonforfriendica.core.appearance.theme.Spacing
 import com.livefast.eattrash.raccoonforfriendica.core.commonui.components.di.PreviewWrapper
 
+private const val MIN_DOT_SCALE = 0.85f
+
 @Composable
 fun ListLoadingIndicator(
     modifier: Modifier = Modifier,
@@ -112,8 +114,8 @@ fun ListLoadingIndicator(
                             translationY = offset
                             // scale & alpha wave synchronized with the bounce
                             val progress = (-offset / bounceHeightPx).coerceIn(0f, 1f)
-                            scaleX = 0.85f + 0.25f * progress
-                            scaleY = 0.85f + 0.25f * progress
+                            scaleX = MIN_DOT_SCALE + 0.25f * progress
+                            scaleY = MIN_DOT_SCALE + 0.25f * progress
                             alpha = 0.5f + 0.5f * progress
                         }
                         .background(color, CircleShape),
