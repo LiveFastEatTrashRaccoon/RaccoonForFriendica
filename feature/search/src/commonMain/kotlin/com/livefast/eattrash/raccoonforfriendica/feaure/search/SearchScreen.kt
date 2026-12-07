@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -30,6 +31,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
@@ -80,6 +82,7 @@ import com.livefast.eattrash.raccoonforfriendica.domain.urlhandler.openExternall
 import com.livefast.eattrash.raccoonforfriendica.feaure.search.data.SearchSection
 import com.livefast.eattrash.raccoonforfriendica.feaure.search.data.toReadableName
 import dev.zacsweers.metrox.viewmodel.metroViewModel
+import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.launch
@@ -89,6 +92,7 @@ import kotlin.time.Duration
 @Composable
 fun SearchScreen(modifier: Modifier = Modifier, model: SearchMvi = metroViewModel<SearchViewModel>()) {
     val uiState by model.uiState.collectAsStateWithLifecycle()
+    val searchTextFieldState = rememberTextFieldState(initialText = uiState.query)
     val navigationCoordinator = LocalUiDeps.current.navigationCoordinator
     val canPopState by navigationCoordinator.canPop.collectAsStateWithLifecycle()
     val topAppBarState = rememberTopAppBarState()
@@ -150,6 +154,11 @@ fun SearchScreen(modifier: Modifier = Modifier, model: SearchMvi = metroViewMode
             focusManager.clearFocus()
         }
     }
+    LaunchedEffect(searchTextFieldState, model) {
+        snapshotFlow { searchTextFieldState.text.toString() }.drop(1).collect {
+            model.reduce(SearchMvi.Intent.SetSearch(it))
+        }
+    }
 
     Scaffold(
         modifier = modifier,
@@ -160,11 +169,8 @@ fun SearchScreen(modifier: Modifier = Modifier, model: SearchMvi = metroViewMode
                 title = {
                     SearchField(
                         modifier = Modifier.focusRequester(searchFieldFocusRequester),
-                        value = uiState.query,
+                        textFieldState = searchTextFieldState,
                         hint = LocalStrings.current.searchPlaceholder,
-                        onValueChange = {
-                            model.reduce(SearchMvi.Intent.SetSearch(it))
-                        },
                     )
                 },
                 navigationIcon = {
