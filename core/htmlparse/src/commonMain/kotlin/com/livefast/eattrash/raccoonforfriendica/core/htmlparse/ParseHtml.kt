@@ -15,6 +15,8 @@ import com.mohamedrejeb.ksoup.entities.KsoupEntities
 import com.mohamedrejeb.ksoup.html.parser.KsoupHtmlHandler
 import com.mohamedrejeb.ksoup.html.parser.KsoupHtmlParser
 
+private const val PARAGRAPH_BREAK_NEWLINES = 2
+private const val LIST_START_NEWLINES = 1
 private val QUOTE_INDENT = 8.sp
 private val HEADING_TAGS = setOf("h1", "h2", "h3", "h4", "h5", "h6")
 private val INLINE_SPAN_STYLES =
@@ -72,6 +74,7 @@ private class HtmlParseContext(
     private var inOrderedList = false
     private var inInlineQuote = false
     private var orderedListIndex = 0
+    private var trailingNewlines = 0
 
     private val shouldShowContent: Boolean
         get() = !(hideInlineQuotes && inInlineQuote)
@@ -88,7 +91,9 @@ private class HtmlParseContext(
 
             "span" -> Unit
 
-            "br", "ul" -> builder.appendLine()
+            "br" -> appendText("\n")
+
+            "ul" -> ensureNewlines(LIST_START_NEWLINES)
 
             "a" -> {
                 builder.pushStringAnnotation(
@@ -105,11 +110,11 @@ private class HtmlParseContext(
 
             in HEADING_TAGS -> {
                 builder.pushStyle(SpanStyle(fontWeight = FontWeight.Bold))
-                appendParagraphBreakIfNeeded()
+                ensureNewlines(PARAGRAPH_BREAK_NEWLINES)
             }
 
             "ol" -> {
-                builder.appendLine()
+                ensureNewlines(LIST_START_NEWLINES)
                 inOrderedList = true
             }
 
@@ -163,7 +168,7 @@ private class HtmlParseContext(
                 inOrderedList = false
             }
 
-            "li" -> builder.appendLine()
+            "li" -> appendText("\n")
 
             "blockquote" ->
                 safeCall {
@@ -178,41 +183,51 @@ private class HtmlParseContext(
     fun onText(text: String) {
         // remove any elements with the quote-inline CSS class when hideInlineQuotes is enabled
         if (shouldShowContent) {
-            builder.append(text)
+            appendText(text)
         }
     }
 
     private fun handleOpenParagraph(attributes: Map<String, String>) {
         inInlineQuote = attributes["class"]?.contains("quote-inline") == true
         if (shouldShowContent) {
-            appendParagraphBreakIfNeeded()
+            ensureNewlines(PARAGRAPH_BREAK_NEWLINES)
         }
     }
 
-    private fun appendParagraphBreakIfNeeded() {
-        if (builder.length != 0) {
-            // separate paragraphs with a blank line
-            builder.appendLine().appendLine()
+    private fun ensureNewlines(count: Int) {
+        if (builder.length == 0) return
+        val missing = (count - trailingNewlines).coerceAtLeast(0)
+        repeat(missing) {
+            appendText("\n")
         }
+    }
+
+    private fun appendText(text: String) {
+        builder.append(text)
+        val trailing = text.takeLastWhile { it in "\r\n" }
+        val newlineCount = trailing.count { it == '\n' }
+        trailingNewlines =
+            if (trailing.length == text.length) {
+                trailingNewlines + newlineCount
+            } else {
+                newlineCount
+            }
     }
 
     private fun appendListItemMarker() {
         if (inOrderedList) {
             orderedListIndex++
-            builder.append(" $orderedListIndex. ")
+            appendText(" $orderedListIndex. ")
         } else {
-            builder.append(" • ")
+            appendText(" • ")
         }
     }
 
     private fun appendImageTag(attributes: Map<String, String>) {
         val url = attributes["src"]
         val alt = attributes["alt"]
-        builder.append("<img src=\"$url\"")
-        if (!alt.isNullOrBlank()) {
-            builder.append(" alt=\"$alt\"")
-        }
-        builder.append(" />")
+        val altAttr = if (!alt.isNullOrBlank()) " alt=\"$alt\"" else ""
+        appendText("<img src=\"$url\"$altAttr />")
     }
 }
 
