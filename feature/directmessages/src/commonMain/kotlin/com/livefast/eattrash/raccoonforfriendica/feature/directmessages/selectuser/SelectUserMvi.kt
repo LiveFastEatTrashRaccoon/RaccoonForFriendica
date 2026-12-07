@@ -17,7 +17,6 @@ interface SelectUserMvi : Mvi<SelectUserMvi.Intent, SelectUserMvi.State, SelectU
         val users: List<UserModel> = emptyList(),
         val loading: Boolean = false,
         val canFetchMore: Boolean = true,
-        val query: String = "",
     )
 
     sealed interface Effect

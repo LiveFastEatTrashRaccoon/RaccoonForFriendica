@@ -15,14 +15,17 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.material3.BasicAlertDialog
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.ripple
 import androidx.compose.material3.surfaceColorAtElevation
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -54,7 +57,6 @@ import kotlin.time.Duration.Companion.milliseconds
 @OptIn(FlowPreview::class)
 @Composable
 fun SelectUserDialog(
-    query: String,
     modifier: Modifier = Modifier,
     users: List<UserModel> = emptyList(),
     loading: Boolean = false,
@@ -64,12 +66,20 @@ fun SelectUserDialog(
     onSearch: ((String) -> Unit)? = null,
     onClose: ((UserModel?) -> Unit)? = null,
 ) {
+    val searchTextFieldState = rememberTextFieldState()
+    val currentOnSearch by rememberUpdatedState(onSearch)
     val noUsersDebounced by
         snapshotFlow { users }
             .drop(1)
             .map { it.isEmpty() }
             .debounce(250.milliseconds)
             .collectAsStateWithLifecycle(initialValue = false)
+
+    LaunchedEffect(searchTextFieldState) {
+        snapshotFlow { searchTextFieldState.text.toString() }.drop(1).collect {
+            currentOnSearch?.invoke(it)
+        }
+    }
 
     BasicAlertDialog(
         modifier = modifier.clip(RoundedCornerShape(CornerSize.xxl)),
@@ -90,15 +100,13 @@ fun SelectUserDialog(
                 style = MaterialTheme.typography.titleMedium,
                 color = MaterialTheme.colorScheme.onBackground,
             )
+
             Spacer(modifier = Modifier.height(Spacing.s))
 
             SearchField(
                 backgroundColor = MaterialTheme.colorScheme.surfaceColorAtElevation(20.dp),
                 hint = LocalStrings.current.selectUserSearchPlaceholder,
-                value = query,
-                onValueChange = {
-                    onSearch?.invoke(it)
-                },
+                textFieldState = searchTextFieldState,
             )
             Spacer(modifier = Modifier.height(Spacing.xs))
 
@@ -106,7 +114,7 @@ fun SelectUserDialog(
                 modifier = Modifier.fillMaxWidth().height(200.dp),
             ) {
                 if (!loading && users.isEmpty()) {
-                    if (query.isEmpty()) {
+                    if (searchTextFieldState.text.isEmpty()) {
                         item {
                             val animatingPart = getAnimatedDots()
                             Text(
