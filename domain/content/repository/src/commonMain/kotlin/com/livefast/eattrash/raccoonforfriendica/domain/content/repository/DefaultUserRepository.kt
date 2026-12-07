@@ -119,16 +119,21 @@ class DefaultUserRepository(
         provider.user.getListsContaining(id).map { it.toModel() }
     }
 
-    override suspend fun searchMyFollowing(query: String, pageCursor: String?): List<UserModel>? = safeCallSuspend {
-        provider.search
-            .search(
-                query = query,
-                offset = pageCursor?.toIntOrNull(),
-                type = SearchResultType.Users.toDto(),
-                following = true,
-                limit = DEFAULT_PAGE_SIZE,
-            ).accounts
-            .map { it.toModel() }
+    override suspend fun searchMyFollowing(query: String, pageCursor: String?): List<UserModel>? {
+        if (query.isBlank()) {
+            return emptyList()
+        }
+        return safeCallSuspend {
+            provider.search
+                .search(
+                    query = query,
+                    offset = pageCursor?.toIntOrNull(),
+                    type = SearchResultType.Users.toDto(),
+                    following = true,
+                    limit = DEFAULT_PAGE_SIZE,
+                ).accounts
+                .map { it.toModel() }
+        }
     }
 
     override suspend fun follow(id: String, reblogs: Boolean, notifications: Boolean): RelationshipModel? =
