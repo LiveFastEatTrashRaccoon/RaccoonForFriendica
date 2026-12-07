@@ -1,0 +1,7 @@
+- feat: align APIs with Mastodon 5.0
+- enh: improve UI visual consistency
+- enh: improve feedback button animations
+- refactor: migrate text fields to state-based API
+- chore: add Detekt for static analysis and code cleanup
+- chore: improve test coverage
+- chore: update dependencies

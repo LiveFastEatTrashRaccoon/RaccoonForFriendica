@@ -1,9 +1,13 @@
 ## What's Changed
 
-- fix: bottom bar and FAB nested scroll by @AkesiSeli in #1474
-- fix: navigation drawer transitions by @AkesiSeli in #1471
-- refactor: build script simplification by @AkesiSeli in #1473
-- chore: update dependencies by @dependabot in #1467, #1469, #1472
-- chore: update l10n by @weblate in #1466
+- feat: align API client with Mastodon 5.0 and fix endpoint/DTO issues by @AkesiSeli in #1526
+- enh: improve UI spacing consistency by @AkesiSeli in #1491
+- enh: improve feedback button animations by @AkesiSeli in #1489
+- refactor: migrate text fields to state-based API and remove legacy autofill by @AkesiSeli in #1513, #1516, #1517, #1518, #1519, #1520, #1524
+- refactor: general code cleanup and lifecycle/DI improvements by @AkesiSeli in #1479, #1498, #1503
+- chore: add Detekt static analysis and resolve violations across core modules by @AkesiSeli in #1494, #1495, #1497, #1499, #1500, #1504, #1512, #1521, #1522, #1523, #1525, #1527, #1528
+- chore: expand unit / UI test coverage by @AkesiSeli in #1529, #1532, #1533
+- chore: configure Renovate and update build/CI setup by @AkesiSeli in #1485, #1488, #1514, #1515, #1530 (and @renovate in #1487)
+- chore: update dependencies (Kotlin 2.5.0, CMP 1.13.0, Coil 3.7.0, AGP 9.4.1, Gradle 9.8.1, etc.) by @AkesiSeli in #1510, #1511, @renovate in #1480, #1481, #1483, #1484, #1490, #1493, #1496, #1501, #1502, #1505, #1506, #1507, #1508, #1531, and @dependabot in #1475, #1477, #1478
 
-**Full Changelog**: https://github.com/LiveFastEatTrashRaccoon/RaccoonForFriendica/compare/1.2.0...1.2.1
+**Full Changelog**: https://github.com/LiveFastEatTrashRaccoon/RaccoonForFriendica/compare/1.2.1...1.2.2
