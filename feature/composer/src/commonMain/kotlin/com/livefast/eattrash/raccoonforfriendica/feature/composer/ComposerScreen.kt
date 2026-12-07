@@ -12,8 +12,11 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.text.input.TextFieldLineLimits
+import androidx.compose.foundation.text.input.TextFieldState
+import androidx.compose.foundation.text.input.rememberTextFieldState
+import androidx.compose.foundation.text.input.setTextAndPlaceCursorAtEnd
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -36,7 +39,9 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusDirection
@@ -49,7 +54,6 @@ import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.input.KeyboardType
-import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -79,7 +83,6 @@ import com.livefast.eattrash.raccoonforfriendica.core.utils.compose.optimizedFor
 import com.livefast.eattrash.raccoonforfriendica.core.utils.compose.safeImePadding
 import com.livefast.eattrash.raccoonforfriendica.core.utils.datetime.epochMillis
 import com.livefast.eattrash.raccoonforfriendica.core.utils.datetime.toEpochMillis
-import com.livefast.eattrash.raccoonforfriendica.core.utils.safeCall
 import com.livefast.eattrash.raccoonforfriendica.domain.content.data.AttachmentModel
 import com.livefast.eattrash.raccoonforfriendica.domain.content.data.PostModel
 import com.livefast.eattrash.raccoonforfriendica.domain.content.data.QuotePolicy
@@ -100,12 +103,24 @@ import com.livefast.eattrash.raccoonforfriendica.feature.composer.components.Pos
 import com.livefast.eattrash.raccoonforfriendica.feature.composer.components.QuotedInfo
 import com.livefast.eattrash.raccoonforfriendica.feature.composer.components.SuggestionsBar
 import com.livefast.eattrash.raccoonforfriendica.feature.composer.components.UtilsBar
+import com.livefast.eattrash.raccoonforfriendica.feature.composer.data.ComposerTokenType
+import com.livefast.eattrash.raccoonforfriendica.feature.composer.data.TextFormat
 import com.livefast.eattrash.raccoonforfriendica.feature.composer.gallerypicker.GalleryPickerMvi
 import com.livefast.eattrash.raccoonforfriendica.feature.composer.gallerypicker.GalleryPickerViewModel
+import com.livefast.eattrash.raccoonforfriendica.feature.composer.utils.applyFormat
+import com.livefast.eattrash.raccoonforfriendica.feature.composer.utils.completeToken
+import com.livefast.eattrash.raccoonforfriendica.feature.composer.utils.insertAtCursor
+import com.livefast.eattrash.raccoonforfriendica.feature.composer.utils.insertCustomEmoji
+import com.livefast.eattrash.raccoonforfriendica.feature.composer.utils.insertInlineImage
+import com.livefast.eattrash.raccoonforfriendica.feature.composer.utils.insertLink
+import com.livefast.eattrash.raccoonforfriendica.feature.composer.utils.insertList
+import com.livefast.eattrash.raccoonforfriendica.feature.composer.utils.insertMention
+import com.livefast.eattrash.raccoonforfriendica.feature.composer.utils.selectedTextOrNull
 import dev.zacsweers.metrox.viewmodel.assistedMetroViewModel
 import dev.zacsweers.metrox.viewmodel.metroViewModel
-import kotlinx.coroutines.flow.launchIn
-import kotlinx.coroutines.flow.onEach
+import kotlinx.coroutines.CoroutineStart
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -155,7 +170,7 @@ fun ComposerScreen(
                         model.reduce(ComposerMvi.Intent.AddAttachment(bytes))
 
                     ImagePickerRequest.InlineImage ->
-                        model.reduce(ComposerMvi.Intent.AddInlineImageStep1(bytes))
+                        model.reduce(ComposerMvi.Intent.AddInlineImage(bytes))
 
                     else -> Unit
                 }
@@ -169,6 +184,17 @@ fun ComposerScreen(
     var inlineImageBeingEdited by remember { mutableStateOf<AttachmentModel?>(null) }
     var hasSpoilerFieldFocus by remember { mutableStateOf(false) }
     var hasTitleFocus by remember { mutableStateOf(false) }
+    val spoilerState = rememberTextFieldState()
+    val titleState = rememberTextFieldState()
+    val bodyState = rememberTextFieldState()
+    val activeTextFieldState: TextFieldState =
+        when {
+            hasTitleFocus -> titleState
+            hasSpoilerFieldFocus -> spoilerState
+            else -> bodyState
+        }
+    var suppressSuggestionsForText by remember { mutableStateOf<String?>(null) }
+    var initialized by rememberSaveable { mutableStateOf(false) }
     val isBeingEdited = remember { scheduledPostId != null || editedPostId != null }
     var scheduleDateMillis by remember { mutableStateOf<Long?>(null) }
     var scheduleDatePickerOpen by remember { mutableStateOf(false) }
@@ -191,82 +217,138 @@ fun ComposerScreen(
     var quotePolicyBottomSheetOpen by remember { mutableStateOf(false) }
     val navState = rememberNavigationEventState(NavigationEventInfo.None)
 
-    LaunchedEffect(model) {
-        when {
-            draftId != null ->
-                model.reduce(ComposerMvi.Intent.LoadDraft(draftId))
+    LaunchedEffect(titleState) {
+        snapshotFlow { titleState.text.toString() }
+            .distinctUntilChanged()
+            .collect { value ->
+                model.reduce(ComposerMvi.Intent.SetTitle(value))
+            }
+    }
 
-            scheduledPostId != null ->
-                model.reduce(ComposerMvi.Intent.LoadScheduled(scheduledPostId))
+    LaunchedEffect(spoilerState) {
+        snapshotFlow { spoilerState.text.toString() }
+            .distinctUntilChanged()
+            .collect { value ->
+                model.reduce(ComposerMvi.Intent.SetSpoiler(value))
+            }
+    }
 
-            editedPostId != null ->
-                model.reduce(ComposerMvi.Intent.LoadEditedPost(editedPostId))
-
-            !groupHandle.isNullOrEmpty() ->
-                model.reduce(ComposerMvi.Intent.AddGroupReference(groupHandle))
-
-            !urlToShare.isNullOrEmpty() ->
-                model.reduce(ComposerMvi.Intent.AddShareUrl(urlToShare))
-
-            !initialText.isNullOrEmpty() ->
+    LaunchedEffect(bodyState) {
+        snapshotFlow {
+            val text = bodyState.text.toString()
+            val cursorPosition = bodyState.selection.takeIf { it.collapsed }?.start
+            text to cursorPosition
+        }.distinctUntilChanged()
+            .collect { pair ->
+                val text = pair.first
+                val cursorPosition = pair.second
+                val effectiveCursorPosition =
+                    if (text == suppressSuggestionsForText) {
+                        null
+                    } else {
+                        suppressSuggestionsForText = null
+                        cursorPosition
+                    }
                 model.reduce(
-                    ComposerMvi.Intent.SetFieldValue(
-                        value = TextFieldValue(text = initialText),
-                        fieldType = ComposerFieldType.Body,
+                    ComposerMvi.Intent.SetBody(
+                        value = text,
+                        cursorPosition = effectiveCursorPosition,
                     ),
                 )
-
-            hasInitialAttachment ->
-                model.reduce(ComposerMvi.Intent.AddInitialAttachment)
-
-            inReplyToId != null ->
-                model.reduce(ComposerMvi.Intent.AddInitialMentions(initialHandle = inReplyToHandle))
-
-            !inReplyToHandle.isNullOrEmpty() ->
-                model.reduce(ComposerMvi.Intent.AddMention(inReplyToHandle))
-
-            else -> Unit
-        }
+            }
     }
 
     LaunchedEffect(model) {
-        model.effects.onEach { event ->
-            when (event) {
-                is ComposerMvi.Effect.Failure ->
-                    snackbarHostState.showSnackbar(message = event.message ?: genericError)
+        launch(start = CoroutineStart.UNDISPATCHED) {
+            model.effects.collect { event ->
+                when (event) {
+                    is ComposerMvi.Effect.Failure ->
+                        snackbarHostState.showSnackbar(message = event.message ?: genericError)
 
-                ComposerMvi.Effect.ValidationError.TextOrImagesOrPollMandatory ->
-                    snackbarHostState.showSnackbar(message = missingDataError)
+                    ComposerMvi.Effect.ValidationError.TextOrImagesOrPollMandatory ->
+                        snackbarHostState.showSnackbar(message = missingDataError)
 
-                ComposerMvi.Effect.ValidationError.InvalidVisibility ->
-                    snackbarHostState.showSnackbar(message = invalidVisibilityError)
+                    ComposerMvi.Effect.ValidationError.InvalidVisibility ->
+                        snackbarHostState.showSnackbar(message = invalidVisibilityError)
 
-                ComposerMvi.Effect.ValidationError.CharacterLimitExceeded ->
-                    snackbarHostState.showSnackbar(message = characterLimitExceededError)
+                    ComposerMvi.Effect.ValidationError.CharacterLimitExceeded ->
+                        snackbarHostState.showSnackbar(message = characterLimitExceededError)
 
-                ComposerMvi.Effect.ValidationError.ScheduleDateInThePast ->
-                    snackbarHostState.showSnackbar(message = pastScheduleDateError)
+                    ComposerMvi.Effect.ValidationError.ScheduleDateInThePast ->
+                        snackbarHostState.showSnackbar(message = pastScheduleDateError)
 
-                ComposerMvi.Effect.ValidationError.InvalidPoll ->
-                    snackbarHostState.showSnackbar(message = invalidPollError)
+                    ComposerMvi.Effect.ValidationError.InvalidPoll ->
+                        snackbarHostState.showSnackbar(message = invalidPollError)
 
-                ComposerMvi.Effect.ValidationError.AltTextMissing ->
-                    publishWithoutAltTextCheckDialogOpen = true
+                    ComposerMvi.Effect.ValidationError.AltTextMissing ->
+                        publishWithoutAltTextCheckDialogOpen = true
 
-                ComposerMvi.Effect.ValidationError.VisibilityGreaterThanParent ->
-                    confirmPublishWithVisibilityGreaterThanParentDialogOpened = true
+                    ComposerMvi.Effect.ValidationError.VisibilityGreaterThanParent ->
+                        confirmPublishWithVisibilityGreaterThanParentDialogOpened = true
 
-                ComposerMvi.Effect.Success -> navigationCoordinator.pop()
+                    ComposerMvi.Effect.Success -> navigationCoordinator.pop()
 
-                is ComposerMvi.Effect.OpenPreview -> previewPost = event.post
+                    is ComposerMvi.Effect.OpenPreview -> previewPost = event.post
 
-                is ComposerMvi.Effect.TriggerAttachmentEdit ->
-                    attachmentBeingEdited = event.attachment
+                    is ComposerMvi.Effect.TriggerAttachmentEdit ->
+                        attachmentBeingEdited = event.attachment
 
-                is ComposerMvi.Effect.TriggerInlineImageEdit ->
-                    inlineImageBeingEdited = event.attachment
+                    is ComposerMvi.Effect.TriggerInlineImageEdit ->
+                        inlineImageBeingEdited = event.attachment
+
+                    is ComposerMvi.Effect.ReplaceFieldValues -> {
+                        suppressSuggestionsForText = event.body
+                        if (titleState.text.toString() != event.title) {
+                            titleState.setTextAndPlaceCursorAtEnd(event.title)
+                        }
+                        if (spoilerState.text.toString() != event.spoiler) {
+                            spoilerState.setTextAndPlaceCursorAtEnd(event.spoiler)
+                        }
+                        if (bodyState.text.toString() != event.body) {
+                            bodyState.setTextAndPlaceCursorAtEnd(event.body)
+                        }
+                    }
+
+                    is ComposerMvi.Effect.InsertInBody ->
+                        bodyState.insertAtCursor(event.text)
+                }
             }
-        }.launchIn(this)
+        }
+        if (!initialized) {
+            initialized = true
+            when {
+                draftId != null ->
+                    model.reduce(ComposerMvi.Intent.LoadDraft(draftId))
+
+                scheduledPostId != null ->
+                    model.reduce(ComposerMvi.Intent.LoadScheduled(scheduledPostId))
+
+                editedPostId != null ->
+                    model.reduce(ComposerMvi.Intent.LoadEditedPost(editedPostId))
+
+                !groupHandle.isNullOrEmpty() ->
+                    bodyState.insertMention(groupHandle)
+
+                !urlToShare.isNullOrEmpty() ->
+                    model.reduce(ComposerMvi.Intent.AddShareUrl(urlToShare))
+
+                !initialText.isNullOrEmpty() -> {
+                    suppressSuggestionsForText = initialText
+                    bodyState.setTextAndPlaceCursorAtEnd(initialText)
+                }
+
+                hasInitialAttachment ->
+                    model.reduce(ComposerMvi.Intent.AddInitialAttachment)
+
+                inReplyToId != null ->
+                    model.reduce(ComposerMvi.Intent.AddInitialMentions(initialHandle = inReplyToHandle))
+
+                !inReplyToHandle.isNullOrEmpty() ->
+                    bodyState.insertMention(inReplyToHandle)
+
+                else -> Unit
+            }
+        }
     }
 
     NavigationBackHandler(
@@ -515,7 +597,7 @@ fun ComposerScreen(
                                                 model.reduce(ComposerMvi.Intent.CreatePreview)
 
                                             CustomOptions.InsertList ->
-                                                model.reduce(ComposerMvi.Intent.InsertList)
+                                                bodyState.insertList(uiState.markupMode)
 
                                             CustomOptions.ChangeMarkupMode ->
                                                 confirmChangeMarkupModeDialogOpen = true
@@ -559,7 +641,9 @@ fun ComposerScreen(
                         loadingMessage = LocalStrings.current.messageLoadingUsers,
                         onSelect = { idx ->
                             users[idx].handle?.takeIf { it.isNotEmpty() }?.also { handle ->
-                                model.reduce(ComposerMvi.Intent.CompleteMention(handle))
+                                bodyState.completeToken(ComposerTokenType.Mention, handle)
+                                suppressSuggestionsForText = bodyState.text.toString()
+                                model.reduce(ComposerMvi.Intent.DismissSuggestions)
                             }
                         },
                     )
@@ -567,11 +651,13 @@ fun ComposerScreen(
                     val hashtags = uiState.hashtagSuggestions.filter { it.name.isNotEmpty() }
                     SuggestionsBar(
                         suggestions = hashtags.map { it.name },
-                        loading = uiState.mentionSuggestionsLoading,
+                        loading = uiState.hashtagSuggestionsLoading,
                         loadingMessage = LocalStrings.current.messageLoadingHashtags,
                         onSelect = { idx ->
                             hashtags[idx].name.also { name ->
-                                model.reduce(ComposerMvi.Intent.CompleteHashtag(name))
+                                bodyState.completeToken(ComposerTokenType.Hashtag, name)
+                                suppressSuggestionsForText = bodyState.text.toString()
+                                model.reduce(ComposerMvi.Intent.DismissSuggestions)
                             }
                         },
                     )
@@ -599,64 +685,19 @@ fun ComposerScreen(
                         imagePickerRequest = ImagePickerRequest.InlineImage
                     },
                     onClickBold = {
-                        model.reduce(
-                            ComposerMvi.Intent.AddBoldFormat(
-                                fieldType =
-                                when {
-                                    hasTitleFocus -> ComposerFieldType.Title
-                                    hasSpoilerFieldFocus -> ComposerFieldType.Spoiler
-                                    else -> ComposerFieldType.Body
-                                },
-                            ),
-                        )
+                        activeTextFieldState.applyFormat(TextFormat.Bold, uiState.markupMode)
                     },
                     onClickItalic = {
-                        model.reduce(
-                            ComposerMvi.Intent.AddItalicFormat(
-                                fieldType =
-                                when {
-                                    hasTitleFocus -> ComposerFieldType.Title
-                                    hasSpoilerFieldFocus -> ComposerFieldType.Spoiler
-                                    else -> ComposerFieldType.Body
-                                },
-                            ),
-                        )
+                        activeTextFieldState.applyFormat(TextFormat.Italic, uiState.markupMode)
                     },
                     onClickUnderline = {
-                        model.reduce(
-                            ComposerMvi.Intent.AddUnderlineFormat(
-                                fieldType =
-                                when {
-                                    hasTitleFocus -> ComposerFieldType.Title
-                                    hasSpoilerFieldFocus -> ComposerFieldType.Spoiler
-                                    else -> ComposerFieldType.Body
-                                },
-                            ),
-                        )
+                        activeTextFieldState.applyFormat(TextFormat.Underline, uiState.markupMode)
                     },
                     onClickStrikethrough = {
-                        model.reduce(
-                            ComposerMvi.Intent.AddStrikethroughFormat(
-                                fieldType =
-                                when {
-                                    hasTitleFocus -> ComposerFieldType.Title
-                                    hasSpoilerFieldFocus -> ComposerFieldType.Spoiler
-                                    else -> ComposerFieldType.Body
-                                },
-                            ),
-                        )
+                        activeTextFieldState.applyFormat(TextFormat.Strikethrough, uiState.markupMode)
                     },
                     onClickCode = {
-                        model.reduce(
-                            ComposerMvi.Intent.AddCodeFormat(
-                                fieldType =
-                                when {
-                                    hasTitleFocus -> ComposerFieldType.Title
-                                    hasSpoilerFieldFocus -> ComposerFieldType.Spoiler
-                                    else -> ComposerFieldType.Body
-                                },
-                            ),
-                        )
+                        activeTextFieldState.applyFormat(TextFormat.Code, uiState.markupMode)
                     },
                     onSubmit = {
                         model.reduce(ComposerMvi.Intent.Submit())
@@ -729,7 +770,7 @@ fun ComposerScreen(
             if (uiState.characterLimit != null || scheduleDate != null) {
                 CreatePostSubHeader(
                     date = scheduleDate,
-                    characters = uiState.bodyValue.text.length,
+                    characters = bodyState.text.length,
                     characterLimit = uiState.characterLimit,
                 )
             }
@@ -742,8 +783,7 @@ fun ComposerScreen(
                             .toDp() * 2
                     }
                 SpoilerTextField(
-                    modifier =
-                    Modifier
+                    modifier = Modifier
                         .padding(horizontal = Spacing.s, vertical = Spacing.s)
                         .clip(RoundedCornerShape(CornerSize.l))
                         .height(fieldHeight)
@@ -751,26 +791,14 @@ fun ComposerScreen(
                             hasSpoilerFieldFocus = it.hasFocus
                         },
                     hint = LocalStrings.current.createPostSpoilerPlaceholder,
-                    value = uiState.spoilerValue,
-                    keyboardOptions =
-                    KeyboardOptions(
+                    textFieldState = spoilerState,
+                    keyboardOptions = KeyboardOptions(
                         imeAction = ImeAction.Next,
                         keyboardType = KeyboardType.Text,
                         capitalization = KeyboardCapitalization.Sentences,
                     ),
-                    keyboardActions =
-                    KeyboardActions(
-                        onNext = {
-                            focusManager.moveFocus(FocusDirection.Down)
-                        },
-                    ),
-                    onValueChange = {
-                        model.reduce(
-                            ComposerMvi.Intent.SetFieldValue(
-                                value = it,
-                                fieldType = ComposerFieldType.Spoiler,
-                            ),
-                        )
+                    onKeyboardAction = {
+                        focusManager.moveFocus(FocusDirection.Down)
                     },
                 )
             }
@@ -778,8 +806,7 @@ fun ComposerScreen(
             if (uiState.hasTitle) {
                 // post title
                 OutlinedTextField(
-                    modifier =
-                    Modifier
+                    modifier = Modifier
                         .onFocusChanged {
                             hasTitleFocus = it.hasFocus
                         }.padding(top = Spacing.s, start = Spacing.xs, end = Spacing.xs)
@@ -787,56 +814,34 @@ fun ComposerScreen(
                     label = {
                         Text(text = LocalStrings.current.createPostTitlePlaceholder)
                     },
-                    maxLines = 1,
-                    value = uiState.titleValue,
+                    lineLimits = TextFieldLineLimits.SingleLine,
+                    state = titleState,
                     textStyle = MaterialTheme.typography.titleLarge,
-                    keyboardOptions =
-                    KeyboardOptions(
+                    keyboardOptions = KeyboardOptions(
                         imeAction = ImeAction.Next,
                         keyboardType = KeyboardType.Text,
                         capitalization = KeyboardCapitalization.Sentences,
                     ),
-                    keyboardActions =
-                    KeyboardActions(
-                        onNext = {
-                            focusManager.moveFocus(FocusDirection.Down)
-                        },
-                    ),
-                    onValueChange = { value ->
-                        model.reduce(
-                            ComposerMvi.Intent.SetFieldValue(
-                                value = value,
-                                fieldType = ComposerFieldType.Title,
-                            ),
-                        )
+                    onKeyboardAction = {
+                        focusManager.moveFocus(FocusDirection.Down)
                     },
                 )
             }
 
             // post body
             OutlinedTextField(
-                modifier =
-                Modifier
+                modifier = Modifier
                     .padding(top = Spacing.s, start = Spacing.xs, end = Spacing.xs)
                     .fillMaxWidth()
                     .height(400.dp),
                 placeholder = {
                     Text(text = LocalStrings.current.createPostBodyPlaceholder)
                 },
-                value = uiState.bodyValue,
-                keyboardOptions =
-                KeyboardOptions(
+                state = bodyState,
+                keyboardOptions = KeyboardOptions(
                     keyboardType = KeyboardType.Text,
                     capitalization = KeyboardCapitalization.Sentences,
                 ),
-                onValueChange = { value ->
-                    model.reduce(
-                        ComposerMvi.Intent.SetFieldValue(
-                            value = value,
-                            fieldType = ComposerFieldType.Body,
-                        ),
-                    )
-                },
             )
 
             // sensitive switch
@@ -902,16 +907,11 @@ fun ComposerScreen(
 
         if (linkDialogOpen) {
             InsertLinkDialog(
-                initialAnchor =
-                uiState.bodyValue.selection.takeIf { it.length > 0 }?.let { range ->
-                    safeCall {
-                        uiState.bodyValue.text.substring(range.start, range.end)
-                    }
-                },
+                initialAnchor = bodyState.selectedTextOrNull(),
                 onClose = { link ->
                     linkDialogOpen = false
                     if (link != null) {
-                        model.reduce(ComposerMvi.Intent.AddLink(link))
+                        bodyState.insertLink(link = link, mode = uiState.markupMode)
                     }
                 },
             )
@@ -939,11 +939,9 @@ fun ComposerScreen(
                 attachment = editedInlineImage,
                 onClose = { newValue ->
                     if (newValue != null) {
-                        model.reduce(
-                            ComposerMvi.Intent.AddInlineImageStep2(
-                                attachment = editedInlineImage,
-                                description = newValue,
-                            ),
+                        bodyState.insertInlineImage(
+                            attachment = editedInlineImage,
+                            description = newValue,
                         )
                     }
                     inlineImageBeingEdited = null
@@ -1062,17 +1060,7 @@ fun ComposerScreen(
                     insertEmojiModalOpen = false
                 },
                 onInsert = { emoji ->
-                    model.reduce(
-                        ComposerMvi.Intent.InsertCustomEmoji(
-                            fieldType =
-                            when {
-                                hasTitleFocus -> ComposerFieldType.Title
-                                hasSpoilerFieldFocus -> ComposerFieldType.Spoiler
-                                else -> ComposerFieldType.Body
-                            },
-                            emoji = emoji,
-                        ),
-                    )
+                    activeTextFieldState.insertCustomEmoji(emoji.code)
                 },
             )
         }

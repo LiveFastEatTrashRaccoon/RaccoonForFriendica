@@ -7,9 +7,10 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.text.BasicTextField
-import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.text.input.KeyboardActionHandler
 import androidx.compose.foundation.text.input.TextFieldLineLimits
+import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -26,38 +27,33 @@ import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.TextStyle
-import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.toSize
 import com.livefast.eattrash.raccoonforfriendica.core.appearance.theme.ANCILLARY_TEXT_ALPHA
 import com.livefast.eattrash.raccoonforfriendica.core.appearance.theme.Spacing
-import com.livefast.eattrash.raccoonforfriendica.core.commonui.components.rememberBridgedTextFieldState
-import com.livefast.eattrash.raccoonforfriendica.core.commonui.components.toKeyboardActionHandler
 
 @Composable
 fun SpoilerTextField(
-    value: TextFieldValue,
-    onValueChange: (TextFieldValue) -> Unit,
+    textFieldState: TextFieldState,
     modifier: Modifier = Modifier,
     hint: String? = null,
     hintTextStyle: TextStyle = LocalTextStyle.current,
     textStyle: TextStyle = LocalTextStyle.current,
     backgroundColor: Color = MaterialTheme.colorScheme.surfaceColorAtElevation(1.dp),
     keyboardOptions: KeyboardOptions = KeyboardOptions.Default,
-    keyboardActions: KeyboardActions = KeyboardActions.Default,
+    onKeyboardAction: KeyboardActionHandler? = null,
 ) {
     var contentHeightPx by remember { mutableFloatStateOf(0f) }
     val contentHeightDp = with(LocalDensity.current) { contentHeightPx.toDp() }
-    val state = rememberBridgedTextFieldState(value = value, onValueChange = onValueChange)
 
     BasicTextField(
         modifier = modifier,
-        state = state,
+        state = textFieldState,
         keyboardOptions = keyboardOptions,
         lineLimits = TextFieldLineLimits.SingleLine,
         cursorBrush = SolidColor(MaterialTheme.colorScheme.onBackground),
         textStyle = textStyle.copy(color = MaterialTheme.colorScheme.onBackground),
-        onKeyboardAction = keyboardActions.toKeyboardActionHandler(keyboardOptions),
+        onKeyboardAction = onKeyboardAction,
         decorator = { innerTextField ->
             Row(
                 modifier = Modifier.background(color = backgroundColor),
@@ -78,7 +74,7 @@ fun SpoilerTextField(
                 ) {
                     innerTextField()
 
-                    if (state.text.isEmpty() && hint != null) {
+                    if (textFieldState.text.isEmpty() && hint != null) {
                         Text(
                             text = hint,
                             color =

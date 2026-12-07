@@ -4,11 +4,6 @@
   <CurrentIssues>
     <ID>CyclomaticComplexMethod:ComposerScreen.kt:@OptIn(ExperimentalMaterial3Api::class) @Composable fun ComposerScreen</ID>
     <ID>CyclomaticComplexMethod:ComposerViewModel.kt:ComposerViewModel$override fun reduce</ID>
-    <ID>CyclomaticComplexMethod:ComposerViewModel.kt:ComposerViewModel$private fun handleAddBoldFormat</ID>
-    <ID>CyclomaticComplexMethod:ComposerViewModel.kt:ComposerViewModel$private fun handleAddCodeFormat</ID>
-    <ID>CyclomaticComplexMethod:ComposerViewModel.kt:ComposerViewModel$private fun handleAddItalicFormat</ID>
-    <ID>CyclomaticComplexMethod:ComposerViewModel.kt:ComposerViewModel$private fun handleAddStrikethroughFormat</ID>
-    <ID>CyclomaticComplexMethod:ComposerViewModel.kt:ComposerViewModel$private fun handleAddUnderlineFormat</ID>
     <ID>CyclomaticComplexMethod:ComposerViewModel.kt:ComposerViewModel$private fun handleSubmit</ID>
     <ID>CyclomaticComplexMethod:ComposerViewModel.kt:ComposerViewModel$private suspend fun validate: Boolean</ID>
     <ID>CyclomaticComplexMethod:GalleryPickerDialog.kt:@OptIn(ExperimentalMaterial3Api::class) @Composable fun GalleryPickerDialog</ID>

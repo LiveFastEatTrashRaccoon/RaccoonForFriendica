@@ -1,8 +1,5 @@
 package com.livefast.eattrash.raccoonforfriendica.feature.composer
 
-import androidx.compose.ui.text.TextRange
-import androidx.compose.ui.text.input.TextFieldValue
-import androidx.compose.ui.text.input.getSelectedText
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.CreationExtras
@@ -18,12 +15,10 @@ import com.livefast.eattrash.raccoonforfriendica.core.utils.datetime.epochMillis
 import com.livefast.eattrash.raccoonforfriendica.core.utils.datetime.getDurationFromNowToDate
 import com.livefast.eattrash.raccoonforfriendica.core.utils.datetime.toIso8601Timestamp
 import com.livefast.eattrash.raccoonforfriendica.core.utils.safeCallSuspend
-import com.livefast.eattrash.raccoonforfriendica.core.utils.substituteAllOccurrences
 import com.livefast.eattrash.raccoonforfriendica.core.utils.uuid.getUuid
 import com.livefast.eattrash.raccoonforfriendica.domain.content.data.AttachmentModel
 import com.livefast.eattrash.raccoonforfriendica.domain.content.data.CircleType
 import com.livefast.eattrash.raccoonforfriendica.domain.content.data.ContentRegexes
-import com.livefast.eattrash.raccoonforfriendica.domain.content.data.EmojiModel
 import com.livefast.eattrash.raccoonforfriendica.domain.content.data.ExploreItemModel
 import com.livefast.eattrash.raccoonforfriendica.domain.content.data.PostModel
 import com.livefast.eattrash.raccoonforfriendica.domain.content.data.QuotePolicy
@@ -209,7 +204,13 @@ class ComposerViewModel(
 
             is ComposerMvi.Intent.LoadDraft -> handleLoadDraft(intent.id)
 
-            is ComposerMvi.Intent.SetFieldValue -> handleSetFieldValue(type = intent.fieldType, value = intent.value)
+            is ComposerMvi.Intent.SetTitle -> handleSetTitle(intent.value)
+
+            is ComposerMvi.Intent.SetSpoiler -> handleSetSpoiler(intent.value)
+
+            is ComposerMvi.Intent.SetBody -> handleSetBody(value = intent.value, cursorPosition = intent.cursorPosition)
+
+            ComposerMvi.Intent.DismissSuggestions -> handleDismissSuggestions()
 
             ComposerMvi.Intent.ToggleHasSpoiler -> handleToggleHasSpoiler()
 
@@ -228,29 +229,9 @@ class ComposerViewModel(
 
             is ComposerMvi.Intent.RemoveAttachment -> handleRemoveAttachment(intent.attachment)
 
-            is ComposerMvi.Intent.AddLink -> handleAddLink(anchor = intent.link.anchor, url = intent.link.url)
-
-            is ComposerMvi.Intent.AddMention -> handleAddMention(intent.handle)
-
-            is ComposerMvi.Intent.CompleteMention -> handleCompleteMention(intent.handle)
-
-            is ComposerMvi.Intent.CompleteHashtag -> handleCompleteHashtag(intent.name)
-
             is ComposerMvi.Intent.AddInitialMentions -> handleAddInitialMentions(intent.initialHandle)
 
-            is ComposerMvi.Intent.AddGroupReference -> handleAddGroupReference(intent.handle)
-
             is ComposerMvi.Intent.SetSensitive -> handleSetSensitive(intent.sensitive)
-
-            is ComposerMvi.Intent.AddBoldFormat -> handleAddBoldFormat(intent.fieldType)
-
-            is ComposerMvi.Intent.AddItalicFormat -> handleAddItalicFormat(intent.fieldType)
-
-            is ComposerMvi.Intent.AddUnderlineFormat -> handleAddUnderlineFormat(intent.fieldType)
-
-            is ComposerMvi.Intent.AddStrikethroughFormat -> handleAddStrikethroughFormat(intent.fieldType)
-
-            is ComposerMvi.Intent.AddCodeFormat -> handleAddCodeFormat(intent.fieldType)
 
             is ComposerMvi.Intent.AddAttachmentsFromGallery -> handleAddAttachmentsFromGallery(intent.attachments)
 
@@ -270,14 +251,7 @@ class ComposerViewModel(
 
             ComposerMvi.Intent.RemovePoll -> handleRemovePoll()
 
-            is ComposerMvi.Intent.InsertCustomEmoji -> handleInsertCustomEmoji(
-                fieldType = intent.fieldType,
-                emoji = intent.emoji,
-            )
-
             ComposerMvi.Intent.CreatePreview -> handleCreatePreview()
-
-            is ComposerMvi.Intent.InsertList -> handleInsertList()
 
             is ComposerMvi.Intent.Submit -> handleSubmit(
                 enableAltTextCheck = intent.enableAltTextCheck,
@@ -286,12 +260,7 @@ class ComposerViewModel(
 
             is ComposerMvi.Intent.ChangeMarkupMode -> handleChangeMarkupMode(intent.mode)
 
-            is ComposerMvi.Intent.AddInlineImageStep1 -> handleAddInlineImageStep1(intent.byteArray)
-
-            is ComposerMvi.Intent.AddInlineImageStep2 -> handleAddInlineImageStep2(
-                intent.attachment,
-                intent.description,
-            )
+            is ComposerMvi.Intent.AddInlineImage -> handleAddInlineImage(intent.byteArray)
 
             is ComposerMvi.Intent.ChangeQuotePolicy -> handleChangeQuotePolicy(intent.policy)
         }
@@ -325,27 +294,51 @@ class ComposerViewModel(
         }
     }
 
-    private fun handleSetFieldValue(type: ComposerFieldType, value: TextFieldValue) {
+    private fun handleSetTitle(value: String) {
+        if (value == uiState.value.title) {
+            return
+        }
         viewModelScope.launch {
-            when (type) {
-                ComposerFieldType.Body ->
-                    updateBody(value)
+            updateState {
+                it.copy(
+                    title = value,
+                    hasUnsavedChanges = true,
+                )
+            }
+        }
+    }
 
-                ComposerFieldType.Spoiler ->
-                    updateState {
-                        it.copy(
-                            spoilerValue = value,
-                            hasUnsavedChanges = true,
-                        )
-                    }
+    private fun handleSetSpoiler(value: String) {
+        if (value == uiState.value.spoiler) {
+            return
+        }
+        viewModelScope.launch {
+            updateState {
+                it.copy(
+                    spoiler = value,
+                    hasUnsavedChanges = true,
+                )
+            }
+        }
+    }
 
-                ComposerFieldType.Title ->
-                    updateState {
-                        it.copy(
-                            titleValue = value,
-                            hasUnsavedChanges = true,
-                        )
-                    }
+    private fun handleSetBody(value: String, cursorPosition: Int?) {
+        viewModelScope.launch {
+            updateBody(text = value, cursorPosition = cursorPosition)
+        }
+    }
+
+    private fun handleDismissSuggestions() {
+        mentionSuggestionJob?.cancel()
+        mentionSuggestionJob = null
+        hashtagSuggestionJob?.cancel()
+        hashtagSuggestionJob = null
+        viewModelScope.launch {
+            updateState {
+                it.copy(
+                    shouldShowMentionSuggestions = false,
+                    shouldShowHashtagSuggestions = false,
+                )
             }
         }
     }
@@ -421,18 +414,11 @@ class ComposerViewModel(
                     addAll(mentions)
                 }
 
-            for (mention in mentions) {
-                addMention(handle = mention)
+            val text = mentions.joinToString(separator = "") { "@$it " }
+            if (text.isNotEmpty()) {
+                emitEffect(ComposerMvi.Effect.InsertInBody(text))
             }
         }
-    }
-
-    private fun handleAddMention(handle: String) {
-        addMention(handle = handle)
-    }
-
-    private fun handleAddGroupReference(handle: String) {
-        addMention(handle = handle)
     }
 
     private fun handleSetSensitive(sensitive: Boolean) {
@@ -565,37 +551,43 @@ class ComposerViewModel(
         }
     }
 
-    private suspend fun updateBody(value: TextFieldValue) {
-        val wasShowingMentionSuggestions = uiState.value.shouldShowMentionSuggestions
-        val wasShowingHashtagSuggestions = uiState.value.shouldShowHashtagSuggestions
-        val currentText = value.text
-        val currentPosition =
-            if (value.selection.collapsed) {
-                value.selection.start - 1
-            } else {
-                null
-            }
+    private suspend fun updateBody(text: String, cursorPosition: Int?) {
+        val currentState = uiState.value
+        val textChanged = text != currentState.body
+        val wasShowingMentionSuggestions = currentState.shouldShowMentionSuggestions
+        val wasShowingHashtagSuggestions = currentState.shouldShowHashtagSuggestions
+        val currentPosition = cursorPosition?.let { it - 1 }
 
-        val mentionMatches = ContentRegexes.USER_MENTION.findAll(currentText).toList()
-        val currentMention = mentionMatches.firstOrNull { it.range.contains(currentPosition) }
+        val currentMention =
+            currentPosition?.let { pos ->
+                ContentRegexes.USER_MENTION.findAll(text).firstOrNull { it.range.contains(pos) }
+            }
         val shouldShowMentionSuggestions = currentMention != null
         if (currentMention != null) {
             val handlePrefix = currentMention.groups["handlePrefix"]?.value.orEmpty()
             refreshMentionSuggestions(handlePrefix)
+        } else {
+            mentionSuggestionJob?.cancel()
+            mentionSuggestionJob = null
         }
 
-        val hashtagMatches = ContentRegexes.HASHTAG.findAll(currentText).toList()
-        val currentHashtag = hashtagMatches.firstOrNull { it.range.contains(currentPosition) }
+        val currentHashtag =
+            currentPosition?.let { pos ->
+                ContentRegexes.HASHTAG.findAll(text).firstOrNull { it.range.contains(pos) }
+            }
         val shouldShowHashtagSuggestions = currentHashtag != null
         if (currentHashtag != null) {
             val hashtagPrefix = currentHashtag.groups["hashtag"]?.value.orEmpty()
             refreshHashtagSuggestions(hashtagPrefix)
+        } else {
+            hashtagSuggestionJob?.cancel()
+            hashtagSuggestionJob = null
         }
 
         updateState {
             it.copy(
-                bodyValue = value,
-                hasUnsavedChanges = true,
+                body = text,
+                hasUnsavedChanges = it.hasUnsavedChanges || textChanged,
                 shouldShowMentionSuggestions = shouldShowMentionSuggestions,
                 mentionSuggestions =
                 if (shouldShowMentionSuggestions && !wasShowingMentionSuggestions) {
@@ -636,7 +628,7 @@ class ComposerViewModel(
     }
 
     private suspend fun refreshHashtagSuggestions(prefix: String) {
-        updateState { it.copy(mentionSuggestionsLoading = true) }
+        updateState { it.copy(hashtagSuggestionsLoading = true) }
         if (prefix.isNotEmpty()) {
             hashtagSuggestionJob?.cancel()
             hashtagSuggestionJob =
@@ -657,7 +649,7 @@ class ComposerViewModel(
                                 hashtagSuggestionsLoading = hashtags.isEmpty(),
                             )
                         }
-                        mentionSuggestionJob = null
+                        hashtagSuggestionJob = null
                     }
                 }
         }
@@ -676,582 +668,11 @@ class ComposerViewModel(
         }
     }
 
-    private fun handleAddLink(anchor: String, url: String) {
-        val markupMode = uiState.value.markupMode
-        viewModelScope.launch {
-            val before =
-                when (markupMode) {
-                    MarkupMode.HTML -> "<a href='$url'>"
-                    MarkupMode.BBCode -> "[url=$url]"
-                    MarkupMode.Markdown -> "["
-                    else -> url
-                }
-            val after =
-                when (markupMode) {
-                    MarkupMode.HTML -> "</a>"
-                    MarkupMode.BBCode -> "[/url]"
-                    MarkupMode.Markdown -> "]($url)"
-                    else -> ""
-                }
-            val newValue =
-                getNewTextFieldValue(
-                    value = uiState.value.bodyValue,
-                    additionalPart =
-                    buildString {
-                        append(before)
-                        append(anchor)
-                        append(after)
-                    },
-                    offsetAfter = before.length,
-                )
-            updateState {
-                it.copy(
-                    bodyValue = newValue,
-                    hasUnsavedChanges = true,
-                )
-            }
-        }
-    }
-
-    private fun addMention(handle: String, privateToGroup: Boolean = false) {
-        viewModelScope.launch {
-            val additionalPart =
-                buildString {
-                    if (privateToGroup) {
-                        append("!")
-                    } else {
-                        append("@")
-                    }
-                    append(handle)
-                    append(" ")
-                }
-            val newValue =
-                getNewTextFieldValue(
-                    value = uiState.value.bodyValue,
-                    additionalPart = additionalPart,
-                    offsetAfter = additionalPart.length,
-                )
-            updateState {
-                it.copy(
-                    bodyValue = newValue,
-                    hasUnsavedChanges = true,
-                )
-            }
-        }
-    }
-
-    private fun handleCompleteMention(handle: String) {
-        viewModelScope.launch {
-            val additionalPart =
-                buildString {
-                    append("@")
-                    append(handle)
-                }
-            val value = uiState.value.bodyValue
-            val text = value.text
-            val currentPosition =
-                if (value.selection.collapsed) {
-                    value.selection.start - 1
-                } else {
-                    null
-                }
-            val newText =
-                ContentRegexes.USER_MENTION.substituteAllOccurrences(text) { match ->
-                    val isCurrentOccurrence = match.range.contains(currentPosition)
-                    if (!isCurrentOccurrence) {
-                        // skips occurrence
-                        append(match.value)
-                    } else {
-                        append(additionalPart)
-                    }
-                }
-
-            val newValue =
-                uiState.value.bodyValue.copy(
-                    text = newText,
-                    selection = TextRange(newText.length),
-                )
-            mentionSuggestionJob?.cancel()
-            mentionSuggestionJob = null
-            updateState {
-                it.copy(
-                    bodyValue = newValue,
-                    hasUnsavedChanges = true,
-                    shouldShowMentionSuggestions = false,
-                )
-            }
-        }
-    }
-
-    private fun handleCompleteHashtag(name: String) {
-        viewModelScope.launch {
-            val additionalPart =
-                buildString {
-                    append("#")
-                    append(name)
-                }
-            val value = uiState.value.bodyValue
-            val text = value.text
-            val currentPosition =
-                if (value.selection.collapsed) {
-                    value.selection.start - 1
-                } else {
-                    null
-                }
-            val newText =
-                ContentRegexes.HASHTAG.substituteAllOccurrences(text) { match ->
-                    val isCurrentOccurrence = match.range.contains(currentPosition)
-                    if (!isCurrentOccurrence) {
-                        // skips occurrence
-                        append(match.value)
-                    } else {
-                        append(additionalPart)
-                    }
-                }
-
-            val newValue =
-                uiState.value.bodyValue.copy(
-                    text = newText,
-                    selection = TextRange(newText.length),
-                )
-            hashtagSuggestionJob?.cancel()
-            hashtagSuggestionJob = null
-            updateState {
-                it.copy(
-                    bodyValue = newValue,
-                    hasUnsavedChanges = true,
-                    shouldShowMentionSuggestions = false,
-                )
-            }
-        }
-    }
-
     private fun handleAddShareUrl(url: String) {
         // share via URL is only supported on Friendica
         if (supportedFeatureRepository.features.value.supportsEntryShare) {
             viewModelScope.launch {
-                val additionalPart =
-                    buildString {
-                        append("\n")
-                        append("[share]$url[/share]")
-                    }
-                val newValue =
-                    getNewTextFieldValue(
-                        value = uiState.value.bodyValue,
-                        additionalPart = additionalPart,
-                        offsetAfter = additionalPart.length,
-                    )
-                updateState {
-                    it.copy(
-                        bodyValue = newValue,
-                        hasUnsavedChanges = true,
-                    )
-                }
-            }
-        }
-    }
-
-    private fun handleAddBoldFormat(fieldType: ComposerFieldType) {
-        val markupMode = uiState.value.markupMode
-        viewModelScope.launch {
-            val value =
-                when (fieldType) {
-                    ComposerFieldType.Body ->
-                        uiState.value.bodyValue
-
-                    ComposerFieldType.Spoiler ->
-                        uiState.value.spoilerValue
-
-                    ComposerFieldType.Title ->
-                        uiState.value.titleValue
-                }
-            val selectedText = value.getSelectedText().text
-            val before =
-                when (markupMode) {
-                    MarkupMode.HTML -> "<b>"
-                    MarkupMode.BBCode -> "[b]"
-                    MarkupMode.Markdown -> "**"
-                    else -> ""
-                }
-            val after =
-                when (markupMode) {
-                    MarkupMode.HTML -> "</b>"
-                    MarkupMode.BBCode -> "[/b]"
-                    MarkupMode.Markdown -> "**"
-                    else -> ""
-                }
-            val newValue =
-                getNewTextFieldValue(
-                    value = value,
-                    additionalPart =
-                    buildString {
-                        append(before)
-                        append(selectedText)
-                        append(after)
-                    },
-                    offsetAfter = before.length,
-                )
-            updateState {
-                when (fieldType) {
-                    ComposerFieldType.Body ->
-                        it.copy(
-                            bodyValue = newValue,
-                            hasUnsavedChanges = true,
-                        )
-
-                    ComposerFieldType.Spoiler ->
-                        it.copy(
-                            spoilerValue = newValue,
-                            hasUnsavedChanges = true,
-                        )
-
-                    ComposerFieldType.Title ->
-                        it.copy(
-                            titleValue = newValue,
-                            hasUnsavedChanges = true,
-                        )
-                }
-            }
-        }
-    }
-
-    private fun handleAddItalicFormat(fieldType: ComposerFieldType) {
-        val markupMode = uiState.value.markupMode
-        viewModelScope.launch {
-            val value =
-                when (fieldType) {
-                    ComposerFieldType.Body ->
-                        uiState.value.bodyValue
-
-                    ComposerFieldType.Spoiler ->
-                        uiState.value.spoilerValue
-
-                    ComposerFieldType.Title ->
-                        uiState.value.titleValue
-                }
-            val selectedText = value.getSelectedText().text
-            val before =
-                when (markupMode) {
-                    MarkupMode.HTML -> "<i>"
-                    MarkupMode.BBCode -> "[i]"
-                    MarkupMode.Markdown -> "*"
-                    else -> ""
-                }
-            val after =
-                when (markupMode) {
-                    MarkupMode.HTML -> "</i>"
-                    MarkupMode.BBCode -> "[/i]"
-                    MarkupMode.Markdown -> "*"
-                    else -> ""
-                }
-            val newValue =
-                getNewTextFieldValue(
-                    value = value,
-                    additionalPart =
-                    buildString {
-                        append(before)
-                        append(selectedText)
-                        append(after)
-                    },
-                    offsetAfter = before.length,
-                )
-            updateState {
-                when (fieldType) {
-                    ComposerFieldType.Body ->
-                        it.copy(
-                            bodyValue = newValue,
-                            hasUnsavedChanges = true,
-                        )
-
-                    ComposerFieldType.Spoiler ->
-                        it.copy(
-                            spoilerValue = newValue,
-                            hasUnsavedChanges = true,
-                        )
-
-                    ComposerFieldType.Title ->
-                        it.copy(
-                            titleValue = newValue,
-                            hasUnsavedChanges = true,
-                        )
-                }
-            }
-        }
-    }
-
-    private fun handleAddUnderlineFormat(fieldType: ComposerFieldType) {
-        val markupMode = uiState.value.markupMode
-        viewModelScope.launch {
-            val value =
-                when (fieldType) {
-                    ComposerFieldType.Body ->
-                        uiState.value.bodyValue
-
-                    ComposerFieldType.Spoiler ->
-                        uiState.value.spoilerValue
-
-                    ComposerFieldType.Title ->
-                        uiState.value.titleValue
-                }
-            val selectedText = value.getSelectedText().text
-            val before =
-                when (markupMode) {
-                    MarkupMode.HTML -> "<u>"
-                    MarkupMode.BBCode -> "[u]"
-                    MarkupMode.Markdown -> "<u>"
-                    else -> ""
-                }
-            val after =
-                when (markupMode) {
-                    MarkupMode.HTML -> "</u>"
-                    MarkupMode.BBCode -> "[/u]"
-                    MarkupMode.Markdown -> "</u>"
-                    else -> ""
-                }
-            val newValue =
-                getNewTextFieldValue(
-                    value = value,
-                    additionalPart =
-                    buildString {
-                        append(before)
-                        append(selectedText)
-                        append(after)
-                    },
-                    offsetAfter = before.length,
-                )
-            updateState {
-                when (fieldType) {
-                    ComposerFieldType.Body ->
-                        it.copy(
-                            bodyValue = newValue,
-                            hasUnsavedChanges = true,
-                        )
-
-                    ComposerFieldType.Spoiler ->
-                        it.copy(
-                            spoilerValue = newValue,
-                            hasUnsavedChanges = true,
-                        )
-
-                    ComposerFieldType.Title ->
-                        it.copy(
-                            titleValue = newValue,
-                            hasUnsavedChanges = true,
-                        )
-                }
-            }
-        }
-    }
-
-    private fun handleAddStrikethroughFormat(fieldType: ComposerFieldType) {
-        val markupMode = uiState.value.markupMode
-        viewModelScope.launch {
-            val value =
-                when (fieldType) {
-                    ComposerFieldType.Body ->
-                        uiState.value.bodyValue
-
-                    ComposerFieldType.Spoiler ->
-                        uiState.value.spoilerValue
-
-                    ComposerFieldType.Title ->
-                        uiState.value.titleValue
-                }
-            val selectedText = value.getSelectedText().text
-            val before =
-                when (markupMode) {
-                    MarkupMode.HTML -> "<s>"
-                    MarkupMode.BBCode -> "[s]"
-                    MarkupMode.Markdown -> "~~"
-                    else -> ""
-                }
-            val after =
-                when (markupMode) {
-                    MarkupMode.HTML -> "</s>"
-                    MarkupMode.BBCode -> "[/s]"
-                    MarkupMode.Markdown -> "~~"
-                    else -> ""
-                }
-            val newValue =
-                getNewTextFieldValue(
-                    value = value,
-                    additionalPart =
-                    buildString {
-                        append(before)
-                        append(selectedText)
-                        append(after)
-                    },
-                    offsetAfter = before.length,
-                )
-            updateState {
-                when (fieldType) {
-                    ComposerFieldType.Body ->
-                        it.copy(
-                            bodyValue = newValue,
-                            hasUnsavedChanges = true,
-                        )
-
-                    ComposerFieldType.Spoiler ->
-                        it.copy(
-                            spoilerValue = newValue,
-                            hasUnsavedChanges = true,
-                        )
-
-                    ComposerFieldType.Title ->
-                        it.copy(
-                            titleValue = newValue,
-                            hasUnsavedChanges = true,
-                        )
-                }
-            }
-        }
-    }
-
-    private fun handleAddCodeFormat(fieldType: ComposerFieldType) {
-        val markupMode = uiState.value.markupMode
-        viewModelScope.launch {
-            val value =
-                when (fieldType) {
-                    ComposerFieldType.Body ->
-                        uiState.value.bodyValue
-
-                    ComposerFieldType.Spoiler ->
-                        uiState.value.spoilerValue
-
-                    ComposerFieldType.Title ->
-                        uiState.value.titleValue
-                }
-            val selectedText = value.getSelectedText().text
-            val before =
-                when (markupMode) {
-                    MarkupMode.HTML -> "<code>"
-                    MarkupMode.BBCode -> "[code]"
-                    MarkupMode.Markdown -> "`"
-                    else -> ""
-                }
-            val after =
-                when (markupMode) {
-                    MarkupMode.HTML -> "</code>"
-                    MarkupMode.BBCode -> "[/code]"
-                    MarkupMode.Markdown -> "`"
-                    else -> ""
-                }
-            val newValue =
-                getNewTextFieldValue(
-                    value = value,
-                    additionalPart =
-                    buildString {
-                        append(before)
-                        append(selectedText)
-                        append(after)
-                    },
-                    offsetAfter = before.length,
-                )
-            updateState {
-                when (fieldType) {
-                    ComposerFieldType.Body ->
-                        it.copy(
-                            bodyValue = newValue,
-                            hasUnsavedChanges = true,
-                        )
-
-                    ComposerFieldType.Spoiler ->
-                        it.copy(
-                            spoilerValue = newValue,
-                            hasUnsavedChanges = true,
-                        )
-
-                    ComposerFieldType.Title ->
-                        it.copy(
-                            titleValue = newValue,
-                            hasUnsavedChanges = true,
-                        )
-                }
-            }
-        }
-    }
-
-    private fun handleInsertCustomEmoji(fieldType: ComposerFieldType, emoji: EmojiModel) {
-        viewModelScope.launch {
-            val value =
-                when (fieldType) {
-                    ComposerFieldType.Body ->
-                        uiState.value.bodyValue
-
-                    ComposerFieldType.Spoiler ->
-                        uiState.value.spoilerValue
-
-                    ComposerFieldType.Title ->
-                        uiState.value.titleValue
-                }
-            val additionalPart =
-                buildString {
-                    append(":")
-                    append(emoji.code)
-                    append(":")
-                }
-            val newValue =
-                getNewTextFieldValue(
-                    value = value,
-                    additionalPart = additionalPart,
-                    offsetAfter = additionalPart.length,
-                )
-            updateState {
-                when (fieldType) {
-                    ComposerFieldType.Body ->
-                        it.copy(
-                            bodyValue = newValue,
-                            hasUnsavedChanges = true,
-                        )
-
-                    ComposerFieldType.Spoiler ->
-                        it.copy(
-                            spoilerValue = newValue,
-                            hasUnsavedChanges = true,
-                        )
-
-                    ComposerFieldType.Title ->
-                        it.copy(
-                            titleValue = newValue,
-                            hasUnsavedChanges = true,
-                        )
-                }
-            }
-        }
-    }
-
-    private fun handleInsertList() {
-        val markupMode = uiState.value.markupMode
-        viewModelScope.launch {
-            val before =
-                when (markupMode) {
-                    MarkupMode.BBCode -> "\n[ul]\n[li]"
-                    MarkupMode.HTML -> "\n<ul>\n<li>"
-                    MarkupMode.Markdown -> "\n\n* "
-                    else -> "\n- "
-                }
-            val after =
-                when (markupMode) {
-                    MarkupMode.HTML -> "</li></ul>"
-                    MarkupMode.BBCode -> "[/li]\n[/ul]"
-                    MarkupMode.Markdown -> "\n"
-                    else -> "\n"
-                }
-            val newValue =
-                getNewTextFieldValue(
-                    value = uiState.value.bodyValue,
-                    additionalPart =
-                    buildString {
-                        append(before)
-                        append(after)
-                    },
-                    offsetAfter = before.length,
-                )
-            updateState {
-                it.copy(
-                    bodyValue = newValue,
-                    hasUnsavedChanges = true,
-                )
+                emitEffect(ComposerMvi.Effect.InsertInBody("\n[share]$url[/share]"))
             }
         }
     }
@@ -1349,35 +770,6 @@ class ComposerViewModel(
         }
     }
 
-    private fun getNewTextFieldValue(value: TextFieldValue, additionalPart: String, offsetAfter: Int): TextFieldValue {
-        val text = value.text
-        val selection = value.selection
-        val start = selection.min.coerceIn(0, text.length)
-        val end = selection.max.coerceIn(0, text.length)
-        val newText =
-            buildString {
-                append(text.substring(0, start))
-                append(additionalPart)
-                append(
-                    text.substring(
-                        end,
-                        text.length,
-                    ),
-                )
-            }
-
-        val newSelection =
-            if (selection.collapsed || offsetAfter == additionalPart.length) {
-                TextRange(index = (start + offsetAfter).coerceIn(0, newText.length))
-            } else {
-                TextRange(
-                    start = (start + offsetAfter).coerceIn(0, newText.length),
-                    end = (end + offsetAfter).coerceIn(0, newText.length),
-                )
-            }
-        return value.copy(text = newText, selection = newSelection)
-    }
-
     private fun handleLoadEditedPost(id: String) {
         viewModelScope.launch {
             editedPostId = id
@@ -1429,16 +821,19 @@ class ComposerViewModel(
                 else -> postRepository.getSource(post.id) ?: post
             }
 
+        val loadedTitle = reference.title.orEmpty()
+        val loadedSpoiler = reference.spoiler.orEmpty()
+        val loadedBody = reference.content
         updateState {
             it.copy(
-                bodyValue = TextFieldValue(reference.content),
+                body = loadedBody,
                 sensitive = post.sensitive,
                 attachments = attachments,
                 visibility = visibility,
-                spoilerValue = TextFieldValue(reference.spoiler.orEmpty()),
-                hasSpoiler = !reference.spoiler.isNullOrEmpty(),
-                titleValue = TextFieldValue(reference.title.orEmpty()),
-                hasTitle = !reference.title.isNullOrEmpty(),
+                spoiler = loadedSpoiler,
+                hasSpoiler = loadedSpoiler.isNotEmpty(),
+                title = loadedTitle,
+                hasTitle = loadedTitle.isNotEmpty(),
                 poll = post.poll?.let { p ->
                     EditablePoll(
                         id = p.id,
@@ -1452,6 +847,13 @@ class ComposerViewModel(
                 loading = false,
             )
         }
+        emitEffect(
+            ComposerMvi.Effect.ReplaceFieldValues(
+                title = loadedTitle,
+                spoiler = loadedSpoiler,
+                body = loadedBody,
+            ),
+        )
     }
 
     private fun handleCreatePreview() {
@@ -1462,17 +864,17 @@ class ComposerViewModel(
             val post =
                 PostModel(
                     creator = currentState.author,
-                    spoiler = currentState.spoilerValue.text
+                    spoiler = currentState.spoiler
                         .takeIf { currentState.hasSpoiler }
                         ?.let {
                             prepareForPreview(text = it, mode = currentState.markupMode)
                         },
-                    title = currentState.titleValue.text
+                    title = currentState.title
                         .takeIf { currentState.hasTitle }
                         ?.let {
                             prepareForPreview(text = it, mode = currentState.markupMode)
                         },
-                    content = currentState.bodyValue.text.let {
+                    content = currentState.body.let {
                         prepareForPreview(text = it, mode = currentState.markupMode)
                     },
                     poll = currentState.poll?.toModel(),
@@ -1487,7 +889,7 @@ class ComposerViewModel(
     private suspend fun validate(enableAltTextCheck: Boolean, enableParentVisibilityCheck: Boolean): Boolean {
         val currentState = uiState.value
         val visibility = currentState.visibility
-        val text = currentState.bodyValue.text
+        val text = currentState.body
         val attachments = currentState.attachments
         val poll = currentState.poll
         val characterLimit = currentState.characterLimit ?: Int.MAX_VALUE
@@ -1557,57 +959,32 @@ class ComposerViewModel(
         }
 
         viewModelScope.launch {
-            val newTitle =
-                currentState.titleValue.text.let { stripMarkup(text = it, mode = oldMode) }
-            val newSpoiler =
-                currentState.spoilerValue.text.let { stripMarkup(text = it, mode = oldMode) }
-            val newBody =
-                currentState.bodyValue.text.let { stripMarkup(text = it, mode = oldMode) }
+            val newTitle = stripMarkup(text = currentState.title, mode = oldMode)
+            val newSpoiler = stripMarkup(text = currentState.spoiler, mode = oldMode)
+            val newBody = stripMarkup(text = currentState.body, mode = oldMode)
             updateState {
                 it.copy(
-                    titleValue = TextFieldValue(newTitle),
-                    spoilerValue = TextFieldValue(newSpoiler),
-                    bodyValue = TextFieldValue(newBody),
+                    title = newTitle,
+                    spoiler = newSpoiler,
+                    body = newBody,
                     markupMode = mode,
                 )
             }
+            emitEffect(
+                ComposerMvi.Effect.ReplaceFieldValues(
+                    title = newTitle,
+                    spoiler = newSpoiler,
+                    body = newBody,
+                ),
+            )
         }
     }
 
-    private fun handleAddInlineImageStep1(byteArray: ByteArray) {
+    private fun handleAddInlineImage(byteArray: ByteArray) {
         uploadAttachment(
             byteArray = byteArray,
             isInlineImage = true,
         )
-    }
-
-    private fun handleAddInlineImageStep2(attachment: AttachmentModel, description: String) {
-        viewModelScope.launch {
-            val primaryUrl = attachment.url
-            val secondaryUrl = attachment.thumbnail ?: attachment.previewUrl ?: primaryUrl
-            val additionalPart =
-                buildString {
-                    append("\n")
-                    append("[url=$primaryUrl]")
-                    append("[img=$secondaryUrl]")
-                    append(description)
-                    append("[/img]")
-                    append("[/url]")
-                    append("\n")
-                }
-            val newValue =
-                getNewTextFieldValue(
-                    value = uiState.value.bodyValue,
-                    additionalPart = additionalPart,
-                    offsetAfter = additionalPart.length,
-                )
-            updateState {
-                it.copy(
-                    bodyValue = newValue,
-                    hasUnsavedChanges = true,
-                )
-            }
-        }
     }
 
     private fun handleSubmit(enableAltTextCheck: Boolean, enableParentVisibilityCheck: Boolean) {
@@ -1616,9 +993,9 @@ class ComposerViewModel(
             return
         }
 
-        val spoiler = currentState.spoilerValue.text.takeIf { currentState.hasSpoiler }
-        val title = currentState.titleValue.text.takeIf { it.isNotBlank() && currentState.hasTitle }
-        val text = currentState.bodyValue.text
+        val spoiler = currentState.spoiler.takeIf { currentState.hasSpoiler }
+        val title = currentState.title.takeIf { it.isNotBlank() && currentState.hasTitle }
+        val text = currentState.body
         val poll = currentState.poll
         val attachmentIds =
             currentState.attachments.map {
