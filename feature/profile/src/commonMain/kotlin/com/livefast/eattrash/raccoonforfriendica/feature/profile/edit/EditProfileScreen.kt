@@ -12,8 +12,10 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.text.input.TextFieldLineLimits
+import androidx.compose.foundation.text.input.rememberTextFieldState
+import androidx.compose.foundation.text.input.setTextAndPlaceCursorAtEnd
 import androidx.compose.material3.Button
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -35,7 +37,9 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusDirection
@@ -48,6 +52,7 @@ import androidx.compose.ui.layout.positionInParent
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalUriHandler
+import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextOverflow
@@ -83,6 +88,7 @@ import com.livefast.eattrash.raccoonforfriendica.core.utils.safeCallSuspend
 import com.livefast.eattrash.raccoonforfriendica.domain.content.data.QuotePolicy
 import com.livefast.eattrash.raccoonforfriendica.domain.content.data.toReadableName
 import dev.zacsweers.metrox.viewmodel.metroViewModel
+import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.launch
@@ -106,11 +112,37 @@ fun EditProfileScreen(modifier: Modifier = Modifier, model: EditProfileMvi = met
     var openAvatarPicker by remember { mutableStateOf(false) }
     var openHeaderPicker by remember { mutableStateOf(false) }
     val focusManager = LocalFocusManager.current
-    var hasDisplayNameFocus by remember { mutableStateOf(false) }
-    var hasBioFocus by remember { mutableStateOf(false) }
+    val displayNameState = rememberTextFieldState(initialText = uiState.displayName)
+    val bioState = rememberTextFieldState(initialText = uiState.bio)
+    var textFieldsInitialized by rememberSaveable { mutableStateOf(!uiState.initial) }
+    var displayNameFocused by remember { mutableStateOf(false) }
     var insertEmojiModalOpen by remember { mutableStateOf(false) }
     var quotePolicyBottomSheetOpen by remember { mutableStateOf(false) }
     val navState = rememberNavigationEventState(NavigationEventInfo.None)
+
+    LaunchedEffect(uiState.initial) {
+        if (!uiState.initial && !textFieldsInitialized) {
+            displayNameState.setTextAndPlaceCursorAtEnd(uiState.displayName)
+            bioState.setTextAndPlaceCursorAtEnd(uiState.bio)
+            textFieldsInitialized = true
+        }
+    }
+
+    LaunchedEffect(model, displayNameState) {
+        snapshotFlow { displayNameState.text.toString() }
+            .drop(1)
+            .collect { value ->
+                model.reduce(EditProfileMvi.Intent.ChangeDisplayName(value))
+            }
+    }
+
+    LaunchedEffect(model, bioState) {
+        snapshotFlow { bioState.text.toString() }
+            .drop(1)
+            .collect { value ->
+                model.reduce(EditProfileMvi.Intent.ChangeBio(value))
+            }
+    }
 
     suspend fun goBackToTop() {
         safeCallSuspend {
@@ -308,26 +340,21 @@ fun EditProfileScreen(modifier: Modifier = Modifier, model: EditProfileMvi = met
                         .padding(horizontal = Spacing.s)
                         .fillMaxWidth()
                         .onFocusChanged {
-                            hasDisplayNameFocus = it.hasFocus
+                            if (it.hasFocus) {
+                                displayNameFocused = true
+                            }
                         },
                     label = {
                         Text(text = LocalStrings.current.editProfileItemDisplayName)
                     },
-                    value = uiState.displayName,
-                    maxLines = 1,
-                    keyboardOptions =
-                    KeyboardOptions(
+                    state = displayNameState,
+                    lineLimits = TextFieldLineLimits.SingleLine,
+                    keyboardOptions = KeyboardOptions(
                         imeAction = ImeAction.Next,
                         keyboardType = KeyboardType.Text,
                     ),
-                    keyboardActions =
-                    KeyboardActions(
-                        onNext = {
-                            focusManager.moveFocus(FocusDirection.Down)
-                        },
-                    ),
-                    onValueChange = {
-                        model.reduce(EditProfileMvi.Intent.ChangeDisplayName(it))
+                    onKeyboardAction = {
+                        focusManager.moveFocus(FocusDirection.Down)
                     },
                 )
             }
@@ -339,25 +366,20 @@ fun EditProfileScreen(modifier: Modifier = Modifier, model: EditProfileMvi = met
                         .fillMaxWidth()
                         .height(200.dp)
                         .onFocusChanged {
-                            hasBioFocus = it.hasFocus
+                            if (it.hasFocus) {
+                                displayNameFocused = false
+                            }
                         },
                     label = {
                         Text(text = LocalStrings.current.editProfileItemBio)
                     },
-                    value = uiState.bio,
-                    keyboardOptions =
-                    KeyboardOptions(
+                    state = bioState,
+                    keyboardOptions = KeyboardOptions(
                         imeAction = ImeAction.Next,
                         keyboardType = KeyboardType.Text,
                     ),
-                    keyboardActions =
-                    KeyboardActions(
-                        onNext = {
-                            focusManager.moveFocus(FocusDirection.Down)
-                        },
-                    ),
-                    onValueChange = {
-                        model.reduce(EditProfileMvi.Intent.ChangeBio(it))
+                    onKeyboardAction = {
+                        focusManager.moveFocus(FocusDirection.Down)
                     },
                 )
             }
@@ -535,16 +557,13 @@ fun EditProfileScreen(modifier: Modifier = Modifier, model: EditProfileMvi = met
                 insertEmojiModalOpen = false
             },
             onInsert = { emoji ->
-                model.reduce(
-                    EditProfileMvi.Intent.InsertCustomEmoji(
-                        fieldType =
-                        when {
-                            hasDisplayNameFocus -> EditProfilerFieldType.DisplayName
-                            else -> EditProfilerFieldType.Bio
-                        },
-                        emoji = emoji,
-                    ),
-                )
+                val targetState = if (displayNameFocused) displayNameState else bioState
+                val shortcode = ":${emoji.code}:"
+                targetState.edit {
+                    val start = selection.min
+                    replace(start = start, end = selection.max, text = shortcode)
+                    selection = TextRange(start + shortcode.length)
+                }
             },
         )
     }

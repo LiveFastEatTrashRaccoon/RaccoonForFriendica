@@ -1,6 +1,5 @@
 package com.livefast.eattrash.raccoonforfriendica.feature.directmessages.detail
 
-import androidx.compose.ui.text.input.TextFieldValue
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.CreationExtras
@@ -96,8 +95,7 @@ class ConversationViewModel(
         when (intent) {
             ConversationMvi.Intent.Refresh -> handleRefresh()
             ConversationMvi.Intent.LoadNextPage -> handleLoadNextPage()
-            is ConversationMvi.Intent.SetNewMessageValue -> handleSetNewMessageValue(intent.value)
-            ConversationMvi.Intent.Submit -> handleSubmit()
+            is ConversationMvi.Intent.Submit -> handleSubmit(intent.message)
         }
     }
 
@@ -110,12 +108,6 @@ class ConversationViewModel(
     private fun handleLoadNextPage() {
         viewModelScope.launch {
             loadNextPage()
-        }
-    }
-
-    private fun handleSetNewMessageValue(value: TextFieldValue) {
-        viewModelScope.launch {
-            updateState { it.copy(newMessageValue = value) }
         }
     }
 
@@ -186,10 +178,9 @@ class ConversationViewModel(
         }
     }
 
-    private fun handleSubmit() {
+    private fun handleSubmit(message: String) {
         val currentState = uiState.value
-        val text = currentState.newMessageValue.text
-        if (text.isEmpty() || currentState.sendInProgress) {
+        if (message.isEmpty() || currentState.sendInProgress) {
             return
         }
 
@@ -204,7 +195,6 @@ class ConversationViewModel(
             ) {
                 // it is necessary that you follow the other user, otherwise messages are sent
                 // to some other random user https://github.com/friendica/friendica/issues/11274
-
                 emitEffect(ConversationMvi.Effect.FollowUserRequired)
                 return@launch
             }
@@ -214,7 +204,7 @@ class ConversationViewModel(
             val inReplyToId = originalItems.lastOrNull()?.id
             val newItem =
                 DirectMessageModel(
-                    text = text,
+                    text = message,
                     id = localId,
                     recipient = currentState.otherUser,
                     sender = currentState.currentUser,
@@ -229,7 +219,7 @@ class ConversationViewModel(
             val remoteMessage =
                 messageRepository.create(
                     recipientId = otherUserId,
-                    text = text,
+                    text = message,
                     inReplyTo = inReplyToId,
                 )
             updateState { it.copy(sendInProgress = false) }
@@ -250,11 +240,7 @@ class ConversationViewModel(
                         },
                     )
                 }
-                updateState {
-                    it.copy(
-                        newMessageValue = TextFieldValue(),
-                    )
-                }
+                emitEffect(ConversationMvi.Effect.Success)
             }
         }
     }
