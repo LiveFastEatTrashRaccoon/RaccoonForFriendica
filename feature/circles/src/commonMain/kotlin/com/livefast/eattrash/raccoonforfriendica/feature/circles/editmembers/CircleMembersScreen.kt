@@ -302,7 +302,6 @@ fun CircleMembersScreen(circleId: String, modifier: Modifier = Modifier, customB
         val dialogUiState by addUsersViewModel.uiState.collectAsStateWithLifecycle()
 
         CircleAddUserDialog(
-            query = dialogUiState.query,
             users = dialogUiState.users,
             autoloadImages = uiState.autoloadImages,
             loading = dialogUiState.loading,

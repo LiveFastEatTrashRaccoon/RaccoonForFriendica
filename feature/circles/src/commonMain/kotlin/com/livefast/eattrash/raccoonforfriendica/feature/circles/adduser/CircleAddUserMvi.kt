@@ -10,7 +10,6 @@ interface CircleAddUserMvi : Mvi<CircleAddUserMvi.Intent, CircleAddUserMvi.State
     }
 
     data class State(
-        val query: String = "",
         val users: List<UserModel> = emptyList(),
         val loading: Boolean = false,
         val canFetchMore: Boolean = true,
