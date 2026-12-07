@@ -13,148 +13,137 @@ import com.livefast.eattrash.raccoonforfriendica.core.resources.LocalResources
  * Reference:
  * https://m3.material.io/styles/typography/type-scale-tokens#40fc37f8-3269-4aa3-9f28-c6113079ac5d
  */
+private val BaseTypography = Typography(
+    // h1
+    displayLarge = TextStyle(
+        fontWeight = FontWeight.Normal,
+        fontSize = 57.sp,
+        letterSpacing = (-0.25).sp,
+        lineHeight = 64.sp,
+    ),
+    // h2
+    displayMedium = TextStyle(
+        fontWeight = FontWeight.Normal,
+        fontSize = 45.sp,
+        letterSpacing = 0.sp,
+        lineHeight = 52.sp,
+    ),
+    // h3
+    displaySmall = TextStyle(
+        fontWeight = FontWeight.Normal,
+        fontSize = 36.sp,
+        letterSpacing = 0.sp,
+        lineHeight = 44.sp,
+    ),
+    headlineLarge = TextStyle(
+        fontWeight = FontWeight.Normal,
+        fontSize = 32.sp,
+        letterSpacing = 0.sp,
+        lineHeight = 40.sp,
+    ),
+    // h4
+    headlineMedium = TextStyle(
+        fontWeight = FontWeight.Normal,
+        fontSize = 28.sp,
+        letterSpacing = 0.sp,
+        lineHeight = 36.sp,
+    ),
+    // h5
+    headlineSmall = TextStyle(
+        fontWeight = FontWeight.Normal,
+        fontSize = 24.sp,
+        letterSpacing = 0.sp,
+        lineHeight = 23.sp,
+    ),
+    // h6
+    titleLarge = TextStyle(
+        fontWeight = FontWeight.Normal,
+        fontSize = 22.sp,
+        letterSpacing = 0.sp,
+        lineHeight = 28.sp,
+    ),
+    // subtitle1
+    titleMedium = TextStyle(
+        fontWeight = FontWeight.Medium,
+        fontSize = 16.sp,
+        letterSpacing = (0.15).sp,
+        lineHeight = 24.sp,
+    ),
+    // subtitle2
+    titleSmall = TextStyle(
+        fontWeight = FontWeight.Medium,
+        fontSize = 14.sp,
+        letterSpacing = (0.1).sp,
+        lineHeight = 20.sp,
+    ),
+    // body1
+    bodyLarge = TextStyle(
+        fontWeight = FontWeight.Normal,
+        fontSize = 16.sp,
+        letterSpacing = (0.5).sp,
+        lineHeight = 24.sp,
+    ),
+    // body2
+    bodyMedium = TextStyle(
+        fontWeight = FontWeight.Normal,
+        fontSize = 14.sp,
+        letterSpacing = (0.25).sp,
+        lineHeight = 20.sp,
+    ),
+    // caption
+    bodySmall = TextStyle(
+        fontWeight = FontWeight.Normal,
+        fontSize = 12.sp,
+        letterSpacing = (0.4).sp,
+        lineHeight = 16.sp,
+    ),
+    // button
+    labelLarge = TextStyle(
+        fontWeight = FontWeight.Medium,
+        fontSize = 14.sp,
+        letterSpacing = (0.1).sp,
+        lineHeight = 20.sp,
+    ),
+    labelMedium = TextStyle(
+        fontWeight = FontWeight.Medium,
+        fontSize = 12.sp,
+        letterSpacing = (0.5).sp,
+        lineHeight = 16.sp,
+    ),
+    // overline
+    labelSmall = TextStyle(
+        fontWeight = FontWeight.Medium,
+        fontSize = 11.sp,
+        letterSpacing = (0.5).sp,
+        lineHeight = 16.sp,
+    ),
+)
+
 @Composable
-fun UiFontFamily.toTypography(): Typography {
-    val fontFamily =
-        when (this) {
-            UiFontFamily.AtkinsonHyperlegible -> LocalResources.current.atkinsonHyperlegible
-            UiFontFamily.Exo2 -> LocalResources.current.exo2
-            UiFontFamily.NotoSans -> LocalResources.current.notoSans
-            else -> FontFamily.Default
-        }
-    return Typography(
-        // h1
-        displayLarge =
-        TextStyle(
-            fontFamily = fontFamily,
-            fontWeight = FontWeight.Normal,
-            fontSize = 57.sp,
-            letterSpacing = (-.25).sp,
-            lineHeight = 64.sp,
-        ),
-        // h2
-        displayMedium =
-        TextStyle(
-            fontFamily = fontFamily,
-            fontWeight = FontWeight.Normal,
-            fontSize = 45.sp,
-            letterSpacing = 0.sp,
-            lineHeight = 52.sp,
-        ),
-        // h3
-        displaySmall =
-        TextStyle(
-            fontFamily = fontFamily,
-            fontWeight = FontWeight.Normal,
-            fontSize = 36.sp,
-            letterSpacing = 0.sp,
-            lineHeight = 44.sp,
-        ),
-        headlineLarge =
-        TextStyle(
-            fontFamily = fontFamily,
-            fontWeight = FontWeight.Normal,
-            fontSize = 32.sp,
-            letterSpacing = 0.sp,
-            lineHeight = 40.sp,
-        ),
-        // h4
-        headlineMedium =
-        TextStyle(
-            fontFamily = fontFamily,
-            fontWeight = FontWeight.Normal,
-            fontSize = 28.sp,
-            letterSpacing = 0.sp,
-            lineHeight = 36.sp,
-        ),
-        // h5
-        headlineSmall =
-        TextStyle(
-            fontFamily = fontFamily,
-            fontWeight = FontWeight.Normal,
-            fontSize = 24.sp,
-            letterSpacing = 0.sp,
-            lineHeight = 23.sp,
-        ),
-        // h6
-        titleLarge =
-        TextStyle(
-            fontFamily = fontFamily,
-            fontWeight = FontWeight.Normal,
-            fontSize = 22.sp,
-            letterSpacing = 0.sp,
-            lineHeight = 28.sp,
-        ),
-        // subtitle1
-        titleMedium =
-        TextStyle(
-            fontFamily = fontFamily,
-            fontWeight = FontWeight.Medium,
-            fontSize = 16.sp,
-            letterSpacing = (0.15).sp,
-            lineHeight = 24.sp,
-        ),
-        // subtitle2
-        titleSmall =
-        TextStyle(
-            fontFamily = fontFamily,
-            fontWeight = FontWeight.Medium,
-            fontSize = 14.sp,
-            letterSpacing = (0.1).sp,
-            lineHeight = 20.sp,
-        ),
-        // body1
-        bodyLarge =
-        TextStyle(
-            fontFamily = fontFamily,
-            fontWeight = FontWeight.Normal,
-            fontSize = 16.sp,
-            letterSpacing = (0.5).sp,
-            lineHeight = 24.sp,
-        ),
-        // body2
-        bodyMedium =
-        TextStyle(
-            fontFamily = fontFamily,
-            fontWeight = FontWeight.Normal,
-            fontSize = 14.sp,
-            letterSpacing = (0.25).sp,
-            lineHeight = 20.sp,
-        ),
-        // caption
-        bodySmall =
-        TextStyle(
-            fontFamily = fontFamily,
-            fontWeight = FontWeight.Normal,
-            fontSize = 12.sp,
-            letterSpacing = (0.4).sp,
-            lineHeight = 16.sp,
-        ),
-        // button
-        labelLarge =
-        TextStyle(
-            fontFamily = fontFamily,
-            fontWeight = FontWeight.Medium,
-            fontSize = 14.sp,
-            letterSpacing = (0.1).sp,
-            lineHeight = 20.sp,
-        ),
-        labelMedium =
-        TextStyle(
-            fontFamily = fontFamily,
-            fontWeight = FontWeight.Medium,
-            fontSize = 12.sp,
-            letterSpacing = (0.5).sp,
-            lineHeight = 16.sp,
-        ),
-        // overline
-        labelSmall =
-        TextStyle(
-            fontFamily = fontFamily,
-            fontWeight = FontWeight.Medium,
-            fontSize = 11.sp,
-            letterSpacing = (0.5).sp,
-            lineHeight = 16.sp,
-        ),
-    )
+fun UiFontFamily.toTypography(): Typography = BaseTypography.withFontFamily(toComposeFontFamily())
+
+@Composable
+private fun UiFontFamily.toComposeFontFamily(): FontFamily = when (this) {
+    UiFontFamily.AtkinsonHyperlegible -> LocalResources.current.atkinsonHyperlegible
+    UiFontFamily.Exo2 -> LocalResources.current.exo2
+    UiFontFamily.NotoSans -> LocalResources.current.notoSans
+    else -> FontFamily.Default
 }
+
+private fun Typography.withFontFamily(fontFamily: FontFamily): Typography = Typography(
+    displayLarge = displayLarge.copy(fontFamily = fontFamily),
+    displayMedium = displayMedium.copy(fontFamily = fontFamily),
+    displaySmall = displaySmall.copy(fontFamily = fontFamily),
+    headlineLarge = headlineLarge.copy(fontFamily = fontFamily),
+    headlineMedium = headlineMedium.copy(fontFamily = fontFamily),
+    headlineSmall = headlineSmall.copy(fontFamily = fontFamily),
+    titleLarge = titleLarge.copy(fontFamily = fontFamily),
+    titleMedium = titleMedium.copy(fontFamily = fontFamily),
+    titleSmall = titleSmall.copy(fontFamily = fontFamily),
+    bodyLarge = bodyLarge.copy(fontFamily = fontFamily),
+    bodyMedium = bodyMedium.copy(fontFamily = fontFamily),
+    bodySmall = bodySmall.copy(fontFamily = fontFamily),
+    labelLarge = labelLarge.copy(fontFamily = fontFamily),
+    labelMedium = labelMedium.copy(fontFamily = fontFamily),
+    labelSmall = labelSmall.copy(fontFamily = fontFamily),
+)
