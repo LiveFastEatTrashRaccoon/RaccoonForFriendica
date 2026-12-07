@@ -1,6 +1,5 @@
 package com.livefast.eattrash.raccoonforfriendica.feature.composer
 
-import androidx.compose.ui.text.input.TextFieldValue
 import com.livefast.eattrash.raccoonforfriendica.core.architecture.Mvi
 import com.livefast.eattrash.raccoonforfriendica.domain.content.data.AttachmentModel
 import com.livefast.eattrash.raccoonforfriendica.domain.content.data.CircleModel
@@ -13,15 +12,6 @@ import com.livefast.eattrash.raccoonforfriendica.domain.content.data.TagModel
 import com.livefast.eattrash.raccoonforfriendica.domain.content.data.UserModel
 import com.livefast.eattrash.raccoonforfriendica.domain.content.data.Visibility
 import com.livefast.eattrash.raccoonforfriendica.domain.identity.data.MarkupMode
-import com.livefast.eattrash.raccoonforfriendica.feature.composer.data.LinkInfo
-
-sealed interface ComposerFieldType {
-    data object Spoiler : ComposerFieldType
-
-    data object Title : ComposerFieldType
-
-    data object Body : ComposerFieldType
-}
 
 sealed interface PublicationType {
     data object Default : PublicationType
@@ -57,7 +47,13 @@ interface ComposerMvi : Mvi<ComposerMvi.Intent, ComposerMvi.State, ComposerMvi.E
 
         data class AddShareUrl(val url: String) : Intent
 
-        data class SetFieldValue(val value: TextFieldValue, val fieldType: ComposerFieldType) : Intent
+        data class SetTitle(val value: String) : Intent
+
+        data class SetSpoiler(val value: String) : Intent
+
+        data class SetBody(val value: String, val cursorPosition: Int? = null) : Intent
+
+        data object DismissSuggestions : Intent
 
         data class SetVisibility(val visibility: Visibility) : Intent
 
@@ -78,12 +74,12 @@ interface ComposerMvi : Mvi<ComposerMvi.Intent, ComposerMvi.State, ComposerMvi.E
             override fun hashCode(): Int = byteArray.contentHashCode()
         }
 
-        data class AddInlineImageStep1(val byteArray: ByteArray) : Intent {
+        data class AddInlineImage(val byteArray: ByteArray) : Intent {
             override fun equals(other: Any?): Boolean {
                 if (this === other) return true
                 if (other == null || this::class != other::class) return false
 
-                other as AddAttachment
+                other as AddInlineImage
 
                 return byteArray.contentEquals(other.byteArray)
             }
@@ -95,31 +91,9 @@ interface ComposerMvi : Mvi<ComposerMvi.Intent, ComposerMvi.State, ComposerMvi.E
 
         data class EditAttachmentDescription(val attachment: AttachmentModel, val description: String) : Intent
 
-        data class AddInlineImageStep2(val attachment: AttachmentModel, val description: String) : Intent
-
         data class RemoveAttachment(val attachment: AttachmentModel) : Intent
 
-        data class AddLink(val link: LinkInfo) : Intent
-
-        data class AddMention(val handle: String) : Intent
-
-        data class CompleteMention(val handle: String) : Intent
-
-        data class CompleteHashtag(val name: String) : Intent
-
         data class AddInitialMentions(val initialHandle: String?) : Intent
-
-        data class AddGroupReference(val handle: String) : Intent
-
-        data class AddBoldFormat(val fieldType: ComposerFieldType) : Intent
-
-        data class AddItalicFormat(val fieldType: ComposerFieldType) : Intent
-
-        data class AddUnderlineFormat(val fieldType: ComposerFieldType) : Intent
-
-        data class AddStrikethroughFormat(val fieldType: ComposerFieldType) : Intent
-
-        data class AddCodeFormat(val fieldType: ComposerFieldType) : Intent
 
         data object ToggleHasSpoiler : Intent
 
@@ -144,11 +118,7 @@ interface ComposerMvi : Mvi<ComposerMvi.Intent, ComposerMvi.State, ComposerMvi.E
 
         data class SetPollExpirationDate(val date: String) : Intent
 
-        data class InsertCustomEmoji(val fieldType: ComposerFieldType, val emoji: EmojiModel) : Intent
-
         data object CreatePreview : Intent
-
-        data object InsertList : Intent
 
         data class ChangeMarkupMode(val mode: MarkupMode) : Intent
 
@@ -158,9 +128,9 @@ interface ComposerMvi : Mvi<ComposerMvi.Intent, ComposerMvi.State, ComposerMvi.E
     data class State(
         val author: UserModel? = null,
         val lang: String? = null,
-        val titleValue: TextFieldValue = TextFieldValue(),
-        val bodyValue: TextFieldValue = TextFieldValue(),
-        val spoilerValue: TextFieldValue = TextFieldValue(),
+        val title: String = "",
+        val body: String = "",
+        val spoiler: String = "",
         val visibility: Visibility = Visibility.Public,
         val availableVisibilities: List<Visibility> = emptyList(),
         val sensitive: Boolean = false,
@@ -221,6 +191,10 @@ interface ComposerMvi : Mvi<ComposerMvi.Intent, ComposerMvi.State, ComposerMvi.E
         data class TriggerAttachmentEdit(val attachment: AttachmentModel) : Effect
 
         data class TriggerInlineImageEdit(val attachment: AttachmentModel) : Effect
+
+        data class ReplaceFieldValues(val title: String, val spoiler: String, val body: String) : Effect
+
+        data class InsertInBody(val text: String) : Effect
     }
 }
 
