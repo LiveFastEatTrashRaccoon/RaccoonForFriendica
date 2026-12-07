@@ -16,6 +16,13 @@ import org.jetbrains.skia.ColorType
 import org.jetbrains.skia.Image
 import org.jetbrains.skia.ImageInfo
 
+private const val BYTES_PER_PIXEL = 4
+private const val ALPHA_BYTE_OFFSET = 3
+private const val RED_SHIFT = 16
+private const val GREEN_SHIFT = 8
+private const val ALPHA_SHIFT = 24
+private const val CHANNEL_MASK = 0xff
+
 actual fun ByteArray.toComposeImageBitmap(): ImageBitmap = Image.makeFromEncoded(this).toComposeImageBitmap()
 
 actual fun IntArray.toComposeImageBitmap(width: Int, height: Int): ImageBitmap {
@@ -23,13 +30,14 @@ actual fun IntArray.toComposeImageBitmap(width: Int, height: Int): ImageBitmap {
     val info = ImageInfo(width, height, ColorType.RGBA_8888, ColorAlphaType.PREMUL)
 
     // manually convert ARGB to RGBA because Skia's RGBA_8888 expects this specific byte order
-    val pixels = ByteArray(width * height * 4)
+    val pixels = ByteArray(width * height * BYTES_PER_PIXEL)
     for (i in indices) {
         val argb = this[i]
-        pixels[i * 4] = ((argb shr 16) and 0xff).toByte()     // R
-        pixels[i * 4 + 1] = ((argb shr 8) and 0xff).toByte()  // G
-        pixels[i * 4 + 2] = (argb and 0xff).toByte()          // B
-        pixels[i * 4 + 3] = ((argb shr 24) and 0xff).toByte() // A
+        val offset = i * BYTES_PER_PIXEL
+        pixels[offset] = ((argb shr RED_SHIFT) and CHANNEL_MASK).toByte() // R
+        pixels[offset + 1] = ((argb shr GREEN_SHIFT) and CHANNEL_MASK).toByte() // G
+        pixels[offset + 2] = (argb and CHANNEL_MASK).toByte() // B
+        pixels[offset + ALPHA_BYTE_OFFSET] = ((argb shr ALPHA_SHIFT) and CHANNEL_MASK).toByte() // A
     }
     bmp.installPixels(info, pixels, info.minRowBytes)
 

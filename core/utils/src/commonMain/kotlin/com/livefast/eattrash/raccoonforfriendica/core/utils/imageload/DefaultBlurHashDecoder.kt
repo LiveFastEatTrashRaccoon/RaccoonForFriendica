@@ -5,21 +5,36 @@ import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.toArgb
 import com.livefast.eattrash.raccoonforfriendica.core.utils.cache.LruCache
 import com.livefast.eattrash.raccoonforfriendica.core.utils.safeCallSuspend
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.IO
-import kotlinx.coroutines.withContext
-import kotlinx.coroutines.yield
 import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.ContributesBinding
 import dev.zacsweers.metro.Inject
 import dev.zacsweers.metro.SingleIn
 import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.IO
+import kotlinx.coroutines.withContext
+import kotlinx.coroutines.yield
 import kotlin.math.PI
 import kotlin.math.cos
 import kotlin.math.pow
 import kotlin.math.withSign
 
 private const val MAX_CACHE_SIZE = 10
+private const val MIN_BLURHASH_LENGTH = 6
+private const val BASE_83 = 83
+private const val MAX_COMPONENTS_PER_AXIS = 9
+private const val HEADER_LENGTH = 4
+private const val DC_COLOR_END_INDEX = 6
+private const val COLOR_CHANNEL_MAX = 255
+private const val COLOR_CHANNEL_MAX_FLOAT = 255f
+private const val SRGB_TO_LINEAR_THRESHOLD = 0.04045f
+private const val SRGB_LINEAR_SLOPE = 12.92f
+private const val SRGB_OFFSET = 0.055f
+private const val SRGB_SCALE = 1.055f
+private const val SRGB_GAMMA = 2.4f
+private const val LINEAR_TO_SRGB_THRESHOLD = 0.0031308f
+private const val AC_QUANTIZATION_OFFSET = 9
+private const val AC_QUANTIZATION_SCALE = 9.0f
 
 /*
  * ORIGINAL SOURCE:
@@ -48,20 +63,20 @@ class DefaultBlurHashDecoder(
         punch: Float,
         useCache: Boolean,
     ): ImageBitmap? = withContext(dispatcher) {
-        if (blurHash == null || blurHash.length < 6) return@withContext null
+        if (blurHash == null || blurHash.length < MIN_BLURHASH_LENGTH) return@withContext null
         val numCompEnc = decode83(blurHash, 0, 1)
-        val numCompX = (numCompEnc % 9) + 1
-        val numCompY = (numCompEnc / 9) + 1
-        if (blurHash.length != 4 + 2 * numCompX * numCompY) return@withContext null
+        val numCompX = (numCompEnc % MAX_COMPONENTS_PER_AXIS) + 1
+        val numCompY = (numCompEnc / MAX_COMPONENTS_PER_AXIS) + 1
+        if (blurHash.length != HEADER_LENGTH + 2 * numCompX * numCompY) return@withContext null
         val maxAcEnc = decode83(blurHash, 1, 2)
         val maxAc = (maxAcEnc + 1) / 166f
         val colors =
             Array(numCompX * numCompY) { i ->
                 if (i == 0) {
-                    val colorEnc = decode83(blurHash, 2, 6)
+                    val colorEnc = decode83(blurHash, 2, DC_COLOR_END_INDEX)
                     decodeDc(colorEnc)
                 } else {
-                    val from = 4 + i * 2
+                    val from = HEADER_LENGTH + i * 2
                     val colorEnc = decode83(blurHash, from, from + 2)
                     decodeAc(colorEnc, maxAc * punch)
                 }
@@ -76,7 +91,7 @@ class DefaultBlurHashDecoder(
         for (i in from until to) {
             val index = charMap[str[i]] ?: -1
             if (index != -1) {
-                result = result * 83 + index
+                result = result * BASE_83 + index
             }
         }
         return result
@@ -84,17 +99,17 @@ class DefaultBlurHashDecoder(
 
     private fun decodeDc(colorEnc: Int): FloatArray {
         val r = colorEnc shr 16
-        val g = (colorEnc shr 8) and 255
-        val b = colorEnc and 255
+        val g = (colorEnc shr 8) and COLOR_CHANNEL_MAX
+        val b = colorEnc and COLOR_CHANNEL_MAX
         return floatArrayOf(srgbToLinear(r), srgbToLinear(g), srgbToLinear(b))
     }
 
     private fun srgbToLinear(colorEnc: Int): Float {
-        val v = colorEnc / 255f
-        return if (v <= 0.04045f) {
-            (v / 12.92f)
+        val v = colorEnc / COLOR_CHANNEL_MAX_FLOAT
+        return if (v <= SRGB_TO_LINEAR_THRESHOLD) {
+            v / SRGB_LINEAR_SLOPE
         } else {
-            ((v + 0.055f) / 1.055f).pow(2.4f)
+            ((v + SRGB_OFFSET) / SRGB_SCALE).pow(SRGB_GAMMA)
         }
     }
 
@@ -103,9 +118,9 @@ class DefaultBlurHashDecoder(
         val g = (value / 19) % 19
         val b = value % 19
         return floatArrayOf(
-            signedPow2((r - 9) / 9.0f) * maxAc,
-            signedPow2((g - 9) / 9.0f) * maxAc,
-            signedPow2((b - 9) / 9.0f) * maxAc,
+            signedPow2((r - AC_QUANTIZATION_OFFSET) / AC_QUANTIZATION_SCALE) * maxAc,
+            signedPow2((g - AC_QUANTIZATION_OFFSET) / AC_QUANTIZATION_SCALE) * maxAc,
+            signedPow2((b - AC_QUANTIZATION_OFFSET) / AC_QUANTIZATION_SCALE) * maxAc,
         )
     }
 
@@ -180,10 +195,10 @@ class DefaultBlurHashDecoder(
 
     private fun linearToSrgb(value: Float): Int {
         val v = value.coerceIn(0f, 1f)
-        return if (v <= 0.0031308f) {
-            (v * 12.92f * 255f + 0.5f).toInt()
+        return if (v <= LINEAR_TO_SRGB_THRESHOLD) {
+            (v * SRGB_LINEAR_SLOPE * COLOR_CHANNEL_MAX_FLOAT + 0.5f).toInt()
         } else {
-            ((1.055f * v.pow(1 / 2.4f) - 0.055f) * 255 + 0.5f).toInt()
+            ((SRGB_SCALE * v.pow(1 / SRGB_GAMMA) - SRGB_OFFSET) * COLOR_CHANNEL_MAX + 0.5f).toInt()
         }
     }
 
