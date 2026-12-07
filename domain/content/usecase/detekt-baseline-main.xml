@@ -3,7 +3,6 @@
   <ManuallySuppressedIssues/>
   <CurrentIssues>
     <ID>CyclomaticComplexMethod:DefaultBBCodeConverter.kt:DefaultBBCodeConverter$override fun fromHtml: String</ID>
-    <ID>ReturnCount:DefaultGetTranslationUseCase.kt:DefaultGetTranslationUseCase$private suspend fun getFallbackTranslation: TranslatedPostModel?</ID>
     <ID>UnusedImport:DefaultGetTimelineTypesUseCase.kt:import kotlinx.coroutines.IO</ID>
   </CurrentIssues>
 </SmellBaseline>

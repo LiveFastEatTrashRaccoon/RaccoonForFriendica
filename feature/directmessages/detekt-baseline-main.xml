@@ -9,6 +9,5 @@
     <ID>LongMethod:ConversationListScreen.kt:@Composable fun ConversationListScreen</ID>
     <ID>LongMethod:ConversationScreen.kt:@Composable fun ConversationScreen</ID>
     <ID>LongMethod:MessageItem.kt:@Composable fun MessageItem</ID>
-    <ID>ReturnCount:ConversationScreen.kt:private fun isTimeBetweenMessagesAboveThreshold: Boolean</ID>
   </CurrentIssues>
 </SmellBaseline>

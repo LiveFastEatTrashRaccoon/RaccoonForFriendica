@@ -2,7 +2,6 @@
 <SmellBaseline>
   <ManuallySuppressedIssues/>
   <CurrentIssues>
-    <ID>ReturnCount:DefaultEncryptionHelper.kt:DefaultEncryptionHelper$override fun decrypt: String?</ID>
     <ID>TooManyFunctions:TemporaryKeyStore.kt:TemporaryKeyStore</ID>
     <ID>UnusedImport:DefaultTemporaryKeyStore.kt:import kotlinx.coroutines.IO</ID>
   </CurrentIssues>

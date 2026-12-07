@@ -19,7 +19,6 @@
     <ID>MagicNumber:DefaultBlurHashDecoder.kt:DefaultBlurHashDecoder$9</ID>
     <ID>MagicNumber:DefaultBlurHashDecoder.kt:DefaultBlurHashDecoder$9.0f</ID>
     <ID>MagicNumber:Extensions.kt:5</ID>
-    <ID>ReturnCount:Extensions.kt:fun String?.ellipsize: String</ID>
     <ID>ThrowsCount:DefaultPermissionControllerWrapper.kt:DefaultPermissionControllerWrapper$override suspend fun providePermission</ID>
     <ID>TooManyFunctions:DateFunctions.kt:com.livefast.eattrash.raccoonforfriendica.core.utils.datetime.DateFunctions.kt</ID>
     <ID>UnusedImport:DefaultBlurHashDecoder.kt:import kotlinx.coroutines.IO</ID>
