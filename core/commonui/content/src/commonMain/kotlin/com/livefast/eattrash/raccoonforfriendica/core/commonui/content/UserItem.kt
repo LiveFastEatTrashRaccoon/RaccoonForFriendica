@@ -3,15 +3,11 @@ package com.livefast.eattrash.raccoonforfriendica.core.commonui.content
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.DropdownMenuItem
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -22,22 +18,16 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.FilterQuality
 import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.layout.onGloballyPositioned
-import androidx.compose.ui.layout.positionInParent
-import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.unit.DpOffset
+import androidx.compose.ui.unit.Dp
 import com.livefast.eattrash.raccoonforfriendica.core.appearance.theme.ANCILLARY_TEXT_ALPHA
 import com.livefast.eattrash.raccoonforfriendica.core.appearance.theme.IconSize
 import com.livefast.eattrash.raccoonforfriendica.core.appearance.theme.Spacing
-import com.livefast.eattrash.raccoonforfriendica.core.commonui.components.CustomDropDown
 import com.livefast.eattrash.raccoonforfriendica.core.commonui.components.CustomImage
 import com.livefast.eattrash.raccoonforfriendica.core.commonui.components.PlaceholderImage
 import com.livefast.eattrash.raccoonforfriendica.core.l10n.LocalStrings
-import com.livefast.eattrash.raccoonforfriendica.core.resources.LocalResources
 import com.livefast.eattrash.raccoonforfriendica.domain.content.data.UserModel
 
 @Composable
@@ -51,44 +41,33 @@ fun UserItem(
     onRelationshipClick: RelationshipStatusCallback? = null,
     onSelectOption: OptionCallback? = null,
 ) {
-    val avatar = user.avatar.orEmpty()
-    val avatarSize = IconSize.l
     val fullColor = MaterialTheme.colorScheme.onBackground
     val ancillaryColor = MaterialTheme.colorScheme.onBackground.copy(ANCILLARY_TEXT_ALPHA)
     val relationshipStatus = user.relationshipStatus
-    var optionsOffset by remember { mutableStateOf(Offset.Zero) }
     var optionsMenuOpen by remember { mutableStateOf(false) }
 
     Row(
         modifier =
-        modifier.then(
-            onClick?.let {
-                Modifier.clickable(
-                    interactionSource = remember { MutableInteractionSource() },
-                    indication = null,
-                    onClick = it,
-                )
-            } ?: Modifier,
-        ).padding(vertical = Spacing.s, horizontal = Spacing.m),
+        modifier
+            .then(
+                onClick?.let {
+                    Modifier.clickable(
+                        interactionSource = remember { MutableInteractionSource() },
+                        indication = null,
+                        onClick = it,
+                    )
+                } ?: Modifier,
+            )
+            .padding(vertical = Spacing.s, horizontal = Spacing.m),
         horizontalArrangement = Arrangement.spacedBy(Spacing.s),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        if (avatar.isNotEmpty() && autoloadImages) {
-            CustomImage(
-                modifier =
-                Modifier
-                    .size(avatarSize)
-                    .clip(RoundedCornerShape(avatarSize / 2)),
-                url = avatar,
-                quality = FilterQuality.Low,
-                contentScale = ContentScale.FillBounds,
-            )
-        } else {
-            PlaceholderImage(
-                size = avatarSize,
-                title = user.displayName ?: user.handle ?: "?",
-            )
-        }
+        UserItemAvatar(
+            avatarUrl = user.avatar.orEmpty(),
+            fallbackTitle = user.displayName ?: user.handle ?: "?",
+            avatarSize = IconSize.l,
+            autoloadImages = autoloadImages,
+        )
 
         Column(
             modifier = Modifier.weight(1f),
@@ -123,50 +102,40 @@ fun UserItem(
             )
         }
         if (options.isNotEmpty()) {
-            Box {
-                IconButton(
-                    modifier =
-                    Modifier.onGloballyPositioned {
-                        optionsOffset = it.positionInParent()
-                    },
-                    onClick = {
-                        optionsMenuOpen = true
-                    },
-                ) {
-                    Icon(
-                        modifier = Modifier.size(IconSize.s),
-                        imageVector = LocalResources.current.moreVert,
-                        contentDescription = LocalStrings.current.actionOpenOptions,
-                        tint = MaterialTheme.colorScheme.onBackground,
-                    )
-                }
-
-                CustomDropDown(
-                    expanded = optionsMenuOpen,
-                    onDismiss = {
-                        optionsMenuOpen = false
-                    },
-                    offset =
-                    with(LocalDensity.current) {
-                        DpOffset(
-                            x = optionsOffset.x.toDp(),
-                            y = optionsOffset.y.toDp(),
-                        )
-                    },
-                ) {
-                    options.forEach { option ->
-                        DropdownMenuItem(
-                            text = {
-                                Text(option.label)
-                            },
-                            onClick = {
-                                optionsMenuOpen = false
-                                onSelectOption?.invoke(option.id)
-                            },
-                        )
-                    }
-                }
-            }
+            OptionsOverflowMenu(
+                options = options,
+                expanded = optionsMenuOpen,
+                contentDescription = LocalStrings.current.actionOpenOptions,
+                onToggle = { optionsMenuOpen = it },
+                onSelectOption = onSelectOption,
+            )
         }
+    }
+}
+
+@Composable
+private fun UserItemAvatar(
+    avatarUrl: String,
+    fallbackTitle: String,
+    avatarSize: Dp,
+    autoloadImages: Boolean,
+    modifier: Modifier = Modifier,
+) {
+    if (avatarUrl.isNotEmpty() && autoloadImages) {
+        CustomImage(
+            modifier =
+            modifier
+                .size(avatarSize)
+                .clip(RoundedCornerShape(avatarSize / 2)),
+            url = avatarUrl,
+            quality = FilterQuality.Low,
+            contentScale = ContentScale.FillBounds,
+        )
+    } else {
+        PlaceholderImage(
+            modifier = modifier,
+            size = avatarSize,
+            title = fallbackTitle,
+        )
     }
 }

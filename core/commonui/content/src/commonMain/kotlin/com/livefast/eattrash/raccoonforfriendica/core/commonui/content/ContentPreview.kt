@@ -41,6 +41,8 @@ import com.livefast.eattrash.raccoonforfriendica.core.utils.compose.isWidthSizeC
 import com.livefast.eattrash.raccoonforfriendica.domain.content.data.PreviewCardModel
 import com.livefast.eattrash.raccoonforfriendica.domain.content.data.PreviewType
 
+private const val DESKTOP_PREVIEW_WIDTH_FRACTION = 0.9f
+
 @Composable
 fun ContentPreview(
     card: PreviewCardModel,
@@ -49,7 +51,6 @@ fun ContentPreview(
     onOpen: ((String) -> Unit)? = null,
     onOpenImage: ((String) -> Unit)? = null,
 ) {
-    val fullColor = MaterialTheme.colorScheme.onBackground
     val ancillaryColor = MaterialTheme.colorScheme.onBackground.copy(ANCILLARY_TEXT_ALPHA)
     val type = card.type
     val image = card.image.orEmpty()
@@ -61,20 +62,19 @@ fun ContentPreview(
     val cornerSize = CornerSize.xl
     val contentPadding = 12.dp
     val isDesktop = isWidthSizeClassEqualOrAbove(WindowWidthSizeClass.Expanded)
-    val sharedTransitionScope = LocalUiDeps.current.navigationCoordinator.getSharedTransitionScope()
-    val animatedVisibilityScope = LocalNavAnimatedContentScope.current
 
     Column(modifier = modifier, horizontalAlignment = Alignment.CenterHorizontally) {
         if (hasMediaInfo || hasTextualInfo) {
             Column(
                 modifier =
                 Modifier
-                    .fillMaxWidth(if (isDesktop) 0.9f else 1f)
+                    .fillMaxWidth(if (isDesktop) DESKTOP_PREVIEW_WIDTH_FRACTION else 1f)
                     .border(
                         width = Dp.Hairline,
                         color = ancillaryColor,
                         shape = RoundedCornerShape(cornerSize),
-                    ).clickable(
+                    )
+                    .clickable(
                         interactionSource = remember { MutableInteractionSource() },
                         indication = null,
                         onClickLabel = LocalStrings.current.actionOpenLink,
@@ -82,114 +82,31 @@ fun ContentPreview(
                         if (url.isNotEmpty()) {
                             onOpen?.invoke(url)
                         }
-                    }.padding(
-                        bottom = contentPadding,
-                    ),
+                    }
+                    .padding(bottom = contentPadding),
                 verticalArrangement = Arrangement.spacedBy(Spacing.xs),
             ) {
-                if (image.isNotBlank() && autoloadImages) {
-                    Box(
-                        modifier =
-                        Modifier.heightIn(
-                            min = 50.dp,
-                            max = if (isDesktop) 400.dp else 200.dp,
-                        ),
-                    ) {
-                        with(sharedTransitionScope) {
-                            CustomImage(
-                                modifier =
-                                Modifier
-                                    .fillMaxSize()
-                                    .sharedBounds(
-                                        sharedContentState = rememberSharedContentState(key = image),
-                                        animatedVisibilityScope = animatedVisibilityScope,
-                                        resizeMode = SharedTransitionScope.ResizeMode.scaleToBounds(),
-                                    ).clip(
-                                        RoundedCornerShape(
-                                            topStart = cornerSize,
-                                            topEnd = cornerSize,
-                                        ),
-                                    ).then(onOpenImage?.let { Modifier.clickable { it(image) } } ?: Modifier),
-                                url = image,
-                                contentDescription = LocalStrings.current.previewImage,
-                                quality = FilterQuality.Low,
-                                contentScale = if (isDesktop) ContentScale.Crop else ContentScale.FillWidth,
-                            )
-                        }
-                    }
-                } else if (type == PreviewType.Video && url.isNotBlank() && autoloadImages) {
-                    Box(
-                        modifier = Modifier.fillMaxWidth(),
-                        contentAlignment = Alignment.Center,
-                    ) {
-                        VideoPlayerPreview(
-                            modifier = Modifier.fillMaxSize(),
-                            url = url,
-                        )
+                ContentPreviewMedia(
+                    type = type,
+                    imageUrl = image,
+                    url = url,
+                    cornerSize = cornerSize,
+                    isDesktop = isDesktop,
+                    autoloadImages = autoloadImages,
+                    onOpen = onOpen,
+                    onOpenImage = onOpenImage,
+                )
 
-                        FilledIconButton(
-                            colors =
-                            IconButtonDefaults.filledIconButtonColors().copy(
-                                containerColor = MaterialTheme.colorScheme.onBackground,
-                            ),
-                            modifier =
-                            Modifier
-                                .align(Alignment.Center)
-                                .padding(
-                                    start = Spacing.xs,
-                                ),
-                            onClick = {
-                                onOpen?.invoke(url)
-                            },
-                        ) {
-                            Icon(
-                                imageVector = LocalResources.current.playArrow,
-                                contentDescription = LocalStrings.current.actionOpenFullScreen,
-                            )
-                        }
-                    }
-                }
-
-                Column(
+                ContentPreviewText(
                     modifier =
                     Modifier.padding(
                         top = Spacing.s,
                         end = contentPadding,
                         start = contentPadding,
                     ),
-                    verticalArrangement = Arrangement.spacedBy(Spacing.s),
-                ) {
-                    if (title.isNotBlank()) {
-                        val annotatedTitle =
-                            title.parseHtml(
-                                linkColor = MaterialTheme.colorScheme.primary,
-                                quoteColor =
-                                MaterialTheme.colorScheme.onBackground.copy(
-                                    ANCILLARY_TEXT_ALPHA,
-                                ),
-                            )
-                        Text(
-                            text = annotatedTitle,
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = fullColor,
-                        )
-                    }
-                    if (description.isNotBlank()) {
-                        val annotatedDescription =
-                            description.parseHtml(
-                                linkColor = MaterialTheme.colorScheme.primary,
-                                quoteColor =
-                                MaterialTheme.colorScheme.onBackground.copy(
-                                    ANCILLARY_TEXT_ALPHA,
-                                ),
-                            )
-                        Text(
-                            text = annotatedDescription,
-                            style = MaterialTheme.typography.labelMedium,
-                            color = ancillaryColor,
-                        )
-                    }
-                }
+                    title = title,
+                    description = description,
+                )
             }
         }
 
@@ -200,6 +117,141 @@ fun ContentPreview(
                 onClick = {
                     onOpen?.invoke(url)
                 },
+            )
+        }
+    }
+}
+
+@Composable
+private fun ContentPreviewMedia(
+    type: PreviewType,
+    imageUrl: String,
+    url: String,
+    cornerSize: Dp,
+    isDesktop: Boolean,
+    autoloadImages: Boolean,
+    modifier: Modifier = Modifier,
+    onOpen: ((String) -> Unit)? = null,
+    onOpenImage: ((String) -> Unit)? = null,
+) {
+    if (!autoloadImages) return
+    when {
+        imageUrl.isNotBlank() ->
+            ContentPreviewImage(
+                modifier = modifier,
+                imageUrl = imageUrl,
+                cornerSize = cornerSize,
+                isDesktop = isDesktop,
+                onOpenImage = onOpenImage,
+            )
+
+        type == PreviewType.Video && url.isNotBlank() ->
+            ContentPreviewVideo(
+                modifier = modifier,
+                url = url,
+                onOpen = onOpen,
+            )
+    }
+}
+
+@Composable
+private fun ContentPreviewImage(
+    imageUrl: String,
+    cornerSize: Dp,
+    isDesktop: Boolean,
+    modifier: Modifier = Modifier,
+    onOpenImage: ((String) -> Unit)? = null,
+) {
+    val sharedTransitionScope = LocalUiDeps.current.navigationCoordinator.getSharedTransitionScope()
+    val animatedVisibilityScope = LocalNavAnimatedContentScope.current
+
+    Box(
+        modifier =
+        modifier.heightIn(
+            min = 50.dp,
+            max = if (isDesktop) 400.dp else 200.dp,
+        ),
+    ) {
+        with(sharedTransitionScope) {
+            CustomImage(
+                modifier =
+                Modifier
+                    .fillMaxSize()
+                    .sharedBounds(
+                        sharedContentState = rememberSharedContentState(key = imageUrl),
+                        animatedVisibilityScope = animatedVisibilityScope,
+                        resizeMode = SharedTransitionScope.ResizeMode.scaleToBounds(),
+                    )
+                    .clip(
+                        RoundedCornerShape(
+                            topStart = cornerSize,
+                            topEnd = cornerSize,
+                        ),
+                    )
+                    .then(onOpenImage?.let { Modifier.clickable { it(imageUrl) } } ?: Modifier),
+                url = imageUrl,
+                contentDescription = LocalStrings.current.previewImage,
+                quality = FilterQuality.Low,
+                contentScale = if (isDesktop) ContentScale.Crop else ContentScale.FillWidth,
+            )
+        }
+    }
+}
+
+@Composable
+private fun ContentPreviewVideo(url: String, modifier: Modifier = Modifier, onOpen: ((String) -> Unit)? = null) {
+    Box(
+        modifier = modifier.fillMaxWidth(),
+        contentAlignment = Alignment.Center,
+    ) {
+        VideoPlayerPreview(
+            modifier = Modifier.fillMaxSize(),
+            url = url,
+        )
+
+        FilledIconButton(
+            colors =
+            IconButtonDefaults.filledIconButtonColors().copy(
+                containerColor = MaterialTheme.colorScheme.onBackground,
+            ),
+            modifier =
+            Modifier
+                .align(Alignment.Center)
+                .padding(start = Spacing.xs),
+            onClick = {
+                onOpen?.invoke(url)
+            },
+        ) {
+            Icon(
+                imageVector = LocalResources.current.playArrow,
+                contentDescription = LocalStrings.current.actionOpenFullScreen,
+            )
+        }
+    }
+}
+
+@Composable
+private fun ContentPreviewText(title: String, description: String, modifier: Modifier = Modifier) {
+    val fullColor = MaterialTheme.colorScheme.onBackground
+    val ancillaryColor = MaterialTheme.colorScheme.onBackground.copy(ANCILLARY_TEXT_ALPHA)
+    val linkColor = MaterialTheme.colorScheme.primary
+
+    Column(
+        modifier = modifier,
+        verticalArrangement = Arrangement.spacedBy(Spacing.s),
+    ) {
+        if (title.isNotBlank()) {
+            Text(
+                text = title.parseHtml(linkColor = linkColor, quoteColor = ancillaryColor),
+                style = MaterialTheme.typography.bodyMedium,
+                color = fullColor,
+            )
+        }
+        if (description.isNotBlank()) {
+            Text(
+                text = description.parseHtml(linkColor = linkColor, quoteColor = ancillaryColor),
+                style = MaterialTheme.typography.labelMedium,
+                color = ancillaryColor,
             )
         }
     }

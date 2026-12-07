@@ -26,6 +26,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.FilterQuality
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.navigation3.ui.LocalNavAnimatedContentScope
 import com.livefast.eattrash.raccoonforfriendica.core.appearance.theme.ANCILLARY_TEXT_ALPHA
@@ -37,9 +38,16 @@ import com.livefast.eattrash.raccoonforfriendica.core.commonui.components.di.Pre
 import com.livefast.eattrash.raccoonforfriendica.core.di.utils.LocalUiDeps
 import com.livefast.eattrash.raccoonforfriendica.core.l10n.LocalStrings
 import com.livefast.eattrash.raccoonforfriendica.core.utils.compose.isWidthSizeClassEqualOrAbove
+import com.livefast.eattrash.raccoonforfriendica.domain.content.data.EmojiModel
 import com.livefast.eattrash.raccoonforfriendica.domain.content.data.NotificationStatus
 import com.livefast.eattrash.raccoonforfriendica.domain.content.data.RelationshipStatus
 import com.livefast.eattrash.raccoonforfriendica.domain.content.data.UserModel
+
+private val USER_AVATAR_SIZE = 110.dp
+private const val DESKTOP_BANNER_ASPECT_RATIO = 4f
+private const val MOBILE_BANNER_ASPECT_RATIO = 16f / 9f
+private const val BANNER_BOTTOM_PADDING_FACTOR = 0.8f
+private const val AVATAR_OFFSET_FACTOR = 0.1f
 
 @Composable
 fun UserHeader(
@@ -55,16 +63,8 @@ fun UserHeader(
     onNotificationsClick: NotificationStatusCallback? = null,
     onEditClick: (() -> Unit)? = null,
 ) {
-    val banner = user?.header.orEmpty()
-    val avatar = user?.avatar.orEmpty()
-    val avatarSize = 110.dp
-    val fullColor = MaterialTheme.colorScheme.onBackground
-    val ancillaryColor = MaterialTheme.colorScheme.onBackground.copy(ANCILLARY_TEXT_ALPHA)
-    val relationshipStatus = user?.relationshipStatus
-    val notificationStatus = user?.notificationStatus
     val isDesktop = isWidthSizeClassEqualOrAbove(WindowWidthSizeClass.Expanded)
-    val sharedTransitionScope = LocalUiDeps.current.navigationCoordinator.getSharedTransitionScope()
-    val animatedVisibilityScope = LocalNavAnimatedContentScope.current
+    val avatarSize = USER_AVATAR_SIZE
 
     Column(
         modifier = modifier.fillMaxWidth(),
@@ -74,70 +74,29 @@ fun UserHeader(
             modifier = Modifier.widthIn(max = 1000.dp),
         ) {
             Box {
-                with(sharedTransitionScope) {
-                    CustomImage(
-                        modifier =
-                        Modifier
-                            .padding(bottom = avatarSize * 0.8f)
-                            .aspectRatio(if (isDesktop) 4f else 16 / 9f)
-                            .then(
-                                if (banner.isNotBlank()) {
-                                    Modifier.sharedElement(
-                                        sharedContentState = rememberSharedContentState(key = banner),
-                                        animatedVisibilityScope = animatedVisibilityScope,
-                                    )
-                                } else {
-                                    Modifier
-                                },
-                            )
-                            .then(
-                                if (banner.isNotBlank() && onOpenImage != null) {
-                                    Modifier.clickable { onOpenImage(banner) }
-                                } else {
-                                    Modifier
-                                },
-                            ),
-                        url = banner,
-                        autoload = autoloadImages,
-                        contentScale = ContentScale.Crop,
-                    )
-                }
+                UserHeaderBanner(
+                    bannerUrl = user?.header.orEmpty(),
+                    autoloadImages = autoloadImages,
+                    isDesktop = isDesktop,
+                    avatarSize = avatarSize,
+                    onOpenImage = onOpenImage,
+                )
 
                 Row(
                     modifier =
                     Modifier
                         .align(Alignment.BottomStart)
-                        .offset(
-                            y = -avatarSize * 0.1f,
-                        ).padding(horizontal = Spacing.m),
+                        .offset(y = -avatarSize * AVATAR_OFFSET_FACTOR)
+                        .padding(horizontal = Spacing.m),
                     verticalAlignment = Alignment.Bottom,
                 ) {
-                    if (avatar.isNotEmpty() && autoloadImages) {
-                        with(sharedTransitionScope) {
-                            CustomImage(
-                                modifier =
-                                Modifier
-                                    .size(avatarSize)
-                                    .sharedBounds(
-                                        sharedContentState = rememberSharedContentState(key = avatar),
-                                        animatedVisibilityScope = animatedVisibilityScope,
-                                        resizeMode = SharedTransitionScope.ResizeMode.scaleToBounds(),
-                                    )
-                                    .clip(RoundedCornerShape(avatarSize / 2))
-                                    .then(
-                                        onOpenImage?.let { Modifier.clickable { it(avatar) } } ?: Modifier,
-                                    ),
-                                url = avatar,
-                                quality = FilterQuality.Low,
-                                contentScale = ContentScale.Crop,
-                            )
-                        }
-                    } else {
-                        PlaceholderImage(
-                            size = avatarSize,
-                            title = user?.displayName ?: user?.handle ?: "?",
-                        )
-                    }
+                    UserHeaderAvatar(
+                        avatarUrl = user?.avatar.orEmpty(),
+                        fallbackTitle = user?.displayName ?: user?.handle ?: "?",
+                        avatarSize = avatarSize,
+                        autoloadImages = autoloadImages,
+                        onOpenImage = onOpenImage,
+                    )
 
                     Spacer(modifier = Modifier.weight(1f))
 
@@ -145,115 +104,267 @@ fun UserHeader(
                         verticalArrangement = Arrangement.spacedBy(Spacing.xs),
                         horizontalAlignment = Alignment.End,
                     ) {
-                        Row(
-                            horizontalArrangement = Arrangement.spacedBy(Spacing.xs),
-                            verticalAlignment = Alignment.CenterVertically,
-                        ) {
-                            val followers = user?.followers ?: 0
-                            val following = user?.following ?: 0
-                            Text(
-                                modifier =
-                                Modifier
-                                    .clip(RoundedCornerShape(CornerSize.xl))
-                                    .then(
-                                        if (followers > 0 && onOpenFollowers != null) {
-                                            Modifier.clickable(onClick = onOpenFollowers)
-                                        } else {
-                                            Modifier
-                                        },
-                                    ).padding(horizontal = Spacing.s),
-                                text = LocalStrings.current.accountFollower(followers),
-                                style = MaterialTheme.typography.labelMedium,
-                                color = ancillaryColor,
-                            )
-                            Text(
-                                text = "•",
-                                style = MaterialTheme.typography.labelMedium,
-                                color = ancillaryColor,
-                            )
-                            Text(
-                                modifier =
-                                Modifier
-                                    .clip(RoundedCornerShape(CornerSize.xl))
-                                    .then(
-                                        if (following > 0 && onOpenFollowing != null) {
-                                            Modifier.clickable(onClick = onOpenFollowing)
-                                        } else {
-                                            Modifier
-                                        },
-                                    ).padding(horizontal = Spacing.s),
-                                text = LocalStrings.current.accountFollowing(following),
-                                style = MaterialTheme.typography.labelMedium,
-                                color = ancillaryColor,
-                            )
-                        }
+                        UserHeaderFollowStats(
+                            followersCount = user?.followers ?: 0,
+                            followingCount = user?.following ?: 0,
+                            onOpenFollowers = onOpenFollowers,
+                            onOpenFollowing = onOpenFollowing,
+                        )
 
-                        Row(
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(Spacing.m),
-                        ) {
-                            if (notificationStatus != null) {
-                                UserNotificationButton(
-                                    status = notificationStatus,
-                                    pending = user.notificationStatusPending,
-                                    onClick = onNotificationsClick,
-                                )
-                            }
-                            if (relationshipStatus != null) {
-                                UserRelationshipButton(
-                                    status = relationshipStatus,
-                                    locked = user.locked,
-                                    pending = user.relationshipStatusPending,
-                                    onClick = onRelationshipClick,
-                                )
-                            }
-                            if (editButtonEnabled) {
-                                OutlinedButton(
-                                    onClick = {
-                                        onEditClick?.invoke()
-                                    },
-                                ) {
-                                    Text(text = LocalStrings.current.editProfileTitle)
-                                }
-                            }
-                        }
+                        UserHeaderActionButtons(
+                            notificationStatus = user?.notificationStatus,
+                            notificationPending = user?.notificationStatusPending == true,
+                            relationshipStatus = user?.relationshipStatus,
+                            relationshipPending = user?.relationshipStatusPending == true,
+                            locked = user?.locked == true,
+                            editButtonEnabled = editButtonEnabled,
+                            onNotificationsClick = onNotificationsClick,
+                            onRelationshipClick = onRelationshipClick,
+                            onEditClick = onEditClick,
+                        )
                     }
                 }
             }
 
-            Column(
+            UserHeaderIdentity(
                 modifier = Modifier.padding(horizontal = Spacing.s),
+                displayName = (user?.displayName ?: user?.username).orEmpty(),
+                handle = (user?.handle ?: user?.username).orEmpty(),
+                bio = user?.bio,
+                emojis = user?.emojis.orEmpty(),
+                autoloadImages = autoloadImages,
+                onOpenUrl = onOpenUrl,
+            )
+        }
+    }
+}
+
+@Composable
+private fun UserHeaderBanner(
+    bannerUrl: String,
+    autoloadImages: Boolean,
+    isDesktop: Boolean,
+    avatarSize: Dp,
+    modifier: Modifier = Modifier,
+    onOpenImage: ((String) -> Unit)? = null,
+) {
+    val sharedTransitionScope = LocalUiDeps.current.navigationCoordinator.getSharedTransitionScope()
+    val animatedVisibilityScope = LocalNavAnimatedContentScope.current
+
+    with(sharedTransitionScope) {
+        CustomImage(
+            modifier =
+            modifier
+                .padding(bottom = avatarSize * BANNER_BOTTOM_PADDING_FACTOR)
+                .aspectRatio(if (isDesktop) DESKTOP_BANNER_ASPECT_RATIO else MOBILE_BANNER_ASPECT_RATIO)
+                .then(
+                    if (bannerUrl.isNotBlank()) {
+                        Modifier.sharedElement(
+                            sharedContentState = rememberSharedContentState(key = bannerUrl),
+                            animatedVisibilityScope = animatedVisibilityScope,
+                        )
+                    } else {
+                        Modifier
+                    },
+                )
+                .then(
+                    if (bannerUrl.isNotBlank() && onOpenImage != null) {
+                        Modifier.clickable { onOpenImage(bannerUrl) }
+                    } else {
+                        Modifier
+                    },
+                ),
+            url = bannerUrl,
+            autoload = autoloadImages,
+            contentScale = ContentScale.Crop,
+        )
+    }
+}
+
+@Composable
+private fun UserHeaderAvatar(
+    avatarUrl: String,
+    fallbackTitle: String,
+    avatarSize: Dp,
+    autoloadImages: Boolean,
+    modifier: Modifier = Modifier,
+    onOpenImage: ((String) -> Unit)? = null,
+) {
+    if (avatarUrl.isNotEmpty() && autoloadImages) {
+        val sharedTransitionScope = LocalUiDeps.current.navigationCoordinator.getSharedTransitionScope()
+        val animatedVisibilityScope = LocalNavAnimatedContentScope.current
+        with(sharedTransitionScope) {
+            CustomImage(
+                modifier =
+                modifier
+                    .size(avatarSize)
+                    .sharedBounds(
+                        sharedContentState = rememberSharedContentState(key = avatarUrl),
+                        animatedVisibilityScope = animatedVisibilityScope,
+                        resizeMode = SharedTransitionScope.ResizeMode.scaleToBounds(),
+                    )
+                    .clip(RoundedCornerShape(avatarSize / 2))
+                    .then(
+                        onOpenImage?.let { Modifier.clickable { it(avatarUrl) } } ?: Modifier,
+                    ),
+                url = avatarUrl,
+                quality = FilterQuality.Low,
+                contentScale = ContentScale.Crop,
+            )
+        }
+    } else {
+        PlaceholderImage(
+            modifier = modifier,
+            size = avatarSize,
+            title = fallbackTitle,
+        )
+    }
+}
+
+@Composable
+private fun UserHeaderFollowStats(
+    followersCount: Int,
+    followingCount: Int,
+    modifier: Modifier = Modifier,
+    onOpenFollowers: (() -> Unit)? = null,
+    onOpenFollowing: (() -> Unit)? = null,
+) {
+    val ancillaryColor = MaterialTheme.colorScheme.onBackground.copy(ANCILLARY_TEXT_ALPHA)
+
+    Row(
+        modifier = modifier,
+        horizontalArrangement = Arrangement.spacedBy(Spacing.xs),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text(
+            modifier =
+            Modifier
+                .clip(RoundedCornerShape(CornerSize.xl))
+                .then(
+                    if (followersCount > 0 && onOpenFollowers != null) {
+                        Modifier.clickable(onClick = onOpenFollowers)
+                    } else {
+                        Modifier
+                    },
+                )
+                .padding(horizontal = Spacing.s),
+            text = LocalStrings.current.accountFollower(followersCount),
+            style = MaterialTheme.typography.labelMedium,
+            color = ancillaryColor,
+        )
+        Text(
+            text = "•",
+            style = MaterialTheme.typography.labelMedium,
+            color = ancillaryColor,
+        )
+        Text(
+            modifier =
+            Modifier
+                .clip(RoundedCornerShape(CornerSize.xl))
+                .then(
+                    if (followingCount > 0 && onOpenFollowing != null) {
+                        Modifier.clickable(onClick = onOpenFollowing)
+                    } else {
+                        Modifier
+                    },
+                )
+                .padding(horizontal = Spacing.s),
+            text = LocalStrings.current.accountFollowing(followingCount),
+            style = MaterialTheme.typography.labelMedium,
+            color = ancillaryColor,
+        )
+    }
+}
+
+@Composable
+private fun UserHeaderActionButtons(
+    notificationStatus: NotificationStatus?,
+    notificationPending: Boolean,
+    relationshipStatus: RelationshipStatus?,
+    relationshipPending: Boolean,
+    locked: Boolean,
+    editButtonEnabled: Boolean,
+    modifier: Modifier = Modifier,
+    onNotificationsClick: NotificationStatusCallback? = null,
+    onRelationshipClick: RelationshipStatusCallback? = null,
+    onEditClick: (() -> Unit)? = null,
+) {
+    Row(
+        modifier = modifier,
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(Spacing.m),
+    ) {
+        if (notificationStatus != null) {
+            UserNotificationButton(
+                status = notificationStatus,
+                pending = notificationPending,
+                onClick = onNotificationsClick,
+            )
+        }
+        if (relationshipStatus != null) {
+            UserRelationshipButton(
+                status = relationshipStatus,
+                locked = locked,
+                pending = relationshipPending,
+                onClick = onRelationshipClick,
+            )
+        }
+        if (editButtonEnabled) {
+            OutlinedButton(
+                onClick = {
+                    onEditClick?.invoke()
+                },
+            ) {
+                Text(text = LocalStrings.current.editProfileTitle)
+            }
+        }
+    }
+}
+
+@Composable
+private fun UserHeaderIdentity(
+    displayName: String,
+    handle: String,
+    bio: String?,
+    emojis: List<EmojiModel>,
+    autoloadImages: Boolean,
+    modifier: Modifier = Modifier,
+    onOpenUrl: OpenUrlCallback? = null,
+) {
+    val fullColor = MaterialTheme.colorScheme.onBackground
+    val ancillaryColor = MaterialTheme.colorScheme.onBackground.copy(ANCILLARY_TEXT_ALPHA)
+
+    Column(
+        modifier = modifier,
+        verticalArrangement = Arrangement.spacedBy(Spacing.xs),
+    ) {
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Column(
                 verticalArrangement = Arrangement.spacedBy(Spacing.xs),
             ) {
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    Column(
-                        verticalArrangement = Arrangement.spacedBy(Spacing.xs),
-                    ) {
-                        TextWithCustomEmojis(
-                            text = (user?.displayName ?: user?.username).orEmpty(),
-                            emojis = user?.emojis.orEmpty(),
-                            style = MaterialTheme.typography.titleMedium,
-                            maxLines = 1,
-                            autoloadImages = autoloadImages,
-                            color = fullColor,
-                        )
-                        Text(
-                            text = (user?.handle ?: user?.username).orEmpty(),
-                            style = MaterialTheme.typography.titleMedium,
-                            color = ancillaryColor,
-                        )
-                    }
-                }
-                user?.bio?.takeIf { it.isNotEmpty() }?.let { bio ->
-                    ContentBody(
-                        content = bio,
-                        emojis = user.emojis,
-                        onOpenUrl = onOpenUrl?.let { block -> { url -> block(url, true) } },
-                    )
-                }
+                TextWithCustomEmojis(
+                    text = displayName,
+                    emojis = emojis,
+                    style = MaterialTheme.typography.titleMedium,
+                    maxLines = 1,
+                    autoloadImages = autoloadImages,
+                    color = fullColor,
+                )
+                Text(
+                    text = handle,
+                    style = MaterialTheme.typography.titleMedium,
+                    color = ancillaryColor,
+                )
             }
+        }
+        if (!bio.isNullOrEmpty()) {
+            ContentBody(
+                content = bio,
+                emojis = emojis,
+                onOpenUrl = onOpenUrl?.let { block -> { url -> block(url, true) } },
+            )
         }
     }
 }

@@ -26,6 +26,8 @@ import com.livefast.eattrash.raccoonforfriendica.core.l10n.LocalStrings
 import com.livefast.eattrash.raccoonforfriendica.domain.content.data.HashtagHistoryItem
 import com.livefast.eattrash.raccoonforfriendica.domain.content.data.TagModel
 
+private const val CHART_ASPECT_RATIO = 3f
+
 @Composable
 fun HashtagItem(hashtag: TagModel, modifier: Modifier = Modifier, onOpen: ((String) -> Unit)? = null) {
     val fullColor = MaterialTheme.colorScheme.onBackground
@@ -72,7 +74,7 @@ fun HashtagItem(hashtag: TagModel, modifier: Modifier = Modifier, onOpen: ((Stri
                 Modifier
                     .weight(0.25f)
                     .padding(end = Spacing.s)
-                    .aspectRatio(3f),
+                    .aspectRatio(CHART_ASPECT_RATIO),
                 dataset = hashtag.history,
             )
         }

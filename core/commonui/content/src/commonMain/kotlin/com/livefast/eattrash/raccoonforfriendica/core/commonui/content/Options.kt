@@ -48,12 +48,23 @@ sealed interface OptionId {
 }
 
 @Composable
-private fun OptionId.toReadableName(): String = when (this) {
+private fun OptionId.toReadableName(): String = toGeneralActionName() ?: toModerationAndPostActionName().orEmpty()
+
+@Composable
+private fun OptionId.toGeneralActionName(): String? = when (this) {
     OptionId.Add -> LocalStrings.current.actionAddNew
     OptionId.Edit -> LocalStrings.current.actionEdit
     OptionId.Delete -> LocalStrings.current.actionDelete
     OptionId.Share -> LocalStrings.current.actionShare
     OptionId.CopyUrl -> LocalStrings.current.actionCopyUrl
+    OptionId.CopyToClipboard -> LocalStrings.current.actionCopyToClipboard
+    OptionId.OpenInBrowser -> LocalStrings.current.actionOpenInBrowser
+    OptionId.ViewDetails -> LocalStrings.current.actionViewDetails
+    else -> null
+}
+
+@Composable
+private fun OptionId.toModerationAndPostActionName(): String? = when (this) {
     OptionId.Mute -> LocalStrings.current.actionMute
     OptionId.Unmute -> LocalStrings.current.actionUnmute
     OptionId.Block -> LocalStrings.current.actionBlock
@@ -62,12 +73,9 @@ private fun OptionId.toReadableName(): String = when (this) {
     OptionId.Unpin -> LocalStrings.current.actionUnpin
     OptionId.ReportUser -> LocalStrings.current.actionReportUser
     OptionId.ReportPost -> LocalStrings.current.actionReportPost
-    OptionId.ViewDetails -> LocalStrings.current.actionViewDetails
     OptionId.Quote -> LocalStrings.current.actionQuote
-    OptionId.CopyToClipboard -> LocalStrings.current.actionCopyToClipboard
-    OptionId.OpenInBrowser -> LocalStrings.current.actionOpenInBrowser
     OptionId.RevokeQuote -> LocalStrings.current.actionRemove
-    else -> ""
+    else -> null
 }
 
 @Composable

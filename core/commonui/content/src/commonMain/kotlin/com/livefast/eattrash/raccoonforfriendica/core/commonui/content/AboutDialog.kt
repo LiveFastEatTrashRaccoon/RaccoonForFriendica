@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.BasicAlertDialog
 import androidx.compose.material3.Button
@@ -77,6 +78,14 @@ private fun AboutDialogContent(
         onClose?.invoke()
         block()
     }
+
+    val linkItems =
+        buildAboutLinks(
+            onOpenUrl = { url -> handleAction { uriHandler.openUri(url) } },
+            onOpenAcknowledgements = { handleAction { mainRouter?.openAcknowledgements() } },
+            onOpenLicences = { handleAction { mainRouter?.openLicences() } },
+        )
+
     Column(
         modifier =
         modifier
@@ -104,112 +113,21 @@ private fun AboutDialogContent(
                 )
             }
             item {
-                Button(
+                AboutReportIssueButton(
                     onClick = {
                         handleAction {
                             mainRouter?.openUserFeedback()
                         }
                     },
-                ) {
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.spacedBy(Spacing.s),
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        Text(
-                            modifier = Modifier.weight(1f),
-                            text = LocalStrings.current.settingsAboutReportIssue,
-                            style = MaterialTheme.typography.labelLarge,
-                        )
-                        Icon(
-                            imageVector = LocalResources.current.bugReport,
-                            contentDescription = null,
-                        )
-                    }
-                }
-            }
-            item {
-                AboutItem(
-                    painter = LocalResources.current.githubLogo,
-                    text = LocalStrings.current.settingsAboutViewGithub,
-                    textDecoration = TextDecoration.Underline,
-                    onClick = {
-                        handleAction {
-                            uriHandler.openUri(AboutConstants.HOMEPAGE_URL)
-                        }
-                    },
                 )
             }
-            item {
+            items(linkItems) { link ->
                 AboutItem(
-                    icon = LocalResources.current.rssFeed,
-                    text = LocalStrings.current.settingsAboutReadBlog,
+                    painter = link.painter,
+                    icon = link.icon,
+                    text = link.text,
                     textDecoration = TextDecoration.Underline,
-                    onClick = {
-                        handleAction {
-                            uriHandler.openUri(AboutConstants.BLOG_URL)
-                        }
-                    },
-                )
-            }
-            item {
-                AboutItem(
-                    painter = LocalResources.current.friendicaSmallLogo,
-                    text = LocalStrings.current.settingsAboutViewFriendica,
-                    textDecoration = TextDecoration.Underline,
-                    onClick = {
-                        handleAction {
-                            uriHandler.openUri(AboutConstants.GROUP_URL)
-                        }
-                    },
-                )
-            }
-            item {
-                AboutItem(
-                    painter = LocalResources.current.matrixLogo,
-                    text = LocalStrings.current.settingsAboutMatrix,
-                    textDecoration = TextDecoration.Underline,
-                    onClick = {
-                        handleAction {
-                            uriHandler.openUri(AboutConstants.MATRIX_URL)
-                        }
-                    },
-                )
-            }
-            item {
-                AboutItem(
-                    text = LocalStrings.current.settingsAboutUserManual,
-                    icon = LocalResources.current.book,
-                    textDecoration = TextDecoration.Underline,
-                    onClick = {
-                        handleAction {
-                            uriHandler.openUri(AboutConstants.MANUAL_URL)
-                        }
-                    },
-                )
-            }
-            item {
-                AboutItem(
-                    text = LocalStrings.current.settingsAboutAcknowledgements,
-                    icon = LocalResources.current.volunteerActivism,
-                    textDecoration = TextDecoration.Underline,
-                    onClick = {
-                        handleAction {
-                            mainRouter?.openAcknowledgements()
-                        }
-                    },
-                )
-            }
-            item {
-                AboutItem(
-                    text = LocalStrings.current.settingsAboutLicences,
-                    icon = LocalResources.current.gavel,
-                    textDecoration = TextDecoration.Underline,
-                    onClick = {
-                        handleAction {
-                            mainRouter?.openLicences()
-                        }
-                    },
+                    onClick = link.onClick,
                 )
             }
         }
@@ -222,6 +140,80 @@ private fun AboutDialogContent(
         }
     }
 }
+
+@Composable
+private fun AboutReportIssueButton(onClick: () -> Unit, modifier: Modifier = Modifier) {
+    Button(
+        modifier = modifier,
+        onClick = onClick,
+    ) {
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(Spacing.s),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Text(
+                modifier = Modifier.weight(1f),
+                text = LocalStrings.current.settingsAboutReportIssue,
+                style = MaterialTheme.typography.labelLarge,
+            )
+            Icon(
+                imageVector = LocalResources.current.bugReport,
+                contentDescription = null,
+            )
+        }
+    }
+}
+
+@Composable
+private fun buildAboutLinks(
+    onOpenUrl: (String) -> Unit,
+    onOpenAcknowledgements: () -> Unit,
+    onOpenLicences: () -> Unit,
+): List<AboutLinkSpec> = listOf(
+    AboutLinkSpec(
+        painter = LocalResources.current.githubLogo,
+        text = LocalStrings.current.settingsAboutViewGithub,
+        onClick = { onOpenUrl(AboutConstants.HOMEPAGE_URL) },
+    ),
+    AboutLinkSpec(
+        icon = LocalResources.current.rssFeed,
+        text = LocalStrings.current.settingsAboutReadBlog,
+        onClick = { onOpenUrl(AboutConstants.BLOG_URL) },
+    ),
+    AboutLinkSpec(
+        painter = LocalResources.current.friendicaSmallLogo,
+        text = LocalStrings.current.settingsAboutViewFriendica,
+        onClick = { onOpenUrl(AboutConstants.GROUP_URL) },
+    ),
+    AboutLinkSpec(
+        painter = LocalResources.current.matrixLogo,
+        text = LocalStrings.current.settingsAboutMatrix,
+        onClick = { onOpenUrl(AboutConstants.MATRIX_URL) },
+    ),
+    AboutLinkSpec(
+        icon = LocalResources.current.book,
+        text = LocalStrings.current.settingsAboutUserManual,
+        onClick = { onOpenUrl(AboutConstants.MANUAL_URL) },
+    ),
+    AboutLinkSpec(
+        icon = LocalResources.current.volunteerActivism,
+        text = LocalStrings.current.settingsAboutAcknowledgements,
+        onClick = onOpenAcknowledgements,
+    ),
+    AboutLinkSpec(
+        icon = LocalResources.current.gavel,
+        text = LocalStrings.current.settingsAboutLicences,
+        onClick = onOpenLicences,
+    ),
+)
+
+private data class AboutLinkSpec(
+    val text: String,
+    val painter: Painter? = null,
+    val icon: ImageVector? = null,
+    val onClick: () -> Unit,
+)
 
 @Composable
 private fun AboutItem(

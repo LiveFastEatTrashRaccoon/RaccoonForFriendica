@@ -25,6 +25,8 @@ import com.livefast.eattrash.raccoonforfriendica.core.l10n.LocalStrings
 import com.livefast.eattrash.raccoonforfriendica.core.resources.LocalResources
 import com.livefast.eattrash.raccoonforfriendica.domain.content.data.FieldModel
 
+private const val FIELD_KEY_FONT_WEIGHT = 350
+
 @Composable
 fun UserFields(
     modifier: Modifier = Modifier,
@@ -49,7 +51,7 @@ fun UserFields(
                     color = ancillaryColor,
                     style =
                     MaterialTheme.typography.bodyMedium.copy(
-                        fontWeight = FontWeight(350),
+                        fontWeight = FontWeight(FIELD_KEY_FONT_WEIGHT),
                     ),
                 )
                 Box(

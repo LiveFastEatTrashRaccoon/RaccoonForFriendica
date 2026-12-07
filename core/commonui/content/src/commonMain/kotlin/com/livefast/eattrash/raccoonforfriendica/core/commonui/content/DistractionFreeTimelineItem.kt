@@ -1,51 +1,16 @@
 package com.livefast.eattrash.raccoonforfriendica.core.commonui.content
 
-import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.DropdownMenuItem
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.layout.onGloballyPositioned
-import androidx.compose.ui.layout.positionInParent
-import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.semantics.clearAndSetSemantics
-import androidx.compose.ui.semantics.heading
-import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.unit.Dp
-import androidx.compose.ui.unit.DpOffset
-import com.livefast.eattrash.raccoonforfriendica.core.appearance.theme.ANCILLARY_TEXT_ALPHA
-import com.livefast.eattrash.raccoonforfriendica.core.appearance.theme.CornerSize
-import com.livefast.eattrash.raccoonforfriendica.core.appearance.theme.IconSize
 import com.livefast.eattrash.raccoonforfriendica.core.appearance.theme.Spacing
-import com.livefast.eattrash.raccoonforfriendica.core.commonui.components.CustomDropDown
-import com.livefast.eattrash.raccoonforfriendica.core.resources.LocalResources
 import com.livefast.eattrash.raccoonforfriendica.domain.content.data.PostModel
-import com.livefast.eattrash.raccoonforfriendica.domain.content.data.QuoteStatus
 import com.livefast.eattrash.raccoonforfriendica.domain.content.data.UserModel
 import com.livefast.eattrash.raccoonforfriendica.domain.content.data.contentToDisplay
 import com.livefast.eattrash.raccoonforfriendica.domain.content.data.pollToDisplay
-import com.livefast.eattrash.raccoonforfriendica.domain.content.data.spoilerToDisplay
 import com.livefast.eattrash.raccoonforfriendica.domain.content.data.titleToDisplay
 
 @Composable
@@ -81,314 +46,92 @@ internal fun DistractionFreeTimelineItem(
     onShowOriginal: (() -> Unit)? = null,
     onOpenQuote: PostCallback? = null,
 ) {
-    val contentHorizontalPadding = Spacing.s
-    val spoiler = post.spoilerToDisplay.orEmpty()
-    val ancillaryColor = MaterialTheme.colorScheme.onBackground.copy(ANCILLARY_TEXT_ALPHA)
-
-    Column(
+    TimelineItemScaffold(
         modifier = modifier.padding(Spacing.xs),
-        verticalArrangement = Arrangement.spacedBy(Spacing.s),
+        post = post,
+        actionsEnabled = actionsEnabled,
+        autoloadImages = autoloadImages,
+        extendedSocialInfoEnabled = extendedSocialInfoEnabled,
+        options = options,
+        optionsMenuOpen = optionsMenuOpen,
+        originalCreator = originalCreator,
+        originalInReplyTo = originalInReplyTo,
+        reshareAndReplyVisible = reshareAndReplyVisible,
+        followedHashtagsVisible = followedHashtagsVisible,
+        onBookmark = onBookmark,
+        onFavorite = onFavorite,
+        onDislike = onDislike,
+        onOpenUrl = onOpenUrl,
+        onOpenUser = onOpenUser,
+        onOpenPostsQuoting = onOpenPostsQuoting,
+        onOpenUsersFavorite = onOpenUsersFavorite,
+        onOpenUsersReblog = onOpenUsersReblog,
+        onSelectOption = onSelectOption,
+        onToggleOptionsMenu = onToggleOptionsMenu,
+        onReblog = onReblog,
+        onReply = onReply,
+        onShowOriginal = onShowOriginal,
     ) {
-        // reshare and reply info
-        if (reshareAndReplyVisible) {
-            Column(
-                modifier = Modifier.padding(horizontal = contentHorizontalPadding),
-            ) {
-                originalCreator?.let {
-                    ReblogInfo(
-                        user = it,
-                        autoloadImages = autoloadImages,
-                        onOpenUser = onOpenUser,
-                    )
-                }
-                originalInReplyTo?.creator?.let {
-                    InReplyToInfo(
-                        user = it,
-                        autoloadImages = autoloadImages,
-                        onOpenUser = onOpenUser,
-                    )
-                }
-            }
-            if (followedHashtagsVisible) {
-                val followedHashtags = post.tags.filter { it.following == true }
-                if (followedHashtags.isNotEmpty()) {
-                    FollowedHashtagsInfo(
-                        modifier = Modifier.padding(horizontal = contentHorizontalPadding),
-                        tags = followedHashtags,
-                        onOpenTag = { tag ->
-                            tag.url?.also { onOpenUrl?.invoke(it, true) }
-                        },
-                    )
-                }
-            }
-        }
+        DistractionFreeTimelineItemBody(
+            post = post,
+            autoloadImages = autoloadImages,
+            maxTitleLines = maxTitleLines,
+            maxBodyLines = maxBodyLines,
+            pollEnabled = pollEnabled,
+            onClick = onClick,
+            onOpenUrl = onOpenUrl,
+            onPollVote = onPollVote,
+            onOpenQuote = onOpenQuote,
+        )
+    }
+}
 
-        // header and options
-        Row(
-            modifier = Modifier.padding(horizontal = contentHorizontalPadding),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            ContentHeader(
-                modifier = Modifier.weight(1f),
-                user = post.creator,
-                autoloadImages = autoloadImages,
-                date = post.updated ?: post.created,
-                scheduleDate = post.scheduled,
-                platform = post.sourcePlatform,
-                isEdited = post.updated != null,
-                onOpenUser = onOpenUser,
-            )
-            if (options.isNotEmpty() && !actionsEnabled) {
-                var optionsOffset by remember { mutableStateOf(Offset.Zero) }
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    Box {
-                        IconButton(
-                            modifier =
-                            Modifier
-                                .padding(bottom = Spacing.xs, end = Spacing.s)
-                                .size(height = IconSize.m, width = IconSize.l)
-                                .onGloballyPositioned {
-                                    optionsOffset = it.positionInParent()
-                                }.clearAndSetSemantics { },
-                            onClick = {
-                                onToggleOptionsMenu?.invoke(true)
-                            },
-                        ) {
-                            Icon(
-                                modifier = Modifier.size(IconSize.s),
-                                imageVector = LocalResources.current.moreVert,
-                                contentDescription = null,
-                                tint = MaterialTheme.colorScheme.onBackground,
-                            )
-                        }
-
-                        CustomDropDown(
-                            expanded = optionsMenuOpen,
-                            onDismiss = {
-                                onToggleOptionsMenu?.invoke(false)
-                            },
-                            offset =
-                            with(LocalDensity.current) {
-                                DpOffset(
-                                    x = optionsOffset.x.toDp(),
-                                    y = optionsOffset.y.toDp(),
-                                )
-                            },
-                        ) {
-                            options.forEach { option ->
-                                DropdownMenuItem(
-                                    text = {
-                                        Text(option.label)
-                                    },
-                                    onClick = {
-                                        onToggleOptionsMenu?.invoke(false)
-                                        onSelectOption?.invoke(option.id)
-                                    },
-                                )
-                            }
-                        }
-                    }
-                }
-            }
-        }
-
-        // post spoiler
-        var spoilerActive by remember { mutableStateOf(false) }
-        if (spoiler.isNotEmpty()) {
-            SpoilerCard(
-                modifier =
-                Modifier.fillMaxWidth().padding(
-                    vertical = Spacing.s,
-                    horizontal = contentHorizontalPadding,
-                ),
-                content = spoiler,
-                autoloadImages = autoloadImages,
-                active = spoilerActive,
-                onClick = {
-                    spoilerActive = !spoilerActive
-                },
-            )
-        }
-
-        AnimatedVisibility(
-            modifier = Modifier.padding(horizontal = contentHorizontalPadding),
-            visible = spoilerActive || spoiler.isEmpty(),
-        ) {
-            Column(
-                verticalArrangement = Arrangement.spacedBy(Spacing.xs),
-            ) {
-                // post title
-                val title = post.titleToDisplay
-                if (!title.isNullOrBlank()) {
-                    ContentTitle(
-                        modifier =
-                        Modifier
-                            .fillMaxWidth()
-                            .semantics { heading() },
-                        content = title,
-                        maxLines = maxTitleLines,
-                        autoloadImages = autoloadImages,
-                        emojis = post.emojis,
-                        onClick = { onClick?.invoke(post) },
-                        onOpenUrl = onOpenUrl?.let { block -> { url -> block(url, true) } },
-                    )
-                }
-
-                // post body
-                val body = post.contentToDisplay
-                if (body.isNotBlank()) {
-                    ContentBody(
-                        modifier =
-                        Modifier.fillMaxWidth().then(
-                            if (title == null) {
-                                Modifier
-                            } else {
-                                Modifier.padding(top = Spacing.xxxs)
-                            },
-                        ),
-                        content = body,
-                        autoloadImages = autoloadImages,
-                        hideInlineQuotes = post.quoted != null,
-                        maxLines = maxBodyLines,
-                        emojis = post.emojis,
-                        onClick = { onClick?.invoke(post) },
-                        onOpenUrl = onOpenUrl?.let { block -> { url -> block(url, true) } },
-                    )
-                }
-
-                // poll
-                post.pollToDisplay?.also { poll ->
-                    PollCard(
-                        modifier = Modifier.fillMaxWidth(),
-                        poll = poll,
-                        emojis = post.emojis,
-                        enabled = pollEnabled,
-                        onVote = { choices ->
-                            onPollVote?.invoke(post, choices)
-                        },
-                    )
-                }
-
-                // quoted post
-                post.quoted?.takeIf { it.quoteStatus == QuoteStatus.Accepted }?.also { p ->
-                    FullTimelineItem(
-                        modifier = Modifier
-                            .padding(top = Spacing.xs)
-                            .fillMaxWidth()
-                            .border(
-                                width = Dp.Hairline,
-                                color = ancillaryColor,
-                                shape = RoundedCornerShape(CornerSize.xl),
-                            ).padding(Spacing.xs)
-                            .then(
-                                onOpenQuote?.let { Modifier.clickable { it(p) } } ?: Modifier,
-                            ),
-                        post = p,
-                        actionsEnabled = false,
-                        autoloadImages = autoloadImages,
-                        reshareAndReplyVisible = false,
-                        followedHashtagsVisible = false,
-                        pollEnabled = false,
-                    )
-                }
-            }
-        }
-
-        // reblog and favorite info
-        if (extendedSocialInfoEnabled) {
-            ContentExtendedSocialInfo(
-                modifier =
-                Modifier.padding(
-                    vertical = Spacing.xs,
-                    horizontal = contentHorizontalPadding,
-                ),
-                reblogCount = post.reblogCount,
-                favoriteCount = post.favoriteCount,
-                quoteCount = post.quoteCount,
-                onOpenPostsQuoting = {
-                    onOpenPostsQuoting?.invoke(post)
-                },
-                onOpenUsersReblog = {
-                    onOpenUsersReblog?.invoke(post)
-                },
-                onOpenUsersFavorite = {
-                    onOpenUsersFavorite?.invoke(post)
-                },
-            )
-        }
-
-        TranslationFooter(
-            modifier =
-            Modifier
-                .fillMaxWidth()
-                .padding(
-                    top = Spacing.xs,
-                    end = Spacing.m,
-                ),
-            lang = post.lang,
-            isShowingTranslation = post.isShowingTranslation,
-            provider = post.translationProvider,
-            translationLoading = post.translationLoading,
-            onShowOriginal = onShowOriginal,
+@Composable
+private fun DistractionFreeTimelineItemBody(
+    post: PostModel,
+    autoloadImages: Boolean,
+    maxTitleLines: Int,
+    maxBodyLines: Int,
+    pollEnabled: Boolean,
+    modifier: Modifier = Modifier,
+    onClick: PostCallback? = null,
+    onOpenUrl: OpenUrlCallback? = null,
+    onPollVote: PollVoteCallback? = null,
+    onOpenQuote: PostCallback? = null,
+) {
+    Column(
+        modifier = modifier,
+        verticalArrangement = Arrangement.spacedBy(Spacing.xs),
+    ) {
+        TimelineItemTextContent(
+            title = post.titleToDisplay,
+            body = post.contentToDisplay,
+            emojis = post.emojis,
+            hideInlineQuotes = post.quoted != null,
+            autoloadImages = autoloadImages,
+            maxTitleLines = maxTitleLines,
+            maxBodyLines = maxBodyLines,
+            onClick = onClick.bindToPost(post),
+            onOpenUrl = onOpenUrl,
         )
 
-        if (actionsEnabled) {
-            ContentFooter(
-                modifier =
-                Modifier
-                    .fillMaxWidth()
-                    .padding(
-                        top = Spacing.xxs,
-                        start = contentHorizontalPadding,
-                        end = contentHorizontalPadding,
-                    ),
-                favoriteCount = post.favoriteCount,
-                favorite = post.favorite,
-                reblogCount = post.reblogCount,
-                reblogged = post.reblogged,
-                bookmarked = post.bookmarked,
-                replyCount = post.replyCount,
-                disliked = post.disliked,
-                dislikeCount = post.dislikesCount,
-                options = options,
-                optionsMenuOpen = optionsMenuOpen,
-                onSelectOption = onSelectOption,
-                onToggleOptionsMenu = onToggleOptionsMenu,
-                onReply =
-                if (onReply != null) {
-                    { onReply(post) }
-                } else {
-                    null
-                },
-                onReblog =
-                if (onReblog != null) {
-                    { onReblog(post) }
-                } else {
-                    null
-                },
-                onFavorite =
-                if (onFavorite != null) {
-                    { onFavorite(post) }
-                } else {
-                    null
-                },
-                onBookmark =
-                if (onBookmark != null) {
-                    { onBookmark(post) }
-                } else {
-                    null
-                },
-                onDislike =
-                if (onDislike != null) {
-                    { onDislike(post) }
-                } else {
-                    null
+        post.pollToDisplay?.also { poll ->
+            PollCard(
+                modifier = Modifier.fillMaxWidth(),
+                poll = poll,
+                emojis = post.emojis,
+                enabled = pollEnabled,
+                onVote = { choices ->
+                    onPollVote?.invoke(post, choices)
                 },
             )
-        } else {
-            Spacer(Modifier.height(Spacing.xxs))
         }
+
+        TimelineItemQuotedPost(
+            quotedPost = post.quoted,
+            autoloadImages = autoloadImages,
+            blurNsfw = true,
+            onOpenQuote = onOpenQuote,
+        )
     }
 }
