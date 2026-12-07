@@ -15,7 +15,7 @@ import io.ktor.client.request.forms.FormDataContent
 import io.ktor.client.request.forms.MultiPartFormDataContent
 
 interface UserService {
-    suspend fun verifyCredentials(): CredentialAccount
+    suspend fun verifyCredentials(allowNonFunctional: Boolean? = null): CredentialAccount
 
     suspend fun getById(id: String): Account
 
