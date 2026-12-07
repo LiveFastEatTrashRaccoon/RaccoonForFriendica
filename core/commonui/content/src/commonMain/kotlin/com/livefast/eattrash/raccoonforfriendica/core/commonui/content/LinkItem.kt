@@ -42,6 +42,8 @@ import com.livefast.eattrash.raccoonforfriendica.core.l10n.LocalStrings
 import com.livefast.eattrash.raccoonforfriendica.core.resources.LocalResources
 import com.livefast.eattrash.raccoonforfriendica.domain.content.data.LinkModel
 
+private const val IMAGE_BANNER_ALPHA = 0.45f
+
 @Composable
 fun LinkItem(
     link: LinkModel,
@@ -49,16 +51,14 @@ fun LinkItem(
     autoloadImages: Boolean = true,
     onOpen: ((String) -> Unit)? = null,
 ) {
-    val fullColor = MaterialTheme.colorScheme.onBackground
     val ancillaryColor = MaterialTheme.colorScheme.onBackground.copy(ANCILLARY_TEXT_ALPHA)
     val url = link.url
     val image = link.image
-    val title = link.title
-    val description = link.description.orEmpty()
     val cornerSize = CornerSize.xl
     val contentPadding = 12.dp
     var imageHeight by remember { mutableFloatStateOf(0f) }
     val minImageHeightForBanner = with(LocalDensity.current) { 50.dp.toPx() }
+    val showBannerOnImage = imageHeight > minImageHeightForBanner
 
     Column(
         modifier =
@@ -68,7 +68,8 @@ fun LinkItem(
                 width = Dp.Hairline,
                 color = ancillaryColor,
                 shape = RoundedCornerShape(cornerSize),
-            ).clickable(
+            )
+            .clickable(
                 interactionSource = remember { MutableInteractionSource() },
                 indication = null,
             ) {
@@ -79,73 +80,28 @@ fun LinkItem(
         verticalArrangement = Arrangement.spacedBy(Spacing.xs),
     ) {
         if (!image.isNullOrBlank()) {
-            Box(
-                modifier =
-                Modifier.heightIn(
-                    min = 50.dp,
-                    max = 200.dp,
-                ),
-            ) {
-                CustomImage(
-                    modifier =
-                    Modifier
-                        .clip(
-                            RoundedCornerShape(
-                                topStart = cornerSize,
-                                topEnd = cornerSize,
-                            ),
-                        ).onGloballyPositioned {
-                            imageHeight = it.size.toSize().height
-                        },
-                    url = image,
-                    autoload = autoloadImages,
-                    quality = FilterQuality.Low,
-                    contentScale = ContentScale.FillWidth,
-                )
-                if (imageHeight > minImageHeightForBanner) {
-                    UrlBanner(
-                        modifier =
-                        Modifier
-                            .fillMaxWidth()
-                            .align(Alignment.BottomCenter)
-                            .background(
-                                color =
-                                MaterialTheme.colorScheme
-                                    .surfaceColorAtElevation(5.dp)
-                                    .copy(0.45f),
-                            ).padding(Spacing.l),
-                        url = url,
-                    )
-                }
-            }
+            LinkItemImage(
+                imageUrl = image,
+                url = url,
+                cornerSize = cornerSize,
+                autoloadImages = autoloadImages,
+                showBanner = showBannerOnImage,
+                onImageHeightChange = { imageHeight = it },
+            )
         }
 
-        Column(
+        LinkItemTextContent(
             modifier =
             Modifier.padding(
                 top = Spacing.s,
                 end = contentPadding,
                 start = contentPadding,
             ),
-            verticalArrangement = Arrangement.spacedBy(Spacing.xs),
-        ) {
-            if (title.isNotEmpty()) {
-                Text(
-                    text = link.title,
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = fullColor,
-                )
-            }
-            if (description.isNotEmpty() && !description.contains(title)) {
-                Text(
-                    text = description,
-                    style = MaterialTheme.typography.labelMedium,
-                    color = ancillaryColor,
-                )
-            }
-        }
+            title = link.title,
+            description = link.description.orEmpty(),
+        )
 
-        if (imageHeight <= minImageHeightForBanner) {
+        if (!showBannerOnImage) {
             UrlBanner(
                 url = url,
                 modifier =
@@ -161,10 +117,86 @@ fun LinkItem(
                             bottomStart = cornerSize,
                             bottomEnd = cornerSize,
                         ),
-                    ).padding(Spacing.l),
+                    )
+                    .padding(Spacing.l),
             )
         } else {
             Spacer(modifier = Modifier.height(contentPadding))
+        }
+    }
+}
+
+@Composable
+private fun LinkItemImage(
+    imageUrl: String,
+    url: String,
+    cornerSize: Dp,
+    autoloadImages: Boolean,
+    showBanner: Boolean,
+    onImageHeightChange: (Float) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    Box(
+        modifier = modifier.heightIn(min = 50.dp, max = 200.dp),
+    ) {
+        CustomImage(
+            modifier =
+            Modifier
+                .clip(
+                    RoundedCornerShape(
+                        topStart = cornerSize,
+                        topEnd = cornerSize,
+                    ),
+                )
+                .onGloballyPositioned {
+                    onImageHeightChange(it.size.toSize().height)
+                },
+            url = imageUrl,
+            autoload = autoloadImages,
+            quality = FilterQuality.Low,
+            contentScale = ContentScale.FillWidth,
+        )
+        if (showBanner) {
+            UrlBanner(
+                modifier =
+                Modifier
+                    .fillMaxWidth()
+                    .align(Alignment.BottomCenter)
+                    .background(
+                        color =
+                        MaterialTheme.colorScheme
+                            .surfaceColorAtElevation(5.dp)
+                            .copy(IMAGE_BANNER_ALPHA),
+                    )
+                    .padding(Spacing.l),
+                url = url,
+            )
+        }
+    }
+}
+
+@Composable
+private fun LinkItemTextContent(title: String, description: String, modifier: Modifier = Modifier) {
+    val fullColor = MaterialTheme.colorScheme.onBackground
+    val ancillaryColor = MaterialTheme.colorScheme.onBackground.copy(ANCILLARY_TEXT_ALPHA)
+
+    Column(
+        modifier = modifier,
+        verticalArrangement = Arrangement.spacedBy(Spacing.xs),
+    ) {
+        if (title.isNotEmpty()) {
+            Text(
+                text = title,
+                style = MaterialTheme.typography.bodyMedium,
+                color = fullColor,
+            )
+        }
+        if (description.isNotEmpty() && !description.contains(title)) {
+            Text(
+                text = description,
+                style = MaterialTheme.typography.labelMedium,
+                color = ancillaryColor,
+            )
         }
     }
 }

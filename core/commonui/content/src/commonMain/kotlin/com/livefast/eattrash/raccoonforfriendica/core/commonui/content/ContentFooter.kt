@@ -7,29 +7,16 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.material3.DropdownMenuItem
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
-import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.layout.onGloballyPositioned
-import androidx.compose.ui.layout.positionInParent
-import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.clearAndSetSemantics
-import androidx.compose.ui.unit.DpOffset
 import com.livefast.eattrash.raccoonforfriendica.core.appearance.theme.IconSize
 import com.livefast.eattrash.raccoonforfriendica.core.appearance.theme.Spacing
-import com.livefast.eattrash.raccoonforfriendica.core.commonui.components.CustomDropDown
 import com.livefast.eattrash.raccoonforfriendica.core.commonui.components.FeedbackButton
 import com.livefast.eattrash.raccoonforfriendica.core.resources.LocalResources
 
@@ -56,7 +43,7 @@ fun ContentFooter(
 ) {
     val canLikeAndDislike = onFavorite != null && onDislike != null
     val itemModifier = Modifier.clearAndSetSemantics { }.padding(horizontal = Spacing.s)
-    var optionsOffset by remember { mutableStateOf(Offset.Zero) }
+    val resources = LocalResources.current
 
     Row(
         modifier =
@@ -70,8 +57,7 @@ fun ContentFooter(
         if (onReply != null) {
             FooterItem(
                 modifier = itemModifier,
-                icon = LocalResources.current.reply,
-                contentDescription = null,
+                icon = resources.reply,
                 value = replyCount,
                 onClick = onReply,
             )
@@ -79,9 +65,8 @@ fun ContentFooter(
         if (onReblog != null) {
             FooterItem(
                 modifier = itemModifier,
-                icon = LocalResources.current.rocketLaunch,
-                toggledIcon = LocalResources.current.rocketLaunchFill,
-                contentDescription = null,
+                icon = resources.rocketLaunch,
+                toggledIcon = resources.rocketLaunchFill,
                 value = reblogCount,
                 toggled = reblogged,
                 onClick = onReblog,
@@ -90,19 +75,8 @@ fun ContentFooter(
         if (onFavorite != null) {
             FooterItem(
                 modifier = itemModifier,
-                icon =
-                if (canLikeAndDislike) {
-                    LocalResources.current.thumbUp
-                } else {
-                    LocalResources.current.favorite
-                },
-                toggledIcon =
-                if (canLikeAndDislike) {
-                    LocalResources.current.thumbUpFill
-                } else {
-                    LocalResources.current.favoriteFill
-                },
-                contentDescription = null,
+                icon = if (canLikeAndDislike) resources.thumbUp else resources.favorite,
+                toggledIcon = if (canLikeAndDislike) resources.thumbUpFill else resources.favoriteFill,
                 value = favoriteCount,
                 toggled = favorite,
                 onClick = onFavorite,
@@ -111,9 +85,8 @@ fun ContentFooter(
         if (onDislike != null) {
             FooterItem(
                 modifier = itemModifier,
-                icon = LocalResources.current.thumbDown,
-                toggledIcon = LocalResources.current.thumbDownFill,
-                contentDescription = null,
+                icon = resources.thumbDown,
+                toggledIcon = resources.thumbDownFill,
                 value = dislikeCount,
                 toggled = disliked,
                 onClick = onDislike,
@@ -122,74 +95,31 @@ fun ContentFooter(
         if (onBookmark != null) {
             FooterItem(
                 modifier = itemModifier,
-                icon = LocalResources.current.bookmark,
-                toggledIcon = LocalResources.current.bookmarkFill,
-                contentDescription = null,
+                icon = resources.bookmark,
+                toggledIcon = resources.bookmarkFill,
                 toggled = bookmarked,
                 onClick = onBookmark,
             )
         }
 
         if (options.isNotEmpty()) {
-            val noPreviousActions = listOf(
-                onReblog,
-                onReply,
-                onBookmark,
-                onFavorite,
-                onDislike,
-            ).all { it == null }
+            val noPreviousActions =
+                listOf(onReblog, onReply, onBookmark, onFavorite, onDislike).all { it == null }
             if (noPreviousActions) {
                 Spacer(Modifier.weight(1f))
             }
-            Box(
+            OptionsOverflowMenu(
                 modifier = itemModifier,
-            ) {
-                IconButton(
-                    modifier =
-                    Modifier
-                        .padding(bottom = Spacing.xs, end = Spacing.s)
-                        .size(height = IconSize.m, width = IconSize.l)
-                        .onGloballyPositioned {
-                            optionsOffset = it.positionInParent()
-                        }.clearAndSetSemantics { },
-                    onClick = {
-                        onToggleOptionsMenu?.invoke(true)
-                    },
-                ) {
-                    Icon(
-                        modifier = Modifier.size(IconSize.s),
-                        imageVector = LocalResources.current.moreVert,
-                        contentDescription = null,
-                        tint = MaterialTheme.colorScheme.onBackground,
-                    )
-                }
-
-                CustomDropDown(
-                    expanded = optionsMenuOpen,
-                    onDismiss = {
-                        onToggleOptionsMenu?.invoke(false)
-                    },
-                    offset =
-                    with(LocalDensity.current) {
-                        DpOffset(
-                            x = optionsOffset.x.toDp(),
-                            y = optionsOffset.y.toDp(),
-                        )
-                    },
-                ) {
-                    options.forEach { option ->
-                        DropdownMenuItem(
-                            text = {
-                                Text(option.label)
-                            },
-                            onClick = {
-                                onToggleOptionsMenu?.invoke(false)
-                                onSelectOption?.invoke(option.id)
-                            },
-                        )
-                    }
-                }
-            }
+                options = options,
+                expanded = optionsMenuOpen,
+                buttonModifier =
+                Modifier
+                    .padding(bottom = Spacing.xs, end = Spacing.s)
+                    .size(height = IconSize.m, width = IconSize.l)
+                    .clearAndSetSemantics { },
+                onToggle = onToggleOptionsMenu,
+                onSelectOption = onSelectOption,
+            )
         }
     }
 }

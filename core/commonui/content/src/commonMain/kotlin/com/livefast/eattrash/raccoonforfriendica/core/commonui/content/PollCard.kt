@@ -47,10 +47,15 @@ import com.livefast.eattrash.raccoonforfriendica.domain.content.data.PollModel
 import com.livefast.eattrash.raccoonforfriendica.domain.content.data.PollOptionModel
 import kotlin.math.roundToInt
 
+private const val PERCENTAGE_SCALE_FACTOR = 1000
+private const val PERCENTAGE_ROUNDING_DIVISOR = 10f
+private const val PERCENTAGE_DECIMAL_FACTOR = 10
+private const val HIGHEST_SCORE_BACKGROUND_ALPHA = 0.1f
+
 private fun PollOptionModel.getPercentage(total: Int): Float = if (total == 0) {
     0f
 } else {
-    ((votes / total.toFloat()) * 1000).roundToInt() / 10f
+    ((votes / total.toFloat()) * PERCENTAGE_SCALE_FACTOR).roundToInt() / PERCENTAGE_ROUNDING_DIVISOR
 }
 
 @Composable
@@ -168,7 +173,7 @@ private fun PollCardOption(
             ).then(
                 if (isScoreHigher) {
                     Modifier.background(
-                        color = MaterialTheme.colorScheme.onBackground.copy(0.1f),
+                        color = MaterialTheme.colorScheme.onBackground.copy(HIGHEST_SCORE_BACKGROUND_ALPHA),
                         shape = shape,
                     )
                 } else {
@@ -234,7 +239,8 @@ private fun PollCardOption(
                 modifier = Modifier.widthIn(min = 40.dp),
                 text =
                 buildString {
-                    if ((percentage * 10).roundToInt() % 10 == 0) {
+                    val scaled = (percentage * PERCENTAGE_DECIMAL_FACTOR).roundToInt()
+                    if (scaled % PERCENTAGE_DECIMAL_FACTOR == 0) {
                         append(percentage.roundToInt())
                     } else {
                         append(percentage)

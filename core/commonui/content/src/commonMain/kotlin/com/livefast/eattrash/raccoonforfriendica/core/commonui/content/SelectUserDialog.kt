@@ -110,69 +110,89 @@ fun SelectUserDialog(
             )
             Spacer(modifier = Modifier.height(Spacing.xs))
 
-            LazyColumn(
+            SelectUserDialogList(
                 modifier = Modifier.fillMaxWidth().height(200.dp),
-            ) {
-                if (!loading && users.isEmpty()) {
-                    if (searchTextFieldState.text.isEmpty()) {
-                        item {
-                            val animatingPart = getAnimatedDots()
-                            Text(
-                                modifier =
-                                Modifier
-                                    .fillMaxWidth()
-                                    .padding(top = Spacing.s, start = Spacing.s),
-                                text =
-                                buildString {
-                                    append("🔦")
-                                    append(" ")
-                                    append(LocalStrings.current.messageSearchInitialEmpty)
-                                    append(animatingPart)
-                                },
-                                style = MaterialTheme.typography.bodyLarge,
-                                color = MaterialTheme.colorScheme.onBackground,
-                            )
-                        }
-                    } else if (noUsersDebounced) {
-                        item {
-                            Text(
-                                modifier = Modifier.fillMaxWidth().padding(top = Spacing.s),
-                                text = LocalStrings.current.messageEmptyList,
-                                textAlign = TextAlign.Center,
-                                style = MaterialTheme.typography.bodyLarge,
-                                color = MaterialTheme.colorScheme.onBackground,
-                            )
-                        }
-                    }
-                }
+                users = users,
+                isQueryEmpty = searchTextFieldState.text.isEmpty(),
+                noUsersDebounced = noUsersDebounced,
+                loading = loading,
+                canFetchMore = canFetchMore,
+                autoloadImages = autoloadImages,
+                onSelectUser = { user -> onClose?.invoke(user) },
+                onLoadMoreUsers = onLoadMoreUsers,
+            )
+        }
+    }
+}
 
-                itemsIndexed(users) { idx, user ->
-                    UserResultItem(
-                        user = user,
-                        autoloadImages = autoloadImages,
-                        onClick = {
-                            onClose?.invoke(user)
-                        },
-                    )
-
-                    val isNearTheEnd = idx.isNearTheEnd(users)
-                    if (isNearTheEnd && !loading && canFetchMore) {
-                        onLoadMoreUsers?.invoke()
-                    }
-                }
-
-                if (loading && canFetchMore) {
-                    item {
-                        Box(
-                            modifier = Modifier.fillMaxWidth(),
-                            contentAlignment = Alignment.Center,
-                        ) {
-                            ListLoadingIndicator()
-                        }
-                    }
+@Composable
+private fun SelectUserDialogList(
+    users: List<UserModel>,
+    isQueryEmpty: Boolean,
+    noUsersDebounced: Boolean,
+    loading: Boolean,
+    canFetchMore: Boolean,
+    autoloadImages: Boolean,
+    onSelectUser: (UserModel) -> Unit,
+    modifier: Modifier = Modifier,
+    onLoadMoreUsers: (() -> Unit)? = null,
+) {
+    LazyColumn(modifier = modifier) {
+        if (!loading && users.isEmpty()) {
+            if (isQueryEmpty || noUsersDebounced) {
+                item {
+                    SelectUserEmptyState(isQueryEmpty = isQueryEmpty)
                 }
             }
         }
+
+        itemsIndexed(users) { idx, user ->
+            UserResultItem(
+                user = user,
+                autoloadImages = autoloadImages,
+                onClick = { onSelectUser(user) },
+            )
+
+            val isNearTheEnd = idx.isNearTheEnd(users)
+            if (isNearTheEnd && !loading && canFetchMore) {
+                onLoadMoreUsers?.invoke()
+            }
+        }
+
+        if (loading && canFetchMore) {
+            item {
+                Box(
+                    modifier = Modifier.fillMaxWidth(),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    ListLoadingIndicator()
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun SelectUserEmptyState(isQueryEmpty: Boolean, modifier: Modifier = Modifier) {
+    if (isQueryEmpty) {
+        val animatingPart = getAnimatedDots()
+        Text(
+            modifier =
+            modifier
+                .fillMaxWidth()
+                .padding(top = Spacing.s, start = Spacing.s),
+            text = "🔦 ${LocalStrings.current.messageSearchInitialEmpty}$animatingPart",
+            style = MaterialTheme.typography.bodyLarge,
+            color = MaterialTheme.colorScheme.onBackground,
+        )
+    } else {
+        Text(
+            modifier = modifier.fillMaxWidth().padding(top = Spacing.s),
+            text = LocalStrings.current.messageEmptyList,
+            textAlign = TextAlign.Center,
+            style = MaterialTheme.typography.bodyLarge,
+            color = MaterialTheme.colorScheme.onBackground,
+        )
     }
 }
 
@@ -193,7 +213,8 @@ private fun UserResultItem(
         modifier
             .clip(
                 shape = RoundedCornerShape(CornerSize.xxl),
-            ).then(
+            )
+            .then(
                 onClick?.let {
                     Modifier.clickable(
                         interactionSource = remember { MutableInteractionSource() },
@@ -204,7 +225,8 @@ private fun UserResultItem(
                         onClick = it,
                     )
                 } ?: Modifier,
-            ).padding(Spacing.s),
+            )
+            .padding(Spacing.s),
         horizontalArrangement = Arrangement.spacedBy(Spacing.s),
         verticalAlignment = Alignment.CenterVertically,
     ) {

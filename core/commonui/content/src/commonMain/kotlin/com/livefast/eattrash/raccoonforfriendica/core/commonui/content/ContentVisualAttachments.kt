@@ -113,7 +113,7 @@ fun ContentVisualAttachments(
                         Modifier
                             .align(Alignment.TopEnd)
                             .padding(top = Spacing.s, end = Spacing.s),
-                        containerColor = MaterialTheme.colorScheme.background.copy(0.75f),
+                        containerColor = MaterialTheme.colorScheme.background.copy(BADGE_BACKGROUND_ALPHA),
                     ) {
                         Text(
                             modifier = Modifier.padding(horizontal = Spacing.xs, vertical = Spacing.xxs),
@@ -194,6 +194,8 @@ private fun AttachmentElement(
         else -> Unit
     }
 }
+
+private const val BADGE_BACKGROUND_ALPHA = 0.75f
 
 @Composable
 @Preview
