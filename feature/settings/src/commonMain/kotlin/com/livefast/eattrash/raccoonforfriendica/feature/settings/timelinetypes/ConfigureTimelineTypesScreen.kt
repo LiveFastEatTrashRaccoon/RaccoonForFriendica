@@ -223,7 +223,6 @@ fun ConfigureTimelineTypesScreen(
         )
         val dialogUiState by dialogModel.uiState.collectAsStateWithLifecycle()
         AddTimelineTypeDialog(
-            query = dialogUiState.query,
             loading = dialogUiState.loading,
             circles = dialogUiState.circles,
             onSearch = { query ->

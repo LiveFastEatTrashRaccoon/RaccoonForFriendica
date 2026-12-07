@@ -9,11 +9,7 @@ interface AddTimelineTypeMvi : Mvi<AddTimelineTypeMvi.Intent, AddTimelineTypeMvi
         data class SetQuery(val query: String) : Intent
     }
 
-    data class State(
-        val query: String = "",
-        val loading: Boolean = false,
-        val circles: List<CircleModel> = emptyList(),
-    )
+    data class State(val loading: Boolean = false, val circles: List<CircleModel> = emptyList())
 
     sealed interface Effect
 }

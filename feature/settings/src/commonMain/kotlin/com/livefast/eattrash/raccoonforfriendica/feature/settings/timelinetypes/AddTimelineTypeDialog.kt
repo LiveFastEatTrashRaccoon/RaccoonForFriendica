@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.material3.BasicAlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.Checkbox
@@ -20,8 +21,12 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.surfaceColorAtElevation
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -37,17 +42,26 @@ import com.livefast.eattrash.raccoonforfriendica.core.commonui.components.Search
 import com.livefast.eattrash.raccoonforfriendica.core.l10n.LocalStrings
 import com.livefast.eattrash.raccoonforfriendica.domain.content.data.CircleModel
 import com.livefast.eattrash.raccoonforfriendica.domain.content.data.TimelineType
+import kotlinx.coroutines.flow.drop
 
 @Composable
 fun AddTimelineTypeDialog(
-    query: String,
     modifier: Modifier = Modifier,
     circles: List<CircleModel> = emptyList(),
     loading: Boolean = false,
     onSearch: ((String) -> Unit)? = null,
     onClose: ((List<TimelineType>?) -> Unit)? = null,
 ) {
+    val searchTextFieldState = rememberTextFieldState()
+    val currentOnSearch by rememberUpdatedState(onSearch)
     val selectedCircles = remember { mutableStateListOf<CircleModel>() }
+
+    LaunchedEffect(searchTextFieldState) {
+        snapshotFlow { searchTextFieldState.text.toString() }.drop(1).collect {
+            currentOnSearch?.invoke(it)
+        }
+    }
+
     BasicAlertDialog(
         modifier = modifier.clip(RoundedCornerShape(CornerSize.xxl)),
         onDismissRequest = {
@@ -71,10 +85,7 @@ fun AddTimelineTypeDialog(
             SearchField(
                 backgroundColor = MaterialTheme.colorScheme.surfaceColorAtElevation(20.dp),
                 hint = LocalStrings.current.selectUserSearchPlaceholder,
-                value = query,
-                onValueChange = {
-                    onSearch?.invoke(it)
-                },
+                textFieldState = searchTextFieldState,
             )
             Spacer(modifier = Modifier.height(Spacing.xs))
             LazyColumn(
