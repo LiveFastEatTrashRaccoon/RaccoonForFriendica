@@ -76,35 +76,84 @@ class DefaultThemeRepositoryTest {
 
         val resAfter = sut.customSeedColor.value
         assertEquals(Color.Red, resAfter)
+
+        sut.changeCustomSeedColor(null)
+        assertNull(sut.customSeedColor.value)
     }
 
     @Test
     fun `when getCommentBarColors then value is as expected`() {
         val blueColors = sut.getCommentBarColors(CommentBarTheme.Blue)
-        assertEquals(6, blueColors.size)
-        assertEquals(Color(0xFF012A4A), blueColors[0])
+        assertEquals(
+            listOf(
+                Color(0xFF012A4A),
+                Color(0xFF013A63),
+                Color(0xFF014F86),
+                Color(0xFF2C7DA0),
+                Color(0xFF61A5C2),
+                Color(0xFFA9D6E5),
+            ),
+            blueColors,
+        )
 
         val greenColors = sut.getCommentBarColors(CommentBarTheme.Green)
-        assertEquals(6, greenColors.size)
-        assertEquals(Color(0xFF1B4332), greenColors[0])
+        assertEquals(
+            listOf(
+                Color(0xFF1B4332),
+                Color(0xFF2D6A4F),
+                Color(0xFF40916C),
+                Color(0xFF52B788),
+                Color(0xFF74C69D),
+                Color(0xFF95D5B2),
+            ),
+            greenColors,
+        )
 
         val redColors = sut.getCommentBarColors(CommentBarTheme.Red)
-        assertEquals(6, redColors.size)
-        assertEquals(Color(0xFF6A040F), redColors[0])
+        assertEquals(
+            listOf(
+                Color(0xFF6A040F),
+                Color(0xFF9D0208),
+                Color(0xFFD00000),
+                Color(0xFFDC2F02),
+                Color(0xFFE85D04),
+                Color(0xFFF48C06),
+            ),
+            redColors,
+        )
 
         val rainbowColors = sut.getCommentBarColors(CommentBarTheme.Rainbow)
-        assertEquals(6, rainbowColors.size)
-        assertEquals(Color(0xFF9400D3), rainbowColors[0])
+        assertEquals(
+            listOf(
+                Color(0xFF9400D3),
+                Color(0xFF0000FF),
+                Color(0xFF00FF00),
+                Color(0xFFFFFF00),
+                Color(0xFFFF7F00),
+                Color(0xFFFF0000),
+            ),
+            rainbowColors,
+        )
     }
 
     @Test
     fun `when getCommentBarColor then value is as expected`() {
-        sut.changeCommentBarTheme(CommentBarTheme.Blue)
-        val colors = sut.getCommentBarColors(CommentBarTheme.Blue)
+        val themes = listOf(
+            CommentBarTheme.Rainbow,
+            CommentBarTheme.Blue,
+            CommentBarTheme.Green,
+            CommentBarTheme.Red,
+        )
 
-        assertEquals(colors[0], sut.getCommentBarColor(0))
-        assertEquals(colors[1], sut.getCommentBarColor(1))
-        assertEquals(colors[5], sut.getCommentBarColor(5))
-        assertEquals(colors[0], sut.getCommentBarColor(6))
+        themes.forEach { theme ->
+            sut.changeCommentBarTheme(theme)
+            val colors = sut.getCommentBarColors(theme)
+
+            assertEquals(colors[0], sut.getCommentBarColor(0))
+            assertEquals(colors[1], sut.getCommentBarColor(1))
+            assertEquals(colors[5], sut.getCommentBarColor(5))
+            assertEquals(colors[0], sut.getCommentBarColor(6))
+            assertEquals(colors[2], sut.getCommentBarColor(8))
+        }
     }
 }
