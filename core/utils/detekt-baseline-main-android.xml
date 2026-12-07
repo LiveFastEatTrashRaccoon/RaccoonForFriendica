@@ -2,25 +2,6 @@
 <SmellBaseline>
   <ManuallySuppressedIssues/>
   <CurrentIssues>
-    <ID>CyclomaticComplexMethod:DateFunctions.kt:actual fun getPrettyDate: String</ID>
-    <ID>LongParameterList:DateFunctions.kt:actual fun getPrettyDate: String</ID>
-    <ID>LongParameterList:DateFunctions.kt:expect fun getPrettyDate: String</ID>
-    <ID>MagicNumber:DefaultBlurHashDecoder.kt:DefaultBlurHashDecoder$0.0031308f</ID>
-    <ID>MagicNumber:DefaultBlurHashDecoder.kt:DefaultBlurHashDecoder$0.04045f</ID>
-    <ID>MagicNumber:DefaultBlurHashDecoder.kt:DefaultBlurHashDecoder$0.055f</ID>
-    <ID>MagicNumber:DefaultBlurHashDecoder.kt:DefaultBlurHashDecoder$1.055f</ID>
-    <ID>MagicNumber:DefaultBlurHashDecoder.kt:DefaultBlurHashDecoder$12.92f</ID>
-    <ID>MagicNumber:DefaultBlurHashDecoder.kt:DefaultBlurHashDecoder$2.4f</ID>
-    <ID>MagicNumber:DefaultBlurHashDecoder.kt:DefaultBlurHashDecoder$255</ID>
-    <ID>MagicNumber:DefaultBlurHashDecoder.kt:DefaultBlurHashDecoder$255f</ID>
-    <ID>MagicNumber:DefaultBlurHashDecoder.kt:DefaultBlurHashDecoder$4</ID>
-    <ID>MagicNumber:DefaultBlurHashDecoder.kt:DefaultBlurHashDecoder$6</ID>
-    <ID>MagicNumber:DefaultBlurHashDecoder.kt:DefaultBlurHashDecoder$83</ID>
-    <ID>MagicNumber:DefaultBlurHashDecoder.kt:DefaultBlurHashDecoder$9</ID>
-    <ID>MagicNumber:DefaultBlurHashDecoder.kt:DefaultBlurHashDecoder$9.0f</ID>
-    <ID>MagicNumber:Extensions.kt:5</ID>
-    <ID>ThrowsCount:DefaultPermissionControllerWrapper.kt:DefaultPermissionControllerWrapper$override suspend fun providePermission</ID>
-    <ID>TooManyFunctions:DateFunctions.kt:com.livefast.eattrash.raccoonforfriendica.core.utils.datetime.DateFunctions.kt</ID>
     <ID>UnusedImport:DefaultBlurHashDecoder.kt:import kotlinx.coroutines.IO</ID>
     <ID>UnusedImport:DefaultNetworkStateObserver.kt:import kotlinx.coroutines.IO</ID>
     <ID>UnusedImport:GalleryHelper.kt:import kotlinx.coroutines.IO</ID>

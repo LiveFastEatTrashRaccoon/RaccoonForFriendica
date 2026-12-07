@@ -4,9 +4,7 @@ import com.livefast.eattrash.raccoonforfriendica.core.utils.safeCall
 import java.time.Instant
 import java.time.LocalDateTime
 import java.time.OffsetDateTime
-import java.time.Period
 import java.time.ZoneOffset
-import java.time.ZonedDateTime
 import java.time.format.DateTimeFormatter
 import java.time.temporal.ChronoUnit
 import java.time.temporal.TemporalAccessor
@@ -14,24 +12,22 @@ import java.util.Calendar
 import java.util.GregorianCalendar
 import java.util.Locale
 import java.util.TimeZone
-import kotlin.time.Duration
-import kotlin.time.toKotlinDuration
-import java.time.Duration as JavaDuration
 
 actual fun epochMillis(): Long = System.currentTimeMillis()
 
-private fun getDateTimeFormatter(pattern: String, withLocalTimezone: Boolean = false) = DateTimeFormatter
-    .ofPattern(pattern)
-    .withLocale(Locale.US)
-    .run {
-        if (withLocalTimezone) {
-            withZone(TimeZone.getDefault().toZoneId())
-        } else {
-            withZone(TimeZone.getTimeZone("UTC").toZoneId())
+internal fun getDateTimeFormatter(pattern: String, withLocalTimezone: Boolean = false): DateTimeFormatter =
+    DateTimeFormatter
+        .ofPattern(pattern)
+        .withLocale(Locale.US)
+        .run {
+            if (withLocalTimezone) {
+                withZone(TimeZone.getDefault().toZoneId())
+            } else {
+                withZone(TimeZone.getTimeZone("UTC").toZoneId())
+            }
         }
-    }
 
-private val defaultFormatter = getDateTimeFormatter("yyyy-MM-dd'T'HH:mm:ss.SSSSSS'Z'")
+internal val defaultFormatter = getDateTimeFormatter("yyyy-MM-dd'T'HH:mm:ss.SSSSSS'Z'")
 private val backupFormatter = getDateTimeFormatter("yyyy-MM-dd'T'HH:mm:ss.SSS'Z'")
 
 private fun String.tryParse(): TemporalAccessor? {
@@ -42,8 +38,6 @@ private fun String.tryParse(): TemporalAccessor? {
     }
     return res
 }
-
-private fun getDateFromIso8601Timestamp(string: String): ZonedDateTime = ZonedDateTime.parse(string)
 
 actual fun Long.toIso8601Timestamp(withLocalTimezone: Boolean): String? {
     val offset =
@@ -87,123 +81,6 @@ actual fun Long.extractDatePart(): DateComponents {
     // months are starting from 0
     val month = calendar.get(Calendar.MONTH) + 1
     return DateComponents(year = year, month = month)
-}
-
-actual fun getFormattedDate(iso8601Timestamp: String, format: String, withLocalTimezone: Boolean): String {
-    val date = getDateFromIso8601Timestamp(iso8601Timestamp)
-    val formatter =
-        DateTimeFormatter.ofPattern(format).run {
-            if (withLocalTimezone) {
-                withZone(ZoneOffset.systemDefault())
-            } else {
-                this
-            }
-        }
-    return date.format(formatter)
-}
-
-actual fun parseDate(value: String, format: String, withLocalTimezone: Boolean): String {
-    val formatter = getDateTimeFormatter(
-        pattern = format,
-        withLocalTimezone = withLocalTimezone,
-    )
-    return safeCall {
-       val date =  formatter.parse(value)
-        defaultFormatter.format(date)
-    }.orEmpty()
-}
-
-actual fun getPrettyDate(
-    iso8601Timestamp: String,
-    yearLabel: String,
-    monthLabel: String,
-    dayLabel: String,
-    hourLabel: String,
-    minuteLabel: String,
-    secondLabel: String,
-    finePrecision: Boolean,
-): String {
-    val now = ZonedDateTime.now()
-    val date = getDateFromIso8601Timestamp(iso8601Timestamp)
-    val period = Period.between(date.toLocalDate(), now.toLocalDate())
-    val duration =
-        java.time.Duration
-            .between(date.toInstant(), now.toInstant())
-            .toKotlinDuration()
-
-    val years = period.years
-    val months = period.months
-    val days = period.days
-    val hours = duration.inWholeHours % 24
-    val minutes = duration.inWholeMinutes % 60
-    val seconds = duration.inWholeSeconds % 60
-
-    return when {
-        years >= 1 ->
-            buildString {
-                append("${years}$yearLabel")
-                if (finePrecision) {
-                    if (months > 0) {
-                        append(" ${months}$monthLabel")
-                    }
-                    if (days > 0) {
-                        append(" ${days}$dayLabel")
-                    }
-                }
-            }
-
-        months >= 1 ->
-            buildString {
-                append("${months}$monthLabel")
-                if (finePrecision) {
-                    if (days > 0) {
-                        append(" ${days}$dayLabel")
-                    }
-                }
-            }
-
-        days >= 1 ->
-            buildString {
-                append("${days}$dayLabel")
-                if (finePrecision) {
-                    if (hours > 0 || minutes > 0) {
-                        append(" ${hours}$hourLabel")
-                    }
-                    // minutes and seconds are intentionally omitted
-                }
-            }
-
-        hours >= 1 ->
-            buildString {
-                append(" ${hours}$hourLabel")
-                // minutes and seconds are intentionally omitted
-            }
-
-        minutes >= 1 ->
-            buildString {
-                append(" ${minutes}$minuteLabel")
-                // seconds are intentionally omitted
-            }
-
-        else ->
-            buildString {
-                append(" ${seconds}$secondLabel")
-            }
-    }
-}
-
-actual fun getDurationFromNowToDate(iso8601Timestamp: String): Duration? = safeCall {
-    val date = getDateFromIso8601Timestamp(iso8601Timestamp).toOffsetDateTime()
-    val now = ZonedDateTime.now()
-    val duration = JavaDuration.between(now, date)
-    duration.toKotlinDuration()
-}
-
-actual fun getDurationFromDateToNow(iso8601Timestamp: String): Duration? = safeCall {
-    val date = getDateFromIso8601Timestamp(iso8601Timestamp).toOffsetDateTime()
-    val now = ZonedDateTime.now()
-    val duration = JavaDuration.between(date, now)
-    duration.toKotlinDuration()
 }
 
 actual fun isToday(iso8601Timestamp: String): Boolean {

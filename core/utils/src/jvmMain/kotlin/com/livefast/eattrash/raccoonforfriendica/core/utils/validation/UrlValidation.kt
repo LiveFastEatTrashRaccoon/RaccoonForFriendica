@@ -9,9 +9,9 @@ actual fun String.isValidUrl(): Boolean {
         val url = URI(this)
         url.toURL()
         url.scheme.isNotEmpty()
-    } catch (e: MalformedURLException) {
+    } catch (_: MalformedURLException) {
         false
-    } catch (e: URISyntaxException) {
+    } catch (_: URISyntaxException) {
         false
     }
 }

@@ -5,34 +5,86 @@ import com.livefast.eattrash.raccoonforfriendica.core.l10n.LocalStrings
 import kotlin.math.round
 import kotlin.time.Duration
 
+/**
+ * Formats an ISO-8601 timestamp string as a localized relative time expression from now.
+ */
 @Composable
-fun String.prettifyDate(): String = when {
-    isEmpty() -> ""
-    !endsWith("Z") -> {
-        getPrettyDate(
-            iso8601Timestamp = this + "Z",
-            yearLabel = LocalStrings.current.dateYearShort,
-            monthLabel = LocalStrings.current.dateMonthShort,
-            dayLabel = LocalStrings.current.dateDayShort,
-            hourLabel = LocalStrings.current.timeHourShort,
-            minuteLabel = LocalStrings.current.timeMinuteShort,
-            secondLabel = LocalStrings.current.timeSecondShort,
-        )
+fun String.prettifyDate(): String {
+    if (isEmpty()) {
+        return ""
     }
+    val normalizedTimestamp = if (endsWith("Z")) this else "${this}Z"
+    val labels = PrettyDateLabels(
+        year = LocalStrings.current.dateYearShort,
+        month = LocalStrings.current.dateMonthShort,
+        day = LocalStrings.current.dateDayShort,
+        hour = LocalStrings.current.timeHourShort,
+        minute = LocalStrings.current.timeMinuteShort,
+        second = LocalStrings.current.timeSecondShort,
+    )
+    return getPrettyDate(
+        iso8601Timestamp = normalizedTimestamp,
+        labels = labels,
+    )
+}
 
-    else -> {
-        getPrettyDate(
-            iso8601Timestamp = this,
-            yearLabel = LocalStrings.current.dateYearShort,
-            monthLabel = LocalStrings.current.dateMonthShort,
-            dayLabel = LocalStrings.current.dateDayShort,
-            hourLabel = LocalStrings.current.timeHourShort,
-            minuteLabel = LocalStrings.current.timeMinuteShort,
-            secondLabel = LocalStrings.current.timeSecondShort,
-        )
+/**
+ * Formats decomposed [elapsed] time components into a human-readable relative string.
+ */
+internal fun formatPrettyDate(
+    elapsed: ElapsedTimeComponents,
+    labels: PrettyDateLabels,
+    finePrecision: Boolean,
+): String = when {
+    elapsed.years >= 1 -> formatElapsedYears(elapsed, labels, finePrecision)
+    elapsed.months >= 1 -> formatElapsedMonths(elapsed, labels, finePrecision)
+    elapsed.days >= 1 -> formatElapsedDays(elapsed, labels, finePrecision)
+    elapsed.hours >= 1 -> " ${elapsed.hours}${labels.hour}"
+    elapsed.minutes >= 1 -> " ${elapsed.minutes}${labels.minute}"
+    else -> " ${elapsed.seconds}${labels.second}"
+}
+
+private fun formatElapsedYears(
+    elapsed: ElapsedTimeComponents,
+    labels: PrettyDateLabels,
+    finePrecision: Boolean,
+): String = buildString {
+    append("${elapsed.years}${labels.year}")
+    if (finePrecision) {
+        if (elapsed.months > 0) {
+            append(" ${elapsed.months}${labels.month}")
+        }
+        if (elapsed.days > 0) {
+            append(" ${elapsed.days}${labels.day}")
+        }
     }
 }
 
+private fun formatElapsedMonths(
+    elapsed: ElapsedTimeComponents,
+    labels: PrettyDateLabels,
+    finePrecision: Boolean,
+): String = buildString {
+    append("${elapsed.months}${labels.month}")
+    if (finePrecision && elapsed.days > 0) {
+        append(" ${elapsed.days}${labels.day}")
+    }
+}
+
+private fun formatElapsedDays(
+    elapsed: ElapsedTimeComponents,
+    labels: PrettyDateLabels,
+    finePrecision: Boolean,
+): String = buildString {
+    append("${elapsed.days}${labels.day}")
+    if (finePrecision && (elapsed.hours > 0 || elapsed.minutes > 0)) {
+        append(" ${elapsed.hours}${labels.hour}")
+    }
+}
+
+/**
+ * Formats this [Duration] as a human-readable string using the given localized unit labels.
+ */
 fun Duration.getPrettyDuration(
     secondsLabel: String,
     minutesLabel: String,
