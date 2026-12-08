@@ -7,9 +7,6 @@ plugins {
     id("com.livefast.eattrash.detekt")
     id("com.livefast.eattrash.serialization")
     alias(libs.plugins.sentry)
-    alias(libs.plugins.ksp)
-    alias(libs.plugins.kotlinx.kover)
-    alias(libs.plugins.mokkery)
 }
 
 sentryKmp {
@@ -115,52 +112,15 @@ customDiExtension {
     useCompose(withViewModels = true)
 }
 
-dependencies {
-    kover(projects.core.appearance)
-    kover(projects.core.navigation)
-    kover(projects.core.notifications)
-    kover(projects.core.preferences)
-    kover(projects.core.utils)
-    kover(projects.domain.content.pagination)
-    kover(projects.domain.content.repository)
-    kover(projects.domain.content.usecase)
-    kover(projects.domain.identity.repository)
-    kover(projects.domain.identity.usecase)
-    kover(projects.domain.pushnotifications)
-    kover(projects.domain.urlhandler)
-    kover(projects.feature.nodeinfo)
-}
-
 kover {
     reports {
         filters {
             excludes {
                 androidGeneratedClasses()
                 packages(
-                    "*.resources",
                     "*.di",
                     "*.auth",
                     "*.bottomnavigation",
-                    "*.core.appearance.data",
-                    "*.core.appearance.theme",
-                    "*.core.utils.appicon",
-                    "*.core.utils.compose",
-                    "*.core.utils.datetime",
-                    "*.core.utils.calendar",
-                    "*.core.utils.debug",
-                    "*.core.utils.fs",
-                    "*.core.utils.gallery",
-                    "*.core.utils.imageload",
-                    "*.core.utils.network",
-                    "*.core.utils.share",
-                    "*.core.utils.url",
-                    "*.core.utils.uuid",
-                    "*.core.utils.validation",
-                    "*.core.utils.vibrate",
-                    "*.pushnotifications.common",
-                    "*.pushnotifications.crypto",
-                    "*.pushnotifications.manager",
-                    "*.pushnotifications.service",
                 )
             }
         }

@@ -64,7 +64,6 @@ jobs:
         uses: codecov/codecov-action@v7
         with:
           fail_ci_if_error: false
-          files: ./shared/build/reports/kover/report.xml
           flags: unittests
           name: raccoon4friendica
           token: ${{ secrets.CODECOV_TOKEN }}
