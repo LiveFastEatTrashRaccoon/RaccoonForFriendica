@@ -3,6 +3,7 @@ package com.livefast.eattrash.raccoonforfriendica.core.navigation
 import androidx.compose.runtime.saveable.Saver
 import androidx.navigation3.runtime.NavKey
 import androidx.savedstate.serialization.SavedStateConfiguration
+import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.modules.SerializersModule
@@ -31,7 +32,7 @@ sealed interface Destination : NavKey {
 
     @Serializable
     data class UserList(
-        val type: Int,
+        @SerialName("listType") val type: Int,
         val userId: String? = null,
         val postId: String? = null,
         val enableExport: Boolean = false,
@@ -148,7 +149,7 @@ sealed interface Destination : NavKey {
     data class ShortcutTimeline(val node: String) : Destination
 
     @Serializable
-    data class Login(val type: Int) : Destination
+    data class Login(@SerialName("loginType") val type: Int) : Destination
 
     @Serializable
     data object LegacyLogin : Destination
@@ -198,6 +199,7 @@ sealed interface Destination : NavKey {
                     subclass(FollowRequests::class, FollowRequests.serializer())
                     subclass(EditProfile::class, EditProfile.serializer())
                     subclass(NodeInfo::class, NodeInfo.serializer())
+                    subclass(ConversationList::class, ConversationList.serializer())
                     subclass(Conversation::class, Conversation.serializer())
                     subclass(Gallery::class, Gallery.serializer())
                     subclass(AlbumDetail::class, AlbumDetail.serializer())

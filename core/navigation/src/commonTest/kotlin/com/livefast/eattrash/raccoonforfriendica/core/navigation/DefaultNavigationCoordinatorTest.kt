@@ -10,14 +10,17 @@ import dev.mokkery.every
 import dev.mokkery.matcher.any
 import dev.mokkery.mock
 import dev.mokkery.verify
+import dev.mokkery.verify.VerifyMode
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.test.StandardTestDispatcher
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.advanceTimeBy
 import kotlinx.coroutines.test.resetMain
+import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.runTest
 import kotlinx.coroutines.test.setMain
 import kotlin.test.AfterTest
@@ -25,6 +28,7 @@ import kotlin.test.BeforeTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
+import kotlin.test.assertNull
 import kotlin.test.assertTrue
 import kotlin.time.Duration.Companion.milliseconds
 
@@ -243,6 +247,123 @@ class DefaultNavigationCoordinatorTest {
         val res = sut.getSharedTransitionScope()
 
         assertEquals(NoOpSharedTransitionScope, res)
+    }
+
+    @Test
+    fun `given bottomBarScrollConnection not set when getBottomBarScrollConnection then returns null`() {
+        assertNull(sut.getBottomBarScrollConnection())
+    }
+
+    @Test
+    fun `when setBottomBarScrollConnection to null then connection is cleared`() {
+        val connection = mock<NestedScrollConnection>(MockMode.autofill)
+        sut.setBottomBarScrollConnection(connection)
+
+        sut.setBottomBarScrollConnection(null)
+
+        assertNull(sut.getBottomBarScrollConnection())
+    }
+
+    @Test
+    fun `given no root adapter when navigation actions invoked then no error is thrown`() {
+        sut.push(Destination.Settings)
+        sut.replace(Destination.Search)
+        sut.pop()
+        sut.popUntilRoot()
+
+        assertFalse(sut.canPop.value)
+    }
+
+    @Test
+    fun `given no bottom adapter when setCurrentSection then no error is thrown`() {
+        sut.setCurrentSection(BottomNavigationSection.Home)
+
+        assertNull(sut.currentBottomNavSection.value)
+    }
+
+    @Test
+    fun `when setupRootNavigationAdapter called again then previous adapter updates are ignored`() = runTest {
+        val firstCanPop = MutableStateFlow(true)
+        val firstAdapter = mock<NavigationAdapter>(MockMode.autoUnit) {
+            every { canPop } returns firstCanPop
+        }
+        val secondCanPop = MutableStateFlow(false)
+        val secondAdapter = mock<NavigationAdapter>(MockMode.autoUnit) {
+            every { canPop } returns secondCanPop
+        }
+        every { navigationAdapterFactory.create(any()) } returns firstAdapter
+        sut.setupRootNavigationAdapter(NavBackStack())
+        assertTrue(sut.canPop.value)
+
+        every { navigationAdapterFactory.create(any()) } returns secondAdapter
+        sut.setupRootNavigationAdapter(NavBackStack())
+        assertFalse(sut.canPop.value)
+
+        firstCanPop.value = true
+        assertFalse(sut.canPop.value)
+
+        secondCanPop.value = true
+        assertTrue(sut.canPop.value)
+    }
+
+    @Test
+    fun `when setupBottomNavigationAdapter called again then previous adapter updates are ignored`() = runTest {
+        val firstSection = MutableStateFlow<BottomNavigationSection?>(BottomNavigationSection.Home)
+        val firstAdapter = mock<BottomNavigationAdapter>(MockMode.autoUnit) {
+            every { currentSection } returns firstSection
+        }
+        val secondSection = MutableStateFlow<BottomNavigationSection?>(BottomNavigationSection.Explore)
+        val secondAdapter = mock<BottomNavigationAdapter>(MockMode.autoUnit) {
+            every { currentSection } returns secondSection
+        }
+        every { bottomNavigationAdapterFactory.create(any()) } returns firstAdapter
+        sut.setupBottomNavigationAdapter(NavBackStack())
+        assertEquals(BottomNavigationSection.Home, sut.currentBottomNavSection.value)
+
+        every { bottomNavigationAdapterFactory.create(any()) } returns secondAdapter
+        sut.setupBottomNavigationAdapter(NavBackStack())
+        assertEquals(BottomNavigationSection.Explore, sut.currentBottomNavSection.value)
+
+        firstSection.value = BottomNavigationSection.Profile
+        assertEquals(BottomNavigationSection.Explore, sut.currentBottomNavSection.value)
+
+        secondSection.value = BottomNavigationSection.Profile
+        assertEquals(BottomNavigationSection.Profile, sut.currentBottomNavSection.value)
+    }
+
+    @Test
+    fun `when setCurrentSection with same section then adapter navigate is not called`() = runTest {
+        val section = BottomNavigationSection.Home
+        val adapter = mock<BottomNavigationAdapter>(MockMode.autoUnit) {
+            every { currentSection } returns MutableStateFlow(section)
+        }
+        every { bottomNavigationAdapterFactory.create(any()) } returns adapter
+        sut.setupBottomNavigationAdapter(NavBackStack())
+
+        sut.setCurrentSection(section)
+
+        verify(VerifyMode.not) { adapter.navigate(any()) }
+    }
+
+    @Test
+    fun `given non-zero delay when showGlobalMessage then message is emitted after delay`() = runTest {
+        val coordinator = DefaultNavigationCoordinator(
+            navigationAdapterFactory = navigationAdapterFactory,
+            bottomNavigationAdapterFactory = bottomNavigationAdapterFactory,
+            dispatcher = StandardTestDispatcher(testScheduler),
+        )
+        val text = "Delayed message"
+
+        coordinator.globalMessage.test {
+            coordinator.showGlobalMessage(message = text, delay = DELAY)
+            runCurrent()
+            expectNoEvents()
+
+            advanceTimeBy(DELAY)
+            runCurrent()
+
+            assertEquals(text, awaitItem())
+        }
     }
 
     companion object {

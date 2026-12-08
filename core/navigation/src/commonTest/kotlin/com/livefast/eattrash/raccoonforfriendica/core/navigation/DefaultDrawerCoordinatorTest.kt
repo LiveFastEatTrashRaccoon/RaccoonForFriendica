@@ -58,6 +58,26 @@ class DefaultDrawerCoordinatorTest {
     }
 
     @Test
+    fun `when sendEvent Close then close event is emitted`() = runTest {
+        launch {
+            sut.sendEvent(DrawerEvent.Close)
+        }
+        sut.events.test {
+            val evt = awaitItem()
+            assertEquals(DrawerEvent.Close, evt)
+        }
+    }
+
+    @Test
+    fun `when setGesturesEnabled toggled then state reflects latest value`() = runTest {
+        sut.setGesturesEnabled(false)
+        assertFalse(sut.gesturesEnabled.value)
+
+        sut.setGesturesEnabled(true)
+        assertTrue(sut.gesturesEnabled.value)
+    }
+
+    @Test
     fun `when changeDrawerOpened then state is updated`() = runTest {
         val initial = sut.drawerOpened.value
         assertFalse(initial)
@@ -66,5 +86,8 @@ class DefaultDrawerCoordinatorTest {
 
         val value = sut.drawerOpened.value
         assertTrue(value)
+
+        sut.changeDrawerOpened(false)
+        assertFalse(sut.drawerOpened.value)
     }
 }
