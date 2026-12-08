@@ -43,8 +43,29 @@ class ListExtensionsTest {
     }
 
     @Test
+    fun `given multiple matching items when updateMatching then all matching items are updated`() {
+        val list = listOf("a", "b", "c", "b")
+
+        val result = list.updateMatching(
+            matcher = { it == "b" },
+            block = { it.uppercase() },
+        )
+
+        assertEquals(listOf("a", "B", "c", "B"), result)
+    }
+
+    @Test
     fun `given matching item when removeMatching then item is removed`() {
         val list = listOf("a", "b", "c")
+
+        val result = list.removeMatching { it == "b" }
+
+        assertEquals(listOf("a", "c"), result)
+    }
+
+    @Test
+    fun `given multiple matching items when removeMatching then all matching items are removed`() {
+        val list = listOf("a", "b", "c", "b")
 
         val result = list.removeMatching { it == "b" }
 
