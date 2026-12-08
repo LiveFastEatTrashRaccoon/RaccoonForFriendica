@@ -32,7 +32,7 @@ fun UiFontScale.toInt(): Int = when (this) {
 }
 
 fun Int.toUiFontScale(): UiFontScale = when (this) {
-    1 -> UiFontScale.Normal
+    1 -> UiFontScale.Largest
     2 -> UiFontScale.Larger
     3 -> UiFontScale.Smaller
     4 -> UiFontScale.Smallest
