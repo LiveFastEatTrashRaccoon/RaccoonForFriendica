@@ -66,8 +66,51 @@ class DefaultNavigationAdapterTest {
     }
 
     @Test
+    fun `given backStack with multiple elements when initialized then canPop is true`() {
+        val backStack = NavBackStack<NavKey>(Destination.Main, Destination.Settings)
+        val adapter = DefaultNavigationAdapter(backStack)
+
+        assertTrue(adapter.canPop.value)
+    }
+
+    @Test
+    fun `given empty backStack when pop then nothing happens and canPop is false`() {
+        val backStack = NavBackStack<NavKey>()
+        val adapter = DefaultNavigationAdapter(backStack)
+
+        adapter.pop()
+
+        assertTrue(backStack.isEmpty())
+        assertFalse(adapter.canPop.value)
+    }
+
+    @Test
+    fun `given single element backStack when navigate with replaceTop then root is replaced and canPop is false`() {
+        val backStack = NavBackStack<NavKey>(Destination.Main)
+        val adapter = DefaultNavigationAdapter(backStack)
+
+        adapter.navigate(Destination.Settings, replaceTop = true)
+
+        assertEquals(1, backStack.size)
+        assertEquals(Destination.Settings, backStack.first())
+        assertFalse(adapter.canPop.value)
+    }
+
+    @Test
     fun `when popUntilRoot called then only root remains`() {
         val backStack = NavBackStack<NavKey>(Destination.Main, Destination.Settings, Destination.HashTag("test"))
+        val adapter = DefaultNavigationAdapter(backStack)
+
+        adapter.popUntilRoot()
+
+        assertEquals(1, backStack.size)
+        assertEquals(Destination.Main, backStack.first())
+        assertFalse(adapter.canPop.value)
+    }
+
+    @Test
+    fun `given single element backStack when popUntilRoot then root remains and canPop is false`() {
+        val backStack = NavBackStack<NavKey>(Destination.Main)
         val adapter = DefaultNavigationAdapter(backStack)
 
         adapter.popUntilRoot()
