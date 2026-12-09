@@ -39,10 +39,16 @@ import com.livefast.eattrash.raccoonforfriendica.core.appearance.theme.Spacing
 import com.livefast.eattrash.raccoonforfriendica.core.commonui.components.ListLoadingIndicator
 import com.livefast.eattrash.raccoonforfriendica.core.commonui.components.PlaceholderImage
 import com.livefast.eattrash.raccoonforfriendica.core.commonui.components.SearchField
-import com.livefast.eattrash.raccoonforfriendica.core.l10n.LocalStrings
+import com.livefast.eattrash.raccoonforfriendica.core.resources.CoreRes
+import com.livefast.eattrash.raccoonforfriendica.core.resources.button_cancel
+import com.livefast.eattrash.raccoonforfriendica.core.resources.button_confirm
+import com.livefast.eattrash.raccoonforfriendica.core.resources.circle_add_users_dialog_title
+import com.livefast.eattrash.raccoonforfriendica.core.resources.message_empty_list
+import com.livefast.eattrash.raccoonforfriendica.core.resources.select_user_search_placeholder
 import com.livefast.eattrash.raccoonforfriendica.domain.content.data.CircleModel
 import com.livefast.eattrash.raccoonforfriendica.domain.content.data.TimelineType
 import kotlinx.coroutines.flow.drop
+import org.jetbrains.compose.resources.stringResource
 
 @Composable
 fun AddTimelineTypeDialog(
@@ -77,14 +83,14 @@ fun AddTimelineTypeDialog(
             verticalArrangement = Arrangement.spacedBy(Spacing.xxs),
         ) {
             Text(
-                text = LocalStrings.current.circleAddUsersDialogTitle,
+                text = stringResource(CoreRes.string.circle_add_users_dialog_title),
                 style = MaterialTheme.typography.titleMedium,
                 color = MaterialTheme.colorScheme.onBackground,
             )
             Spacer(modifier = Modifier.height(Spacing.s))
             SearchField(
                 backgroundColor = MaterialTheme.colorScheme.surfaceColorAtElevation(20.dp),
-                hint = LocalStrings.current.selectUserSearchPlaceholder,
+                hint = stringResource(CoreRes.string.select_user_search_placeholder),
                 textFieldState = searchTextFieldState,
             )
             Spacer(modifier = Modifier.height(Spacing.xs))
@@ -95,7 +101,7 @@ fun AddTimelineTypeDialog(
                     item {
                         Text(
                             modifier = Modifier.fillMaxWidth().padding(top = Spacing.s),
-                            text = LocalStrings.current.messageEmptyList,
+                            text = stringResource(CoreRes.string.message_empty_list),
                             textAlign = TextAlign.Center,
                             style = MaterialTheme.typography.bodyLarge,
                             color = MaterialTheme.colorScheme.onBackground,
@@ -140,7 +146,7 @@ fun AddTimelineTypeDialog(
                         onClose?.invoke(null)
                     },
                 ) {
-                    Text(text = LocalStrings.current.buttonCancel)
+                    Text(text = stringResource(CoreRes.string.button_cancel))
                 }
                 Button(
                     onClick = {
@@ -148,7 +154,7 @@ fun AddTimelineTypeDialog(
                         onClose?.invoke(result)
                     },
                 ) {
-                    Text(text = LocalStrings.current.buttonConfirm)
+                    Text(text = stringResource(CoreRes.string.button_confirm))
                 }
             }
         }

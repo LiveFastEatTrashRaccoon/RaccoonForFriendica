@@ -63,8 +63,20 @@ import com.livefast.eattrash.raccoonforfriendica.core.commonui.content.condition
 import com.livefast.eattrash.raccoonforfriendica.core.commonui.content.toOption
 import com.livefast.eattrash.raccoonforfriendica.core.commonui.content.toReadableName
 import com.livefast.eattrash.raccoonforfriendica.core.di.utils.LocalUiDeps
-import com.livefast.eattrash.raccoonforfriendica.core.l10n.LocalStrings
 import com.livefast.eattrash.raccoonforfriendica.core.navigation.BottomNavigationSection
+import com.livefast.eattrash.raccoonforfriendica.core.resources.CoreRes
+import com.livefast.eattrash.raccoonforfriendica.core.resources.account_age
+import com.livefast.eattrash.raccoonforfriendica.core.resources.action_copy_to_clipboard
+import com.livefast.eattrash.raccoonforfriendica.core.resources.action_delete
+import com.livefast.eattrash.raccoonforfriendica.core.resources.button_confirm
+import com.livefast.eattrash.raccoonforfriendica.core.resources.message_are_you_sure_reblog
+import com.livefast.eattrash.raccoonforfriendica.core.resources.message_auth_issue
+import com.livefast.eattrash.raccoonforfriendica.core.resources.message_auth_issue_hint_1
+import com.livefast.eattrash.raccoonforfriendica.core.resources.message_auth_issue_hint_2
+import com.livefast.eattrash.raccoonforfriendica.core.resources.message_auth_issue_hint_3
+import com.livefast.eattrash.raccoonforfriendica.core.resources.message_auth_issue_hints_title
+import com.livefast.eattrash.raccoonforfriendica.core.resources.message_empty_list
+import com.livefast.eattrash.raccoonforfriendica.core.resources.message_generic_error
 import com.livefast.eattrash.raccoonforfriendica.core.utils.datetime.prettifyDate
 import com.livefast.eattrash.raccoonforfriendica.core.utils.isNearTheEnd
 import com.livefast.eattrash.raccoonforfriendica.core.utils.safeCallSuspend
@@ -76,6 +88,7 @@ import com.livefast.eattrash.raccoonforfriendica.domain.urlhandler.openExternall
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.launch
+import org.jetbrains.compose.resources.stringResource
 
 @Composable
 fun MyAccountScreen(
@@ -92,8 +105,8 @@ fun MyAccountScreen(
     val snackbarHostState = remember { SnackbarHostState() }
     val scope = rememberCoroutineScope()
     val shareHelper = LocalUiDeps.current.shareHelper
-    val genericError = LocalStrings.current.messageGenericError
-    val copyToClipboardSuccess = LocalStrings.current.messageTextCopiedToClipboard
+    val genericError = stringResource(CoreRes.string.message_generic_error)
+    val copyToClipboardSuccess = stringResource(CoreRes.string.action_copy_to_clipboard)
     val clipboardHelper = LocalUiDeps.current.getClipboardHelper(LocalClipboard.current)
     var confirmDeletePostId by remember { mutableStateOf<String?>(null) }
     var confirmReblogPost by remember { mutableStateOf<PostModel?>(null) }
@@ -107,7 +120,7 @@ fun MyAccountScreen(
     )
     var seeDetailsPost by remember { mutableStateOf<PostModel?>(null) }
 
-    val accountAgeLabel = LocalStrings.current.accountAge
+    val accountAgeLabel = stringResource(CoreRes.string.account_age)
     val creationDate = uiState.user?.created?.prettifyDate()
     val fields =
         remember(creationDate, uiState.user?.fields, accountAgeLabel) {
@@ -239,7 +252,7 @@ fun MyAccountScreen(
                     Text(
                         modifier = Modifier.fillMaxWidth().padding(horizontal = Spacing.s),
                         textAlign = TextAlign.Center,
-                        text = LocalStrings.current.messageAuthIssue,
+                        text = stringResource(CoreRes.string.message_auth_issue),
                         style = MaterialTheme.typography.bodyLarge,
                         color = MaterialTheme.colorScheme.onBackground,
                     )
@@ -252,7 +265,7 @@ fun MyAccountScreen(
                                     textDecoration = TextDecoration.Underline,
                                 )
                             withStyle(SpanStyle(color = MaterialTheme.colorScheme.onBackground)) {
-                                append(LocalStrings.current.messageAuthIssueHintsTitle)
+                                append(stringResource(CoreRes.string.message_auth_issue_hints_title))
                                 append("\n• ")
                                 pushLink(
                                     LinkAnnotation.Clickable(
@@ -263,7 +276,7 @@ fun MyAccountScreen(
                                     ),
                                 )
                                 withStyle(linkStyle) {
-                                    append(LocalStrings.current.messageAuthIssueHint1)
+                                    append(stringResource(CoreRes.string.message_auth_issue_hint_1))
                                 }
                                 pop()
                                 append("\n• ")
@@ -276,11 +289,11 @@ fun MyAccountScreen(
                                     ),
                                 )
                                 withStyle(linkStyle) {
-                                    append(LocalStrings.current.messageAuthIssueHint2)
+                                    append(stringResource(CoreRes.string.message_auth_issue_hint_2))
                                 }
                                 pop()
                                 append("\n• ")
-                                append(LocalStrings.current.messageAuthIssueHint3)
+                                append(stringResource(CoreRes.string.message_auth_issue_hint_3))
                             }
                         }
                     Box(
@@ -515,7 +528,7 @@ fun MyAccountScreen(
                 item {
                     Text(
                         modifier = Modifier.fillMaxWidth().padding(top = Spacing.m),
-                        text = LocalStrings.current.messageEmptyList,
+                        text = stringResource(CoreRes.string.message_empty_list),
                         textAlign = TextAlign.Center,
                         style = MaterialTheme.typography.bodyLarge,
                     )
@@ -556,7 +569,7 @@ fun MyAccountScreen(
 
     if (confirmDeletePostId != null) {
         CustomConfirmDialog(
-            title = LocalStrings.current.actionDelete,
+            title = stringResource(CoreRes.string.action_delete),
             onClose = { confirm ->
                 val postId = confirmDeletePostId
                 confirmDeletePostId = null
@@ -569,8 +582,8 @@ fun MyAccountScreen(
 
     if (confirmReblogPost != null) {
         CustomConfirmDialog(
-            title = LocalStrings.current.buttonConfirm,
-            body = LocalStrings.current.messageAreYouSureReblog,
+            title = stringResource(CoreRes.string.button_confirm),
+            body = stringResource(CoreRes.string.message_are_you_sure_reblog),
             onClose = { confirm ->
                 val e = confirmReblogPost
                 confirmReblogPost = null

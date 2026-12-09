@@ -68,9 +68,28 @@ import com.livefast.eattrash.raccoonforfriendica.core.commonui.content.UserItemP
 import com.livefast.eattrash.raccoonforfriendica.core.commonui.content.conditionalCallback
 import com.livefast.eattrash.raccoonforfriendica.core.commonui.content.toOption
 import com.livefast.eattrash.raccoonforfriendica.core.di.utils.LocalUiDeps
-import com.livefast.eattrash.raccoonforfriendica.core.l10n.LocalStrings
 import com.livefast.eattrash.raccoonforfriendica.core.navigation.BottomNavigationSection
-import com.livefast.eattrash.raccoonforfriendica.core.resources.LocalResources
+import com.livefast.eattrash.raccoonforfriendica.core.resources.CoreRes
+import com.livefast.eattrash.raccoonforfriendica.core.resources.action_back_to_home_instance
+import com.livefast.eattrash.raccoonforfriendica.core.resources.action_block
+import com.livefast.eattrash.raccoonforfriendica.core.resources.action_copy_to_clipboard
+import com.livefast.eattrash.raccoonforfriendica.core.resources.action_delete
+import com.livefast.eattrash.raccoonforfriendica.core.resources.action_delete_follow_request
+import com.livefast.eattrash.raccoonforfriendica.core.resources.action_open_options
+import com.livefast.eattrash.raccoonforfriendica.core.resources.action_open_side_menu
+import com.livefast.eattrash.raccoonforfriendica.core.resources.action_search
+import com.livefast.eattrash.raccoonforfriendica.core.resources.action_select_foreign_instance
+import com.livefast.eattrash.raccoonforfriendica.core.resources.action_shortcut
+import com.livefast.eattrash.raccoonforfriendica.core.resources.action_translate_to
+import com.livefast.eattrash.raccoonforfriendica.core.resources.action_unfollow
+import com.livefast.eattrash.raccoonforfriendica.core.resources.button_confirm
+import com.livefast.eattrash.raccoonforfriendica.core.resources.experimental
+import com.livefast.eattrash.raccoonforfriendica.core.resources.menu
+import com.livefast.eattrash.raccoonforfriendica.core.resources.message_are_you_sure_reblog
+import com.livefast.eattrash.raccoonforfriendica.core.resources.message_empty_list
+import com.livefast.eattrash.raccoonforfriendica.core.resources.more_vert
+import com.livefast.eattrash.raccoonforfriendica.core.resources.search
+import com.livefast.eattrash.raccoonforfriendica.core.resources.section_title_explore
 import com.livefast.eattrash.raccoonforfriendica.core.utils.compose.isWidthSizeClassBelow
 import com.livefast.eattrash.raccoonforfriendica.core.utils.compose.optimizedForLargeScreens
 import com.livefast.eattrash.raccoonforfriendica.core.utils.datetime.getDurationFromDateToNow
@@ -89,6 +108,8 @@ import com.livefast.eattrash.raccoonforfriendica.feature.explore.data.toReadable
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.launch
+import org.jetbrains.compose.resources.stringResource
+import org.jetbrains.compose.resources.vectorResource
 import kotlin.time.Duration
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -109,7 +130,7 @@ fun ExploreScreen(
     val drawerCoordinator = LocalUiDeps.current.drawerCoordinator
     val snackbarHostState = remember { SnackbarHostState() }
     val shareHelper = LocalUiDeps.current.shareHelper
-    val copyToClipboardSuccess = LocalStrings.current.messageTextCopiedToClipboard
+    val copyToClipboardSuccess = stringResource(CoreRes.string.action_copy_to_clipboard)
     val clipboardHelper = LocalUiDeps.current.getClipboardHelper(LocalClipboard.current)
     var confirmUnfollowDialogUserId by remember { mutableStateOf<String?>(null) }
     var confirmDeleteFollowRequestDialogUserId by remember { mutableStateOf<String?>(null) }
@@ -169,7 +190,7 @@ fun ExploreScreen(
                 title = {
                     Text(
                         text = buildString {
-                            append(LocalStrings.current.sectionTitleExplore)
+                            append(stringResource(CoreRes.string.section_title_explore))
                             if (!uiState.otherInstance.isNullOrEmpty()) {
                                 append(" (")
                                 append(uiState.otherInstance)
@@ -189,8 +210,8 @@ fun ExploreScreen(
                             },
                         ) {
                             Icon(
-                                imageVector = LocalResources.current.menu,
-                                contentDescription = LocalStrings.current.actionOpenSideMenu,
+                                imageVector = vectorResource(CoreRes.drawable.menu),
+                                contentDescription = stringResource(CoreRes.string.action_open_side_menu),
                             )
                         }
                     }
@@ -204,8 +225,8 @@ fun ExploreScreen(
                             },
                         ) {
                             Icon(
-                                imageVector = LocalResources.current.search,
-                                contentDescription = LocalStrings.current.actionSearch,
+                                imageVector = vectorResource(CoreRes.drawable.search),
+                                contentDescription = stringResource(CoreRes.string.action_search),
                             )
                         }
                     }
@@ -214,12 +235,12 @@ fun ExploreScreen(
                             if (!uiState.otherInstance.isNullOrEmpty()) {
                                 this +=
                                     CustomOptions.BackToHomeInstance.toOption(
-                                        label = LocalStrings.current.actionBackToHomeInstance,
+                                        label = stringResource(CoreRes.string.action_back_to_home_instance),
                                     )
                             } else {
                                 this +=
                                     CustomOptions.SelectForeignInstance.toOption(
-                                        label = LocalStrings.current.actionSelectForeignInstance,
+                                        label = stringResource(CoreRes.string.action_select_foreign_instance),
                                     )
                             }
                         }
@@ -237,8 +258,8 @@ fun ExploreScreen(
                                 },
                             ) {
                                 Icon(
-                                    imageVector = LocalResources.current.moreVert,
-                                    contentDescription = LocalStrings.current.actionOpenOptions,
+                                    imageVector = vectorResource(CoreRes.drawable.more_vert),
+                                    contentDescription = stringResource(CoreRes.string.action_open_options),
                                 )
                             }
 
@@ -378,7 +399,7 @@ fun ExploreScreen(
                     item {
                         Text(
                             modifier = Modifier.fillMaxWidth().padding(top = Spacing.m),
-                            text = LocalStrings.current.messageEmptyList,
+                            text = stringResource(CoreRes.string.message_empty_list),
                             textAlign = TextAlign.Center,
                             style = MaterialTheme.typography.bodyLarge,
                         )
@@ -528,12 +549,10 @@ fun ExploreScreen(
                                                 label =
                                                 buildString {
                                                     append(
-                                                        LocalStrings.current.actionTranslateTo(
-                                                            currentLang,
-                                                        ),
+                                                        stringResource(CoreRes.string.action_translate_to, currentLang),
                                                     )
                                                     append(" (")
-                                                    append(LocalStrings.current.experimental)
+                                                    append(stringResource(CoreRes.string.experimental))
                                                     append(")")
                                                 },
                                             )
@@ -542,7 +561,7 @@ fun ExploreScreen(
                                     if (nodeName.isNotEmpty() && nodeName != uiState.currentNode) {
                                         this +=
                                             OptionId.AddShortcut.toOption(
-                                                LocalStrings.current.actionShortcut(nodeName),
+                                                stringResource(CoreRes.string.action_shortcut, nodeName),
                                             )
                                     }
                                     this += OptionId.OpenInBrowser.toOption()
@@ -731,7 +750,7 @@ fun ExploreScreen(
 
     if (confirmUnfollowDialogUserId != null) {
         CustomConfirmDialog(
-            title = LocalStrings.current.actionUnfollow,
+            title = stringResource(CoreRes.string.action_unfollow),
             onClose = { confirm ->
                 val userId = confirmUnfollowDialogUserId
                 confirmUnfollowDialogUserId = null
@@ -744,7 +763,7 @@ fun ExploreScreen(
 
     if (confirmDeleteFollowRequestDialogUserId != null) {
         CustomConfirmDialog(
-            title = LocalStrings.current.actionDeleteFollowRequest,
+            title = stringResource(CoreRes.string.action_delete_follow_request),
             onClose = { confirm ->
                 val userId = confirmUnfollowDialogUserId
                 confirmUnfollowDialogUserId = null
@@ -757,7 +776,7 @@ fun ExploreScreen(
 
     if (confirmDeletePostId != null) {
         CustomConfirmDialog(
-            title = LocalStrings.current.actionDelete,
+            title = stringResource(CoreRes.string.action_delete),
             onClose = { confirm ->
                 val postId = confirmDeletePostId
                 if (confirm && postId != null) {
@@ -797,7 +816,7 @@ fun ExploreScreen(
         CustomConfirmDialog(
             title =
             buildString {
-                append(LocalStrings.current.actionBlock)
+                append(stringResource(CoreRes.string.action_block))
                 val handle = creator?.handle.orEmpty()
                 if (handle.isNotEmpty()) {
                     append(" @$handle")
@@ -829,8 +848,8 @@ fun ExploreScreen(
 
     if (confirmReblogPost != null) {
         CustomConfirmDialog(
-            title = LocalStrings.current.buttonConfirm,
-            body = LocalStrings.current.messageAreYouSureReblog,
+            title = stringResource(CoreRes.string.button_confirm),
+            body = stringResource(CoreRes.string.message_are_you_sure_reblog),
             onClose = { confirm ->
                 val e = confirmReblogPost
                 confirmReblogPost = null

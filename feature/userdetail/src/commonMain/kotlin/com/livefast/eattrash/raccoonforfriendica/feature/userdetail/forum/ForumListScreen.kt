@@ -67,8 +67,29 @@ import com.livefast.eattrash.raccoonforfriendica.core.commonui.content.TimelineI
 import com.livefast.eattrash.raccoonforfriendica.core.commonui.content.conditionalCallback
 import com.livefast.eattrash.raccoonforfriendica.core.commonui.content.toOption
 import com.livefast.eattrash.raccoonforfriendica.core.di.utils.LocalUiDeps
-import com.livefast.eattrash.raccoonforfriendica.core.l10n.LocalStrings
-import com.livefast.eattrash.raccoonforfriendica.core.resources.LocalResources
+import com.livefast.eattrash.raccoonforfriendica.core.resources.CoreRes
+import com.livefast.eattrash.raccoonforfriendica.core.resources.action_add_new
+import com.livefast.eattrash.raccoonforfriendica.core.resources.action_block
+import com.livefast.eattrash.raccoonforfriendica.core.resources.action_copy_to_clipboard
+import com.livefast.eattrash.raccoonforfriendica.core.resources.action_delete
+import com.livefast.eattrash.raccoonforfriendica.core.resources.action_delete_follow_request
+import com.livefast.eattrash.raccoonforfriendica.core.resources.action_disable_notifications
+import com.livefast.eattrash.raccoonforfriendica.core.resources.action_enable_notifications
+import com.livefast.eattrash.raccoonforfriendica.core.resources.action_go_back
+import com.livefast.eattrash.raccoonforfriendica.core.resources.action_mute_notifications
+import com.livefast.eattrash.raccoonforfriendica.core.resources.action_open_options
+import com.livefast.eattrash.raccoonforfriendica.core.resources.action_shortcut
+import com.livefast.eattrash.raccoonforfriendica.core.resources.action_switch_to_classic_mode
+import com.livefast.eattrash.raccoonforfriendica.core.resources.action_translate_to
+import com.livefast.eattrash.raccoonforfriendica.core.resources.action_unfollow
+import com.livefast.eattrash.raccoonforfriendica.core.resources.add
+import com.livefast.eattrash.raccoonforfriendica.core.resources.arrow_back
+import com.livefast.eattrash.raccoonforfriendica.core.resources.button_confirm
+import com.livefast.eattrash.raccoonforfriendica.core.resources.experimental
+import com.livefast.eattrash.raccoonforfriendica.core.resources.message_are_you_sure_reblog
+import com.livefast.eattrash.raccoonforfriendica.core.resources.message_empty_list
+import com.livefast.eattrash.raccoonforfriendica.core.resources.more_vert
+import com.livefast.eattrash.raccoonforfriendica.core.resources.topic_title
 import com.livefast.eattrash.raccoonforfriendica.core.utils.compose.clickableWithoutFocus
 import com.livefast.eattrash.raccoonforfriendica.core.utils.compose.isWidthSizeClassBelow
 import com.livefast.eattrash.raccoonforfriendica.core.utils.compose.isWidthSizeClassEqualOrAbove
@@ -90,6 +111,8 @@ import dev.zacsweers.metrox.viewmodel.assistedMetroViewModel
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.launch
+import org.jetbrains.compose.resources.stringResource
+import org.jetbrains.compose.resources.vectorResource
 import kotlin.time.Duration
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -111,7 +134,7 @@ fun ForumListScreen(id: String, modifier: Modifier = Modifier, otherInstance: St
     val isFabVisible by fabNestedScrollConnection.isFabVisible.collectAsStateWithLifecycle()
     val snackbarHostState = remember { SnackbarHostState() }
     val shareHelper = LocalUiDeps.current.shareHelper
-    val copyToClipboardSuccess = LocalStrings.current.messageTextCopiedToClipboard
+    val copyToClipboardSuccess = stringResource(CoreRes.string.action_copy_to_clipboard)
     val clipboardHelper = LocalUiDeps.current.getClipboardHelper(LocalClipboard.current)
     var confirmUnfollowDialogOpen by remember { mutableStateOf(false) }
     var confirmDeleteFollowRequestDialogOpen by remember { mutableStateOf(false) }
@@ -167,7 +190,7 @@ fun ForumListScreen(id: String, modifier: Modifier = Modifier, otherInstance: St
                     Text(
                         text =
                         buildString {
-                            append(LocalStrings.current.topicTitle)
+                            append(stringResource(CoreRes.string.topic_title))
                             val name = (uiState.user?.displayName ?: uiState.user?.username).orEmpty().ellipsize(30)
                             if (name.isNotBlank()) {
                                 append(": ")
@@ -187,8 +210,8 @@ fun ForumListScreen(id: String, modifier: Modifier = Modifier, otherInstance: St
                             },
                         ) {
                             Icon(
-                                imageVector = LocalResources.current.arrowBack,
-                                contentDescription = LocalStrings.current.actionGoBack,
+                                imageVector = vectorResource(CoreRes.drawable.arrow_back),
+                                contentDescription = stringResource(CoreRes.string.action_go_back),
                             )
                         }
                     }
@@ -198,26 +221,26 @@ fun ForumListScreen(id: String, modifier: Modifier = Modifier, otherInstance: St
                         buildList {
                             this +=
                                 CustomOptions.SwitchToClassicMode.toOption(
-                                    label = LocalStrings.current.actionSwitchToClassicMode,
+                                    label = stringResource(CoreRes.string.action_switch_to_classic_mode),
                                 )
                             val nodeName = uiState.user?.handle.nodeName
                             if (nodeName != null && nodeName != uiState.currentNode) {
                                 this +=
                                     OptionId.AddShortcut.toOption(
-                                        LocalStrings.current.actionShortcut(nodeName),
+                                        stringResource(CoreRes.string.action_shortcut, nodeName),
                                     )
                             }
                             uiState.user?.notificationStatus?.also { notificationStatus ->
                                 when (notificationStatus) {
                                     NotificationStatus.Disabled -> {
                                         this += CustomOptions.EnableNotifications.toOption(
-                                            label = LocalStrings.current.actionEnableNotifications,
+                                            label = stringResource(CoreRes.string.action_enable_notifications),
                                         )
                                     }
 
                                     NotificationStatus.Enabled -> {
                                         this += CustomOptions.DisableNotifications.toOption(
-                                            label = LocalStrings.current.actionDisableNotifications,
+                                            label = stringResource(CoreRes.string.action_disable_notifications),
                                         )
                                     }
                                 }
@@ -236,8 +259,8 @@ fun ForumListScreen(id: String, modifier: Modifier = Modifier, otherInstance: St
                             },
                         ) {
                             Icon(
-                                imageVector = LocalResources.current.moreVert,
-                                contentDescription = LocalStrings.current.actionOpenOptions,
+                                imageVector = vectorResource(CoreRes.drawable.more_vert),
+                                contentDescription = stringResource(CoreRes.string.action_open_options),
                             )
                         }
 
@@ -311,8 +334,8 @@ fun ForumListScreen(id: String, modifier: Modifier = Modifier, otherInstance: St
                             },
                         ) {
                             Icon(
-                                imageVector = LocalResources.current.add,
-                                contentDescription = LocalStrings.current.actionAddNew,
+                                imageVector = vectorResource(CoreRes.drawable.add),
+                                contentDescription = stringResource(CoreRes.string.action_add_new),
                             )
                         }
                     }
@@ -344,8 +367,8 @@ fun ForumListScreen(id: String, modifier: Modifier = Modifier, otherInstance: St
                         },
                     ) {
                         Icon(
-                            imageVector = LocalResources.current.add,
-                            contentDescription = LocalStrings.current.actionAddNew,
+                            imageVector = vectorResource(CoreRes.drawable.add),
+                            contentDescription = stringResource(CoreRes.string.action_add_new),
                         )
                     }
                 }
@@ -578,12 +601,10 @@ fun ForumListScreen(id: String, modifier: Modifier = Modifier, otherInstance: St
                                         label =
                                         buildString {
                                             append(
-                                                LocalStrings.current.actionTranslateTo(
-                                                    currentLang,
-                                                ),
+                                                stringResource(CoreRes.string.action_translate_to, currentLang),
                                             )
                                             append(" (")
-                                            append(LocalStrings.current.experimental)
+                                            append(stringResource(CoreRes.string.experimental))
                                             append(")")
                                         },
                                     )
@@ -592,7 +613,7 @@ fun ForumListScreen(id: String, modifier: Modifier = Modifier, otherInstance: St
                             if (nodeName.isNotEmpty() && nodeName != uiState.currentNode) {
                                 this +=
                                     OptionId.AddShortcut.toOption(
-                                        LocalStrings.current.actionShortcut(nodeName),
+                                        stringResource(CoreRes.string.action_shortcut, nodeName),
                                     )
                             }
                             this += OptionId.OpenInBrowser.toOption()
@@ -690,7 +711,7 @@ fun ForumListScreen(id: String, modifier: Modifier = Modifier, otherInstance: St
                     item {
                         Text(
                             modifier = Modifier.fillMaxWidth().padding(top = Spacing.m),
-                            text = LocalStrings.current.messageEmptyList,
+                            text = stringResource(CoreRes.string.message_empty_list),
                             textAlign = TextAlign.Center,
                             style = MaterialTheme.typography.bodyLarge,
                         )
@@ -718,7 +739,7 @@ fun ForumListScreen(id: String, modifier: Modifier = Modifier, otherInstance: St
 
     if (confirmUnfollowDialogOpen) {
         CustomConfirmDialog(
-            title = LocalStrings.current.actionUnfollow,
+            title = stringResource(CoreRes.string.action_unfollow),
             onClose = { confirm ->
                 confirmUnfollowDialogOpen = false
                 if (confirm) {
@@ -730,7 +751,7 @@ fun ForumListScreen(id: String, modifier: Modifier = Modifier, otherInstance: St
 
     if (confirmDeleteFollowRequestDialogOpen) {
         CustomConfirmDialog(
-            title = LocalStrings.current.actionDeleteFollowRequest,
+            title = stringResource(CoreRes.string.action_delete_follow_request),
             onClose = { confirm ->
                 confirmDeleteFollowRequestDialogOpen = false
                 if (confirm) {
@@ -742,7 +763,7 @@ fun ForumListScreen(id: String, modifier: Modifier = Modifier, otherInstance: St
 
     if (confirmMuteNotificationsDialogOpen) {
         CustomConfirmDialog(
-            title = LocalStrings.current.actionMuteNotifications,
+            title = stringResource(CoreRes.string.action_mute_notifications),
             onClose = { confirm ->
                 confirmMuteNotificationsDialogOpen = false
                 if (confirm) {
@@ -754,7 +775,7 @@ fun ForumListScreen(id: String, modifier: Modifier = Modifier, otherInstance: St
 
     if (confirmDeletePostId != null) {
         CustomConfirmDialog(
-            title = LocalStrings.current.actionDelete,
+            title = stringResource(CoreRes.string.action_delete),
             onClose = { confirm ->
                 val postId = confirmDeletePostId
                 confirmDeletePostId = null
@@ -795,7 +816,7 @@ fun ForumListScreen(id: String, modifier: Modifier = Modifier, otherInstance: St
         CustomConfirmDialog(
             title =
             buildString {
-                append(LocalStrings.current.actionBlock)
+                append(stringResource(CoreRes.string.action_block))
                 val handle = creator?.handle.orEmpty()
                 if (handle.isNotEmpty()) {
                     append(" @$handle")
@@ -827,8 +848,8 @@ fun ForumListScreen(id: String, modifier: Modifier = Modifier, otherInstance: St
 
     if (confirmReblogPost != null) {
         CustomConfirmDialog(
-            title = LocalStrings.current.buttonConfirm,
-            body = LocalStrings.current.messageAreYouSureReblog,
+            title = stringResource(CoreRes.string.button_confirm),
+            body = stringResource(CoreRes.string.message_are_you_sure_reblog),
             onClose = { confirm ->
                 val e = confirmReblogPost
                 confirmReblogPost = null

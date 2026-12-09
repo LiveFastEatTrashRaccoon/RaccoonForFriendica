@@ -57,8 +57,21 @@ import com.livefast.eattrash.raccoonforfriendica.core.commonui.components.Custom
 import com.livefast.eattrash.raccoonforfriendica.core.commonui.components.SpinnerField
 import com.livefast.eattrash.raccoonforfriendica.core.commonui.components.SpinnerValue
 import com.livefast.eattrash.raccoonforfriendica.core.di.utils.LocalUiDeps
-import com.livefast.eattrash.raccoonforfriendica.core.l10n.LocalStrings
-import com.livefast.eattrash.raccoonforfriendica.core.resources.LocalResources
+import com.livefast.eattrash.raccoonforfriendica.core.resources.CoreRes
+import com.livefast.eattrash.raccoonforfriendica.core.resources.action_go_back
+import com.livefast.eattrash.raccoonforfriendica.core.resources.action_toggle_reveal
+import com.livefast.eattrash.raccoonforfriendica.core.resources.arrow_back
+import com.livefast.eattrash.raccoonforfriendica.core.resources.button_confirm
+import com.livefast.eattrash.raccoonforfriendica.core.resources.button_login
+import com.livefast.eattrash.raccoonforfriendica.core.resources.field_node_name
+import com.livefast.eattrash.raccoonforfriendica.core.resources.field_password
+import com.livefast.eattrash.raccoonforfriendica.core.resources.field_username
+import com.livefast.eattrash.raccoonforfriendica.core.resources.item_other
+import com.livefast.eattrash.raccoonforfriendica.core.resources.login_method_basic
+import com.livefast.eattrash.raccoonforfriendica.core.resources.message_generic_error
+import com.livefast.eattrash.raccoonforfriendica.core.resources.message_success
+import com.livefast.eattrash.raccoonforfriendica.core.resources.visibility
+import com.livefast.eattrash.raccoonforfriendica.core.resources.visibility_off
 import com.livefast.eattrash.raccoonforfriendica.core.utils.compose.optimizedForLargeScreens
 import com.livefast.eattrash.raccoonforfriendica.core.utils.compose.safeImePadding
 import com.livefast.eattrash.raccoonforfriendica.core.utils.validation.toReadableMessage
@@ -67,6 +80,8 @@ import dev.zacsweers.metrox.viewmodel.metroViewModel
 import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.onEach
+import org.jetbrains.compose.resources.stringResource
+import org.jetbrains.compose.resources.vectorResource
 
 @Composable
 fun LegacyLoginScreen(modifier: Modifier = Modifier, model: LegacyLoginMvi = metroViewModel<LegacyLoginViewModel>()) {
@@ -80,8 +95,8 @@ fun LegacyLoginScreen(modifier: Modifier = Modifier, model: LegacyLoginMvi = met
     var isPasswordVisible by remember { mutableStateOf(false) }
     val navigationCoordinator = LocalUiDeps.current.navigationCoordinator
     val canPopState by navigationCoordinator.canPop.collectAsStateWithLifecycle()
-    val genericError = LocalStrings.current.messageGenericError
-    val successMessage = LocalStrings.current.messageSuccess
+    val genericError = stringResource(CoreRes.string.message_generic_error)
+    val successMessage = stringResource(CoreRes.string.message_success)
     val focusManager = LocalFocusManager.current
 
     LaunchedEffect(usernameTextFieldState, model) {
@@ -126,9 +141,9 @@ fun LegacyLoginScreen(modifier: Modifier = Modifier, model: LegacyLoginMvi = met
                     Text(
                         text =
                         buildString {
-                            append(LocalStrings.current.buttonLogin)
+                            append(stringResource(CoreRes.string.button_login))
                             append(" (")
-                            append(LocalStrings.current.loginMethodBasic)
+                            append(stringResource(CoreRes.string.login_method_basic))
                             append(")")
                         },
                         style = MaterialTheme.typography.titleMedium,
@@ -142,8 +157,8 @@ fun LegacyLoginScreen(modifier: Modifier = Modifier, model: LegacyLoginMvi = met
                             },
                         ) {
                             Icon(
-                                imageVector = LocalResources.current.arrowBack,
-                                contentDescription = LocalStrings.current.actionGoBack,
+                                imageVector = vectorResource(CoreRes.drawable.arrow_back),
+                                contentDescription = stringResource(CoreRes.string.action_go_back),
                             )
                         }
                     }
@@ -182,7 +197,7 @@ fun LegacyLoginScreen(modifier: Modifier = Modifier, model: LegacyLoginMvi = met
                 modifier =
                 Modifier.fillMaxWidth(),
                 label = {
-                    Text(text = LocalStrings.current.fieldNodeName)
+                    Text(text = stringResource(CoreRes.string.field_node_name))
                 },
                 values =
                 buildList {
@@ -196,7 +211,7 @@ fun LegacyLoginScreen(modifier: Modifier = Modifier, model: LegacyLoginMvi = met
                             value = instance.node,
                         )
                     }
-                    this += SpinnerValue(title = LocalStrings.current.itemOther, value = "")
+                    this += SpinnerValue(title = stringResource(CoreRes.string.item_other), value = "")
                 },
                 state = nodeNameState,
                 isError = uiState.nodeNameError != null,
@@ -227,7 +242,7 @@ fun LegacyLoginScreen(modifier: Modifier = Modifier, model: LegacyLoginMvi = met
                         contentType = ContentType.Username + ContentType.EmailAddress
                     },
                 label = {
-                    Text(text = LocalStrings.current.fieldUsername)
+                    Text(text = stringResource(CoreRes.string.field_username))
                 },
                 state = usernameTextFieldState,
                 lineLimits = TextFieldLineLimits.SingleLine,
@@ -259,7 +274,7 @@ fun LegacyLoginScreen(modifier: Modifier = Modifier, model: LegacyLoginMvi = met
                         contentType = ContentType.Password
                     },
                 label = {
-                    Text(text = LocalStrings.current.fieldPassword)
+                    Text(text = stringResource(CoreRes.string.field_password))
                 },
                 state = passwordTextFieldState,
                 textObfuscationMode = if (isPasswordVisible) {
@@ -282,11 +297,11 @@ fun LegacyLoginScreen(modifier: Modifier = Modifier, model: LegacyLoginMvi = met
                             isPasswordVisible = !isPasswordVisible
                         },
                         imageVector = if (isPasswordVisible) {
-                            LocalResources.current.visibilityOff
+                            vectorResource(CoreRes.drawable.visibility_off)
                         } else {
-                            LocalResources.current.visibility
+                            vectorResource(CoreRes.drawable.visibility)
                         },
-                        contentDescription = LocalStrings.current.actionToggleReveal,
+                        contentDescription = stringResource(CoreRes.string.action_toggle_reveal),
                         colorFilter = ColorFilter.tint(color = MaterialTheme.colorScheme.onBackground),
                     )
                 },
@@ -318,7 +333,7 @@ fun LegacyLoginScreen(modifier: Modifier = Modifier, model: LegacyLoginMvi = met
                             color = MaterialTheme.colorScheme.onPrimary,
                         )
                     }
-                    Text(LocalStrings.current.buttonConfirm)
+                    Text(stringResource(CoreRes.string.button_confirm))
                 }
             }
         }

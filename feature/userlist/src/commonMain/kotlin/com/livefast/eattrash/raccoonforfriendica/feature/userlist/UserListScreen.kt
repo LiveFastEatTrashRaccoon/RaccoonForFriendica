@@ -51,8 +51,21 @@ import com.livefast.eattrash.raccoonforfriendica.core.commonui.content.UserItemP
 import com.livefast.eattrash.raccoonforfriendica.core.commonui.content.conditionalCallback
 import com.livefast.eattrash.raccoonforfriendica.core.commonui.content.toOption
 import com.livefast.eattrash.raccoonforfriendica.core.di.utils.LocalUiDeps
-import com.livefast.eattrash.raccoonforfriendica.core.l10n.LocalStrings
-import com.livefast.eattrash.raccoonforfriendica.core.resources.LocalResources
+import com.livefast.eattrash.raccoonforfriendica.core.resources.CoreRes
+import com.livefast.eattrash.raccoonforfriendica.core.resources.action_delete_follow_request
+import com.livefast.eattrash.raccoonforfriendica.core.resources.action_export
+import com.livefast.eattrash.raccoonforfriendica.core.resources.action_go_back
+import com.livefast.eattrash.raccoonforfriendica.core.resources.action_open_options
+import com.livefast.eattrash.raccoonforfriendica.core.resources.action_unfollow
+import com.livefast.eattrash.raccoonforfriendica.core.resources.arrow_back
+import com.livefast.eattrash.raccoonforfriendica.core.resources.extended_social_info_favorites
+import com.livefast.eattrash.raccoonforfriendica.core.resources.extended_social_info_reblogs
+import com.livefast.eattrash.raccoonforfriendica.core.resources.follower_title
+import com.livefast.eattrash.raccoonforfriendica.core.resources.following_title
+import com.livefast.eattrash.raccoonforfriendica.core.resources.message_empty_list
+import com.livefast.eattrash.raccoonforfriendica.core.resources.message_generic_error
+import com.livefast.eattrash.raccoonforfriendica.core.resources.message_success
+import com.livefast.eattrash.raccoonforfriendica.core.resources.more_vert
 import com.livefast.eattrash.raccoonforfriendica.core.utils.compose.clickableWithoutFocus
 import com.livefast.eattrash.raccoonforfriendica.core.utils.compose.optimizedForLargeScreens
 import com.livefast.eattrash.raccoonforfriendica.core.utils.isNearTheEnd
@@ -64,6 +77,9 @@ import dev.zacsweers.metrox.viewmodel.assistedMetroViewModel
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.launch
+import org.jetbrains.compose.resources.pluralStringResource
+import org.jetbrains.compose.resources.stringResource
+import org.jetbrains.compose.resources.vectorResource
 
 @Composable
 fun UserListScreen(
@@ -92,8 +108,8 @@ fun UserListScreen(
     val fileSystemManager = LocalUiDeps.current.fileSystemManager
     val lazyListState = rememberLazyListState()
     val scope = rememberCoroutineScope()
-    val successMessage = LocalStrings.current.messageSuccess
-    val errorMessage = LocalStrings.current.messageGenericError
+    val successMessage = stringResource(CoreRes.string.message_success)
+    val errorMessage = stringResource(CoreRes.string.message_generic_error)
     var confirmUnfollowDialogUserId by remember { mutableStateOf<String?>(null) }
     var confirmDeleteFollowRequestDialogUserId by remember { mutableStateOf<String?>(null) }
     var listContent by remember { mutableStateOf<String?>(null) }
@@ -137,7 +153,7 @@ fun UserListScreen(
                         buildString {
                             when (type.toUserListType()) {
                                 is UserListType.Follower -> {
-                                    append(LocalStrings.current.followerTitle)
+                                    append(stringResource(CoreRes.string.follower_title))
                                     val handle = uiState.user?.handle.orEmpty()
                                     if (handle.isNotEmpty()) {
                                         append(" (")
@@ -147,7 +163,7 @@ fun UserListScreen(
                                 }
 
                                 is UserListType.Following -> {
-                                    append(LocalStrings.current.followingTitle)
+                                    append(stringResource(CoreRes.string.following_title))
                                     val handle = uiState.user?.handle.orEmpty()
                                     if (handle.isNotEmpty()) {
                                         append(" (")
@@ -160,7 +176,9 @@ fun UserListScreen(
                                     val count = infoCount ?: 0
                                     if (count > 0) {
                                         append(
-                                            LocalStrings.current.extendedSocialInfoFavorites(
+                                            pluralStringResource(
+                                                CoreRes.plurals.extended_social_info_favorites,
+                                                count,
                                                 count,
                                             ),
                                         )
@@ -171,7 +189,9 @@ fun UserListScreen(
                                     val count = infoCount ?: 0
                                     if (count > 0) {
                                         append(
-                                            LocalStrings.current.extendedSocialInfoReblogs(
+                                            pluralStringResource(
+                                                CoreRes.plurals.extended_social_info_reblogs,
+                                                count,
                                                 count,
                                             ),
                                         )
@@ -192,8 +212,8 @@ fun UserListScreen(
                             },
                         ) {
                             Icon(
-                                imageVector = LocalResources.current.arrowBack,
-                                contentDescription = LocalStrings.current.actionGoBack,
+                                imageVector = vectorResource(CoreRes.drawable.arrow_back),
+                                contentDescription = stringResource(CoreRes.string.action_go_back),
                             )
                         }
                     }
@@ -204,7 +224,7 @@ fun UserListScreen(
                             if (enableExport) {
                                 this +=
                                     CustomOptions.Export.toOption(
-                                        label = LocalStrings.current.actionExport,
+                                        label = stringResource(CoreRes.string.action_export),
                                     )
                             }
                         }
@@ -222,8 +242,8 @@ fun UserListScreen(
                                 },
                             ) {
                                 Icon(
-                                    imageVector = LocalResources.current.moreVert,
-                                    contentDescription = LocalStrings.current.actionOpenOptions,
+                                    imageVector = vectorResource(CoreRes.drawable.more_vert),
+                                    contentDescription = stringResource(CoreRes.string.action_open_options),
                                 )
                             }
 
@@ -308,7 +328,7 @@ fun UserListScreen(
                     item {
                         Text(
                             modifier = Modifier.fillMaxWidth().padding(top = Spacing.m),
-                            text = LocalStrings.current.messageEmptyList,
+                            text = stringResource(CoreRes.string.message_empty_list),
                             textAlign = TextAlign.Center,
                             style = MaterialTheme.typography.bodyLarge,
                         )
@@ -385,7 +405,7 @@ fun UserListScreen(
 
     if (confirmUnfollowDialogUserId != null) {
         CustomConfirmDialog(
-            title = LocalStrings.current.actionUnfollow,
+            title = stringResource(CoreRes.string.action_unfollow),
             onClose = { confirm ->
                 val unfollowUserId = confirmUnfollowDialogUserId
                 confirmUnfollowDialogUserId = null
@@ -398,7 +418,7 @@ fun UserListScreen(
 
     if (confirmDeleteFollowRequestDialogUserId != null) {
         CustomConfirmDialog(
-            title = LocalStrings.current.actionDeleteFollowRequest,
+            title = stringResource(CoreRes.string.action_delete_follow_request),
             onClose = { confirm ->
                 val deleteUserId = confirmDeleteFollowRequestDialogUserId
                 confirmDeleteFollowRequestDialogUserId = null

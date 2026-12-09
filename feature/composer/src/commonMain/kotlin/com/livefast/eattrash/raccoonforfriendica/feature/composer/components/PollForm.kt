@@ -27,11 +27,21 @@ import androidx.compose.ui.text.input.KeyboardType
 import com.livefast.eattrash.raccoonforfriendica.core.appearance.theme.Spacing
 import com.livefast.eattrash.raccoonforfriendica.core.commonui.content.SettingsRow
 import com.livefast.eattrash.raccoonforfriendica.core.commonui.content.SettingsSwitchRow
-import com.livefast.eattrash.raccoonforfriendica.core.l10n.LocalStrings
-import com.livefast.eattrash.raccoonforfriendica.core.resources.LocalResources
+import com.livefast.eattrash.raccoonforfriendica.core.resources.CoreRes
+import com.livefast.eattrash.raccoonforfriendica.core.resources.action_add_new
+import com.livefast.eattrash.raccoonforfriendica.core.resources.add_circle
+import com.livefast.eattrash.raccoonforfriendica.core.resources.button_close
+import com.livefast.eattrash.raccoonforfriendica.core.resources.close
+import com.livefast.eattrash.raccoonforfriendica.core.resources.create_post_poll_item_expiration_date
+import com.livefast.eattrash.raccoonforfriendica.core.resources.create_post_poll_item_multiple
+import com.livefast.eattrash.raccoonforfriendica.core.resources.create_post_poll_option_label
+import com.livefast.eattrash.raccoonforfriendica.core.resources.create_post_poll_section
+import com.livefast.eattrash.raccoonforfriendica.core.resources.short_unavailable
 import com.livefast.eattrash.raccoonforfriendica.core.utils.datetime.getFormattedDate
 import com.livefast.eattrash.raccoonforfriendica.feature.composer.EditablePoll
 import kotlinx.coroutines.flow.drop
+import org.jetbrains.compose.resources.stringResource
+import org.jetbrains.compose.resources.vectorResource
 
 @Composable
 internal fun PollForm(
@@ -50,7 +60,7 @@ internal fun PollForm(
     ) {
         Text(
             modifier = Modifier.padding(Spacing.m),
-            text = LocalStrings.current.createPostPollSection,
+            text = stringResource(CoreRes.string.create_post_poll_section),
             style = MaterialTheme.typography.titleMedium,
             color = MaterialTheme.colorScheme.onBackground,
         )
@@ -62,8 +72,8 @@ internal fun PollForm(
                 },
             ) {
                 Icon(
-                    imageVector = LocalResources.current.addCircle,
-                    contentDescription = LocalStrings.current.actionAddNew,
+                    imageVector = vectorResource(CoreRes.drawable.add_circle),
+                    contentDescription = stringResource(CoreRes.string.action_add_new),
                 )
             }
         }
@@ -90,7 +100,7 @@ internal fun PollForm(
                     Text(
                         text =
                         buildString {
-                            append(LocalStrings.current.createPostPollOptionLabel)
+                            append(stringResource(CoreRes.string.create_post_poll_option_label))
                             append(" ${idx + 1}")
                         },
                     )
@@ -112,8 +122,8 @@ internal fun PollForm(
                         },
                     ) {
                         Icon(
-                            imageVector = LocalResources.current.close,
-                            contentDescription = LocalStrings.current.buttonClose,
+                            imageVector = vectorResource(CoreRes.drawable.close),
+                            contentDescription = stringResource(CoreRes.string.button_close),
                         )
                     }
                 },
@@ -121,18 +131,18 @@ internal fun PollForm(
         }
     }
     SettingsSwitchRow(
-        title = LocalStrings.current.createPostPollItemMultiple,
+        title = stringResource(CoreRes.string.create_post_poll_item_multiple),
         value = poll.multiple,
         onValueChange = {
             onChangeMultiple?.invoke(it)
         },
     )
     SettingsRow(
-        title = LocalStrings.current.createPostPollItemExpirationDate,
+        title = stringResource(CoreRes.string.create_post_poll_item_expiration_date),
         value =
         buildString {
             if (poll.expiresAt.isNullOrBlank()) {
-                append(LocalStrings.current.shortUnavailable)
+                append(stringResource(CoreRes.string.short_unavailable))
             } else {
                 append(
                     getFormattedDate(

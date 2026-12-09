@@ -36,14 +36,19 @@ import com.livefast.eattrash.raccoonforfriendica.core.commonui.content.FollowHas
 import com.livefast.eattrash.raccoonforfriendica.core.commonui.content.GenericPlaceholder
 import com.livefast.eattrash.raccoonforfriendica.core.commonui.content.TimelineDivider
 import com.livefast.eattrash.raccoonforfriendica.core.di.utils.LocalUiDeps
-import com.livefast.eattrash.raccoonforfriendica.core.l10n.LocalStrings
-import com.livefast.eattrash.raccoonforfriendica.core.resources.LocalResources
+import com.livefast.eattrash.raccoonforfriendica.core.resources.CoreRes
+import com.livefast.eattrash.raccoonforfriendica.core.resources.action_go_back
+import com.livefast.eattrash.raccoonforfriendica.core.resources.action_unfollow
+import com.livefast.eattrash.raccoonforfriendica.core.resources.arrow_back
+import com.livefast.eattrash.raccoonforfriendica.core.resources.followed_hashtags_title
 import com.livefast.eattrash.raccoonforfriendica.core.utils.compose.clickableWithoutFocus
 import com.livefast.eattrash.raccoonforfriendica.core.utils.compose.isWidthSizeClassBelow
 import com.livefast.eattrash.raccoonforfriendica.core.utils.compose.optimizedForLargeScreens
 import com.livefast.eattrash.raccoonforfriendica.core.utils.isNearTheEnd
 import com.livefast.eattrash.raccoonforfriendica.core.utils.safeCallSuspend
 import kotlinx.coroutines.launch
+import org.jetbrains.compose.resources.stringResource
+import org.jetbrains.compose.resources.vectorResource
 
 @Composable
 fun FollowedHashtagsScreen(model: FollowedHashtagsMvi, modifier: Modifier = Modifier) {
@@ -74,7 +79,7 @@ fun FollowedHashtagsScreen(model: FollowedHashtagsMvi, modifier: Modifier = Modi
                 scrollBehavior = scrollBehavior,
                 title = {
                     Text(
-                        text = LocalStrings.current.followedHashtagsTitle,
+                        text = stringResource(CoreRes.string.followed_hashtags_title),
                         style = MaterialTheme.typography.titleMedium,
                     )
                 },
@@ -86,8 +91,8 @@ fun FollowedHashtagsScreen(model: FollowedHashtagsMvi, modifier: Modifier = Modi
                             },
                         ) {
                             Icon(
-                                imageVector = LocalResources.current.arrowBack,
-                                contentDescription = LocalStrings.current.actionGoBack,
+                                imageVector = vectorResource(CoreRes.drawable.arrow_back),
+                                contentDescription = stringResource(CoreRes.string.action_go_back),
                             )
                         }
                     }
@@ -176,7 +181,7 @@ fun FollowedHashtagsScreen(model: FollowedHashtagsMvi, modifier: Modifier = Modi
 
     if (confirmUnfollowHashtagName != null) {
         CustomConfirmDialog(
-            title = LocalStrings.current.actionUnfollow,
+            title = stringResource(CoreRes.string.action_unfollow),
             onClose = { confirm ->
                 val oldTag = confirmUnfollowHashtagName
                 confirmUnfollowHashtagName = null

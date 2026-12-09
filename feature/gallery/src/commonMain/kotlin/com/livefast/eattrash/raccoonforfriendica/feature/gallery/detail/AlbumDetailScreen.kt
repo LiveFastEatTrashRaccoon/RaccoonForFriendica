@@ -58,8 +58,16 @@ import com.livefast.eattrash.raccoonforfriendica.core.commonui.content.GenericPl
 import com.livefast.eattrash.raccoonforfriendica.core.commonui.content.OptionId
 import com.livefast.eattrash.raccoonforfriendica.core.commonui.content.toOption
 import com.livefast.eattrash.raccoonforfriendica.core.di.utils.LocalUiDeps
-import com.livefast.eattrash.raccoonforfriendica.core.l10n.LocalStrings
-import com.livefast.eattrash.raccoonforfriendica.core.resources.LocalResources
+import com.livefast.eattrash.raccoonforfriendica.core.resources.CoreRes
+import com.livefast.eattrash.raccoonforfriendica.core.resources.action_add_new
+import com.livefast.eattrash.raccoonforfriendica.core.resources.action_delete
+import com.livefast.eattrash.raccoonforfriendica.core.resources.action_go_back
+import com.livefast.eattrash.raccoonforfriendica.core.resources.action_move
+import com.livefast.eattrash.raccoonforfriendica.core.resources.add
+import com.livefast.eattrash.raccoonforfriendica.core.resources.arrow_back
+import com.livefast.eattrash.raccoonforfriendica.core.resources.message_empty_album
+import com.livefast.eattrash.raccoonforfriendica.core.resources.message_generic_error
+import com.livefast.eattrash.raccoonforfriendica.core.resources.picture_description_placeholder
 import com.livefast.eattrash.raccoonforfriendica.core.utils.compose.clickableWithoutFocus
 import com.livefast.eattrash.raccoonforfriendica.core.utils.compose.isWidthSizeClassEqualOrAbove
 import com.livefast.eattrash.raccoonforfriendica.core.utils.compose.optimizedForLargeScreens
@@ -70,6 +78,8 @@ import dev.zacsweers.metrox.viewmodel.assistedMetroViewModel
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.launch
+import org.jetbrains.compose.resources.stringResource
+import org.jetbrains.compose.resources.vectorResource
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -89,7 +99,7 @@ fun AlbumDetailScreen(name: String, modifier: Modifier = Modifier) {
     val galleryHelper = LocalUiDeps.current.galleryHelper
     val isFabVisible by fabNestedScrollConnection.isFabVisible.collectAsStateWithLifecycle()
     val scope = rememberCoroutineScope()
-    val genericError = LocalStrings.current.messageGenericError
+    val genericError = stringResource(CoreRes.string.message_generic_error)
     var openImagePicker by remember { mutableStateOf(false) }
     if (openImagePicker) {
         galleryHelper.getImageFromGallery { bytes ->
@@ -144,8 +154,8 @@ fun AlbumDetailScreen(name: String, modifier: Modifier = Modifier) {
                             },
                         ) {
                             Icon(
-                                imageVector = LocalResources.current.arrowBack,
-                                contentDescription = LocalStrings.current.actionGoBack,
+                                imageVector = vectorResource(CoreRes.drawable.arrow_back),
+                                contentDescription = stringResource(CoreRes.string.action_go_back),
                             )
                         }
                     }
@@ -160,8 +170,8 @@ fun AlbumDetailScreen(name: String, modifier: Modifier = Modifier) {
                             },
                         ) {
                             Icon(
-                                imageVector = LocalResources.current.add,
-                                contentDescription = LocalStrings.current.actionAddNew,
+                                imageVector = vectorResource(CoreRes.drawable.add),
+                                contentDescription = stringResource(CoreRes.string.action_add_new),
                             )
                         }
                     }
@@ -197,8 +207,8 @@ fun AlbumDetailScreen(name: String, modifier: Modifier = Modifier) {
                     },
                 ) {
                     Icon(
-                        imageVector = LocalResources.current.add,
-                        contentDescription = LocalStrings.current.actionAddNew,
+                        imageVector = vectorResource(CoreRes.drawable.add),
+                        contentDescription = stringResource(CoreRes.string.action_add_new),
                     )
                 }
             }
@@ -243,7 +253,7 @@ fun AlbumDetailScreen(name: String, modifier: Modifier = Modifier) {
                     item(span = StaggeredGridItemSpan.FullLine) {
                         Text(
                             modifier = Modifier.fillMaxWidth().padding(top = Spacing.m),
-                            text = LocalStrings.current.messageEmptyAlbum,
+                            text = stringResource(CoreRes.string.message_empty_album),
                             textAlign = TextAlign.Center,
                             style = MaterialTheme.typography.bodyLarge,
                         )
@@ -270,7 +280,7 @@ fun AlbumDetailScreen(name: String, modifier: Modifier = Modifier) {
                             if (uiState.albums.isNotEmpty()) {
                                 this +=
                                     CustomOptions.Move.toOption(
-                                        label = LocalStrings.current.actionMove,
+                                        label = stringResource(CoreRes.string.action_move),
                                     )
                             }
                         },
@@ -316,7 +326,7 @@ fun AlbumDetailScreen(name: String, modifier: Modifier = Modifier) {
 
     if (attachmentWithDescriptionBeingEdited != null) {
         EditTextualInfoDialog(
-            label = LocalStrings.current.pictureDescriptionPlaceholder,
+            label = stringResource(CoreRes.string.picture_description_placeholder),
             value = attachmentWithDescriptionBeingEdited?.description.orEmpty(),
             minLines = 3,
             onClose = { newValue ->
@@ -337,7 +347,7 @@ fun AlbumDetailScreen(name: String, modifier: Modifier = Modifier) {
     if (attachmentToMove != null) {
         val items = uiState.albums.map { CustomModalBottomSheetItem(label = it.name) }
         CustomModalBottomSheet(
-            title = LocalStrings.current.actionMove,
+            title = stringResource(CoreRes.string.action_move),
             items = items,
             onSelect = { idx ->
                 val attachment = attachmentToMove
@@ -357,7 +367,7 @@ fun AlbumDetailScreen(name: String, modifier: Modifier = Modifier) {
 
     if (attachmentIdToDelete != null) {
         CustomConfirmDialog(
-            title = LocalStrings.current.actionDelete,
+            title = stringResource(CoreRes.string.action_delete),
             onClose = { confirm ->
                 val idToDelete = attachmentIdToDelete
                 attachmentIdToDelete = null

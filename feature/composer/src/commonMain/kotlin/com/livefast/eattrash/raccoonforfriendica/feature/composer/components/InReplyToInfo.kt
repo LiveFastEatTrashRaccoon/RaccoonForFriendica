@@ -18,8 +18,11 @@ import com.livefast.eattrash.raccoonforfriendica.core.appearance.theme.ANCILLARY
 import com.livefast.eattrash.raccoonforfriendica.core.appearance.theme.IconSize
 import com.livefast.eattrash.raccoonforfriendica.core.appearance.theme.Spacing
 import com.livefast.eattrash.raccoonforfriendica.core.commonui.components.di.PreviewWrapper
-import com.livefast.eattrash.raccoonforfriendica.core.l10n.LocalStrings
-import com.livefast.eattrash.raccoonforfriendica.core.resources.LocalResources
+import com.livefast.eattrash.raccoonforfriendica.core.resources.CoreRes
+import com.livefast.eattrash.raccoonforfriendica.core.resources.post_in_reply_to
+import com.livefast.eattrash.raccoonforfriendica.core.resources.reply
+import org.jetbrains.compose.resources.stringResource
+import org.jetbrains.compose.resources.vectorResource
 
 @Composable
 internal fun InReplyToInfo(username: String, modifier: Modifier = Modifier) {
@@ -32,14 +35,14 @@ internal fun InReplyToInfo(username: String, modifier: Modifier = Modifier) {
     ) {
         Icon(
             modifier = Modifier.size(IconSize.s),
-            imageVector = LocalResources.current.reply,
+            imageVector = vectorResource(CoreRes.drawable.reply),
             contentDescription = null,
             tint = ancillaryColor,
         )
         Text(
             text =
             buildAnnotatedString {
-                append(LocalStrings.current.inReplyTo)
+                append(stringResource(CoreRes.string.post_in_reply_to))
                 append(" ")
                 withStyle(SpanStyle(color = fullColor)) {
                     append(username)

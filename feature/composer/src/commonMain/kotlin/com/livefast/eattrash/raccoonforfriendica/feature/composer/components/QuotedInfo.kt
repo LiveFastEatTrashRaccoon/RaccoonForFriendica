@@ -18,8 +18,11 @@ import com.livefast.eattrash.raccoonforfriendica.core.appearance.theme.ANCILLARY
 import com.livefast.eattrash.raccoonforfriendica.core.appearance.theme.IconSize
 import com.livefast.eattrash.raccoonforfriendica.core.appearance.theme.Spacing
 import com.livefast.eattrash.raccoonforfriendica.core.commonui.components.di.PreviewWrapper
-import com.livefast.eattrash.raccoonforfriendica.core.l10n.LocalStrings
-import com.livefast.eattrash.raccoonforfriendica.core.resources.LocalResources
+import com.livefast.eattrash.raccoonforfriendica.core.resources.CoreRes
+import com.livefast.eattrash.raccoonforfriendica.core.resources.action_quote
+import com.livefast.eattrash.raccoonforfriendica.core.resources.format_quote_fill
+import org.jetbrains.compose.resources.stringResource
+import org.jetbrains.compose.resources.vectorResource
 
 @Composable
 internal fun QuotedInfo(username: String, modifier: Modifier = Modifier) {
@@ -32,14 +35,14 @@ internal fun QuotedInfo(username: String, modifier: Modifier = Modifier) {
     ) {
         Icon(
             modifier = Modifier.size(IconSize.s),
-            imageVector = LocalResources.current.formatQuoteFill,
+            imageVector = vectorResource(CoreRes.drawable.format_quote_fill),
             contentDescription = null,
             tint = ancillaryColor,
         )
         Text(
             text =
             buildAnnotatedString {
-                append(LocalStrings.current.actionQuote)
+                append(stringResource(CoreRes.string.action_quote))
                 append(" ")
                 withStyle(SpanStyle(color = fullColor)) {
                     append(username)

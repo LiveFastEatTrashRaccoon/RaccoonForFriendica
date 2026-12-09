@@ -30,11 +30,16 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import com.livefast.eattrash.raccoonforfriendica.core.appearance.theme.CornerSize
 import com.livefast.eattrash.raccoonforfriendica.core.appearance.theme.Spacing
-import com.livefast.eattrash.raccoonforfriendica.core.l10n.LocalStrings
+import com.livefast.eattrash.raccoonforfriendica.core.resources.CoreRes
+import com.livefast.eattrash.raccoonforfriendica.core.resources.button_confirm
+import com.livefast.eattrash.raccoonforfriendica.core.resources.insert_link_dialog_title
+import com.livefast.eattrash.raccoonforfriendica.core.resources.insert_link_field_anchor
+import com.livefast.eattrash.raccoonforfriendica.core.resources.insert_link_field_url
 import com.livefast.eattrash.raccoonforfriendica.core.utils.validation.ValidationError
 import com.livefast.eattrash.raccoonforfriendica.core.utils.validation.isValidUrl
 import com.livefast.eattrash.raccoonforfriendica.core.utils.validation.toReadableMessage
 import com.livefast.eattrash.raccoonforfriendica.feature.composer.data.LinkInfo
+import org.jetbrains.compose.resources.stringResource
 
 @Composable
 fun InsertLinkDialog(
@@ -62,7 +67,7 @@ fun InsertLinkDialog(
             verticalArrangement = Arrangement.spacedBy(Spacing.xxs),
         ) {
             Text(
-                text = LocalStrings.current.insertLinkDialogTitle,
+                text = stringResource(CoreRes.string.insert_link_dialog_title),
                 style = MaterialTheme.typography.titleMedium,
                 color = MaterialTheme.colorScheme.onBackground,
             )
@@ -77,7 +82,7 @@ fun InsertLinkDialog(
                 ),
                 label = {
                     Text(
-                        text = LocalStrings.current.insertLinkFieldAnchor,
+                        text = stringResource(CoreRes.string.insert_link_field_anchor),
                         style = MaterialTheme.typography.bodyMedium,
                     )
                 },
@@ -108,7 +113,7 @@ fun InsertLinkDialog(
                 ),
                 label = {
                     Text(
-                        text = LocalStrings.current.insertLinkFieldUrl,
+                        text = stringResource(CoreRes.string.insert_link_field_url),
                         style = MaterialTheme.typography.bodyMedium,
                     )
                 },
@@ -154,7 +159,7 @@ fun InsertLinkDialog(
                     }
                 },
             ) {
-                Text(text = LocalStrings.current.buttonConfirm)
+                Text(text = stringResource(CoreRes.string.button_confirm))
             }
         }
     }

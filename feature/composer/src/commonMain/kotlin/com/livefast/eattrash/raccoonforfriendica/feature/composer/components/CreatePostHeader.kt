@@ -36,12 +36,15 @@ import com.livefast.eattrash.raccoonforfriendica.core.commonui.components.Custom
 import com.livefast.eattrash.raccoonforfriendica.core.commonui.components.CustomImage
 import com.livefast.eattrash.raccoonforfriendica.core.commonui.components.PlaceholderImage
 import com.livefast.eattrash.raccoonforfriendica.core.commonui.content.TextWithCustomEmojis
-import com.livefast.eattrash.raccoonforfriendica.core.l10n.LocalStrings
-import com.livefast.eattrash.raccoonforfriendica.core.resources.LocalResources
+import com.livefast.eattrash.raccoonforfriendica.core.resources.CoreRes
+import com.livefast.eattrash.raccoonforfriendica.core.resources.action_change_visibility
+import com.livefast.eattrash.raccoonforfriendica.core.resources.arrow_drop_down
 import com.livefast.eattrash.raccoonforfriendica.domain.content.data.UserModel
 import com.livefast.eattrash.raccoonforfriendica.domain.content.data.Visibility
 import com.livefast.eattrash.raccoonforfriendica.domain.content.data.toIcon
 import com.livefast.eattrash.raccoonforfriendica.domain.content.data.toReadableName
+import org.jetbrains.compose.resources.stringResource
+import org.jetbrains.compose.resources.vectorResource
 
 @Composable
 internal fun CreatePostHeader(
@@ -134,8 +137,8 @@ internal fun CreatePostHeader(
                 )
                 if (changeVisibilityEnabled) {
                     Icon(
-                        imageVector = LocalResources.current.arrowDropDown,
-                        contentDescription = LocalStrings.current.actionChangeVisibility,
+                        imageVector = vectorResource(CoreRes.drawable.arrow_drop_down),
+                        contentDescription = stringResource(CoreRes.string.action_change_visibility),
                     )
                 } else {
                     Spacer(modifier = Modifier.width(Spacing.xxs))

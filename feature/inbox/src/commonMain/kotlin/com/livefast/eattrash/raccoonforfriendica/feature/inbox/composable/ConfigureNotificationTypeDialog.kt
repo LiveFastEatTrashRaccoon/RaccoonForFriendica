@@ -30,8 +30,23 @@ import androidx.compose.ui.unit.dp
 import com.livefast.eattrash.raccoonforfriendica.core.appearance.theme.CornerSize
 import com.livefast.eattrash.raccoonforfriendica.core.appearance.theme.IconSize
 import com.livefast.eattrash.raccoonforfriendica.core.appearance.theme.Spacing
-import com.livefast.eattrash.raccoonforfriendica.core.l10n.LocalStrings
+import com.livefast.eattrash.raccoonforfriendica.core.resources.CoreRes
+import com.livefast.eattrash.raccoonforfriendica.core.resources.button_cancel
+import com.livefast.eattrash.raccoonforfriendica.core.resources.button_confirm
+import com.livefast.eattrash.raccoonforfriendica.core.resources.inbox_configure_filter_dialog_subtitle
+import com.livefast.eattrash.raccoonforfriendica.core.resources.inbox_configure_filter_dialog_title
+import com.livefast.eattrash.raccoonforfriendica.core.resources.notification_type_favorite_name
+import com.livefast.eattrash.raccoonforfriendica.core.resources.notification_type_follow_name
+import com.livefast.eattrash.raccoonforfriendica.core.resources.notification_type_follow_request_name
+import com.livefast.eattrash.raccoonforfriendica.core.resources.notification_type_mention_name
+import com.livefast.eattrash.raccoonforfriendica.core.resources.notification_type_poll_name
+import com.livefast.eattrash.raccoonforfriendica.core.resources.notification_type_post_name
+import com.livefast.eattrash.raccoonforfriendica.core.resources.notification_type_quote_name
+import com.livefast.eattrash.raccoonforfriendica.core.resources.notification_type_quoted_update_name
+import com.livefast.eattrash.raccoonforfriendica.core.resources.notification_type_reblog_name
+import com.livefast.eattrash.raccoonforfriendica.core.resources.notification_type_update_name
 import com.livefast.eattrash.raccoonforfriendica.domain.content.data.NotificationType
+import org.jetbrains.compose.resources.stringResource
 
 @Composable
 internal fun ConfigureNotificationTypeDialog(
@@ -57,13 +72,13 @@ internal fun ConfigureNotificationTypeDialog(
             verticalArrangement = Arrangement.spacedBy(Spacing.xxs),
         ) {
             Text(
-                text = LocalStrings.current.inboxConfigureFilterDialogTitle,
+                text = stringResource(CoreRes.string.inbox_configure_filter_dialog_title),
                 style = MaterialTheme.typography.titleMedium,
                 color = MaterialTheme.colorScheme.onBackground,
             )
             Spacer(modifier = Modifier.height(Spacing.s))
             Text(
-                text = LocalStrings.current.inboxConfigureFilterDialogSubtitle,
+                text = stringResource(CoreRes.string.inbox_configure_filter_dialog_subtitle),
                 style = MaterialTheme.typography.titleSmall,
                 color = MaterialTheme.colorScheme.onBackground,
             )
@@ -113,14 +128,14 @@ internal fun ConfigureNotificationTypeDialog(
                         onClose?.invoke(null)
                     },
                 ) {
-                    Text(text = LocalStrings.current.buttonCancel)
+                    Text(text = stringResource(CoreRes.string.button_cancel))
                 }
                 Button(
                     onClick = {
                         onClose?.invoke(currentSelection.toList())
                     },
                 ) {
-                    Text(text = LocalStrings.current.buttonConfirm)
+                    Text(text = stringResource(CoreRes.string.button_confirm))
                 }
             }
         }
@@ -129,15 +144,15 @@ internal fun ConfigureNotificationTypeDialog(
 
 @Composable
 private fun NotificationType.toReadableName(): String = when (this) {
-    NotificationType.Post -> LocalStrings.current.notificationTypePostName
-    NotificationType.Favorite -> LocalStrings.current.notificationTypeFavoriteName
-    NotificationType.Follow -> LocalStrings.current.notificationTypeFollowName
-    NotificationType.FollowRequest -> LocalStrings.current.notificationTypeFollowRequestName
-    NotificationType.Mention -> LocalStrings.current.notificationTypeMentionName
-    NotificationType.Poll -> LocalStrings.current.notificationTypePollName
-    NotificationType.Reblog -> LocalStrings.current.notificationTypeReblogName
-    NotificationType.Update -> LocalStrings.current.notificationTypeUpdateName
-    NotificationType.Quote -> LocalStrings.current.notificationTypeQuoteName
-    NotificationType.QuotedUpdate -> LocalStrings.current.notificationTypeQuotedUpdateName
+    NotificationType.Post -> stringResource(CoreRes.string.notification_type_post_name)
+    NotificationType.Favorite -> stringResource(CoreRes.string.notification_type_favorite_name)
+    NotificationType.Follow -> stringResource(CoreRes.string.notification_type_follow_name)
+    NotificationType.FollowRequest -> stringResource(CoreRes.string.notification_type_follow_request_name)
+    NotificationType.Mention -> stringResource(CoreRes.string.notification_type_mention_name)
+    NotificationType.Poll -> stringResource(CoreRes.string.notification_type_poll_name)
+    NotificationType.Reblog -> stringResource(CoreRes.string.notification_type_reblog_name)
+    NotificationType.Update -> stringResource(CoreRes.string.notification_type_update_name)
+    NotificationType.Quote -> stringResource(CoreRes.string.notification_type_quote_name)
+    NotificationType.QuotedUpdate -> stringResource(CoreRes.string.notification_type_quoted_update_name)
     else -> ""
 }

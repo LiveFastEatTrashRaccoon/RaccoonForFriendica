@@ -80,11 +80,91 @@ import com.livefast.eattrash.raccoonforfriendica.core.commonui.content.SettingsS
 import com.livefast.eattrash.raccoonforfriendica.core.commonui.content.conditionalCallback
 import com.livefast.eattrash.raccoonforfriendica.core.commonui.content.toOption
 import com.livefast.eattrash.raccoonforfriendica.core.di.utils.LocalUiDeps
-import com.livefast.eattrash.raccoonforfriendica.core.l10n.LocalStrings
-import com.livefast.eattrash.raccoonforfriendica.core.l10n.Locales
-import com.livefast.eattrash.raccoonforfriendica.core.l10n.toLanguageFlag
-import com.livefast.eattrash.raccoonforfriendica.core.l10n.toLanguageName
-import com.livefast.eattrash.raccoonforfriendica.core.resources.LocalResources
+import com.livefast.eattrash.raccoonforfriendica.core.resources.CoreRes
+import com.livefast.eattrash.raccoonforfriendica.core.resources.Locales
+import com.livefast.eattrash.raccoonforfriendica.core.resources.action_add_new
+import com.livefast.eattrash.raccoonforfriendica.core.resources.action_delete
+import com.livefast.eattrash.raccoonforfriendica.core.resources.action_go_back
+import com.livefast.eattrash.raccoonforfriendica.core.resources.action_grant_permission
+import com.livefast.eattrash.raccoonforfriendica.core.resources.action_open_settings
+import com.livefast.eattrash.raccoonforfriendica.core.resources.add_circle
+import com.livefast.eattrash.raccoonforfriendica.core.resources.arrow_back
+import com.livefast.eattrash.raccoonforfriendica.core.resources.bug_report
+import com.livefast.eattrash.raccoonforfriendica.core.resources.configure_timeline_types_title
+import com.livefast.eattrash.raccoonforfriendica.core.resources.custom_option
+import com.livefast.eattrash.raccoonforfriendica.core.resources.date_day_short
+import com.livefast.eattrash.raccoonforfriendica.core.resources.duration_never
+import com.livefast.eattrash.raccoonforfriendica.core.resources.exempli_gratia
+import com.livefast.eattrash.raccoonforfriendica.core.resources.experimental
+import com.livefast.eattrash.raccoonforfriendica.core.resources.explicit_fill
+import com.livefast.eattrash.raccoonforfriendica.core.resources.feed_type_title
+import com.livefast.eattrash.raccoonforfriendica.core.resources.handyman_fill
+import com.livefast.eattrash.raccoonforfriendica.core.resources.ic_alt
+import com.livefast.eattrash.raccoonforfriendica.core.resources.ic_default
+import com.livefast.eattrash.raccoonforfriendica.core.resources.item_other
+import com.livefast.eattrash.raccoonforfriendica.core.resources.message_generic_error
+import com.livefast.eattrash.raccoonforfriendica.core.resources.message_restart_to_apply_changes
+import com.livefast.eattrash.raccoonforfriendica.core.resources.message_success
+import com.livefast.eattrash.raccoonforfriendica.core.resources.more_info
+import com.livefast.eattrash.raccoonforfriendica.core.resources.more_vert
+import com.livefast.eattrash.raccoonforfriendica.core.resources.settings_about
+import com.livefast.eattrash.raccoonforfriendica.core.resources.settings_autoload_images
+import com.livefast.eattrash.raccoonforfriendica.core.resources.settings_fill
+import com.livefast.eattrash.raccoonforfriendica.core.resources.settings_header_general
+import com.livefast.eattrash.raccoonforfriendica.core.resources.settings_header_look_and_feel
+import com.livefast.eattrash.raccoonforfriendica.core.resources.settings_header_nsfw
+import com.livefast.eattrash.raccoonforfriendica.core.resources.settings_item_app_icon
+import com.livefast.eattrash.raccoonforfriendica.core.resources.settings_item_bar_theme
+import com.livefast.eattrash.raccoonforfriendica.core.resources.settings_item_blocked_and_muted
+import com.livefast.eattrash.raccoonforfriendica.core.resources.settings_item_blur_nsfw
+import com.livefast.eattrash.raccoonforfriendica.core.resources.settings_item_comment_bar_theme
+import com.livefast.eattrash.raccoonforfriendica.core.resources.settings_item_conversation_reply_depth
+import com.livefast.eattrash.raccoonforfriendica.core.resources.settings_item_crash_report_enabled
+import com.livefast.eattrash.raccoonforfriendica.core.resources.settings_item_default_post_visibility
+import com.livefast.eattrash.raccoonforfriendica.core.resources.settings_item_default_reply_visibility
+import com.livefast.eattrash.raccoonforfriendica.core.resources.settings_item_default_timeline_type
+import com.livefast.eattrash.raccoonforfriendica.core.resources.settings_item_dynamic_colors
+import com.livefast.eattrash.raccoonforfriendica.core.resources.settings_item_dynamic_colors_subtitle
+import com.livefast.eattrash.raccoonforfriendica.core.resources.settings_item_exclude_replies_from_timeline
+import com.livefast.eattrash.raccoonforfriendica.core.resources.settings_item_export
+import com.livefast.eattrash.raccoonforfriendica.core.resources.settings_item_font_family
+import com.livefast.eattrash.raccoonforfriendica.core.resources.settings_item_font_scale
+import com.livefast.eattrash.raccoonforfriendica.core.resources.settings_item_hide_navigation_bar_while_scrolling
+import com.livefast.eattrash.raccoonforfriendica.core.resources.settings_item_import
+import com.livefast.eattrash.raccoonforfriendica.core.resources.settings_item_include_nsfw
+import com.livefast.eattrash.raccoonforfriendica.core.resources.settings_item_language
+import com.livefast.eattrash.raccoonforfriendica.core.resources.settings_item_markup_mode
+import com.livefast.eattrash.raccoonforfriendica.core.resources.settings_item_max_post_body_lines
+import com.livefast.eattrash.raccoonforfriendica.core.resources.settings_item_notification_mode
+import com.livefast.eattrash.raccoonforfriendica.core.resources.settings_item_open_groups_in_forum_mode_by_default
+import com.livefast.eattrash.raccoonforfriendica.core.resources.settings_item_push_notification_state
+import com.livefast.eattrash.raccoonforfriendica.core.resources.settings_item_theme
+import com.livefast.eattrash.raccoonforfriendica.core.resources.settings_item_theme_color
+import com.livefast.eattrash.raccoonforfriendica.core.resources.settings_item_theme_color_subtitle
+import com.livefast.eattrash.raccoonforfriendica.core.resources.settings_item_timeline_layout
+import com.livefast.eattrash.raccoonforfriendica.core.resources.settings_item_translation_provider
+import com.livefast.eattrash.raccoonforfriendica.core.resources.settings_item_url_opening_mode
+import com.livefast.eattrash.raccoonforfriendica.core.resources.settings_notification_mode_pull_explanation
+import com.livefast.eattrash.raccoonforfriendica.core.resources.settings_notification_mode_push_explanation
+import com.livefast.eattrash.raccoonforfriendica.core.resources.settings_option_background_notification_check
+import com.livefast.eattrash.raccoonforfriendica.core.resources.settings_option_unlimited
+import com.livefast.eattrash.raccoonforfriendica.core.resources.settings_push_notification_permission_denied_permanently
+import com.livefast.eattrash.raccoonforfriendica.core.resources.settings_push_notification_permission_not_granted
+import com.livefast.eattrash.raccoonforfriendica.core.resources.settings_push_notification_state_no_distributor_selected
+import com.livefast.eattrash.raccoonforfriendica.core.resources.settings_section_debug
+import com.livefast.eattrash.raccoonforfriendica.core.resources.settings_subtitle_background_notification_not_restricted
+import com.livefast.eattrash.raccoonforfriendica.core.resources.settings_subtitle_background_notification_restricted
+import com.livefast.eattrash.raccoonforfriendica.core.resources.settings_title
+import com.livefast.eattrash.raccoonforfriendica.core.resources.short_unavailable
+import com.livefast.eattrash.raccoonforfriendica.core.resources.style_fill
+import com.livefast.eattrash.raccoonforfriendica.core.resources.time_hour_short
+import com.livefast.eattrash.raccoonforfriendica.core.resources.time_minute_short
+import com.livefast.eattrash.raccoonforfriendica.core.resources.time_second_short
+import com.livefast.eattrash.raccoonforfriendica.core.resources.toLanguageFlag
+import com.livefast.eattrash.raccoonforfriendica.core.resources.toLanguageName
+import com.livefast.eattrash.raccoonforfriendica.core.resources.translation_provider_config_dialog_title
+import com.livefast.eattrash.raccoonforfriendica.core.resources.translation_provider_config_field_api_key
+import com.livefast.eattrash.raccoonforfriendica.core.resources.translation_provider_config_field_server_url
 import com.livefast.eattrash.raccoonforfriendica.core.translation.TranslationProviderConfig
 import com.livefast.eattrash.raccoonforfriendica.core.utils.appicon.AppIconVariant
 import com.livefast.eattrash.raccoonforfriendica.core.utils.appicon.toReadableName
@@ -110,6 +190,9 @@ import dev.zacsweers.metrox.viewmodel.metroViewModel
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.launch
+import org.jetbrains.compose.resources.painterResource
+import org.jetbrains.compose.resources.stringResource
+import org.jetbrains.compose.resources.vectorResource
 import kotlin.time.Duration.Companion.hours
 import kotlin.time.Duration.Companion.minutes
 
@@ -134,8 +217,8 @@ fun SettingsScreen(modifier: Modifier = Modifier) {
     val fileSystemManager = LocalUiDeps.current.fileSystemManager
     val themeRepository = LocalUiDeps.current.themeRepository
     val snackbarHostState = remember { SnackbarHostState() }
-    val successMessage = LocalStrings.current.messageSuccess
-    val errorMessage = LocalStrings.current.messageGenericError
+    val successMessage = stringResource(CoreRes.string.message_success)
+    val errorMessage = stringResource(CoreRes.string.message_generic_error)
     var languageBottomSheetOpened by remember { mutableStateOf(false) }
     var themeBottomSheetOpened by remember { mutableStateOf(false) }
     var commentBarThemeBottomSheetOpened by remember { mutableStateOf(false) }
@@ -182,7 +265,7 @@ fun SettingsScreen(modifier: Modifier = Modifier) {
                 scrollBehavior = scrollBehavior,
                 title = {
                     Text(
-                        text = LocalStrings.current.settingsTitle,
+                        text = stringResource(CoreRes.string.settings_title),
                         style = MaterialTheme.typography.titleMedium,
                     )
                 },
@@ -194,8 +277,8 @@ fun SettingsScreen(modifier: Modifier = Modifier) {
                             },
                         ) {
                             Icon(
-                                imageVector = LocalResources.current.arrowBack,
-                                contentDescription = LocalStrings.current.actionGoBack,
+                                imageVector = vectorResource(CoreRes.drawable.arrow_back),
+                                contentDescription = stringResource(CoreRes.string.action_go_back),
                             )
                         }
                     }
@@ -229,11 +312,11 @@ fun SettingsScreen(modifier: Modifier = Modifier) {
                 ) {
                     // General section
                     SettingsHeader(
-                        title = LocalStrings.current.settingsHeaderGeneral,
-                        icon = LocalResources.current.settingsFill,
+                        title = stringResource(CoreRes.string.settings_header_general),
+                        icon = vectorResource(CoreRes.drawable.settings_fill),
                     )
                     SettingsRow(
-                        title = LocalStrings.current.settingsItemLanguage,
+                        title = stringResource(CoreRes.string.settings_item_language),
                         value =
                         buildString {
                             append(uiState.lang.toLanguageName().orEmpty())
@@ -245,42 +328,42 @@ fun SettingsScreen(modifier: Modifier = Modifier) {
                         },
                     )
                     SettingsRow(
-                        title = LocalStrings.current.settingsItemDefaultTimelineType,
+                        title = stringResource(CoreRes.string.settings_item_default_timeline_type),
                         value = uiState.defaultTimelineType.toReadableName(),
                         onTap = {
                             defaultTimelineTypeBottomSheetOpened = true
                         },
                     )
                     SettingsRow(
-                        title = LocalStrings.current.configureTimelineTypesTitle,
+                        title = stringResource(CoreRes.string.configure_timeline_types_title),
                         disclosureIndicator = true,
                         onTap = {
                             mainRouter.openConfigureTimelineTypes()
                         },
                     )
                     SettingsRow(
-                        title = LocalStrings.current.settingsItemDefaultPostVisibility,
+                        title = stringResource(CoreRes.string.settings_item_default_post_visibility),
                         value = uiState.defaultPostVisibility.toReadableName(),
                         onTap = {
                             defaultPostVisibilityBottomSheetOpened = true
                         },
                     )
                     SettingsRow(
-                        title = LocalStrings.current.settingsItemDefaultReplyVisibility,
+                        title = stringResource(CoreRes.string.settings_item_default_reply_visibility),
                         value = uiState.defaultReplyVisibility.toReadableName(),
                         onTap = {
                             defaultReplyVisibilityBottomSheetOpened = true
                         },
                     )
                     SettingsRow(
-                        title = LocalStrings.current.settingsItemUrlOpeningMode,
+                        title = stringResource(CoreRes.string.settings_item_url_opening_mode),
                         value = uiState.urlOpeningMode.toReadableName(),
                         onTap = {
                             urlOpeningModeBottomSheetOpened = true
                         },
                     )
                     SettingsSwitchRow(
-                        title = LocalStrings.current.settingsItemExcludeRepliesFromTimeline,
+                        title = stringResource(CoreRes.string.settings_item_exclude_replies_from_timeline),
                         value = uiState.excludeRepliesFromTimeline,
                         onValueChange = {
                             model.reduce(
@@ -289,7 +372,7 @@ fun SettingsScreen(modifier: Modifier = Modifier) {
                         },
                     )
                     SettingsSwitchRow(
-                        title = LocalStrings.current.settingsItemOpenGroupsInForumModeByDefault,
+                        title = stringResource(CoreRes.string.settings_item_open_groups_in_forum_mode_by_default),
                         value = uiState.openGroupsInForumModeByDefault,
                         onValueChange = {
                             model.reduce(
@@ -298,7 +381,7 @@ fun SettingsScreen(modifier: Modifier = Modifier) {
                         },
                     )
                     SettingsRow(
-                        title = LocalStrings.current.settingsAutoloadImages,
+                        title = stringResource(CoreRes.string.settings_autoload_images),
                         value = uiState.imageLoadingMode.toReadableName(),
                         onTap = {
                             imageLoadingModeBottomSheetOpened = true
@@ -307,7 +390,7 @@ fun SettingsScreen(modifier: Modifier = Modifier) {
 
                     if (uiState.isLogged) {
                         SettingsRow(
-                            title = LocalStrings.current.settingsItemMarkupMode,
+                            title = stringResource(CoreRes.string.settings_item_markup_mode),
                             value = uiState.markupMode.toReadableName(),
                             onTap = {
                                 markupModeBottomSheetOpened = true
@@ -316,7 +399,7 @@ fun SettingsScreen(modifier: Modifier = Modifier) {
                     }
 
                     SettingsRow(
-                        title = LocalStrings.current.settingsItemMaxPostBodyLines,
+                        title = stringResource(CoreRes.string.settings_item_max_post_body_lines),
                         value = uiState.maxPostBodyLines.toMaxBodyLinesReadableName(),
                         onTap = {
                             maxPostBodyLinesBottomSheetOpened = true
@@ -325,7 +408,7 @@ fun SettingsScreen(modifier: Modifier = Modifier) {
 
                     if (uiState.isLogged && uiState.supportsNotifications) {
                         SettingsRow(
-                            title = LocalStrings.current.settingsItemNotificationMode,
+                            title = stringResource(CoreRes.string.settings_item_notification_mode),
                             value = uiState.notificationMode.toReadableName(),
                             onTap = {
                                 notificationModeBottomSheetOpened = true
@@ -333,21 +416,23 @@ fun SettingsScreen(modifier: Modifier = Modifier) {
                         )
                         if (uiState.notificationMode == NotificationMode.Pull) {
                             SettingsRow(
-                                title = LocalStrings.current.settingsOptionBackgroundNotificationCheck,
+                                title = stringResource(CoreRes.string.settings_option_background_notification_check),
                                 subtitle =
                                 if (uiState.pullNotificationsRestricted) {
-                                    LocalStrings.current.settingsSubtitleBackgroundNotificationRestricted
+                                    stringResource(CoreRes.string.settings_subtitle_background_notification_restricted)
                                 } else {
-                                    LocalStrings.current.settingsSubtitleBackgroundNotificationNotRestricted
+                                    stringResource(
+                                        CoreRes.string.settings_subtitle_background_notification_not_restricted,
+                                    )
                                 },
                                 value =
                                 uiState.backgroundNotificationCheckInterval?.getPrettyDuration(
-                                    secondsLabel = LocalStrings.current.timeSecondShort,
-                                    minutesLabel = LocalStrings.current.timeMinuteShort,
-                                    hoursLabel = LocalStrings.current.timeHourShort,
-                                    daysLabel = LocalStrings.current.dateDayShort,
+                                    secondsLabel = stringResource(CoreRes.string.time_second_short),
+                                    minutesLabel = stringResource(CoreRes.string.time_minute_short),
+                                    hoursLabel = stringResource(CoreRes.string.time_hour_short),
+                                    daysLabel = stringResource(CoreRes.string.date_day_short),
                                     finePrecision = false,
-                                ) ?: LocalStrings.current.durationNever,
+                                ) ?: stringResource(CoreRes.string.duration_never),
                                 onTap = {
                                     backgroundNotificationCheckIntervalDialogOpened = true
                                 },
@@ -360,8 +445,10 @@ fun SettingsScreen(modifier: Modifier = Modifier) {
                                 PermissionState.Denied,
                                 ->
                                     SettingsRow(
-                                        title = LocalStrings.current.settingsPushNotificationPermissionNotGranted,
-                                        value = LocalStrings.current.actionGrantPermission,
+                                        title = stringResource(
+                                            CoreRes.string.settings_push_notification_permission_not_granted,
+                                        ),
+                                        value = stringResource(CoreRes.string.action_grant_permission),
                                         onTap = {
                                             model.reduce(SettingsMvi.Intent.GrantPushNotificationsPermission)
                                         },
@@ -369,9 +456,10 @@ fun SettingsScreen(modifier: Modifier = Modifier) {
 
                                 PermissionState.DeniedAlways ->
                                     SettingsRow(
-                                        title = LocalStrings.current
-                                            .settingsPushNotificationPermissionDeniedPermanently,
-                                        value = LocalStrings.current.actionOpenSettings,
+                                        title = stringResource(
+                                            CoreRes.string.settings_push_notification_permission_denied_permanently,
+                                        ),
+                                        value = stringResource(CoreRes.string.action_open_settings),
                                         onTap = {
                                         },
                                     )
@@ -379,7 +467,7 @@ fun SettingsScreen(modifier: Modifier = Modifier) {
                                 else -> Unit
                             }
                             SettingsRow(
-                                title = LocalStrings.current.settingsItemPushNotificationState,
+                                title = stringResource(CoreRes.string.settings_item_push_notification_state),
                                 value = uiState.pushNotificationState.toReadableName(),
                                 onTap = conditionalCallback(
                                     uiState.pushNotificationState == PushNotificationManagerState.NoDistributorSelected,
@@ -390,17 +478,17 @@ fun SettingsScreen(modifier: Modifier = Modifier) {
                         }
                     }
                     SettingsRow(
-                        title = LocalStrings.current.settingsItemConversationReplyDepth,
+                        title = stringResource(CoreRes.string.settings_item_conversation_reply_depth),
                         value = uiState.replyDepth.toString(),
                         onTap = {
                             replyDepthBottomSheepOpened = true
                         },
                     )
                     SettingsRow(
-                        title = LocalStrings.current.settingsItemTranslationProvider,
+                        title = stringResource(CoreRes.string.settings_item_translation_provider),
                         value = uiState.translationProviderUrl
                             ?.replace("http://", "")
-                            ?.replace("https://", "") ?: LocalStrings.current.shortUnavailable,
+                            ?.replace("https://", "") ?: stringResource(CoreRes.string.short_unavailable),
                         onTap = {
                             manageTranslationProvidersOpened = true
                         },
@@ -408,47 +496,47 @@ fun SettingsScreen(modifier: Modifier = Modifier) {
 
                     // Look & feel section
                     SettingsHeader(
-                        title = LocalStrings.current.settingsHeaderLookAndFeel,
-                        icon = LocalResources.current.styleFill,
+                        title = stringResource(CoreRes.string.settings_header_look_and_feel),
+                        icon = vectorResource(CoreRes.drawable.style_fill),
                     )
                     SettingsRow(
-                        title = LocalStrings.current.settingsItemTimelineLayout,
+                        title = stringResource(CoreRes.string.settings_item_timeline_layout),
                         value = uiState.timelineLayout.toReadableName(),
                         onTap = {
                             timelineLayoutBottomSheetOpened = true
                         },
                     )
                     SettingsRow(
-                        title = LocalStrings.current.settingsItemTheme,
+                        title = stringResource(CoreRes.string.settings_item_theme),
                         value = uiState.theme.toReadableName(),
                         onTap = {
                             themeBottomSheetOpened = true
                         },
                     )
                     SettingsMultiColorRow(
-                        title = LocalStrings.current.settingsItemCommentBarTheme,
+                        title = stringResource(CoreRes.string.settings_item_comment_bar_theme),
                         values = themeRepository.getCommentBarColors(uiState.commentBarTheme),
                         onTap = {
                             commentBarThemeBottomSheetOpened = true
                         },
                     )
                     SettingsRow(
-                        title = LocalStrings.current.settingsItemFontFamily,
+                        title = stringResource(CoreRes.string.settings_item_font_family),
                         value = uiState.fontFamily.toReadableName(),
                         onTap = {
                             fontFamilyBottomSheetOpened = true
                         },
                     )
                     SettingsRow(
-                        title = LocalStrings.current.settingsItemFontScale,
+                        title = stringResource(CoreRes.string.settings_item_font_scale),
                         value = uiState.fontScale.toReadableName(),
                         onTap = {
                             fontScaleBottomSheetOpened = true
                         },
                     )
                     SettingsColorRow(
-                        title = LocalStrings.current.settingsItemThemeColor,
-                        subtitle = LocalStrings.current.settingsItemThemeColorSubtitle,
+                        title = stringResource(CoreRes.string.settings_item_theme_color),
+                        subtitle = stringResource(CoreRes.string.settings_item_theme_color_subtitle),
                         value = uiState.themeColor ?: MaterialTheme.colorScheme.primary,
                         onTap = {
                             themeColorBottomSheetOpened = true
@@ -456,8 +544,8 @@ fun SettingsScreen(modifier: Modifier = Modifier) {
                     )
                     if (uiState.supportsDynamicColors) {
                         SettingsSwitchRow(
-                            title = LocalStrings.current.settingsItemDynamicColors,
-                            subtitle = LocalStrings.current.settingsItemDynamicColorsSubtitle,
+                            title = stringResource(CoreRes.string.settings_item_dynamic_colors),
+                            subtitle = stringResource(CoreRes.string.settings_item_dynamic_colors_subtitle),
                             value = uiState.dynamicColors,
                             onValueChange = {
                                 model.reduce(SettingsMvi.Intent.ChangeDynamicColors(it))
@@ -465,7 +553,7 @@ fun SettingsScreen(modifier: Modifier = Modifier) {
                         )
                     }
                     SettingsSwitchRow(
-                        title = LocalStrings.current.settingsItemHideNavigationBarWhileScrolling,
+                        title = stringResource(CoreRes.string.settings_item_hide_navigation_bar_while_scrolling),
                         value = uiState.hideNavigationBarWhileScrolling,
                         onValueChange = {
                             model.reduce(
@@ -475,10 +563,10 @@ fun SettingsScreen(modifier: Modifier = Modifier) {
                     )
                     if (uiState.appIconChangeSupported) {
                         SettingsRow(
-                            title = LocalStrings.current.settingsItemAppIcon,
+                            title = stringResource(CoreRes.string.settings_item_app_icon),
                             subtitle =
                             if (uiState.appIconRestartRequired) {
-                                LocalStrings.current.messageRestartToApplyChanges
+                                stringResource(CoreRes.string.message_restart_to_apply_changes)
                             } else {
                                 null
                             },
@@ -490,7 +578,7 @@ fun SettingsScreen(modifier: Modifier = Modifier) {
                     }
                     if (uiState.isBarThemeSupported) {
                         SettingsRow(
-                            title = LocalStrings.current.settingsItemBarTheme,
+                            title = stringResource(CoreRes.string.settings_item_bar_theme),
                             value = uiState.barTheme.toReadableName(),
                             onTap = {
                                 barThemeBottomSheetOpened = true
@@ -500,12 +588,12 @@ fun SettingsScreen(modifier: Modifier = Modifier) {
 
                     // NSFW section
                     SettingsHeader(
-                        icon = LocalResources.current.explicitFill,
-                        title = LocalStrings.current.settingsHeaderNsfw,
+                        icon = vectorResource(CoreRes.drawable.explicit_fill),
+                        title = stringResource(CoreRes.string.settings_header_nsfw),
                     )
                     if (uiState.isLogged) {
                         SettingsRow(
-                            title = LocalStrings.current.settingsItemBlockedAndMuted,
+                            title = stringResource(CoreRes.string.settings_item_blocked_and_muted),
                             disclosureIndicator = true,
                             onTap = {
                                 mainRouter.openBlockedAndMuted()
@@ -513,14 +601,14 @@ fun SettingsScreen(modifier: Modifier = Modifier) {
                         )
                     }
                     SettingsSwitchRow(
-                        title = LocalStrings.current.settingsItemIncludeNsfw,
+                        title = stringResource(CoreRes.string.settings_item_include_nsfw),
                         value = uiState.includeNsfw,
                         onValueChange = {
                             model.reduce(SettingsMvi.Intent.ChangeIncludeNsfw(it))
                         },
                     )
                     SettingsSwitchRow(
-                        title = LocalStrings.current.settingsItemBlurNsfw,
+                        title = stringResource(CoreRes.string.settings_item_blur_nsfw),
                         value = uiState.blurNsfw,
                         onValueChange = {
                             model.reduce(SettingsMvi.Intent.ChangeBlurNsfw(it))
@@ -529,20 +617,20 @@ fun SettingsScreen(modifier: Modifier = Modifier) {
 
                     // Debug section
                     SettingsHeader(
-                        icon = LocalResources.current.bugReport,
-                        title = LocalStrings.current.settingsSectionDebug,
+                        icon = vectorResource(CoreRes.drawable.bug_report),
+                        title = stringResource(CoreRes.string.settings_section_debug),
                     )
                     SettingsRow(
-                        title = LocalStrings.current.settingsAbout,
+                        title = stringResource(CoreRes.string.settings_about),
                         onTap = {
                             aboutDialogOpened = true
                         },
                     )
                     SettingsSwitchRow(
-                        title = LocalStrings.current.settingsItemCrashReportEnabled,
+                        title = stringResource(CoreRes.string.settings_item_crash_report_enabled),
                         subtitle =
                         if (uiState.crashReportRestartRequired) {
-                            LocalStrings.current.messageRestartToApplyChanges
+                            stringResource(CoreRes.string.message_restart_to_apply_changes)
                         } else {
                             null
                         },
@@ -555,17 +643,17 @@ fun SettingsScreen(modifier: Modifier = Modifier) {
                     // Other section
                     if (uiState.supportSettingsImportExport) {
                         SettingsHeader(
-                            icon = LocalResources.current.handymanFill,
-                            title = LocalStrings.current.itemOther,
+                            icon = vectorResource(CoreRes.drawable.handyman_fill),
+                            title = stringResource(CoreRes.string.item_other),
                         )
                         SettingsRow(
-                            title = LocalStrings.current.settingsItemExport,
+                            title = stringResource(CoreRes.string.settings_item_export),
                             onTap = {
                                 model.reduce(SettingsMvi.Intent.ExportSettings)
                             },
                         )
                         SettingsRow(
-                            title = LocalStrings.current.settingsItemImport,
+                            title = stringResource(CoreRes.string.settings_item_import),
                             onTap = {
                                 fileInputOpened = true
                             },
@@ -584,7 +672,7 @@ fun SettingsScreen(modifier: Modifier = Modifier) {
 
     if (languageBottomSheetOpened) {
         CustomModalBottomSheet(
-            title = LocalStrings.current.settingsItemLanguage,
+            title = stringResource(CoreRes.string.settings_item_language),
             sheetState = rememberBottomSheetState(
                 initialValue = SheetValue.Hidden,
                 enabledValues = setOf(SheetValue.Expanded, SheetValue.Hidden),
@@ -614,7 +702,7 @@ fun SettingsScreen(modifier: Modifier = Modifier) {
     if (themeBottomSheetOpened) {
         val themes = listOf(UiTheme.Light, UiTheme.Dark, UiTheme.Black, UiTheme.Default)
         CustomModalBottomSheet(
-            title = LocalStrings.current.settingsItemTheme,
+            title = stringResource(CoreRes.string.settings_item_theme),
             items =
             themes.map { theme ->
                 CustomModalBottomSheetItem(
@@ -648,7 +736,7 @@ fun SettingsScreen(modifier: Modifier = Modifier) {
                 UiFontFamily.Default,
             )
         CustomModalBottomSheet(
-            title = LocalStrings.current.settingsItemFontFamily,
+            title = stringResource(CoreRes.string.settings_item_font_family),
             items =
             fonts.map { family ->
                 CustomModalBottomSheetItem(
@@ -676,7 +764,7 @@ fun SettingsScreen(modifier: Modifier = Modifier) {
                 UiFontScale.Smallest,
             )
         CustomModalBottomSheet(
-            title = LocalStrings.current.settingsItemFontScale,
+            title = stringResource(CoreRes.string.settings_item_font_scale),
             items =
             fontScales.map {
                 CustomModalBottomSheetItem(
@@ -704,7 +792,7 @@ fun SettingsScreen(modifier: Modifier = Modifier) {
         )
         CustomModalBottomSheet(
             sheetState = state,
-            title = LocalStrings.current.settingsItemTheme,
+            title = stringResource(CoreRes.string.settings_item_theme),
             items =
             buildList {
                 this +=
@@ -747,7 +835,7 @@ fun SettingsScreen(modifier: Modifier = Modifier) {
                                     ),
                             )
                         },
-                        label = LocalStrings.current.customOption,
+                        label = stringResource(CoreRes.string.custom_option),
                         trailingContent = {
                             Text(
                                 text = "🎨",
@@ -786,7 +874,7 @@ fun SettingsScreen(modifier: Modifier = Modifier) {
 
     if (defaultTimelineTypeBottomSheetOpened) {
         CustomModalBottomSheet(
-            title = LocalStrings.current.feedTypeTitle,
+            title = stringResource(CoreRes.string.feed_type_title),
             items =
             uiState.availableTimelineTypes.map {
                 CustomModalBottomSheetItem(
@@ -814,7 +902,7 @@ fun SettingsScreen(modifier: Modifier = Modifier) {
     if (urlOpeningModeBottomSheetOpened) {
         val types = uiState.availableUrlOpeningModes
         CustomModalBottomSheet(
-            title = LocalStrings.current.settingsItemUrlOpeningMode,
+            title = stringResource(CoreRes.string.settings_item_url_opening_mode),
             items = types.map { CustomModalBottomSheetItem(label = it.toReadableName()) },
             onSelect = { index ->
                 urlOpeningModeBottomSheetOpened = false
@@ -829,7 +917,7 @@ fun SettingsScreen(modifier: Modifier = Modifier) {
     if (defaultPostVisibilityBottomSheetOpened) {
         val types = uiState.availableVisibilities
         CustomModalBottomSheet(
-            title = LocalStrings.current.settingsItemDefaultPostVisibility,
+            title = stringResource(CoreRes.string.settings_item_default_post_visibility),
             items =
             types.map {
                 CustomModalBottomSheetItem(
@@ -857,7 +945,7 @@ fun SettingsScreen(modifier: Modifier = Modifier) {
     if (defaultReplyVisibilityBottomSheetOpened) {
         val types = uiState.availableVisibilities
         CustomModalBottomSheet(
-            title = LocalStrings.current.settingsItemDefaultReplyVisibility,
+            title = stringResource(CoreRes.string.settings_item_default_reply_visibility),
             items =
             types.map {
                 CustomModalBottomSheetItem(
@@ -885,7 +973,7 @@ fun SettingsScreen(modifier: Modifier = Modifier) {
     if (markupModeBottomSheetOpened) {
         val modes = uiState.availableMarkupModes
         CustomModalBottomSheet(
-            title = LocalStrings.current.settingsItemMarkupMode,
+            title = stringResource(CoreRes.string.settings_item_markup_mode),
             items = modes.map { CustomModalBottomSheetItem(label = it.toReadableName()) },
             onSelect = { index ->
                 markupModeBottomSheetOpened = false
@@ -899,7 +987,7 @@ fun SettingsScreen(modifier: Modifier = Modifier) {
 
     if (maxPostBodyLinesBottomSheetOpened) {
         CustomModalBottomSheet(
-            title = LocalStrings.current.settingsItemMaxPostBodyLines,
+            title = stringResource(CoreRes.string.settings_item_max_post_body_lines),
             items = MAX_POST_BODY_LINES_OPTIONS.map {
                 CustomModalBottomSheetItem(label = it.toMaxBodyLinesReadableName())
             },
@@ -915,18 +1003,18 @@ fun SettingsScreen(modifier: Modifier = Modifier) {
 
     if (backgroundNotificationCheckIntervalDialogOpened) {
         CustomModalBottomSheet(
-            title = LocalStrings.current.settingsOptionBackgroundNotificationCheck,
+            title = stringResource(CoreRes.string.settings_option_background_notification_check),
             items =
             BACKGROUND_NOTIFICATION_CHECK_INTERVALS.map {
                 CustomModalBottomSheetItem(
                     label =
                     it?.getPrettyDuration(
-                        secondsLabel = LocalStrings.current.timeSecondShort,
-                        minutesLabel = LocalStrings.current.timeMinuteShort,
-                        hoursLabel = LocalStrings.current.timeHourShort,
-                        daysLabel = LocalStrings.current.dateDayShort,
+                        secondsLabel = stringResource(CoreRes.string.time_second_short),
+                        minutesLabel = stringResource(CoreRes.string.time_minute_short),
+                        hoursLabel = stringResource(CoreRes.string.time_hour_short),
+                        daysLabel = stringResource(CoreRes.string.date_day_short),
                         finePrecision = false,
-                    ) ?: LocalStrings.current.durationNever,
+                    ) ?: stringResource(CoreRes.string.duration_never),
                 )
             },
             onSelect = { index ->
@@ -943,7 +1031,7 @@ fun SettingsScreen(modifier: Modifier = Modifier) {
 
     if (notificationModeBottomSheetOpened) {
         CustomModalBottomSheet(
-            title = LocalStrings.current.settingsItemNotificationMode,
+            title = stringResource(CoreRes.string.settings_item_notification_mode),
             items =
             uiState.availableNotificationModes.map {
                 CustomModalBottomSheetItem(
@@ -955,13 +1043,15 @@ fun SettingsScreen(modifier: Modifier = Modifier) {
                                 NotificationMode.Disabled -> ""
 
                                 NotificationMode.Pull ->
-                                    LocalStrings.current.settingsNotificationModePullExplanation
+                                    stringResource(CoreRes.string.settings_notification_mode_pull_explanation)
 
                                 NotificationMode.Push ->
                                     buildString {
-                                        append(LocalStrings.current.settingsNotificationModePushExplanation)
+                                        append(
+                                            stringResource(CoreRes.string.settings_notification_mode_push_explanation),
+                                        )
                                         append(" (")
-                                        append(LocalStrings.current.experimental)
+                                        append(stringResource(CoreRes.string.experimental))
                                         append(")")
                                     }
                             },
@@ -981,7 +1071,7 @@ fun SettingsScreen(modifier: Modifier = Modifier) {
 
     if (pushNotificationDistributorBottomSheetOpened) {
         CustomModalBottomSheet(
-            title = LocalStrings.current.settingsPushNotificationStateNoDistributorSelected,
+            title = stringResource(CoreRes.string.settings_push_notification_state_no_distributor_selected),
             items =
             uiState.availablePushDistributors.map {
                 CustomModalBottomSheetItem(label = it)
@@ -1004,7 +1094,7 @@ fun SettingsScreen(modifier: Modifier = Modifier) {
                 ImageLoadingMode.OnWifi,
             )
         CustomModalBottomSheet(
-            title = LocalStrings.current.settingsAutoloadImages,
+            title = stringResource(CoreRes.string.settings_autoload_images),
             items =
             values.map {
                 CustomModalBottomSheetItem(
@@ -1029,15 +1119,15 @@ fun SettingsScreen(modifier: Modifier = Modifier) {
                 AppIconVariant.Alt,
             )
         CustomModalBottomSheet(
-            title = LocalStrings.current.settingsItemAppIcon,
+            title = stringResource(CoreRes.string.settings_item_app_icon),
             items =
             values.map { value ->
                 CustomModalBottomSheetItem(
                     leadingContent = {
                         val painter =
                             when (value) {
-                                AppIconVariant.Alt -> LocalResources.current.appIconAlt
-                                else -> LocalResources.current.appIconDefault
+                                AppIconVariant.Alt -> painterResource(CoreRes.drawable.ic_alt)
+                                else -> painterResource(CoreRes.drawable.ic_default)
                             }
                         Image(
                             modifier = Modifier.size(IconSize.m),
@@ -1075,7 +1165,7 @@ fun SettingsScreen(modifier: Modifier = Modifier) {
                 UiBarTheme.Solid,
             )
         CustomModalBottomSheet(
-            title = LocalStrings.current.settingsItemBarTheme,
+            title = stringResource(CoreRes.string.settings_item_bar_theme),
             items =
             values.map { CustomModalBottomSheetItem(label = it.toReadableName()) },
             onSelect = { index ->
@@ -1098,7 +1188,7 @@ fun SettingsScreen(modifier: Modifier = Modifier) {
                 CommentBarTheme.Red,
             )
         CustomModalBottomSheet(
-            title = LocalStrings.current.settingsItemCommentBarTheme,
+            title = stringResource(CoreRes.string.settings_item_comment_bar_theme),
             items = values.map { barTheme ->
                 val colors = themeRepository.getCommentBarColors(barTheme)
                 CustomModalBottomSheetItem(
@@ -1140,7 +1230,7 @@ fun SettingsScreen(modifier: Modifier = Modifier) {
                 TimelineLayout.Card,
             )
         CustomModalBottomSheet(
-            title = LocalStrings.current.settingsItemTimelineLayout,
+            title = stringResource(CoreRes.string.settings_item_timeline_layout),
             items =
             values.map { CustomModalBottomSheetItem(label = it.toReadableName()) },
             onSelect = { index ->
@@ -1175,7 +1265,7 @@ fun SettingsScreen(modifier: Modifier = Modifier) {
 
     if (replyDepthBottomSheepOpened) {
         CustomModalBottomSheet(
-            title = LocalStrings.current.settingsItemConversationReplyDepth,
+            title = stringResource(CoreRes.string.settings_item_conversation_reply_depth),
             items = REPLY_DEPTH_VALUES.map { CustomModalBottomSheetItem(label = it.toString()) },
             onSelect = { index ->
                 replyDepthBottomSheepOpened = false
@@ -1237,8 +1327,8 @@ fun SettingsScreen(modifier: Modifier = Modifier) {
                                 },
                             ) {
                                 Icon(
-                                    imageVector = LocalResources.current.moreVert,
-                                    contentDescription = LocalStrings.current.moreInfo,
+                                    imageVector = vectorResource(CoreRes.drawable.more_vert),
+                                    contentDescription = stringResource(CoreRes.string.more_info),
                                 )
                             }
                         }
@@ -1278,20 +1368,20 @@ fun SettingsScreen(modifier: Modifier = Modifier) {
                 },
             )
         } + CustomModalBottomSheetItem(
-            label = LocalStrings.current.actionAddNew,
+            label = stringResource(CoreRes.string.action_add_new),
             leadingContent = {
                 IconButton(
                     onClick = {},
                 ) {
                     Icon(
-                        imageVector = LocalResources.current.addCircle,
-                        contentDescription = LocalStrings.current.actionAddNew,
+                        imageVector = vectorResource(CoreRes.drawable.add_circle),
+                        contentDescription = stringResource(CoreRes.string.action_add_new),
                     )
                 }
             },
         )
         CustomModalBottomSheet(
-            title = LocalStrings.current.settingsItemTranslationProvider,
+            title = stringResource(CoreRes.string.settings_item_translation_provider),
             sheetState = sheetState,
             items = items,
             shouldHideOnSelect = { index ->
@@ -1316,14 +1406,14 @@ fun SettingsScreen(modifier: Modifier = Modifier) {
 
         if (addTranslationProviderConfigDialogOpened) {
             EditTwoTextualInfosDialog(
-                title = LocalStrings.current.translationProviderConfigDialogTitle,
-                label1 = LocalStrings.current.translationProviderConfigFieldServerUrl,
+                title = stringResource(CoreRes.string.translation_provider_config_dialog_title),
+                label1 = stringResource(CoreRes.string.translation_provider_config_field_server_url),
                 placeHolder1 = buildString {
-                    append(LocalStrings.current.exempliGratia)
+                    append(stringResource(CoreRes.string.exempli_gratia))
                     append(" ")
                     append("https://libretranslate.com")
                 },
-                label2 = LocalStrings.current.translationProviderConfigFieldApiKey,
+                label2 = stringResource(CoreRes.string.translation_provider_config_field_api_key),
                 keyboardType1 = KeyboardType.Uri,
                 keyboardType2 = KeyboardType.Text,
                 onClose = { url, key ->
@@ -1337,7 +1427,7 @@ fun SettingsScreen(modifier: Modifier = Modifier) {
 
         if (translationProviderConfigToDelete != null) {
             CustomConfirmDialog(
-                title = LocalStrings.current.actionDelete,
+                title = stringResource(CoreRes.string.action_delete),
                 onClose = { confirm ->
                     val config = translationProviderConfigToDelete
                     translationProviderConfigToDelete = null
@@ -1379,7 +1469,7 @@ private val REPLY_DEPTH_VALUES =
 
 @Composable
 private fun Int.toMaxBodyLinesReadableName(): String = when (this) {
-    Int.MAX_VALUE -> LocalStrings.current.settingsOptionUnlimited
+    Int.MAX_VALUE -> stringResource(CoreRes.string.settings_option_unlimited)
     else -> this.toString()
 }
 

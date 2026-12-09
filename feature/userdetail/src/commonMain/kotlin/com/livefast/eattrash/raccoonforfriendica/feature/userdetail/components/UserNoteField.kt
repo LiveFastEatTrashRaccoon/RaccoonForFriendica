@@ -19,9 +19,13 @@ import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
-import com.livefast.eattrash.raccoonforfriendica.core.l10n.LocalStrings
-import com.livefast.eattrash.raccoonforfriendica.core.resources.LocalResources
+import com.livefast.eattrash.raccoonforfriendica.core.resources.CoreRes
+import com.livefast.eattrash.raccoonforfriendica.core.resources.action_save
+import com.livefast.eattrash.raccoonforfriendica.core.resources.save
+import com.livefast.eattrash.raccoonforfriendica.core.resources.user_field_personal_note
 import kotlinx.coroutines.flow.drop
+import org.jetbrains.compose.resources.stringResource
+import org.jetbrains.compose.resources.vectorResource
 
 @Composable
 fun UserNoteField(
@@ -62,7 +66,7 @@ fun UserNoteField(
             onKeyboardAction = {
                 onSave?.invoke()
             },
-            label = { Text(text = LocalStrings.current.userFieldPersonalNote) },
+            label = { Text(text = stringResource(CoreRes.string.user_field_personal_note)) },
             textStyle = MaterialTheme.typography.bodySmall,
             trailingIcon = {
                 if (editEnabled) {
@@ -72,8 +76,8 @@ fun UserNoteField(
                         },
                     ) {
                         Icon(
-                            imageVector = LocalResources.current.save,
-                            contentDescription = LocalStrings.current.actionSave,
+                            imageVector = vectorResource(CoreRes.drawable.save),
+                            contentDescription = stringResource(CoreRes.string.action_save),
                         )
                     }
                 }

@@ -30,9 +30,12 @@ import com.livefast.eattrash.raccoonforfriendica.core.commonui.components.Placeh
 import com.livefast.eattrash.raccoonforfriendica.core.commonui.content.ContentBody
 import com.livefast.eattrash.raccoonforfriendica.core.commonui.content.ContentTitle
 import com.livefast.eattrash.raccoonforfriendica.core.commonui.content.TextWithCustomEmojis
-import com.livefast.eattrash.raccoonforfriendica.core.l10n.LocalStrings
+import com.livefast.eattrash.raccoonforfriendica.core.resources.CoreRes
+import com.livefast.eattrash.raccoonforfriendica.core.resources.messages
+import com.livefast.eattrash.raccoonforfriendica.core.resources.unread_messages
 import com.livefast.eattrash.raccoonforfriendica.core.utils.datetime.prettifyDate
 import com.livefast.eattrash.raccoonforfriendica.domain.content.data.ConversationModel
+import org.jetbrains.compose.resources.pluralStringResource
 
 @Composable
 internal fun ConversationItem(
@@ -134,12 +137,24 @@ internal fun ConversationItem(
             ),
             text =
             buildAnnotatedString {
-                append(LocalStrings.current.messages(conversation.messageCount))
+                append(
+                    pluralStringResource(
+                        CoreRes.plurals.messages,
+                        conversation.messageCount,
+                        conversation.messageCount,
+                    ),
+                )
 
                 if (conversation.unreadCount > 0) {
                     append(" (")
                     withStyle(SpanStyle(color = fullColor)) {
-                        append(LocalStrings.current.unreadMessages(conversation.unreadCount))
+                        append(
+                            pluralStringResource(
+                                CoreRes.plurals.unread_messages,
+                                conversation.unreadCount,
+                                conversation.unreadCount,
+                            ),
+                        )
                     }
                     append(")")
                 }

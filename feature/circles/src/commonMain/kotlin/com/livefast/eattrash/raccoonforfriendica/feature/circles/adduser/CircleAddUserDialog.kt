@@ -47,7 +47,13 @@ import com.livefast.eattrash.raccoonforfriendica.core.commonui.components.ListLo
 import com.livefast.eattrash.raccoonforfriendica.core.commonui.components.PlaceholderImage
 import com.livefast.eattrash.raccoonforfriendica.core.commonui.components.SearchField
 import com.livefast.eattrash.raccoonforfriendica.core.commonui.content.TextWithCustomEmojis
-import com.livefast.eattrash.raccoonforfriendica.core.l10n.LocalStrings
+import com.livefast.eattrash.raccoonforfriendica.core.resources.CoreRes
+import com.livefast.eattrash.raccoonforfriendica.core.resources.button_cancel
+import com.livefast.eattrash.raccoonforfriendica.core.resources.button_confirm
+import com.livefast.eattrash.raccoonforfriendica.core.resources.circle_add_users_dialog_title
+import com.livefast.eattrash.raccoonforfriendica.core.resources.message_empty_list
+import com.livefast.eattrash.raccoonforfriendica.core.resources.message_search_initial_empty
+import com.livefast.eattrash.raccoonforfriendica.core.resources.select_user_search_placeholder
 import com.livefast.eattrash.raccoonforfriendica.core.utils.compose.getAnimatedDots
 import com.livefast.eattrash.raccoonforfriendica.core.utils.isNearTheEnd
 import com.livefast.eattrash.raccoonforfriendica.domain.content.data.UserModel
@@ -55,6 +61,7 @@ import kotlinx.coroutines.FlowPreview
 import kotlinx.coroutines.flow.debounce
 import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.flow.map
+import org.jetbrains.compose.resources.stringResource
 import kotlin.time.Duration.Companion.milliseconds
 
 @OptIn(FlowPreview::class, ExperimentalMaterial3Api::class)
@@ -100,14 +107,14 @@ internal fun CircleAddUserDialog(
             verticalArrangement = Arrangement.spacedBy(Spacing.xxs),
         ) {
             Text(
-                text = LocalStrings.current.circleAddUsersDialogTitle,
+                text = stringResource(CoreRes.string.circle_add_users_dialog_title),
                 style = MaterialTheme.typography.titleMedium,
                 color = MaterialTheme.colorScheme.onBackground,
             )
             Spacer(modifier = Modifier.height(Spacing.s))
             SearchField(
                 backgroundColor = MaterialTheme.colorScheme.surfaceColorAtElevation(20.dp),
-                hint = LocalStrings.current.selectUserSearchPlaceholder,
+                hint = stringResource(CoreRes.string.select_user_search_placeholder),
                 textFieldState = searchTextFieldState,
             )
             Spacer(modifier = Modifier.height(Spacing.xs))
@@ -128,7 +135,7 @@ internal fun CircleAddUserDialog(
                                 buildString {
                                     append("🔦")
                                     append(" ")
-                                    append(LocalStrings.current.messageSearchInitialEmpty)
+                                    append(stringResource(CoreRes.string.message_search_initial_empty))
                                     append(animatingPart)
                                 },
                                 style = MaterialTheme.typography.bodyLarge,
@@ -139,7 +146,7 @@ internal fun CircleAddUserDialog(
                         item {
                             Text(
                                 modifier = Modifier.fillMaxWidth().padding(top = Spacing.s),
-                                text = LocalStrings.current.messageEmptyList,
+                                text = stringResource(CoreRes.string.message_empty_list),
                                 textAlign = TextAlign.Center,
                                 style = MaterialTheme.typography.bodyLarge,
                                 color = MaterialTheme.colorScheme.onBackground,
@@ -203,14 +210,14 @@ internal fun CircleAddUserDialog(
                         onClose?.invoke(null)
                     },
                 ) {
-                    Text(text = LocalStrings.current.buttonCancel)
+                    Text(text = stringResource(CoreRes.string.button_cancel))
                 }
                 Button(
                     onClick = {
                         onClose?.invoke(selectedUsers)
                     },
                 ) {
-                    Text(text = LocalStrings.current.buttonConfirm)
+                    Text(text = stringResource(CoreRes.string.button_confirm))
                 }
             }
         }

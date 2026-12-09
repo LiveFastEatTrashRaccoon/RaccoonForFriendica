@@ -8,8 +8,10 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import com.livefast.eattrash.raccoonforfriendica.core.appearance.theme.Spacing
-import com.livefast.eattrash.raccoonforfriendica.core.l10n.LocalStrings
+import com.livefast.eattrash.raccoonforfriendica.core.resources.CoreRes
+import com.livefast.eattrash.raccoonforfriendica.core.resources.schedule_date_indication
 import com.livefast.eattrash.raccoonforfriendica.core.utils.datetime.getFormattedDate
+import org.jetbrains.compose.resources.stringResource
 
 @Composable
 internal fun CreatePostSubHeader(date: String? = null, characters: Int = 0, characterLimit: Int? = null) {
@@ -25,7 +27,7 @@ internal fun CreatePostSubHeader(date: String? = null, characters: Int = 0, char
             Text(
                 text =
                 buildString {
-                    append(LocalStrings.current.scheduleDateIndication)
+                    append(stringResource(CoreRes.string.schedule_date_indication))
                     append(" ")
                     append(
                         getFormattedDate(

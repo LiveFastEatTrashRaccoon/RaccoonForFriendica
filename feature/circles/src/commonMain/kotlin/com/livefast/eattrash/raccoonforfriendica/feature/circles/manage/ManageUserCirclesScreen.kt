@@ -34,8 +34,14 @@ import com.livefast.eattrash.raccoonforfriendica.core.appearance.theme.toWindowI
 import com.livefast.eattrash.raccoonforfriendica.core.commonui.content.CustomConfirmDialog
 import com.livefast.eattrash.raccoonforfriendica.core.commonui.content.conditionalCallback
 import com.livefast.eattrash.raccoonforfriendica.core.di.utils.LocalUiDeps
-import com.livefast.eattrash.raccoonforfriendica.core.l10n.LocalStrings
-import com.livefast.eattrash.raccoonforfriendica.core.resources.LocalResources
+import com.livefast.eattrash.raccoonforfriendica.core.resources.CoreRes
+import com.livefast.eattrash.raccoonforfriendica.core.resources.action_add
+import com.livefast.eattrash.raccoonforfriendica.core.resources.action_go_back
+import com.livefast.eattrash.raccoonforfriendica.core.resources.action_manage_circles
+import com.livefast.eattrash.raccoonforfriendica.core.resources.action_remove
+import com.livefast.eattrash.raccoonforfriendica.core.resources.arrow_back
+import com.livefast.eattrash.raccoonforfriendica.core.resources.message_empty_list
+import com.livefast.eattrash.raccoonforfriendica.core.resources.message_generic_error
 import com.livefast.eattrash.raccoonforfriendica.core.utils.compose.clickableWithoutFocus
 import com.livefast.eattrash.raccoonforfriendica.core.utils.compose.optimizedForLargeScreens
 import com.livefast.eattrash.raccoonforfriendica.core.utils.safeCallSuspend
@@ -46,6 +52,8 @@ import dev.zacsweers.metrox.viewmodel.assistedMetroViewModel
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.launch
+import org.jetbrains.compose.resources.stringResource
+import org.jetbrains.compose.resources.vectorResource
 
 @Composable
 fun ManageUserCirclesScreen(userId: String, modifier: Modifier = Modifier) {
@@ -62,7 +70,7 @@ fun ManageUserCirclesScreen(userId: String, modifier: Modifier = Modifier) {
     var confirmAddItemId by remember { mutableStateOf<String?>(null) }
     var confirmRemoveItemId by remember { mutableStateOf<String?>(null) }
     val snackbarHostState = remember { SnackbarHostState() }
-    val genericError = LocalStrings.current.messageGenericError
+    val genericError = stringResource(CoreRes.string.message_generic_error)
 
     suspend fun goBackToTop() {
         safeCallSuspend {
@@ -92,7 +100,7 @@ fun ManageUserCirclesScreen(userId: String, modifier: Modifier = Modifier) {
                 scrollBehavior = scrollBehavior,
                 title = {
                     Text(
-                        text = LocalStrings.current.actionManageCircles,
+                        text = stringResource(CoreRes.string.action_manage_circles),
                         style = MaterialTheme.typography.titleMedium,
                     )
                 },
@@ -104,8 +112,8 @@ fun ManageUserCirclesScreen(userId: String, modifier: Modifier = Modifier) {
                             },
                         ) {
                             Icon(
-                                imageVector = LocalResources.current.arrowBack,
-                                contentDescription = LocalStrings.current.actionGoBack,
+                                imageVector = vectorResource(CoreRes.drawable.arrow_back),
+                                contentDescription = stringResource(CoreRes.string.action_go_back),
                             )
                         }
                     }
@@ -171,7 +179,7 @@ fun ManageUserCirclesScreen(userId: String, modifier: Modifier = Modifier) {
                     item {
                         Text(
                             modifier = Modifier.fillMaxWidth().padding(top = Spacing.m),
-                            text = LocalStrings.current.messageEmptyList,
+                            text = stringResource(CoreRes.string.message_empty_list),
                             textAlign = TextAlign.Center,
                             style = MaterialTheme.typography.bodyLarge,
                         )
@@ -186,7 +194,7 @@ fun ManageUserCirclesScreen(userId: String, modifier: Modifier = Modifier) {
 
         if (confirmAddItemId != null) {
             CustomConfirmDialog(
-                title = LocalStrings.current.actionAdd,
+                title = stringResource(CoreRes.string.action_add),
                 onClose = { confirm ->
                     val itemId = confirmAddItemId
                     confirmAddItemId = null
@@ -199,7 +207,7 @@ fun ManageUserCirclesScreen(userId: String, modifier: Modifier = Modifier) {
 
         if (confirmRemoveItemId != null) {
             CustomConfirmDialog(
-                title = LocalStrings.current.actionRemove,
+                title = stringResource(CoreRes.string.action_remove),
                 onClose = { confirm ->
                     val itemId = confirmRemoveItemId
                     confirmRemoveItemId = null

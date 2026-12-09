@@ -18,10 +18,13 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import com.livefast.eattrash.raccoonforfriendica.core.appearance.theme.Spacing
-import com.livefast.eattrash.raccoonforfriendica.core.l10n.LocalStrings
+import com.livefast.eattrash.raccoonforfriendica.core.resources.CoreRes
+import com.livefast.eattrash.raccoonforfriendica.core.resources.button_cancel
+import com.livefast.eattrash.raccoonforfriendica.core.resources.button_confirm
 import com.livefast.eattrash.raccoonforfriendica.core.utils.datetime.concatDateWithTime
 import com.livefast.eattrash.raccoonforfriendica.core.utils.datetime.extractTimePart
 import com.livefast.eattrash.raccoonforfriendica.core.utils.datetime.toIso8601Timestamp
+import org.jetbrains.compose.resources.stringResource
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -48,7 +51,7 @@ internal fun DateTimeSelectionFlow(initialDateMillis: Long, onClose: ((String?) 
                     }
                 },
             ) {
-                Text(text = LocalStrings.current.buttonConfirm)
+                Text(text = stringResource(CoreRes.string.button_confirm))
             }
         },
         dismissButton = {
@@ -57,7 +60,7 @@ internal fun DateTimeSelectionFlow(initialDateMillis: Long, onClose: ((String?) 
                     onClose?.invoke(null)
                 },
             ) {
-                Text(text = LocalStrings.current.buttonCancel)
+                Text(text = stringResource(CoreRes.string.button_cancel))
             }
         },
     ) {
@@ -95,7 +98,7 @@ internal fun DateTimeSelectionFlow(initialDateMillis: Long, onClose: ((String?) 
                         }
                     },
                 ) {
-                    Text(text = LocalStrings.current.buttonConfirm)
+                    Text(text = stringResource(CoreRes.string.button_confirm))
                 }
             },
             dismissButton = {
@@ -104,7 +107,7 @@ internal fun DateTimeSelectionFlow(initialDateMillis: Long, onClose: ((String?) 
                         timePickerOpen = false
                     },
                 ) {
-                    Text(text = LocalStrings.current.buttonCancel)
+                    Text(text = stringResource(CoreRes.string.button_cancel))
                 }
             },
         ) {

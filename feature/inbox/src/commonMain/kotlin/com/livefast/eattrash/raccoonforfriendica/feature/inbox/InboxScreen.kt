@@ -44,9 +44,22 @@ import com.livefast.eattrash.raccoonforfriendica.core.commonui.components.Custom
 import com.livefast.eattrash.raccoonforfriendica.core.commonui.components.ListLoadingIndicator
 import com.livefast.eattrash.raccoonforfriendica.core.commonui.content.CustomConfirmDialog
 import com.livefast.eattrash.raccoonforfriendica.core.di.utils.LocalUiDeps
-import com.livefast.eattrash.raccoonforfriendica.core.l10n.LocalStrings
 import com.livefast.eattrash.raccoonforfriendica.core.navigation.BottomNavigationSection
-import com.livefast.eattrash.raccoonforfriendica.core.resources.LocalResources
+import com.livefast.eattrash.raccoonforfriendica.core.resources.CoreRes
+import com.livefast.eattrash.raccoonforfriendica.core.resources.action_delete_follow_request
+import com.livefast.eattrash.raccoonforfriendica.core.resources.action_dismiss_all_notifications
+import com.livefast.eattrash.raccoonforfriendica.core.resources.action_filter
+import com.livefast.eattrash.raccoonforfriendica.core.resources.action_open_side_menu
+import com.livefast.eattrash.raccoonforfriendica.core.resources.action_unfollow
+import com.livefast.eattrash.raccoonforfriendica.core.resources.done_all
+import com.livefast.eattrash.raccoonforfriendica.core.resources.filter_list
+import com.livefast.eattrash.raccoonforfriendica.core.resources.menu
+import com.livefast.eattrash.raccoonforfriendica.core.resources.message_are_you_sure
+import com.livefast.eattrash.raccoonforfriendica.core.resources.message_empty_inbox
+import com.livefast.eattrash.raccoonforfriendica.core.resources.message_generic_error
+import com.livefast.eattrash.raccoonforfriendica.core.resources.message_success
+import com.livefast.eattrash.raccoonforfriendica.core.resources.message_user_unlogged
+import com.livefast.eattrash.raccoonforfriendica.core.resources.section_title_inbox
 import com.livefast.eattrash.raccoonforfriendica.core.utils.compose.isWidthSizeClassBelow
 import com.livefast.eattrash.raccoonforfriendica.core.utils.compose.optimizedForLargeScreens
 import com.livefast.eattrash.raccoonforfriendica.core.utils.isNearTheEnd
@@ -61,6 +74,8 @@ import com.livefast.eattrash.raccoonforfriendica.feature.inbox.composable.Notifi
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.launch
+import org.jetbrains.compose.resources.stringResource
+import org.jetbrains.compose.resources.vectorResource
 
 @Composable
 fun InboxScreen(
@@ -82,8 +97,8 @@ fun InboxScreen(
     var confirmDeleteFollowRequestDialogUserId by remember { mutableStateOf<String?>(null) }
     var confirmDismissAllDialogOpen by remember { mutableStateOf(false) }
     var configureSelectedTypesDialogOpen by remember { mutableStateOf(false) }
-    val successMessage = LocalStrings.current.messageSuccess
-    val errorMessage = LocalStrings.current.messageGenericError
+    val successMessage = stringResource(CoreRes.string.message_success)
+    val errorMessage = stringResource(CoreRes.string.message_generic_error)
 
     suspend fun goBackToTop() {
         safeCallSuspend {
@@ -120,7 +135,7 @@ fun InboxScreen(
                 scrollBehavior = scrollBehavior,
                 title = {
                     Text(
-                        text = LocalStrings.current.sectionTitleInbox,
+                        text = stringResource(CoreRes.string.section_title_inbox),
                         style = MaterialTheme.typography.titleMedium,
                     )
                 },
@@ -134,8 +149,8 @@ fun InboxScreen(
                             },
                         ) {
                             Icon(
-                                imageVector = LocalResources.current.menu,
-                                contentDescription = LocalStrings.current.actionOpenSideMenu,
+                                imageVector = vectorResource(CoreRes.drawable.menu),
+                                contentDescription = stringResource(CoreRes.string.action_open_side_menu),
                             )
                         }
                     }
@@ -148,8 +163,8 @@ fun InboxScreen(
                             },
                         ) {
                             Icon(
-                                imageVector = LocalResources.current.filterList,
-                                contentDescription = LocalStrings.current.actionFilter,
+                                imageVector = vectorResource(CoreRes.drawable.filter_list),
+                                contentDescription = stringResource(CoreRes.string.action_filter),
                             )
                         }
                         IconButton(
@@ -164,8 +179,10 @@ fun InboxScreen(
                                 )
                             } else {
                                 Icon(
-                                    imageVector = LocalResources.current.doneAll,
-                                    contentDescription = LocalStrings.current.actionDismissAllNotifications,
+                                    imageVector = vectorResource(CoreRes.drawable.done_all),
+                                    contentDescription = stringResource(
+                                        CoreRes.string.action_dismiss_all_notifications,
+                                    ),
                                 )
                             }
                         }
@@ -305,9 +322,9 @@ fun InboxScreen(
                             ),
                             text =
                             if (uiState.currentUserId != null) {
-                                LocalStrings.current.messageEmptyInbox
+                                stringResource(CoreRes.string.message_empty_inbox)
                             } else {
-                                LocalStrings.current.messageUserUnlogged
+                                stringResource(CoreRes.string.message_user_unlogged)
                             },
                             textAlign = TextAlign.Center,
                             style = MaterialTheme.typography.bodyLarge,
@@ -324,7 +341,7 @@ fun InboxScreen(
 
     if (confirmUnfollowDialogUserId != null) {
         CustomConfirmDialog(
-            title = LocalStrings.current.actionUnfollow,
+            title = stringResource(CoreRes.string.action_unfollow),
             onClose = { confirm ->
                 val userId = confirmUnfollowDialogUserId.orEmpty()
                 confirmUnfollowDialogUserId = null
@@ -337,7 +354,7 @@ fun InboxScreen(
 
     if (confirmDeleteFollowRequestDialogUserId != null) {
         CustomConfirmDialog(
-            title = LocalStrings.current.actionDeleteFollowRequest,
+            title = stringResource(CoreRes.string.action_delete_follow_request),
             onClose = { confirm ->
                 val userId = confirmUnfollowDialogUserId.orEmpty()
                 confirmDeleteFollowRequestDialogUserId = null
@@ -363,8 +380,8 @@ fun InboxScreen(
 
     if (confirmDismissAllDialogOpen) {
         CustomConfirmDialog(
-            title = LocalStrings.current.actionDismissAllNotifications,
-            body = LocalStrings.current.messageAreYouSure,
+            title = stringResource(CoreRes.string.action_dismiss_all_notifications),
+            body = stringResource(CoreRes.string.message_are_you_sure),
             onClose = { confirm ->
                 confirmDismissAllDialogOpen = false
                 if (confirm) {

@@ -25,9 +25,15 @@ import com.livefast.eattrash.raccoonforfriendica.core.appearance.theme.Spacing
 import com.livefast.eattrash.raccoonforfriendica.core.commonui.components.CustomImage
 import com.livefast.eattrash.raccoonforfriendica.core.commonui.components.PlaceholderImage
 import com.livefast.eattrash.raccoonforfriendica.core.commonui.content.TextWithCustomEmojis
-import com.livefast.eattrash.raccoonforfriendica.core.l10n.LocalStrings
-import com.livefast.eattrash.raccoonforfriendica.core.resources.LocalResources
+import com.livefast.eattrash.raccoonforfriendica.core.resources.CoreRes
+import com.livefast.eattrash.raccoonforfriendica.core.resources.action_switch_account
+import com.livefast.eattrash.raccoonforfriendica.core.resources.arrow_drop_down
+import com.livefast.eattrash.raccoonforfriendica.core.resources.change_node_dialog_title
+import com.livefast.eattrash.raccoonforfriendica.core.resources.node_via
+import com.livefast.eattrash.raccoonforfriendica.core.resources.sidebar_anonymous_title
 import com.livefast.eattrash.raccoonforfriendica.domain.content.data.UserModel
+import org.jetbrains.compose.resources.stringResource
+import org.jetbrains.compose.resources.vectorResource
 
 @Composable
 internal fun DrawerHeader(
@@ -96,7 +102,7 @@ internal fun DrawerHeader(
                     Text(
                         text =
                         buildString {
-                            append(LocalStrings.current.nodeVia)
+                            append(stringResource(CoreRes.string.node_via))
                             append(" ")
                             append(node)
                         },
@@ -114,14 +120,14 @@ internal fun DrawerHeader(
                         },
                     ) {
                         Icon(
-                            imageVector = LocalResources.current.arrowDropDown,
-                            contentDescription = LocalStrings.current.actionSwitchAccount,
+                            imageVector = vectorResource(CoreRes.drawable.arrow_drop_down),
+                            contentDescription = stringResource(CoreRes.string.action_switch_account),
                         )
                     }
                 }
             }
         } else {
-            val anonymousTitle = LocalStrings.current.sidebarAnonymousTitle
+            val anonymousTitle = stringResource(CoreRes.string.sidebar_anonymous_title)
             PlaceholderImage(
                 size = avatarSize,
                 title = anonymousTitle,
@@ -140,7 +146,7 @@ internal fun DrawerHeader(
                     Text(
                         text =
                         buildString {
-                            append(LocalStrings.current.nodeVia)
+                            append(stringResource(CoreRes.string.node_via))
                             append(" ")
                             append(node)
                         },
@@ -156,8 +162,8 @@ internal fun DrawerHeader(
                         },
                     ) {
                         Icon(
-                            imageVector = LocalResources.current.arrowDropDown,
-                            contentDescription = LocalStrings.current.changeNodeDialogTitle,
+                            imageVector = vectorResource(CoreRes.drawable.arrow_drop_down),
+                            contentDescription = stringResource(CoreRes.string.change_node_dialog_title),
                         )
                     }
                 }
