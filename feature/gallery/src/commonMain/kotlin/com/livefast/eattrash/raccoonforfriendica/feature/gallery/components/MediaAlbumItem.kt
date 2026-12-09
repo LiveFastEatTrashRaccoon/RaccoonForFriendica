@@ -33,10 +33,15 @@ import com.livefast.eattrash.raccoonforfriendica.core.commonui.components.Custom
 import com.livefast.eattrash.raccoonforfriendica.core.commonui.components.PlaceholderImage
 import com.livefast.eattrash.raccoonforfriendica.core.commonui.content.Option
 import com.livefast.eattrash.raccoonforfriendica.core.commonui.content.OptionCallback
-import com.livefast.eattrash.raccoonforfriendica.core.l10n.LocalStrings
-import com.livefast.eattrash.raccoonforfriendica.core.resources.LocalResources
+import com.livefast.eattrash.raccoonforfriendica.core.resources.CoreRes
+import com.livefast.eattrash.raccoonforfriendica.core.resources.action_open_options
+import com.livefast.eattrash.raccoonforfriendica.core.resources.items
+import com.livefast.eattrash.raccoonforfriendica.core.resources.more_vert
 import com.livefast.eattrash.raccoonforfriendica.core.utils.datetime.getFormattedDate
 import com.livefast.eattrash.raccoonforfriendica.domain.content.data.MediaAlbumModel
+import org.jetbrains.compose.resources.pluralStringResource
+import org.jetbrains.compose.resources.stringResource
+import org.jetbrains.compose.resources.vectorResource
 
 @Composable
 internal fun MediaAlbumItem(
@@ -95,7 +100,7 @@ internal fun MediaAlbumItem(
                     if (isNotEmpty()) {
                         append(" • ")
                     }
-                    append(LocalStrings.current.items(album.items))
+                    append(pluralStringResource(CoreRes.plurals.items, album.items, album.items))
                 },
                 style = MaterialTheme.typography.titleSmall,
                 color = ancillaryColor,
@@ -115,8 +120,8 @@ internal fun MediaAlbumItem(
                 ) {
                     Icon(
                         modifier = Modifier.size(IconSize.s),
-                        imageVector = LocalResources.current.moreVert,
-                        contentDescription = LocalStrings.current.actionOpenOptions,
+                        imageVector = vectorResource(CoreRes.drawable.more_vert),
+                        contentDescription = stringResource(CoreRes.string.action_open_options),
                         tint = MaterialTheme.colorScheme.onBackground,
                     )
                 }

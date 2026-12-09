@@ -1,7 +1,13 @@
 package com.livefast.eattrash.raccoonforfriendica.core.appearance.data
 
 import androidx.compose.runtime.Composable
-import com.livefast.eattrash.raccoonforfriendica.core.l10n.LocalStrings
+import com.livefast.eattrash.raccoonforfriendica.core.resources.CoreRes
+import com.livefast.eattrash.raccoonforfriendica.core.resources.font_scale_larger
+import com.livefast.eattrash.raccoonforfriendica.core.resources.font_scale_largest
+import com.livefast.eattrash.raccoonforfriendica.core.resources.font_scale_normal
+import com.livefast.eattrash.raccoonforfriendica.core.resources.font_scale_smaller
+import com.livefast.eattrash.raccoonforfriendica.core.resources.font_scale_smallest
+import org.jetbrains.compose.resources.stringResource
 
 sealed interface UiFontScale {
     data object Largest : UiFontScale
@@ -41,9 +47,9 @@ fun Int.toUiFontScale(): UiFontScale = when (this) {
 
 @Composable
 fun UiFontScale.toReadableName(): String = when (this) {
-    UiFontScale.Largest -> LocalStrings.current.fontScaleLargest
-    UiFontScale.Larger -> LocalStrings.current.fontScaleLarger
-    UiFontScale.Normal -> LocalStrings.current.fontScaleNormal
-    UiFontScale.Smaller -> LocalStrings.current.fontScaleSmaller
-    UiFontScale.Smallest -> LocalStrings.current.fontScaleSmallest
+    UiFontScale.Largest -> stringResource(CoreRes.string.font_scale_largest)
+    UiFontScale.Larger -> stringResource(CoreRes.string.font_scale_larger)
+    UiFontScale.Normal -> stringResource(CoreRes.string.font_scale_normal)
+    UiFontScale.Smaller -> stringResource(CoreRes.string.font_scale_smaller)
+    UiFontScale.Smallest -> stringResource(CoreRes.string.font_scale_smallest)
 }

@@ -30,7 +30,6 @@ kotlin {
                 api(projects.core.commonui.components)
                 api(projects.core.commonui.content)
                 api(projects.core.di.utils)
-                api(projects.core.l10n)
                 api(projects.core.navigation)
                 api(projects.core.notifications)
                 api(projects.core.persistence)

@@ -23,10 +23,15 @@ import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import com.livefast.eattrash.raccoonforfriendica.core.appearance.theme.Spacing
-import com.livefast.eattrash.raccoonforfriendica.core.l10n.LocalStrings
-import com.livefast.eattrash.raccoonforfriendica.core.resources.LocalResources
+import com.livefast.eattrash.raccoonforfriendica.core.resources.CoreRes
+import com.livefast.eattrash.raccoonforfriendica.core.resources.button_close
+import com.livefast.eattrash.raccoonforfriendica.core.resources.close
+import com.livefast.eattrash.raccoonforfriendica.core.resources.edit_profile_item_field_key
+import com.livefast.eattrash.raccoonforfriendica.core.resources.edit_profile_item_field_value
 import com.livefast.eattrash.raccoonforfriendica.domain.content.data.FieldModel
 import kotlinx.coroutines.flow.drop
+import org.jetbrains.compose.resources.stringResource
+import org.jetbrains.compose.resources.vectorResource
 
 @Composable
 fun EditFieldItem(
@@ -55,7 +60,7 @@ fun EditFieldItem(
         OutlinedTextField(
             modifier = Modifier.fillMaxWidth(),
             label = {
-                Text(text = LocalStrings.current.editProfileItemFieldKey)
+                Text(text = stringResource(CoreRes.string.edit_profile_item_field_key))
             },
             textStyle = MaterialTheme.typography.bodySmall,
             lineLimits = TextFieldLineLimits.SingleLine,
@@ -70,8 +75,8 @@ fun EditFieldItem(
             trailingIcon = {
                 IconButton(onClick = { onDelete?.invoke() }) {
                     Icon(
-                        imageVector = LocalResources.current.close,
-                        contentDescription = LocalStrings.current.buttonClose,
+                        imageVector = vectorResource(CoreRes.drawable.close),
+                        contentDescription = stringResource(CoreRes.string.button_close),
                     )
                 }
             },
@@ -79,7 +84,7 @@ fun EditFieldItem(
         OutlinedTextField(
             modifier = Modifier.fillMaxWidth().padding(top = Spacing.xxs),
             label = {
-                Text(text = LocalStrings.current.editProfileItemFieldValue)
+                Text(text = stringResource(CoreRes.string.edit_profile_item_field_value))
             },
             textStyle = MaterialTheme.typography.bodySmall,
             lineLimits = TextFieldLineLimits.SingleLine,

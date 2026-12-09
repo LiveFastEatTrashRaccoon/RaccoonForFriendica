@@ -21,9 +21,12 @@ import com.livefast.eattrash.raccoonforfriendica.core.appearance.theme.ANCILLARY
 import com.livefast.eattrash.raccoonforfriendica.core.appearance.theme.CornerSize
 import com.livefast.eattrash.raccoonforfriendica.core.appearance.theme.Spacing
 import com.livefast.eattrash.raccoonforfriendica.core.commonui.components.CustomImage
-import com.livefast.eattrash.raccoonforfriendica.core.l10n.LocalStrings
-import com.livefast.eattrash.raccoonforfriendica.core.resources.LocalResources
+import com.livefast.eattrash.raccoonforfriendica.core.resources.CoreRes
+import com.livefast.eattrash.raccoonforfriendica.core.resources.file_open
+import com.livefast.eattrash.raccoonforfriendica.core.resources.pick_from_gallery_dialog_title
 import com.livefast.eattrash.raccoonforfriendica.core.utils.imageload.toComposeImageBitmap
+import org.jetbrains.compose.resources.stringResource
+import org.jetbrains.compose.resources.vectorResource
 
 @Composable
 fun SettingsImageInfo(
@@ -75,8 +78,8 @@ fun SettingsImageInfo(
                     contentAlignment = Alignment.Center,
                 ) {
                     Icon(
-                        imageVector = LocalResources.current.fileOpen,
-                        contentDescription = LocalStrings.current.pickFromGalleryDialogTitle,
+                        imageVector = vectorResource(CoreRes.drawable.file_open),
+                        contentDescription = stringResource(CoreRes.string.pick_from_gallery_dialog_title),
                         tint = MaterialTheme.colorScheme.onBackground,
                     )
                 }

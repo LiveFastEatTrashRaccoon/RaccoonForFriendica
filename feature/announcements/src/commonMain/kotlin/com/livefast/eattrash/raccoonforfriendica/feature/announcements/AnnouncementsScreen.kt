@@ -40,8 +40,11 @@ import com.livefast.eattrash.raccoonforfriendica.core.commonui.content.GenericPl
 import com.livefast.eattrash.raccoonforfriendica.core.commonui.content.InsertEmojiBottomSheet
 import com.livefast.eattrash.raccoonforfriendica.core.commonui.content.TimelineDivider
 import com.livefast.eattrash.raccoonforfriendica.core.di.utils.LocalUiDeps
-import com.livefast.eattrash.raccoonforfriendica.core.l10n.LocalStrings
-import com.livefast.eattrash.raccoonforfriendica.core.resources.LocalResources
+import com.livefast.eattrash.raccoonforfriendica.core.resources.CoreRes
+import com.livefast.eattrash.raccoonforfriendica.core.resources.action_go_back
+import com.livefast.eattrash.raccoonforfriendica.core.resources.announcements_title
+import com.livefast.eattrash.raccoonforfriendica.core.resources.arrow_back
+import com.livefast.eattrash.raccoonforfriendica.core.resources.message_empty_list
 import com.livefast.eattrash.raccoonforfriendica.core.utils.compose.clickableWithoutFocus
 import com.livefast.eattrash.raccoonforfriendica.core.utils.compose.isWidthSizeClassBelow
 import com.livefast.eattrash.raccoonforfriendica.core.utils.compose.optimizedForLargeScreens
@@ -52,6 +55,8 @@ import dev.zacsweers.metrox.viewmodel.metroViewModel
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.launch
+import org.jetbrains.compose.resources.stringResource
+import org.jetbrains.compose.resources.vectorResource
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -97,7 +102,7 @@ fun AnnouncementsScreen(
                 scrollBehavior = scrollBehavior,
                 title = {
                     Text(
-                        text = LocalStrings.current.announcementsTitle,
+                        text = stringResource(CoreRes.string.announcements_title),
                         style = MaterialTheme.typography.titleMedium,
                     )
                 },
@@ -109,8 +114,8 @@ fun AnnouncementsScreen(
                             },
                         ) {
                             Icon(
-                                imageVector = LocalResources.current.arrowBack,
-                                contentDescription = LocalStrings.current.actionGoBack,
+                                imageVector = vectorResource(CoreRes.drawable.arrow_back),
+                                contentDescription = stringResource(CoreRes.string.action_go_back),
                             )
                         }
                     }
@@ -172,7 +177,7 @@ fun AnnouncementsScreen(
                     item {
                         Text(
                             modifier = Modifier.fillMaxWidth().padding(top = Spacing.m),
-                            text = LocalStrings.current.messageEmptyList,
+                            text = stringResource(CoreRes.string.message_empty_list),
                             textAlign = TextAlign.Center,
                             style = MaterialTheme.typography.bodyLarge,
                         )

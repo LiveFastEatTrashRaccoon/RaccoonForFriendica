@@ -29,8 +29,11 @@ import com.livefast.eattrash.raccoonforfriendica.core.commonui.components.Custom
 import com.livefast.eattrash.raccoonforfriendica.core.commonui.components.CustomProgressIndicator
 import com.livefast.eattrash.raccoonforfriendica.core.commonui.components.PlaceholderImage
 import com.livefast.eattrash.raccoonforfriendica.core.commonui.content.TextWithCustomEmojis
-import com.livefast.eattrash.raccoonforfriendica.core.l10n.LocalStrings
+import com.livefast.eattrash.raccoonforfriendica.core.resources.CoreRes
+import com.livefast.eattrash.raccoonforfriendica.core.resources.action_accept
+import com.livefast.eattrash.raccoonforfriendica.core.resources.action_reject
 import com.livefast.eattrash.raccoonforfriendica.domain.content.data.UserModel
+import org.jetbrains.compose.resources.stringResource
 
 @Composable
 fun FollowRequestItem(
@@ -121,7 +124,7 @@ fun FollowRequestItem(
                     )
                 }
                 Text(
-                    text = LocalStrings.current.actionReject,
+                    text = stringResource(CoreRes.string.action_reject),
                     color = rejectColor,
                 )
             }
@@ -139,7 +142,7 @@ fun FollowRequestItem(
                     )
                 }
                 Text(
-                    text = LocalStrings.current.actionAccept,
+                    text = stringResource(CoreRes.string.action_accept),
                     color = acceptColor,
                 )
             }

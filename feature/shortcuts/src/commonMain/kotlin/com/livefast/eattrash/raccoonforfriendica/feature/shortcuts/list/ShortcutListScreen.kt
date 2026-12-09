@@ -42,8 +42,13 @@ import com.livefast.eattrash.raccoonforfriendica.core.commonui.content.GenericPl
 import com.livefast.eattrash.raccoonforfriendica.core.commonui.content.OptionId
 import com.livefast.eattrash.raccoonforfriendica.core.commonui.content.toOption
 import com.livefast.eattrash.raccoonforfriendica.core.di.utils.LocalUiDeps
-import com.livefast.eattrash.raccoonforfriendica.core.l10n.LocalStrings
-import com.livefast.eattrash.raccoonforfriendica.core.resources.LocalResources
+import com.livefast.eattrash.raccoonforfriendica.core.resources.CoreRes
+import com.livefast.eattrash.raccoonforfriendica.core.resources.action_delete
+import com.livefast.eattrash.raccoonforfriendica.core.resources.action_go_back
+import com.livefast.eattrash.raccoonforfriendica.core.resources.arrow_back
+import com.livefast.eattrash.raccoonforfriendica.core.resources.message_empty_list
+import com.livefast.eattrash.raccoonforfriendica.core.resources.message_generic_error
+import com.livefast.eattrash.raccoonforfriendica.core.resources.shortcuts_title
 import com.livefast.eattrash.raccoonforfriendica.core.utils.compose.clickableWithoutFocus
 import com.livefast.eattrash.raccoonforfriendica.core.utils.compose.isWidthSizeClassBelow
 import com.livefast.eattrash.raccoonforfriendica.core.utils.compose.optimizedForLargeScreens
@@ -51,6 +56,8 @@ import com.livefast.eattrash.raccoonforfriendica.core.utils.safeCallSuspend
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.launch
+import org.jetbrains.compose.resources.stringResource
+import org.jetbrains.compose.resources.vectorResource
 
 @Composable
 fun ShortcutListScreen(model: ShortcutListMvi, modifier: Modifier = Modifier) {
@@ -64,7 +71,7 @@ fun ShortcutListScreen(model: ShortcutListMvi, modifier: Modifier = Modifier) {
     val mainRouter = LocalUiDeps.current.mainRouter
     var confirmDeleteItem by remember { mutableStateOf<String?>(null) }
     val snackbarHostState = remember { SnackbarHostState() }
-    val genericError = LocalStrings.current.messageGenericError
+    val genericError = stringResource(CoreRes.string.message_generic_error)
 
     suspend fun goBackToTop() {
         safeCallSuspend {
@@ -93,7 +100,7 @@ fun ShortcutListScreen(model: ShortcutListMvi, modifier: Modifier = Modifier) {
                 scrollBehavior = scrollBehavior,
                 title = {
                     Text(
-                        text = LocalStrings.current.shortcutsTitle,
+                        text = stringResource(CoreRes.string.shortcuts_title),
                         style = MaterialTheme.typography.titleMedium,
                     )
                 },
@@ -105,8 +112,8 @@ fun ShortcutListScreen(model: ShortcutListMvi, modifier: Modifier = Modifier) {
                             },
                         ) {
                             Icon(
-                                imageVector = LocalResources.current.arrowBack,
-                                contentDescription = LocalStrings.current.actionGoBack,
+                                imageVector = vectorResource(CoreRes.drawable.arrow_back),
+                                contentDescription = stringResource(CoreRes.string.action_go_back),
                             )
                         }
                     }
@@ -159,7 +166,7 @@ fun ShortcutListScreen(model: ShortcutListMvi, modifier: Modifier = Modifier) {
                     item {
                         Text(
                             modifier = Modifier.fillMaxWidth().padding(top = Spacing.m),
-                            text = LocalStrings.current.messageEmptyList,
+                            text = stringResource(CoreRes.string.message_empty_list),
                             textAlign = TextAlign.Center,
                             style = MaterialTheme.typography.bodyLarge,
                         )
@@ -197,7 +204,7 @@ fun ShortcutListScreen(model: ShortcutListMvi, modifier: Modifier = Modifier) {
 
     if (confirmDeleteItem != null) {
         CustomConfirmDialog(
-            title = LocalStrings.current.actionDelete,
+            title = stringResource(CoreRes.string.action_delete),
             onClose = { confirm ->
                 val item = confirmDeleteItem
                 confirmDeleteItem = null

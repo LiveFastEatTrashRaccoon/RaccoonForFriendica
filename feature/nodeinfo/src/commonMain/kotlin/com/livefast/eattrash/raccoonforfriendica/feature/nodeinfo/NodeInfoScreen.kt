@@ -10,16 +10,18 @@ import androidx.compose.ui.Modifier
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.livefast.eattrash.raccoonforfriendica.core.commonui.content.ChangeInstanceDialog
 import com.livefast.eattrash.raccoonforfriendica.core.di.utils.LocalUiDeps
-import com.livefast.eattrash.raccoonforfriendica.core.l10n.LocalStrings
+import com.livefast.eattrash.raccoonforfriendica.core.resources.CoreRes
+import com.livefast.eattrash.raccoonforfriendica.core.resources.message_success
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.onEach
+import org.jetbrains.compose.resources.stringResource
 
 @Composable
 fun NodeInfoScreen(model: NodeInfoMvi, modifier: Modifier = Modifier) {
     val uiState by model.uiState.collectAsStateWithLifecycle()
     val navigationCoordinator = LocalUiDeps.current.navigationCoordinator
     var changeInstanceDialogOpened by remember { mutableStateOf(false) }
-    val successMessage = LocalStrings.current.messageSuccess
+    val successMessage = stringResource(CoreRes.string.message_success)
 
     LaunchedEffect(model) {
         model.effects

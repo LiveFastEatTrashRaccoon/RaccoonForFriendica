@@ -54,8 +54,24 @@ import com.livefast.eattrash.raccoonforfriendica.core.commonui.content.SettingsR
 import com.livefast.eattrash.raccoonforfriendica.core.commonui.content.TextWithCustomEmojis
 import com.livefast.eattrash.raccoonforfriendica.core.commonui.content.UserItemPlaceholder
 import com.livefast.eattrash.raccoonforfriendica.core.di.utils.LocalUiDeps
-import com.livefast.eattrash.raccoonforfriendica.core.l10n.LocalStrings
-import com.livefast.eattrash.raccoonforfriendica.core.resources.LocalResources
+import com.livefast.eattrash.raccoonforfriendica.core.resources.CoreRes
+import com.livefast.eattrash.raccoonforfriendica.core.resources.action_go_back
+import com.livefast.eattrash.raccoonforfriendica.core.resources.action_open_detail
+import com.livefast.eattrash.raccoonforfriendica.core.resources.alternate_email
+import com.livefast.eattrash.raccoonforfriendica.core.resources.arrow_back
+import com.livefast.eattrash.raccoonforfriendica.core.resources.change_circle
+import com.livefast.eattrash.raccoonforfriendica.core.resources.change_node_dialog_title
+import com.livefast.eattrash.raccoonforfriendica.core.resources.chevron_forward
+import com.livefast.eattrash.raccoonforfriendica.core.resources.info
+import com.livefast.eattrash.raccoonforfriendica.core.resources.item_other
+import com.livefast.eattrash.raccoonforfriendica.core.resources.node_info_section_contact
+import com.livefast.eattrash.raccoonforfriendica.core.resources.node_info_section_rules
+import com.livefast.eattrash.raccoonforfriendica.core.resources.node_info_title
+import com.livefast.eattrash.raccoonforfriendica.core.resources.sdk
+import com.livefast.eattrash.raccoonforfriendica.core.resources.settings_about_app_version
+import com.livefast.eattrash.raccoonforfriendica.core.resources.settings_header_general
+import com.livefast.eattrash.raccoonforfriendica.core.resources.shield
+import com.livefast.eattrash.raccoonforfriendica.core.resources.short_unavailable
 import com.livefast.eattrash.raccoonforfriendica.core.utils.compose.clickableWithoutFocus
 import com.livefast.eattrash.raccoonforfriendica.core.utils.compose.isWidthSizeClassBelow
 import com.livefast.eattrash.raccoonforfriendica.core.utils.compose.optimizedForLargeScreens
@@ -63,6 +79,8 @@ import com.livefast.eattrash.raccoonforfriendica.core.utils.safeCallSuspend
 import com.livefast.eattrash.raccoonforfriendica.domain.content.data.RuleModel
 import com.livefast.eattrash.raccoonforfriendica.domain.content.data.UserModel
 import kotlinx.coroutines.launch
+import org.jetbrains.compose.resources.stringResource
+import org.jetbrains.compose.resources.vectorResource
 
 @Composable
 @VisibleForTesting
@@ -97,7 +115,7 @@ internal fun NodeInfoScreenContent(
                 scrollBehavior = scrollBehavior,
                 title = {
                     Text(
-                        text = LocalStrings.current.nodeInfoTitle,
+                        text = stringResource(CoreRes.string.node_info_title),
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                         style = MaterialTheme.typography.titleMedium,
@@ -111,8 +129,8 @@ internal fun NodeInfoScreenContent(
                             },
                         ) {
                             Icon(
-                                imageVector = LocalResources.current.arrowBack,
-                                contentDescription = LocalStrings.current.actionGoBack,
+                                imageVector = vectorResource(CoreRes.drawable.arrow_back),
+                                contentDescription = stringResource(CoreRes.string.action_go_back),
                             )
                         }
                     }
@@ -125,8 +143,8 @@ internal fun NodeInfoScreenContent(
                             },
                         ) {
                             Icon(
-                                imageVector = LocalResources.current.changeCircle,
-                                contentDescription = LocalStrings.current.changeNodeDialogTitle,
+                                imageVector = vectorResource(CoreRes.drawable.change_circle),
+                                contentDescription = stringResource(CoreRes.string.change_node_dialog_title),
                             )
                         }
                     }
@@ -191,8 +209,8 @@ internal fun NodeInfoScreenContent(
 
                     item {
                         SettingsHeader(
-                            title = LocalStrings.current.settingsHeaderGeneral,
-                            icon = LocalResources.current.info,
+                            title = stringResource(CoreRes.string.settings_header_general),
+                            icon = vectorResource(CoreRes.drawable.info),
                         )
                     }
 
@@ -228,8 +246,8 @@ internal fun NodeInfoScreenContent(
                     if (contact != null) {
                         item {
                             SettingsHeader(
-                                title = LocalStrings.current.nodeInfoSectionContact,
-                                icon = LocalResources.current.alternateEmail,
+                                title = stringResource(CoreRes.string.node_info_section_contact),
+                                icon = vectorResource(CoreRes.drawable.alternate_email),
                             )
                             ContactUserItem(
                                 modifier =
@@ -251,8 +269,8 @@ internal fun NodeInfoScreenContent(
                     if (rules.isNotEmpty()) {
                         item {
                             SettingsHeader(
-                                title = LocalStrings.current.nodeInfoSectionRules,
-                                icon = LocalResources.current.shield,
+                                title = stringResource(CoreRes.string.node_info_section_rules),
+                                icon = vectorResource(CoreRes.drawable.shield),
                             )
                         }
                         items(rules) { rule ->
@@ -268,17 +286,17 @@ internal fun NodeInfoScreenContent(
 
                     item {
                         SettingsHeader(
-                            title = LocalStrings.current.itemOther,
-                            icon = LocalResources.current.sdk,
+                            title = stringResource(CoreRes.string.item_other),
+                            icon = vectorResource(CoreRes.drawable.sdk),
                         )
                     }
 
                     item {
                         SettingsRow(
-                            title = LocalStrings.current.settingsAboutAppVersion,
+                            title = stringResource(CoreRes.string.settings_about_app_version),
                             value =
                             uiState.info.version
-                                ?: LocalStrings.current.shortUnavailable,
+                                ?: stringResource(CoreRes.string.short_unavailable),
                         )
                     }
 
@@ -409,8 +427,8 @@ private fun ContactUserItem(
 
             Icon(
                 modifier = Modifier.size(IconSize.s),
-                imageVector = LocalResources.current.chevronForward,
-                contentDescription = LocalStrings.current.actionOpenDetail,
+                imageVector = vectorResource(CoreRes.drawable.chevron_forward),
+                contentDescription = stringResource(CoreRes.string.action_open_detail),
             )
         }
     }

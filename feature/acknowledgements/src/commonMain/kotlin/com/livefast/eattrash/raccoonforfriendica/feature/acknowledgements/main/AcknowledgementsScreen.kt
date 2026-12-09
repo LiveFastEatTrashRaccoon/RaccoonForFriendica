@@ -28,13 +28,17 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.livefast.eattrash.raccoonforfriendica.core.appearance.theme.Spacing
 import com.livefast.eattrash.raccoonforfriendica.core.appearance.theme.toWindowInsets
 import com.livefast.eattrash.raccoonforfriendica.core.di.utils.LocalUiDeps
-import com.livefast.eattrash.raccoonforfriendica.core.l10n.LocalStrings
-import com.livefast.eattrash.raccoonforfriendica.core.resources.LocalResources
+import com.livefast.eattrash.raccoonforfriendica.core.resources.CoreRes
+import com.livefast.eattrash.raccoonforfriendica.core.resources.arrow_back
+import com.livefast.eattrash.raccoonforfriendica.core.resources.message_empty_list
+import com.livefast.eattrash.raccoonforfriendica.core.resources.settings_about_acknowledgements
 import com.livefast.eattrash.raccoonforfriendica.core.utils.compose.isWidthSizeClassBelow
 import com.livefast.eattrash.raccoonforfriendica.core.utils.compose.optimizedForLargeScreens
 import com.livefast.eattrash.raccoonforfriendica.feature.acknowledgements.components.AcknowledgementItem
 import com.livefast.eattrash.raccoonforfriendica.feature.acknowledgements.components.AcknowledgementItemPlaceholder
 import dev.zacsweers.metrox.viewmodel.metroViewModel
+import org.jetbrains.compose.resources.stringResource
+import org.jetbrains.compose.resources.vectorResource
 
 @Composable
 fun AcknowledgementsScreen(
@@ -57,7 +61,7 @@ fun AcknowledgementsScreen(
                 title = {
                     Text(
                         modifier = Modifier.padding(horizontal = Spacing.s),
-                        text = LocalStrings.current.settingsAboutAcknowledgements,
+                        text = stringResource(CoreRes.string.settings_about_acknowledgements),
                         style = MaterialTheme.typography.titleMedium,
                     )
                 },
@@ -69,7 +73,7 @@ fun AcknowledgementsScreen(
                             },
                         ) {
                             Icon(
-                                imageVector = LocalResources.current.arrowBack,
+                                imageVector = vectorResource(CoreRes.drawable.arrow_back),
                                 contentDescription = null,
                             )
                         }
@@ -118,7 +122,7 @@ fun AcknowledgementsScreen(
                         Text(
                             modifier = Modifier.fillMaxWidth().padding(top = Spacing.xs),
                             textAlign = TextAlign.Center,
-                            text = LocalStrings.current.messageEmptyList,
+                            text = stringResource(CoreRes.string.message_empty_list),
                             style = MaterialTheme.typography.bodyLarge,
                             color = MaterialTheme.colorScheme.onBackground,
                         )

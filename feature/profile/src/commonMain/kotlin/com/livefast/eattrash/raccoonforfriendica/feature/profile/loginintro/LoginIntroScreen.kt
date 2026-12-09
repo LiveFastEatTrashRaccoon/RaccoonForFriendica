@@ -55,12 +55,27 @@ import com.livefast.eattrash.raccoonforfriendica.core.commonui.content.Option
 import com.livefast.eattrash.raccoonforfriendica.core.commonui.content.OptionCallback
 import com.livefast.eattrash.raccoonforfriendica.core.commonui.content.OptionId
 import com.livefast.eattrash.raccoonforfriendica.core.commonui.content.toOption
-import com.livefast.eattrash.raccoonforfriendica.core.l10n.LocalStrings
-import com.livefast.eattrash.raccoonforfriendica.core.resources.CoreResources
-import com.livefast.eattrash.raccoonforfriendica.core.resources.LocalResources
+import com.livefast.eattrash.raccoonforfriendica.core.resources.CoreRes
+import com.livefast.eattrash.raccoonforfriendica.core.resources.button_login
+import com.livefast.eattrash.raccoonforfriendica.core.resources.friendica_logo
+import com.livefast.eattrash.raccoonforfriendica.core.resources.help_me_choose_an_instance
+import com.livefast.eattrash.raccoonforfriendica.core.resources.info
+import com.livefast.eattrash.raccoonforfriendica.core.resources.item_other
+import com.livefast.eattrash.raccoonforfriendica.core.resources.login_friendica_header
+import com.livefast.eattrash.raccoonforfriendica.core.resources.login_mastodon_header
+import com.livefast.eattrash.raccoonforfriendica.core.resources.login_method_basic
+import com.livefast.eattrash.raccoonforfriendica.core.resources.login_more_info_bottom_sheet_content
+import com.livefast.eattrash.raccoonforfriendica.core.resources.login_subtitle
+import com.livefast.eattrash.raccoonforfriendica.core.resources.login_title
+import com.livefast.eattrash.raccoonforfriendica.core.resources.mastodon_logo
+import com.livefast.eattrash.raccoonforfriendica.core.resources.more_info
+import com.livefast.eattrash.raccoonforfriendica.core.resources.more_vert
 import com.livefast.eattrash.raccoonforfriendica.domain.identity.repository.LoginType
 import com.livefast.eattrash.raccoonforfriendica.domain.urlhandler.openExternally
 import dev.zacsweers.metrox.viewmodel.metroViewModel
+import org.jetbrains.compose.resources.painterResource
+import org.jetbrains.compose.resources.stringResource
+import org.jetbrains.compose.resources.vectorResource
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -80,7 +95,7 @@ fun LoginIntroScreen(modifier: Modifier = Modifier, model: LoginIntroMvi = metro
         Text(
             modifier =
             Modifier.fillMaxWidth().padding(top = Spacing.m),
-            text = LocalStrings.current.loginTitle,
+            text = stringResource(CoreRes.string.login_title),
             style = MaterialTheme.typography.titleLarge,
             color = fullColor,
         )
@@ -93,13 +108,12 @@ fun LoginIntroScreen(modifier: Modifier = Modifier, model: LoginIntroMvi = metro
                     start = Spacing.xs,
                     end = Spacing.xs,
                 ),
-            text = LocalStrings.current.loginSubtitle,
+            text = stringResource(CoreRes.string.login_subtitle),
             style = MaterialTheme.typography.bodyMedium,
             color = fullColor,
         )
         PlatformLink(
-            title = LocalStrings.current.moreInfo,
-            resources = LocalResources.current,
+            title = stringResource(CoreRes.string.more_info),
             onClick = {
                 moreInfoBottomSheetOpened = true
             },
@@ -107,8 +121,8 @@ fun LoginIntroScreen(modifier: Modifier = Modifier, model: LoginIntroMvi = metro
 
         PlatformHeader(
             modifier = Modifier.padding(top = Spacing.m),
-            title = LocalStrings.current.loginFriendicaHeader,
-            painter = LocalResources.current.friendicaLogo,
+            title = stringResource(CoreRes.string.login_friendica_header),
+            painter = painterResource(CoreRes.drawable.friendica_logo),
             onClickInfo = {
                 uriHandler.openExternally(LoginIntroLinks.ABOUT_FRIENDICA)
             },
@@ -119,12 +133,11 @@ fun LoginIntroScreen(modifier: Modifier = Modifier, model: LoginIntroMvi = metro
                 model.reduce(LoginIntroMvi.Intent.StartOauth2Flow(LoginType.Friendica))
             },
         ) {
-            Text(text = LocalStrings.current.buttonLogin)
+            Text(text = stringResource(CoreRes.string.button_login))
         }
 
         PlatformLink(
-            title = LocalStrings.current.helpMeChooseAnInstance,
-            resources = LocalResources.current,
+            title = stringResource(CoreRes.string.help_me_choose_an_instance),
             onClick = {
                 uriHandler.openExternally(LoginIntroLinks.FRIENDICA_INSTANCE_HELP)
             },
@@ -134,9 +147,9 @@ fun LoginIntroScreen(modifier: Modifier = Modifier, model: LoginIntroMvi = metro
                     CustomOptions.LegacyLogin.toOption(
                         label =
                         buildString {
-                            append(LocalStrings.current.buttonLogin)
+                            append(stringResource(CoreRes.string.button_login))
                             append(" (")
-                            append(LocalStrings.current.loginMethodBasic)
+                            append(stringResource(CoreRes.string.login_method_basic))
                             append(")")
                         },
                     )
@@ -155,8 +168,8 @@ fun LoginIntroScreen(modifier: Modifier = Modifier, model: LoginIntroMvi = metro
 
         PlatformHeader(
             modifier = Modifier.padding(top = Spacing.xs),
-            title = LocalStrings.current.loginMastodonHeader,
-            painter = LocalResources.current.mastodonLogo,
+            title = stringResource(CoreRes.string.login_mastodon_header),
+            painter = painterResource(CoreRes.drawable.mastodon_logo),
             onClickInfo = {
                 uriHandler.openExternally(LoginIntroLinks.ABOUT_MASTODON)
             },
@@ -169,11 +182,10 @@ fun LoginIntroScreen(modifier: Modifier = Modifier, model: LoginIntroMvi = metro
                 )
             },
         ) {
-            Text(text = LocalStrings.current.buttonLogin)
+            Text(text = stringResource(CoreRes.string.button_login))
         }
         PlatformLink(
-            title = LocalStrings.current.helpMeChooseAnInstance,
-            resources = LocalResources.current,
+            title = stringResource(CoreRes.string.help_me_choose_an_instance),
             onClick = {
                 uriHandler.openExternally(LoginIntroLinks.MASTODON_INSTANCE_HELP)
             },
@@ -193,14 +205,14 @@ fun LoginIntroScreen(modifier: Modifier = Modifier, model: LoginIntroMvi = metro
                 Text(
                     modifier = Modifier.fillMaxWidth(),
                     textAlign = TextAlign.Center,
-                    text = LocalStrings.current.buttonLogin,
+                    text = stringResource(CoreRes.string.button_login),
                     style = MaterialTheme.typography.titleMedium,
                     color = fullColor,
                 )
                 Spacer(modifier = Modifier.height(Spacing.s))
                 Text(
                     modifier = Modifier.fillMaxWidth().padding(horizontal = Spacing.m),
-                    text = LocalStrings.current.loginMoreInfoBottomSheetContent,
+                    text = stringResource(CoreRes.string.login_more_info_bottom_sheet_content),
                     style = MaterialTheme.typography.bodyMedium,
                     color = fullColor,
                 )
@@ -252,8 +264,8 @@ private fun PlatformHeader(
                     .padding(end = Spacing.xs)
                     .clip(CircleShape)
                     .clickable(onClick = onClickInfo),
-                imageVector = LocalResources.current.info,
-                contentDescription = LocalStrings.current.moreInfo,
+                imageVector = vectorResource(CoreRes.drawable.info),
+                contentDescription = stringResource(CoreRes.string.more_info),
             )
         }
     }
@@ -262,7 +274,6 @@ private fun PlatformHeader(
 @Composable
 private fun PlatformLink(
     title: String,
-    resources: CoreResources,
     modifier: Modifier = Modifier,
     underline: Boolean = true,
     onClick: (() -> Unit)? = null,
@@ -311,8 +322,8 @@ private fun PlatformLink(
                     },
                 ) {
                     Icon(
-                        imageVector = resources.moreVert,
-                        contentDescription = LocalStrings.current.itemOther,
+                        imageVector = vectorResource(CoreRes.drawable.more_vert),
+                        contentDescription = stringResource(CoreRes.string.item_other),
                         tint = MaterialTheme.colorScheme.onBackground.copy(ANCILLARY_TEXT_ALPHA),
                     )
                 }

@@ -47,9 +47,12 @@ import com.livefast.eattrash.raccoonforfriendica.core.commonui.components.Custom
 import com.livefast.eattrash.raccoonforfriendica.core.commonui.components.CustomProgressIndicator
 import com.livefast.eattrash.raccoonforfriendica.core.commonui.components.di.PreviewWrapper
 import com.livefast.eattrash.raccoonforfriendica.core.di.utils.LocalUiDeps
-import com.livefast.eattrash.raccoonforfriendica.core.l10n.LocalStrings
-import com.livefast.eattrash.raccoonforfriendica.core.resources.LocalResources
+import com.livefast.eattrash.raccoonforfriendica.core.resources.CoreRes
+import com.livefast.eattrash.raccoonforfriendica.core.resources.action_open_options
+import com.livefast.eattrash.raccoonforfriendica.core.resources.more_vert
 import com.livefast.eattrash.raccoonforfriendica.domain.content.data.AttachmentModel
+import org.jetbrains.compose.resources.stringResource
+import org.jetbrains.compose.resources.vectorResource
 
 @Composable
 fun AlbumImageItem(
@@ -166,8 +169,8 @@ private fun AlbumImageOptionsMenu(
         ) {
             Icon(
                 modifier = Modifier.padding(2.5.dp),
-                imageVector = LocalResources.current.moreVert,
-                contentDescription = LocalStrings.current.actionOpenOptions,
+                imageVector = vectorResource(CoreRes.drawable.more_vert),
+                contentDescription = stringResource(CoreRes.string.action_open_options),
                 tint = MaterialTheme.colorScheme.onBackground,
             )
         }

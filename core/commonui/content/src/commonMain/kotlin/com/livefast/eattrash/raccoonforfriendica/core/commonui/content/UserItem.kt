@@ -27,8 +27,10 @@ import com.livefast.eattrash.raccoonforfriendica.core.appearance.theme.IconSize
 import com.livefast.eattrash.raccoonforfriendica.core.appearance.theme.Spacing
 import com.livefast.eattrash.raccoonforfriendica.core.commonui.components.CustomImage
 import com.livefast.eattrash.raccoonforfriendica.core.commonui.components.PlaceholderImage
-import com.livefast.eattrash.raccoonforfriendica.core.l10n.LocalStrings
+import com.livefast.eattrash.raccoonforfriendica.core.resources.CoreRes
+import com.livefast.eattrash.raccoonforfriendica.core.resources.action_open_options
 import com.livefast.eattrash.raccoonforfriendica.domain.content.data.UserModel
+import org.jetbrains.compose.resources.stringResource
 
 @Composable
 fun UserItem(
@@ -105,7 +107,7 @@ fun UserItem(
             OptionsOverflowMenu(
                 options = options,
                 expanded = optionsMenuOpen,
-                contentDescription = LocalStrings.current.actionOpenOptions,
+                contentDescription = stringResource(CoreRes.string.action_open_options),
                 onToggle = { optionsMenuOpen = it },
                 onSelectOption = onSelectOption,
             )

@@ -36,12 +36,17 @@ import com.livefast.eattrash.raccoonforfriendica.core.commonui.components.Custom
 import com.livefast.eattrash.raccoonforfriendica.core.commonui.components.PlaceholderImage
 import com.livefast.eattrash.raccoonforfriendica.core.commonui.components.di.PreviewWrapper
 import com.livefast.eattrash.raccoonforfriendica.core.di.utils.LocalUiDeps
-import com.livefast.eattrash.raccoonforfriendica.core.l10n.LocalStrings
+import com.livefast.eattrash.raccoonforfriendica.core.resources.CoreRes
+import com.livefast.eattrash.raccoonforfriendica.core.resources.account_follower
+import com.livefast.eattrash.raccoonforfriendica.core.resources.account_following
+import com.livefast.eattrash.raccoonforfriendica.core.resources.edit_profile_title
 import com.livefast.eattrash.raccoonforfriendica.core.utils.compose.isWidthSizeClassEqualOrAbove
 import com.livefast.eattrash.raccoonforfriendica.domain.content.data.EmojiModel
 import com.livefast.eattrash.raccoonforfriendica.domain.content.data.NotificationStatus
 import com.livefast.eattrash.raccoonforfriendica.domain.content.data.RelationshipStatus
 import com.livefast.eattrash.raccoonforfriendica.domain.content.data.UserModel
+import org.jetbrains.compose.resources.pluralStringResource
+import org.jetbrains.compose.resources.stringResource
 
 private val USER_AVATAR_SIZE = 110.dp
 private const val DESKTOP_BANNER_ASPECT_RATIO = 4f
@@ -248,7 +253,7 @@ private fun UserHeaderFollowStats(
                     },
                 )
                 .padding(horizontal = Spacing.s),
-            text = LocalStrings.current.accountFollower(followersCount),
+            text = pluralStringResource(CoreRes.plurals.account_follower, followersCount, followersCount),
             style = MaterialTheme.typography.labelMedium,
             color = ancillaryColor,
         )
@@ -269,7 +274,7 @@ private fun UserHeaderFollowStats(
                     },
                 )
                 .padding(horizontal = Spacing.s),
-            text = LocalStrings.current.accountFollowing(followingCount),
+            text = pluralStringResource(CoreRes.plurals.account_following, followingCount, followingCount),
             style = MaterialTheme.typography.labelMedium,
             color = ancillaryColor,
         )
@@ -315,7 +320,7 @@ private fun UserHeaderActionButtons(
                     onEditClick?.invoke()
                 },
             ) {
-                Text(text = LocalStrings.current.editProfileTitle)
+                Text(text = stringResource(CoreRes.string.edit_profile_title))
             }
         }
     }

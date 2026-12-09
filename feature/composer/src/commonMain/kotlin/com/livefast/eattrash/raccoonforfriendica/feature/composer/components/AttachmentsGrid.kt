@@ -9,13 +9,14 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.unit.dp
 import com.livefast.eattrash.raccoonforfriendica.core.appearance.theme.Spacing
 import com.livefast.eattrash.raccoonforfriendica.core.commonui.content.AlbumImageItem
 import com.livefast.eattrash.raccoonforfriendica.core.commonui.content.OptionId
 import com.livefast.eattrash.raccoonforfriendica.core.commonui.content.toOption
-import com.livefast.eattrash.raccoonforfriendica.core.l10n.LocalStrings
+import com.livefast.eattrash.raccoonforfriendica.core.resources.CoreRes
+import com.livefast.eattrash.raccoonforfriendica.core.resources.create_post_attachments_section
 import com.livefast.eattrash.raccoonforfriendica.domain.content.data.AttachmentModel
+import org.jetbrains.compose.resources.stringResource
 
 @Composable
 internal fun AttachmentsGrid(
@@ -34,7 +35,7 @@ internal fun AttachmentsGrid(
     Column(modifier = modifier) {
         Text(
             modifier = Modifier.padding(Spacing.m),
-            text = LocalStrings.current.createPostAttachmentsSection,
+            text = stringResource(CoreRes.string.create_post_attachments_section),
             style = MaterialTheme.typography.titleMedium,
             color = MaterialTheme.colorScheme.onBackground,
         )

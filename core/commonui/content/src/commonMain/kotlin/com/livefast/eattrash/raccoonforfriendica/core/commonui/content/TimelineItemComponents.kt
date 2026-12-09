@@ -39,7 +39,8 @@ import com.livefast.eattrash.raccoonforfriendica.core.appearance.theme.CornerSiz
 import com.livefast.eattrash.raccoonforfriendica.core.appearance.theme.IconSize
 import com.livefast.eattrash.raccoonforfriendica.core.appearance.theme.Spacing
 import com.livefast.eattrash.raccoonforfriendica.core.commonui.components.CustomDropDown
-import com.livefast.eattrash.raccoonforfriendica.core.resources.LocalResources
+import com.livefast.eattrash.raccoonforfriendica.core.resources.CoreRes
+import com.livefast.eattrash.raccoonforfriendica.core.resources.more_vert
 import com.livefast.eattrash.raccoonforfriendica.domain.content.data.AttachmentModel
 import com.livefast.eattrash.raccoonforfriendica.domain.content.data.EmojiModel
 import com.livefast.eattrash.raccoonforfriendica.domain.content.data.MediaType
@@ -48,6 +49,7 @@ import com.livefast.eattrash.raccoonforfriendica.domain.content.data.QuoteStatus
 import com.livefast.eattrash.raccoonforfriendica.domain.content.data.TagModel
 import com.livefast.eattrash.raccoonforfriendica.domain.content.data.UserModel
 import com.livefast.eattrash.raccoonforfriendica.domain.content.data.spoilerToDisplay
+import org.jetbrains.compose.resources.vectorResource
 
 @Composable
 internal fun TimelineItemScaffold(
@@ -274,7 +276,7 @@ internal fun OptionsOverflowMenu(
         ) {
             Icon(
                 modifier = Modifier.size(IconSize.s),
-                imageVector = LocalResources.current.moreVert,
+                imageVector = vectorResource(CoreRes.drawable.more_vert),
                 contentDescription = contentDescription,
                 tint = MaterialTheme.colorScheme.onBackground,
             )

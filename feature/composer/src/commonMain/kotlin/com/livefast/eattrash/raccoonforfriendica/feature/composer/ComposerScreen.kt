@@ -77,8 +77,51 @@ import com.livefast.eattrash.raccoonforfriendica.core.commonui.content.SettingsS
 import com.livefast.eattrash.raccoonforfriendica.core.commonui.content.SpoilerTextField
 import com.livefast.eattrash.raccoonforfriendica.core.commonui.content.toOption
 import com.livefast.eattrash.raccoonforfriendica.core.di.utils.LocalUiDeps
-import com.livefast.eattrash.raccoonforfriendica.core.l10n.LocalStrings
-import com.livefast.eattrash.raccoonforfriendica.core.resources.LocalResources
+import com.livefast.eattrash.raccoonforfriendica.core.resources.CoreRes
+import com.livefast.eattrash.raccoonforfriendica.core.resources.action_add_poll
+import com.livefast.eattrash.raccoonforfriendica.core.resources.action_add_spoiler
+import com.livefast.eattrash.raccoonforfriendica.core.resources.action_add_title
+import com.livefast.eattrash.raccoonforfriendica.core.resources.action_change_markup_mode
+import com.livefast.eattrash.raccoonforfriendica.core.resources.action_go_back
+import com.livefast.eattrash.raccoonforfriendica.core.resources.action_insert_list
+import com.livefast.eattrash.raccoonforfriendica.core.resources.action_open_options
+import com.livefast.eattrash.raccoonforfriendica.core.resources.action_open_preview
+import com.livefast.eattrash.raccoonforfriendica.core.resources.action_publish_default
+import com.livefast.eattrash.raccoonforfriendica.core.resources.action_remove_poll
+import com.livefast.eattrash.raccoonforfriendica.core.resources.action_remove_spoiler
+import com.livefast.eattrash.raccoonforfriendica.core.resources.action_remove_title
+import com.livefast.eattrash.raccoonforfriendica.core.resources.action_save_draft
+import com.livefast.eattrash.raccoonforfriendica.core.resources.action_set_schedule_date
+import com.livefast.eattrash.raccoonforfriendica.core.resources.action_update_schedule_date
+import com.livefast.eattrash.raccoonforfriendica.core.resources.arrow_back
+import com.livefast.eattrash.raccoonforfriendica.core.resources.button_confirm
+import com.livefast.eattrash.raccoonforfriendica.core.resources.button_discard
+import com.livefast.eattrash.raccoonforfriendica.core.resources.button_publish_anyway
+import com.livefast.eattrash.raccoonforfriendica.core.resources.confirm_change_markup_mode
+import com.livefast.eattrash.raccoonforfriendica.core.resources.create_post_body_placeholder
+import com.livefast.eattrash.raccoonforfriendica.core.resources.create_post_spoiler_placeholder
+import com.livefast.eattrash.raccoonforfriendica.core.resources.create_post_title
+import com.livefast.eattrash.raccoonforfriendica.core.resources.create_post_title_placeholder
+import com.livefast.eattrash.raccoonforfriendica.core.resources.dialog_error_title
+import com.livefast.eattrash.raccoonforfriendica.core.resources.edit_profile_item_quote_policy
+import com.livefast.eattrash.raccoonforfriendica.core.resources.insert_emoji_title
+import com.livefast.eattrash.raccoonforfriendica.core.resources.message_alt_text_missing_error
+import com.livefast.eattrash.raccoonforfriendica.core.resources.message_are_you_sure_exit
+import com.livefast.eattrash.raccoonforfriendica.core.resources.message_character_limit_exceeded
+import com.livefast.eattrash.raccoonforfriendica.core.resources.message_generic_error
+import com.livefast.eattrash.raccoonforfriendica.core.resources.message_invalid_poll_error
+import com.livefast.eattrash.raccoonforfriendica.core.resources.message_loading_hashtags
+import com.livefast.eattrash.raccoonforfriendica.core.resources.message_loading_users
+import com.livefast.eattrash.raccoonforfriendica.core.resources.message_post_empty_text
+import com.livefast.eattrash.raccoonforfriendica.core.resources.message_post_invalid_visibility
+import com.livefast.eattrash.raccoonforfriendica.core.resources.message_reply_visibility_greater_than_parent_error
+import com.livefast.eattrash.raccoonforfriendica.core.resources.message_schedule_date_in_the_past
+import com.livefast.eattrash.raccoonforfriendica.core.resources.more_vert
+import com.livefast.eattrash.raccoonforfriendica.core.resources.post_sensitive
+import com.livefast.eattrash.raccoonforfriendica.core.resources.select_circle_dialog_title
+import com.livefast.eattrash.raccoonforfriendica.core.resources.settings_item_markup_mode
+import com.livefast.eattrash.raccoonforfriendica.core.resources.unsaved_changes_title
+import com.livefast.eattrash.raccoonforfriendica.core.resources.unsaved_draft_title
 import com.livefast.eattrash.raccoonforfriendica.core.utils.compose.optimizedForLargeScreens
 import com.livefast.eattrash.raccoonforfriendica.core.utils.compose.safeImePadding
 import com.livefast.eattrash.raccoonforfriendica.core.utils.datetime.epochMillis
@@ -121,6 +164,8 @@ import dev.zacsweers.metrox.viewmodel.metroViewModel
 import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.launch
+import org.jetbrains.compose.resources.stringResource
+import org.jetbrains.compose.resources.vectorResource
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -153,12 +198,12 @@ fun ComposerScreen(
     val canPopState by navigationCoordinator.canPop.collectAsStateWithLifecycle()
     val galleryHelper = LocalUiDeps.current.galleryHelper
     val focusManager = LocalFocusManager.current
-    val missingDataError = LocalStrings.current.messagePostEmptyText
-    val invalidVisibilityError = LocalStrings.current.messagePostInvalidVisibility
-    val characterLimitExceededError = LocalStrings.current.messageCharacterLimitExceeded
-    val pastScheduleDateError = LocalStrings.current.messageScheduleDateInThePast
-    val invalidPollError = LocalStrings.current.messageInvalidPollError
-    val genericError = LocalStrings.current.messageGenericError
+    val missingDataError = stringResource(CoreRes.string.message_post_empty_text)
+    val invalidVisibilityError = stringResource(CoreRes.string.message_post_invalid_visibility)
+    val characterLimitExceededError = stringResource(CoreRes.string.message_character_limit_exceeded)
+    val pastScheduleDateError = stringResource(CoreRes.string.message_schedule_date_in_the_past)
+    val invalidPollError = stringResource(CoreRes.string.message_invalid_poll_error)
+    val genericError = stringResource(CoreRes.string.message_generic_error)
     var imagePickerRequest by remember { mutableStateOf<ImagePickerRequest?>(null) }
     if (imagePickerRequest != null) {
         galleryHelper.getImageFromGallery { bytes ->
@@ -370,7 +415,7 @@ fun ComposerScreen(
                 scrollBehavior = scrollBehavior,
                 title = {
                     Text(
-                        text = LocalStrings.current.createPostTitle,
+                        text = stringResource(CoreRes.string.create_post_title),
                         style = MaterialTheme.typography.titleMedium,
                     )
                 },
@@ -386,8 +431,8 @@ fun ComposerScreen(
                             },
                         ) {
                             Icon(
-                                imageVector = LocalResources.current.arrowBack,
-                                contentDescription = LocalStrings.current.actionGoBack,
+                                imageVector = vectorResource(CoreRes.drawable.arrow_back),
+                                contentDescription = stringResource(CoreRes.string.action_go_back),
                             )
                         }
                     }
@@ -399,16 +444,16 @@ fun ComposerScreen(
                                 is PublicationType.Scheduled -> {
                                     this +=
                                         CustomOptions.SaveDraft.toOption(
-                                            label = LocalStrings.current.actionSaveDraft,
+                                            label = stringResource(CoreRes.string.action_save_draft),
                                         )
                                     this +=
                                         CustomOptions.ChangeSchedule.toOption(
-                                            label = LocalStrings.current.actionUpdateScheduleDate,
+                                            label = stringResource(CoreRes.string.action_update_schedule_date),
                                         )
                                     if (!isBeingEdited) {
                                         this +=
                                             CustomOptions.PublishDefault.toOption(
-                                                label = LocalStrings.current.actionPublishDefault,
+                                                label = stringResource(CoreRes.string.action_publish_default),
                                             )
                                     }
                                 }
@@ -416,22 +461,22 @@ fun ComposerScreen(
                                 PublicationType.Draft -> {
                                     this +=
                                         CustomOptions.SetSchedule.toOption(
-                                            label = LocalStrings.current.actionSetScheduleDate,
+                                            label = stringResource(CoreRes.string.action_set_schedule_date),
                                         )
                                     this +=
                                         CustomOptions.PublishDefault.toOption(
-                                            label = LocalStrings.current.actionPublishDefault,
+                                            label = stringResource(CoreRes.string.action_publish_default),
                                         )
                                 }
 
                                 PublicationType.Default -> {
                                     this +=
                                         CustomOptions.SaveDraft.toOption(
-                                            label = LocalStrings.current.actionSaveDraft,
+                                            label = stringResource(CoreRes.string.action_save_draft),
                                         )
                                     this +=
                                         CustomOptions.SetSchedule.toOption(
-                                            label = LocalStrings.current.actionSetScheduleDate,
+                                            label = stringResource(CoreRes.string.action_set_schedule_date),
                                         )
                                 }
                             }
@@ -439,14 +484,14 @@ fun ComposerScreen(
                             if (uiState.availableEmojis.isNotEmpty()) {
                                 this +=
                                     CustomOptions.InsertCustomEmoji.toOption(
-                                        label = LocalStrings.current.insertEmojiTitle,
+                                        label = stringResource(CoreRes.string.insert_emoji_title),
                                     )
                             }
 
                             if (uiState.supportsRichEditing) {
                                 this +=
                                     CustomOptions.OpenPreview.toOption(
-                                        label = LocalStrings.current.actionOpenPreview,
+                                        label = stringResource(CoreRes.string.action_open_preview),
                                     )
                             }
 
@@ -454,9 +499,9 @@ fun ComposerScreen(
                                 CustomOptions.ToggleSpoiler.toOption(
                                     label =
                                     if (uiState.hasSpoiler) {
-                                        LocalStrings.current.actionRemoveSpoiler
+                                        stringResource(CoreRes.string.action_remove_spoiler)
                                     } else {
-                                        LocalStrings.current.actionAddSpoiler
+                                        stringResource(CoreRes.string.action_add_spoiler)
                                     },
                                 )
 
@@ -465,9 +510,9 @@ fun ComposerScreen(
                                     CustomOptions.ToggleTitle.toOption(
                                         label =
                                         if (uiState.hasTitle) {
-                                            LocalStrings.current.actionRemoveTitle
+                                            stringResource(CoreRes.string.action_remove_title)
                                         } else {
-                                            LocalStrings.current.actionAddTitle
+                                            stringResource(CoreRes.string.action_add_title)
                                         },
                                     )
                             }
@@ -480,9 +525,9 @@ fun ComposerScreen(
                                     CustomOptions.TogglePoll.toOption(
                                         label =
                                         if (uiState.poll != null) {
-                                            LocalStrings.current.actionRemovePoll
+                                            stringResource(CoreRes.string.action_remove_poll)
                                         } else {
-                                            LocalStrings.current.actionAddPoll
+                                            stringResource(CoreRes.string.action_add_poll)
                                         },
                                     )
                             }
@@ -490,20 +535,20 @@ fun ComposerScreen(
                             if (uiState.supportsRichEditing) {
                                 this +=
                                     CustomOptions.InsertList.toOption(
-                                        label = LocalStrings.current.actionInsertList,
+                                        label = stringResource(CoreRes.string.action_insert_list),
                                     )
                             }
 
                             this +=
                                 CustomOptions.ChangeMarkupMode.toOption(
-                                    label = LocalStrings.current.actionChangeMarkupMode,
+                                    label = stringResource(CoreRes.string.action_change_markup_mode),
                                 )
 
                             if (uiState.quotePoliciesSupported && uiState.publicationType != PublicationType.Draft) {
                                 this +=
                                     CustomOptions.ChangeQuotePolicy.toOption(
                                         label = buildString {
-                                            append(LocalStrings.current.editProfileItemQuotePolicy)
+                                            append(stringResource(CoreRes.string.edit_profile_item_quote_policy))
                                             append(" (")
                                             append(uiState.quotePolicy.toReadableName())
                                             append(")")
@@ -524,8 +569,8 @@ fun ComposerScreen(
                             },
                         ) {
                             Icon(
-                                imageVector = LocalResources.current.moreVert,
-                                contentDescription = LocalStrings.current.actionOpenOptions,
+                                imageVector = vectorResource(CoreRes.drawable.more_vert),
+                                contentDescription = stringResource(CoreRes.string.action_open_options),
                             )
                         }
 
@@ -638,7 +683,7 @@ fun ComposerScreen(
                     SuggestionsBar(
                         suggestions = users.map { it.handle.orEmpty() },
                         loading = uiState.mentionSuggestionsLoading,
-                        loadingMessage = LocalStrings.current.messageLoadingUsers,
+                        loadingMessage = stringResource(CoreRes.string.message_loading_users),
                         onSelect = { idx ->
                             users[idx].handle?.takeIf { it.isNotEmpty() }?.also { handle ->
                                 bodyState.completeToken(ComposerTokenType.Mention, handle)
@@ -652,7 +697,7 @@ fun ComposerScreen(
                     SuggestionsBar(
                         suggestions = hashtags.map { it.name },
                         loading = uiState.hashtagSuggestionsLoading,
-                        loadingMessage = LocalStrings.current.messageLoadingHashtags,
+                        loadingMessage = stringResource(CoreRes.string.message_loading_hashtags),
                         onSelect = { idx ->
                             hashtags[idx].name.also { name ->
                                 bodyState.completeToken(ComposerTokenType.Hashtag, name)
@@ -790,7 +835,7 @@ fun ComposerScreen(
                         .onFocusChanged {
                             hasSpoilerFieldFocus = it.hasFocus
                         },
-                    hint = LocalStrings.current.createPostSpoilerPlaceholder,
+                    hint = stringResource(CoreRes.string.create_post_spoiler_placeholder),
                     textFieldState = spoilerState,
                     keyboardOptions = KeyboardOptions(
                         imeAction = ImeAction.Next,
@@ -812,7 +857,7 @@ fun ComposerScreen(
                         }.padding(top = Spacing.s, start = Spacing.xs, end = Spacing.xs)
                         .fillMaxWidth(),
                     label = {
-                        Text(text = LocalStrings.current.createPostTitlePlaceholder)
+                        Text(text = stringResource(CoreRes.string.create_post_title_placeholder))
                     },
                     lineLimits = TextFieldLineLimits.SingleLine,
                     state = titleState,
@@ -835,7 +880,7 @@ fun ComposerScreen(
                     .fillMaxWidth()
                     .height(400.dp),
                 placeholder = {
-                    Text(text = LocalStrings.current.createPostBodyPlaceholder)
+                    Text(text = stringResource(CoreRes.string.create_post_body_placeholder))
                 },
                 state = bodyState,
                 keyboardOptions = KeyboardOptions(
@@ -846,7 +891,7 @@ fun ComposerScreen(
 
             // sensitive switch
             SettingsSwitchRow(
-                title = LocalStrings.current.postSensitive,
+                title = stringResource(CoreRes.string.post_sensitive),
                 value = uiState.sensitive,
                 onValueChange = {
                     model.reduce(ComposerMvi.Intent.SetSensitive(it))
@@ -955,7 +1000,7 @@ fun ComposerScreen(
                     initialValue = SheetValue.Hidden,
                     enabledValues = setOf(SheetValue.Expanded, SheetValue.Hidden),
                 ),
-                title = LocalStrings.current.selectCircleDialogTitle,
+                title = stringResource(CoreRes.string.select_circle_dialog_title),
                 items =
                 uiState.availableCircles.map { value ->
                     CustomModalBottomSheetItem(
@@ -1069,16 +1114,16 @@ fun ComposerScreen(
             CustomConfirmDialog(
                 title =
                 if (uiState.publicationType == PublicationType.Draft) {
-                    LocalStrings.current.unsavedDraftTitle
+                    stringResource(CoreRes.string.unsaved_draft_title)
                 } else {
-                    LocalStrings.current.unsavedChangesTitle
+                    stringResource(CoreRes.string.unsaved_changes_title)
                 },
-                body = LocalStrings.current.messageAreYouSureExit,
+                body = stringResource(CoreRes.string.message_are_you_sure_exit),
                 confirmButtonLabel =
                 if (uiState.publicationType == PublicationType.Draft) {
-                    LocalStrings.current.buttonDiscard
+                    stringResource(CoreRes.string.button_discard)
                 } else {
-                    LocalStrings.current.buttonConfirm
+                    stringResource(CoreRes.string.button_confirm)
                 },
                 onClose = { confirm ->
                     confirmBackWithUnsavedChangesDialogOpen = false
@@ -1091,9 +1136,9 @@ fun ComposerScreen(
 
         if (publishWithoutAltTextCheckDialogOpen) {
             CustomConfirmDialog(
-                title = LocalStrings.current.dialogErrorTitle,
-                body = LocalStrings.current.messageAltTextMissingError,
-                confirmButtonLabel = LocalStrings.current.buttonPublishAnyway,
+                title = stringResource(CoreRes.string.dialog_error_title),
+                body = stringResource(CoreRes.string.message_alt_text_missing_error),
+                confirmButtonLabel = stringResource(CoreRes.string.button_publish_anyway),
                 onClose = { confirm ->
                     publishWithoutAltTextCheckDialogOpen = false
                     if (confirm) {
@@ -1105,9 +1150,9 @@ fun ComposerScreen(
 
         if (confirmPublishWithVisibilityGreaterThanParentDialogOpened) {
             CustomConfirmDialog(
-                title = LocalStrings.current.dialogErrorTitle,
-                body = LocalStrings.current.messageReplyVisibilityGreaterThanParentError,
-                confirmButtonLabel = LocalStrings.current.buttonPublishAnyway,
+                title = stringResource(CoreRes.string.dialog_error_title),
+                body = stringResource(CoreRes.string.message_reply_visibility_greater_than_parent_error),
+                confirmButtonLabel = stringResource(CoreRes.string.button_publish_anyway),
                 onClose = { confirm ->
                     confirmPublishWithVisibilityGreaterThanParentDialogOpened = false
                     if (confirm) {
@@ -1131,9 +1176,9 @@ fun ComposerScreen(
 
         if (confirmChangeMarkupModeDialogOpen) {
             CustomConfirmDialog(
-                title = LocalStrings.current.actionChangeMarkupMode,
-                body = LocalStrings.current.confirmChangeMarkupMode,
-                confirmButtonLabel = LocalStrings.current.buttonConfirm,
+                title = stringResource(CoreRes.string.action_change_markup_mode),
+                body = stringResource(CoreRes.string.confirm_change_markup_mode),
+                confirmButtonLabel = stringResource(CoreRes.string.button_confirm),
                 onClose = { confirm ->
                     confirmChangeMarkupModeDialogOpen = false
                     if (confirm) {
@@ -1146,7 +1191,7 @@ fun ComposerScreen(
         if (changeMarkupModeBottomSheetOpen) {
             val modes = uiState.availableMarkupModes
             CustomModalBottomSheet(
-                title = LocalStrings.current.settingsItemMarkupMode,
+                title = stringResource(CoreRes.string.settings_item_markup_mode),
                 items = modes.map { CustomModalBottomSheetItem(label = it.toReadableName()) },
                 onSelect = { index ->
                     changeMarkupModeBottomSheetOpen = false
@@ -1160,7 +1205,7 @@ fun ComposerScreen(
         if (quotePolicyBottomSheetOpen) {
             val policies = listOf(QuotePolicy.Followers, QuotePolicy.Nobody, QuotePolicy.Public)
             CustomModalBottomSheet(
-                title = LocalStrings.current.editProfileItemQuotePolicy,
+                title = stringResource(CoreRes.string.edit_profile_item_quote_policy),
                 items = policies.map { CustomModalBottomSheetItem(label = it.toReadableName()) },
                 onSelect = { index ->
                     quotePolicyBottomSheetOpen = false

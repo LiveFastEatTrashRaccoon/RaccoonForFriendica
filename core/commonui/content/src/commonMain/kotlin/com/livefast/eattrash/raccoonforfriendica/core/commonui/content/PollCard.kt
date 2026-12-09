@@ -38,13 +38,28 @@ import com.livefast.eattrash.raccoonforfriendica.core.appearance.theme.CornerSiz
 import com.livefast.eattrash.raccoonforfriendica.core.appearance.theme.IconSize
 import com.livefast.eattrash.raccoonforfriendica.core.appearance.theme.Spacing
 import com.livefast.eattrash.raccoonforfriendica.core.commonui.components.CustomProgressIndicator
-import com.livefast.eattrash.raccoonforfriendica.core.l10n.LocalStrings
-import com.livefast.eattrash.raccoonforfriendica.core.resources.LocalResources
+import com.livefast.eattrash.raccoonforfriendica.core.resources.CoreRes
+import com.livefast.eattrash.raccoonforfriendica.core.resources.action_hide_results
+import com.livefast.eattrash.raccoonforfriendica.core.resources.action_show_results
+import com.livefast.eattrash.raccoonforfriendica.core.resources.action_vote
+import com.livefast.eattrash.raccoonforfriendica.core.resources.check
+import com.livefast.eattrash.raccoonforfriendica.core.resources.date_day_short
+import com.livefast.eattrash.raccoonforfriendica.core.resources.highest_score
+import com.livefast.eattrash.raccoonforfriendica.core.resources.poll_expired
+import com.livefast.eattrash.raccoonforfriendica.core.resources.poll_expires_in
+import com.livefast.eattrash.raccoonforfriendica.core.resources.poll_vote
+import com.livefast.eattrash.raccoonforfriendica.core.resources.short_unavailable
+import com.livefast.eattrash.raccoonforfriendica.core.resources.time_hour_short
+import com.livefast.eattrash.raccoonforfriendica.core.resources.time_minute_short
+import com.livefast.eattrash.raccoonforfriendica.core.resources.time_second_short
 import com.livefast.eattrash.raccoonforfriendica.core.utils.datetime.getDurationFromNowToDate
 import com.livefast.eattrash.raccoonforfriendica.core.utils.datetime.getPrettyDuration
 import com.livefast.eattrash.raccoonforfriendica.domain.content.data.EmojiModel
 import com.livefast.eattrash.raccoonforfriendica.domain.content.data.PollModel
 import com.livefast.eattrash.raccoonforfriendica.domain.content.data.PollOptionModel
+import org.jetbrains.compose.resources.pluralStringResource
+import org.jetbrains.compose.resources.stringResource
+import org.jetbrains.compose.resources.vectorResource
 import kotlin.math.roundToInt
 
 private const val PERCENTAGE_SCALE_FACTOR = 1000
@@ -131,7 +146,7 @@ fun PollCard(
                         }
                         Text(
                             modifier = Modifier.fillMaxWidth(),
-                            text = LocalStrings.current.actionVote,
+                            text = stringResource(CoreRes.string.action_vote),
                             textAlign = TextAlign.Center,
                         )
                     }
@@ -218,8 +233,8 @@ private fun PollCardOption(
                     Modifier
                         .padding(Spacing.xxs)
                         .fillMaxSize(),
-                    imageVector = LocalResources.current.check,
-                    contentDescription = LocalStrings.current.highestScore,
+                    imageVector = vectorResource(CoreRes.drawable.check),
+                    contentDescription = stringResource(CoreRes.string.highest_score),
                 )
             }
         }
@@ -273,23 +288,23 @@ private fun PollCardFooter(
         Text(
             text =
             buildString {
-                append(LocalStrings.current.pollVote(votes))
+                append(pluralStringResource(CoreRes.plurals.poll_vote, votes, votes))
                 append(" • ")
                 if (expired) {
-                    append(LocalStrings.current.pollExpired)
+                    append(stringResource(CoreRes.string.poll_expired))
                 } else {
                     val remainingTime =
                         expirationDate
                             ?.let {
                                 getDurationFromNowToDate(it)
                             }?.getPrettyDuration(
-                                secondsLabel = LocalStrings.current.timeSecondShort,
-                                minutesLabel = LocalStrings.current.timeMinuteShort,
-                                hoursLabel = LocalStrings.current.timeHourShort,
-                                daysLabel = LocalStrings.current.dateDayShort,
+                                secondsLabel = stringResource(CoreRes.string.time_second_short),
+                                minutesLabel = stringResource(CoreRes.string.time_minute_short),
+                                hoursLabel = stringResource(CoreRes.string.time_hour_short),
+                                daysLabel = stringResource(CoreRes.string.date_day_short),
                                 finePrecision = false,
-                            ) ?: LocalStrings.current.shortUnavailable
-                    append(LocalStrings.current.pollExpiresIn)
+                            ) ?: stringResource(CoreRes.string.short_unavailable)
+                    append(stringResource(CoreRes.string.poll_expires_in))
                     append(" ")
                     append(remainingTime)
                 }
@@ -302,8 +317,8 @@ private fun PollCardFooter(
         if (!expired) {
             TwoStateButton(
                 isProminent = isShowingResults,
-                label = LocalStrings.current.actionHideResults,
-                prominentLabel = LocalStrings.current.actionShowResults,
+                label = stringResource(CoreRes.string.action_hide_results),
+                prominentLabel = stringResource(CoreRes.string.action_show_results),
                 prominentColor = MaterialTheme.colorScheme.surfaceColorAtElevation(5.dp),
                 onValueChange = onChangeShowingResults,
             )

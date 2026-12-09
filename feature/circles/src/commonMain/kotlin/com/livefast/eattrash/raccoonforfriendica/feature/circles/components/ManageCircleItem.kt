@@ -13,8 +13,11 @@ import com.livefast.eattrash.raccoonforfriendica.core.appearance.theme.IconSize
 import com.livefast.eattrash.raccoonforfriendica.core.appearance.theme.Spacing
 import com.livefast.eattrash.raccoonforfriendica.core.commonui.components.PlaceholderImage
 import com.livefast.eattrash.raccoonforfriendica.core.commonui.content.TwoStateButton
-import com.livefast.eattrash.raccoonforfriendica.core.l10n.LocalStrings
+import com.livefast.eattrash.raccoonforfriendica.core.resources.CoreRes
+import com.livefast.eattrash.raccoonforfriendica.core.resources.action_add
+import com.livefast.eattrash.raccoonforfriendica.core.resources.action_remove
 import com.livefast.eattrash.raccoonforfriendica.domain.content.data.CircleModel
+import org.jetbrains.compose.resources.stringResource
 
 @Composable
 internal fun ManageCircleItem(
@@ -47,8 +50,8 @@ internal fun ManageCircleItem(
         if (onToggleBelonging != null) {
             TwoStateButton(
                 isProminent = !belonging,
-                label = LocalStrings.current.actionRemove,
-                prominentLabel = LocalStrings.current.actionAdd,
+                label = stringResource(CoreRes.string.action_remove),
+                prominentLabel = stringResource(CoreRes.string.action_add),
                 pending = pending,
                 onValueChange = { notFollowing ->
                     onToggleBelonging(!belonging)

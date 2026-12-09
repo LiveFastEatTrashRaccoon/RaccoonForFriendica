@@ -31,9 +31,15 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import com.livefast.eattrash.raccoonforfriendica.core.appearance.theme.CornerSize
 import com.livefast.eattrash.raccoonforfriendica.core.appearance.theme.Spacing
-import com.livefast.eattrash.raccoonforfriendica.core.l10n.LocalStrings
+import com.livefast.eattrash.raccoonforfriendica.core.resources.CoreRes
+import com.livefast.eattrash.raccoonforfriendica.core.resources.button_cancel
+import com.livefast.eattrash.raccoonforfriendica.core.resources.button_confirm
+import com.livefast.eattrash.raccoonforfriendica.core.resources.circle_edit_field_name
+import com.livefast.eattrash.raccoonforfriendica.core.resources.create_circle_title
+import com.livefast.eattrash.raccoonforfriendica.core.resources.edit_circle_title
 import com.livefast.eattrash.raccoonforfriendica.core.utils.validation.toReadableMessage
 import kotlinx.coroutines.flow.drop
+import org.jetbrains.compose.resources.stringResource
 
 @Composable
 internal fun CircleEditorDialog(
@@ -70,9 +76,9 @@ internal fun CircleEditorDialog(
             Text(
                 text =
                 if (data.id == null) {
-                    LocalStrings.current.createCircleTitle
+                    stringResource(CoreRes.string.create_circle_title)
                 } else {
-                    LocalStrings.current.editCircleTitle
+                    stringResource(CoreRes.string.edit_circle_title)
                 },
                 style = MaterialTheme.typography.titleMedium,
                 color = MaterialTheme.colorScheme.onBackground,
@@ -89,7 +95,7 @@ internal fun CircleEditorDialog(
                 ),
                 label = {
                     Text(
-                        text = LocalStrings.current.circleEditFieldName,
+                        text = stringResource(CoreRes.string.circle_edit_field_name),
                         style = MaterialTheme.typography.bodyMedium,
                     )
                 },
@@ -122,14 +128,14 @@ internal fun CircleEditorDialog(
                         onClose?.invoke(false)
                     },
                 ) {
-                    Text(text = LocalStrings.current.buttonCancel)
+                    Text(text = stringResource(CoreRes.string.button_cancel))
                 }
                 Button(
                     onClick = {
                         onClose?.invoke(true)
                     },
                 ) {
-                    Text(text = LocalStrings.current.buttonConfirm)
+                    Text(text = stringResource(CoreRes.string.button_confirm))
                 }
             }
         }

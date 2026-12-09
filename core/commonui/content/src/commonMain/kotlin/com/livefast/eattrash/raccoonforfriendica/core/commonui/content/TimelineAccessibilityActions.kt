@@ -2,9 +2,23 @@ package com.livefast.eattrash.raccoonforfriendica.core.commonui.content
 
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.semantics.CustomAccessibilityAction
-import com.livefast.eattrash.raccoonforfriendica.core.l10n.LocalStrings
+import com.livefast.eattrash.raccoonforfriendica.core.resources.CoreRes
+import com.livefast.eattrash.raccoonforfriendica.core.resources.action_add_to_bookmarks
+import com.livefast.eattrash.raccoonforfriendica.core.resources.action_add_to_favorites
+import com.livefast.eattrash.raccoonforfriendica.core.resources.action_dislike
+import com.livefast.eattrash.raccoonforfriendica.core.resources.action_open_options
+import com.livefast.eattrash.raccoonforfriendica.core.resources.action_reblog
+import com.livefast.eattrash.raccoonforfriendica.core.resources.action_remove_dislike
+import com.livefast.eattrash.raccoonforfriendica.core.resources.action_remove_from_bookmarks
+import com.livefast.eattrash.raccoonforfriendica.core.resources.action_remove_from_favorites
+import com.livefast.eattrash.raccoonforfriendica.core.resources.action_reply
+import com.livefast.eattrash.raccoonforfriendica.core.resources.post_by
+import com.livefast.eattrash.raccoonforfriendica.core.resources.post_in_reply_to
+import com.livefast.eattrash.raccoonforfriendica.core.resources.post_reblogged_by
+import com.livefast.eattrash.raccoonforfriendica.core.resources.post_title
 import com.livefast.eattrash.raccoonforfriendica.domain.content.data.PostModel
 import com.livefast.eattrash.raccoonforfriendica.domain.content.data.UserModel
+import org.jetbrains.compose.resources.stringResource
 
 @Composable
 internal fun buildTimelineAccessibilityActions(
@@ -55,27 +69,27 @@ private fun buildPostInteractionActions(
     onDislike: PostCallback?,
     onBookmark: PostCallback?,
 ): List<CustomAccessibilityAction> {
-    val replyLabel = formatCountActionLabel(LocalStrings.current.actionReply, postToDisplay.replyCount)
-    val reblogLabel = formatCountActionLabel(LocalStrings.current.actionReblog, postToDisplay.reblogCount)
+    val replyLabel = formatCountActionLabel(stringResource(CoreRes.string.action_reply), postToDisplay.replyCount)
+    val reblogLabel = formatCountActionLabel(stringResource(CoreRes.string.action_reblog), postToDisplay.reblogCount)
     val favoriteBase =
         if (postToDisplay.favorite) {
-            LocalStrings.current.actionRemoveFromFavorites
+            stringResource(CoreRes.string.action_remove_from_favorites)
         } else {
-            LocalStrings.current.actionAddToFavorites
+            stringResource(CoreRes.string.action_add_to_favorites)
         }
     val favoriteLabel = formatCountActionLabel(favoriteBase, postToDisplay.favoriteCount)
     val dislikeBase =
         if (postToDisplay.disliked) {
-            LocalStrings.current.actionRemoveDislike
+            stringResource(CoreRes.string.action_remove_dislike)
         } else {
-            LocalStrings.current.actionDislike
+            stringResource(CoreRes.string.action_dislike)
         }
     val dislikeLabel = formatCountActionLabel(dislikeBase, postToDisplay.dislikesCount)
     val bookmarkLabel =
         if (postToDisplay.bookmarked) {
-            LocalStrings.current.actionRemoveFromBookmarks
+            stringResource(CoreRes.string.action_remove_from_bookmarks)
         } else {
-            LocalStrings.current.actionAddToBookmarks
+            stringResource(CoreRes.string.action_add_to_bookmarks)
         }
 
     return buildList {
@@ -96,11 +110,11 @@ private fun buildPostNavigationActions(
     onOpenUser: UserCallback?,
     onOpenOptions: (() -> Unit)?,
 ): List<CustomAccessibilityAction> {
-    val rebloggedLabel = formatUserActionLabel(rebloggedByUser, LocalStrings.current.rebloggedBy)
-    val inReplyToLabel = formatUserActionLabel(inReplyToUser, LocalStrings.current.inReplyTo)
-    val authorSuffix = "${LocalStrings.current.postTitle} ${LocalStrings.current.postBy}"
+    val rebloggedLabel = formatUserActionLabel(rebloggedByUser, stringResource(CoreRes.string.post_reblogged_by))
+    val inReplyToLabel = formatUserActionLabel(inReplyToUser, stringResource(CoreRes.string.post_in_reply_to))
+    val authorSuffix = "${stringResource(CoreRes.string.post_title)} ${stringResource(CoreRes.string.post_by)}"
     val userLabel = formatUserActionLabel(author, authorSuffix)
-    val optionsLabel = LocalStrings.current.actionOpenOptions
+    val optionsLabel = stringResource(CoreRes.string.action_open_options)
 
     return buildList {
         if (rebloggedByUser != null && onOpenUser != null) {

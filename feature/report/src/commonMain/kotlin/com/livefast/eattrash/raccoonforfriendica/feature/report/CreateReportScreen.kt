@@ -44,8 +44,20 @@ import com.livefast.eattrash.raccoonforfriendica.core.commonui.components.Progre
 import com.livefast.eattrash.raccoonforfriendica.core.commonui.content.SettingsRow
 import com.livefast.eattrash.raccoonforfriendica.core.commonui.content.SettingsSwitchRow
 import com.livefast.eattrash.raccoonforfriendica.core.di.utils.LocalUiDeps
-import com.livefast.eattrash.raccoonforfriendica.core.l10n.LocalStrings
-import com.livefast.eattrash.raccoonforfriendica.core.resources.LocalResources
+import com.livefast.eattrash.raccoonforfriendica.core.resources.CoreRes
+import com.livefast.eattrash.raccoonforfriendica.core.resources.action_go_back
+import com.livefast.eattrash.raccoonforfriendica.core.resources.action_submit
+import com.livefast.eattrash.raccoonforfriendica.core.resources.arrow_back
+import com.livefast.eattrash.raccoonforfriendica.core.resources.create_report_comment_placeholder
+import com.livefast.eattrash.raccoonforfriendica.core.resources.create_report_item_category
+import com.livefast.eattrash.raccoonforfriendica.core.resources.create_report_item_forward
+import com.livefast.eattrash.raccoonforfriendica.core.resources.create_report_item_rules
+import com.livefast.eattrash.raccoonforfriendica.core.resources.create_report_selected_rules
+import com.livefast.eattrash.raccoonforfriendica.core.resources.create_report_title_post
+import com.livefast.eattrash.raccoonforfriendica.core.resources.create_report_title_user
+import com.livefast.eattrash.raccoonforfriendica.core.resources.message_generic_error
+import com.livefast.eattrash.raccoonforfriendica.core.resources.message_missing_rules
+import com.livefast.eattrash.raccoonforfriendica.core.resources.send
 import com.livefast.eattrash.raccoonforfriendica.core.utils.compose.optimizedForLargeScreens
 import com.livefast.eattrash.raccoonforfriendica.core.utils.compose.safeImePadding
 import com.livefast.eattrash.raccoonforfriendica.domain.content.data.ReportCategory
@@ -54,6 +66,9 @@ import com.livefast.eattrash.raccoonforfriendica.feature.report.components.Selec
 import dev.zacsweers.metrox.viewmodel.assistedMetroViewModel
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.onEach
+import org.jetbrains.compose.resources.pluralStringResource
+import org.jetbrains.compose.resources.stringResource
+import org.jetbrains.compose.resources.vectorResource
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -70,8 +85,8 @@ fun CreateReportScreen(userId: String, postId: String?, modifier: Modifier = Mod
     val canPopState by navigationCoordinator.canPop.collectAsStateWithLifecycle()
     var categoryBottomSheetOpened by remember { mutableStateOf(false) }
     var ruleSelectionOpened by remember { mutableStateOf(false) }
-    val genericError = LocalStrings.current.messageGenericError
-    val missingRulesError = LocalStrings.current.messageMissingRules
+    val genericError = stringResource(CoreRes.string.message_generic_error)
+    val missingRulesError = stringResource(CoreRes.string.message_missing_rules)
 
     LaunchedEffect(model) {
         model.effects
@@ -105,9 +120,9 @@ fun CreateReportScreen(userId: String, postId: String?, modifier: Modifier = Mod
                             val author = uiState.user
                             if (author != null) {
                                 if (postId != null) {
-                                    append(LocalStrings.current.createReportTitlePost)
+                                    append(stringResource(CoreRes.string.create_report_title_post))
                                 } else {
-                                    append(LocalStrings.current.createReportTitleUser)
+                                    append(stringResource(CoreRes.string.create_report_title_user))
                                 }
                                 append(" ")
                                 append(author.handle)
@@ -124,8 +139,8 @@ fun CreateReportScreen(userId: String, postId: String?, modifier: Modifier = Mod
                             },
                         ) {
                             Icon(
-                                imageVector = LocalResources.current.arrowBack,
-                                contentDescription = LocalStrings.current.actionGoBack,
+                                imageVector = vectorResource(CoreRes.drawable.arrow_back),
+                                contentDescription = stringResource(CoreRes.string.action_go_back),
                             )
                         }
                     }
@@ -139,8 +154,8 @@ fun CreateReportScreen(userId: String, postId: String?, modifier: Modifier = Mod
                         },
                     ) {
                         Icon(
-                            imageVector = LocalResources.current.send,
-                            contentDescription = LocalStrings.current.actionSubmit,
+                            imageVector = vectorResource(CoreRes.drawable.send),
+                            contentDescription = stringResource(CoreRes.string.action_submit),
                         )
                     }
                 },
@@ -168,7 +183,7 @@ fun CreateReportScreen(userId: String, postId: String?, modifier: Modifier = Mod
         ) {
             // category
             SettingsRow(
-                title = LocalStrings.current.createReportItemCategory,
+                title = stringResource(CoreRes.string.create_report_item_category),
                 value = uiState.category.toReadableName(),
                 onTap = {
                     categoryBottomSheetOpened = true
@@ -179,8 +194,8 @@ fun CreateReportScreen(userId: String, postId: String?, modifier: Modifier = Mod
             if (uiState.category == ReportCategory.Violation) {
                 val count = uiState.violatedRuleIds.size
                 SettingsRow(
-                    title = LocalStrings.current.createReportItemRules,
-                    value = LocalStrings.current.createReportSelectedRules(count),
+                    title = stringResource(CoreRes.string.create_report_item_rules),
+                    value = pluralStringResource(CoreRes.plurals.create_report_selected_rules, count, count),
                     onTap = {
                         ruleSelectionOpened = true
                     },
@@ -199,7 +214,7 @@ fun CreateReportScreen(userId: String, postId: String?, modifier: Modifier = Mod
                     .height(300.dp),
                 placeholder = {
                     Text(
-                        text = LocalStrings.current.createReportCommentPlaceholder,
+                        text = stringResource(CoreRes.string.create_report_comment_placeholder),
                     )
                 },
                 state = textFieldState,
@@ -212,7 +227,7 @@ fun CreateReportScreen(userId: String, postId: String?, modifier: Modifier = Mod
 
             // forward switch
             SettingsSwitchRow(
-                title = LocalStrings.current.createReportItemForward,
+                title = stringResource(CoreRes.string.create_report_item_forward),
                 value = uiState.forward,
                 onValueChange = {
                     model.reduce(CreateReportMvi.Intent.ChangeForward(it))

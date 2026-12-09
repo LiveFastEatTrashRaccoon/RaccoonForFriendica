@@ -5,11 +5,9 @@ import androidx.compose.ui.platform.UriHandler
 import com.livefast.eattrash.raccoonforfriendica.core.appearance.repository.ThemeRepository
 import com.livefast.eattrash.raccoonforfriendica.core.appearance.theme.BarColorProvider
 import com.livefast.eattrash.raccoonforfriendica.core.appearance.theme.ColorSchemeProvider
-import com.livefast.eattrash.raccoonforfriendica.core.l10n.Strings
 import com.livefast.eattrash.raccoonforfriendica.core.navigation.DrawerCoordinator
 import com.livefast.eattrash.raccoonforfriendica.core.navigation.MainRouter
 import com.livefast.eattrash.raccoonforfriendica.core.navigation.NavigationCoordinator
-import com.livefast.eattrash.raccoonforfriendica.core.resources.CoreResources
 import com.livefast.eattrash.raccoonforfriendica.core.utils.appinfo.AppInfoRepository
 import com.livefast.eattrash.raccoonforfriendica.core.utils.calendar.CalendarHelper
 import com.livefast.eattrash.raccoonforfriendica.core.utils.clipboard.ClipboardHelper
@@ -47,9 +45,7 @@ class DefaultUiDeps(
     override val mainRouter: MainRouter,
     override val navigationCoordinator: NavigationCoordinator,
     override val networkStateObserver: NetworkStateObserver,
-    override val resources: CoreResources,
     override val shareHelper: ShareHelper,
-    override val strings: Strings,
     override val themeRepository: ThemeRepository,
     private val customUriHandlerFactory: CustomUriHandlerFactory,
     private val clipboardHelperFactory: ClipboardHelperFactory,

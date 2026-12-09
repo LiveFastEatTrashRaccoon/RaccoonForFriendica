@@ -57,8 +57,14 @@ import com.livefast.eattrash.raccoonforfriendica.core.commonui.components.Custom
 import com.livefast.eattrash.raccoonforfriendica.core.commonui.components.PlaceholderImage
 import com.livefast.eattrash.raccoonforfriendica.core.commonui.content.TextWithCustomEmojis
 import com.livefast.eattrash.raccoonforfriendica.core.di.utils.LocalUiDeps
-import com.livefast.eattrash.raccoonforfriendica.core.l10n.LocalStrings
-import com.livefast.eattrash.raccoonforfriendica.core.resources.LocalResources
+import com.livefast.eattrash.raccoonforfriendica.core.resources.CoreRes
+import com.livefast.eattrash.raccoonforfriendica.core.resources.action_go_back
+import com.livefast.eattrash.raccoonforfriendica.core.resources.action_submit
+import com.livefast.eattrash.raccoonforfriendica.core.resources.arrow_back
+import com.livefast.eattrash.raccoonforfriendica.core.resources.follow_required_message
+import com.livefast.eattrash.raccoonforfriendica.core.resources.message_empty_conversation
+import com.livefast.eattrash.raccoonforfriendica.core.resources.message_generic_error
+import com.livefast.eattrash.raccoonforfriendica.core.resources.send
 import com.livefast.eattrash.raccoonforfriendica.core.utils.compose.clickableWithoutFocus
 import com.livefast.eattrash.raccoonforfriendica.core.utils.compose.optimizedForLargeScreens
 import com.livefast.eattrash.raccoonforfriendica.core.utils.compose.safeImePadding
@@ -72,6 +78,8 @@ import dev.zacsweers.metrox.viewmodel.assistedMetroViewModel
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.launch
+import org.jetbrains.compose.resources.stringResource
+import org.jetbrains.compose.resources.vectorResource
 import kotlin.math.abs
 
 @Composable
@@ -92,8 +100,8 @@ fun ConversationScreen(otherUserId: String, parentUri: String, modifier: Modifie
     val lazyListState = rememberLazyListState()
     val scope = rememberCoroutineScope()
     val otherUserName = uiState.otherUser?.let { it.displayName ?: it.username }.orEmpty()
-    val genericError = LocalStrings.current.messageGenericError
-    val followRequiredMessage = LocalStrings.current.followRequiredMessage
+    val genericError = stringResource(CoreRes.string.message_generic_error)
+    val followRequiredMessage = stringResource(CoreRes.string.follow_required_message)
 
     suspend fun goBackToTop() {
         safeCallSuspend {
@@ -168,8 +176,8 @@ fun ConversationScreen(otherUserId: String, parentUri: String, modifier: Modifie
                             },
                         ) {
                             Icon(
-                                imageVector = LocalResources.current.arrowBack,
-                                contentDescription = LocalStrings.current.actionGoBack,
+                                imageVector = vectorResource(CoreRes.drawable.arrow_back),
+                                contentDescription = stringResource(CoreRes.string.action_go_back),
                             )
                         }
                     }
@@ -216,8 +224,8 @@ fun ConversationScreen(otherUserId: String, parentUri: String, modifier: Modifie
                     },
                 ) {
                     Icon(
-                        imageVector = LocalResources.current.send,
-                        contentDescription = LocalStrings.current.actionSubmit,
+                        imageVector = vectorResource(CoreRes.drawable.send),
+                        contentDescription = stringResource(CoreRes.string.action_submit),
                     )
                 }
             }
@@ -285,7 +293,7 @@ fun ConversationScreen(otherUserId: String, parentUri: String, modifier: Modifie
                             TextWithCustomEmojis(
                                 text =
                                 buildString {
-                                    append(LocalStrings.current.messageEmptyConversation)
+                                    append(stringResource(CoreRes.string.message_empty_conversation))
                                     append(" ")
                                     append(otherUserName)
                                 },

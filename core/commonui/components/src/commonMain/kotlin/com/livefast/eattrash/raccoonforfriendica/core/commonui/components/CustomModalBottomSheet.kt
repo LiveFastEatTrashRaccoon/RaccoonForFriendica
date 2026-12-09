@@ -36,9 +36,13 @@ import com.livefast.eattrash.raccoonforfriendica.core.appearance.theme.ANCILLARY
 import com.livefast.eattrash.raccoonforfriendica.core.appearance.theme.CornerSize
 import com.livefast.eattrash.raccoonforfriendica.core.appearance.theme.Spacing
 import com.livefast.eattrash.raccoonforfriendica.core.commonui.components.di.PreviewWrapper
-import com.livefast.eattrash.raccoonforfriendica.core.resources.LocalResources
+import com.livefast.eattrash.raccoonforfriendica.core.resources.CoreRes
+import com.livefast.eattrash.raccoonforfriendica.core.resources.dark_mode
+import com.livefast.eattrash.raccoonforfriendica.core.resources.dark_mode_fill
+import com.livefast.eattrash.raccoonforfriendica.core.resources.light_mode
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
+import org.jetbrains.compose.resources.vectorResource
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -176,7 +180,7 @@ private fun CustomModalBottomSheetPreview() {
                         label = "Light",
                         trailingContent = {
                             Icon(
-                                imageVector = LocalResources.current.lightMode,
+                                imageVector = vectorResource(CoreRes.drawable.light_mode),
                                 contentDescription = null,
                             )
                         },
@@ -185,7 +189,7 @@ private fun CustomModalBottomSheetPreview() {
                         label = "Dark",
                         trailingContent = {
                             Icon(
-                                imageVector = LocalResources.current.darkMode,
+                                imageVector = vectorResource(CoreRes.drawable.dark_mode),
                                 contentDescription = null,
                             )
                         },
@@ -194,7 +198,7 @@ private fun CustomModalBottomSheetPreview() {
                         label = "Black",
                         trailingContent = {
                             Icon(
-                                imageVector = LocalResources.current.darkModeFill,
+                                imageVector = vectorResource(CoreRes.drawable.dark_mode_fill),
                                 contentDescription = null,
                             )
                         },

@@ -65,9 +65,24 @@ import com.livefast.eattrash.raccoonforfriendica.core.commonui.content.TimelineI
 import com.livefast.eattrash.raccoonforfriendica.core.commonui.content.conditionalCallback
 import com.livefast.eattrash.raccoonforfriendica.core.commonui.content.toOption
 import com.livefast.eattrash.raccoonforfriendica.core.di.utils.LocalUiDeps
-import com.livefast.eattrash.raccoonforfriendica.core.l10n.LocalStrings
 import com.livefast.eattrash.raccoonforfriendica.core.navigation.BottomNavigationSection
-import com.livefast.eattrash.raccoonforfriendica.core.resources.LocalResources
+import com.livefast.eattrash.raccoonforfriendica.core.resources.CoreRes
+import com.livefast.eattrash.raccoonforfriendica.core.resources.action_add_new
+import com.livefast.eattrash.raccoonforfriendica.core.resources.action_block
+import com.livefast.eattrash.raccoonforfriendica.core.resources.action_copy_to_clipboard
+import com.livefast.eattrash.raccoonforfriendica.core.resources.action_delete
+import com.livefast.eattrash.raccoonforfriendica.core.resources.action_open_side_menu
+import com.livefast.eattrash.raccoonforfriendica.core.resources.action_shortcut
+import com.livefast.eattrash.raccoonforfriendica.core.resources.action_translate_to
+import com.livefast.eattrash.raccoonforfriendica.core.resources.add
+import com.livefast.eattrash.raccoonforfriendica.core.resources.announcements_title
+import com.livefast.eattrash.raccoonforfriendica.core.resources.button_confirm
+import com.livefast.eattrash.raccoonforfriendica.core.resources.campaign
+import com.livefast.eattrash.raccoonforfriendica.core.resources.experimental
+import com.livefast.eattrash.raccoonforfriendica.core.resources.feed_type_title
+import com.livefast.eattrash.raccoonforfriendica.core.resources.menu
+import com.livefast.eattrash.raccoonforfriendica.core.resources.message_are_you_sure_reblog
+import com.livefast.eattrash.raccoonforfriendica.core.resources.message_empty_list
 import com.livefast.eattrash.raccoonforfriendica.core.utils.compose.clickableWithoutFocus
 import com.livefast.eattrash.raccoonforfriendica.core.utils.compose.isWidthSizeClassBelow
 import com.livefast.eattrash.raccoonforfriendica.core.utils.compose.isWidthSizeClassEqualOrAbove
@@ -86,6 +101,8 @@ import com.livefast.eattrash.raccoonforfriendica.domain.urlhandler.openExternall
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.launch
+import org.jetbrains.compose.resources.stringResource
+import org.jetbrains.compose.resources.vectorResource
 import kotlin.time.Duration
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -108,7 +125,7 @@ fun TimelineScreen(
     val isFabVisible by fabNestedScrollConnection.isFabVisible.collectAsStateWithLifecycle()
     val snackbarHostState = remember { SnackbarHostState() }
     val shareHelper = LocalUiDeps.current.shareHelper
-    val copyToClipboardSuccess = LocalStrings.current.messageTextCopiedToClipboard
+    val copyToClipboardSuccess = stringResource(CoreRes.string.action_copy_to_clipboard)
     val clipboardHelper = LocalUiDeps.current.getClipboardHelper(LocalClipboard.current)
     var timelineTypeSelectorOpen by remember { mutableStateOf(false) }
     var confirmDeletePostId by remember { mutableStateOf<String?>(null) }
@@ -186,8 +203,8 @@ fun TimelineScreen(
                             },
                         ) {
                             Icon(
-                                imageVector = LocalResources.current.menu,
-                                contentDescription = LocalStrings.current.actionOpenSideMenu,
+                                imageVector = vectorResource(CoreRes.drawable.menu),
+                                contentDescription = stringResource(CoreRes.string.action_open_side_menu),
                             )
                         }
                     }
@@ -220,8 +237,8 @@ fun TimelineScreen(
                                 },
                             ) {
                                 Icon(
-                                    imageVector = LocalResources.current.campaign,
-                                    contentDescription = LocalStrings.current.announcementsTitle,
+                                    imageVector = vectorResource(CoreRes.drawable.campaign),
+                                    contentDescription = stringResource(CoreRes.string.announcements_title),
                                 )
                             }
                         }
@@ -235,8 +252,8 @@ fun TimelineScreen(
                             },
                         ) {
                             Icon(
-                                imageVector = LocalResources.current.add,
-                                contentDescription = LocalStrings.current.actionAddNew,
+                                imageVector = vectorResource(CoreRes.drawable.add),
+                                contentDescription = stringResource(CoreRes.string.action_add_new),
                             )
                         }
                     }
@@ -263,8 +280,8 @@ fun TimelineScreen(
                         },
                     ) {
                         Icon(
-                            imageVector = LocalResources.current.add,
-                            contentDescription = LocalStrings.current.actionAddNew,
+                            imageVector = vectorResource(CoreRes.drawable.add),
+                            contentDescription = stringResource(CoreRes.string.action_add_new),
                         )
                     }
                 }
@@ -324,7 +341,7 @@ fun TimelineScreen(
                     item {
                         Text(
                             modifier = Modifier.fillMaxWidth().padding(top = Spacing.m),
-                            text = LocalStrings.current.messageEmptyList,
+                            text = stringResource(CoreRes.string.message_empty_list),
                             textAlign = TextAlign.Center,
                             style = MaterialTheme.typography.bodyLarge,
                         )
@@ -453,12 +470,10 @@ fun TimelineScreen(
                                         label =
                                         buildString {
                                             append(
-                                                LocalStrings.current.actionTranslateTo(
-                                                    currentLang,
-                                                ),
+                                                stringResource(CoreRes.string.action_translate_to, currentLang),
                                             )
                                             append(" (")
-                                            append(LocalStrings.current.experimental)
+                                            append(stringResource(CoreRes.string.experimental))
                                             append(")")
                                         },
                                     )
@@ -467,7 +482,7 @@ fun TimelineScreen(
                             if (nodeName.isNotEmpty() && nodeName != uiState.currentNode) {
                                 this +=
                                     OptionId.AddShortcut.toOption(
-                                        LocalStrings.current.actionShortcut(nodeName),
+                                        stringResource(CoreRes.string.action_shortcut, nodeName),
                                     )
                             }
                             this += OptionId.OpenInBrowser.toOption()
@@ -589,7 +604,7 @@ fun TimelineScreen(
     if (timelineTypeSelectorOpen) {
         val items = uiState.availableTimelineTypes
         CustomModalBottomSheet(
-            title = LocalStrings.current.feedTypeTitle,
+            title = stringResource(CoreRes.string.feed_type_title),
             items =
             items.map {
                 CustomModalBottomSheetItem(
@@ -616,7 +631,7 @@ fun TimelineScreen(
 
     if (confirmDeletePostId != null) {
         CustomConfirmDialog(
-            title = LocalStrings.current.actionDelete,
+            title = stringResource(CoreRes.string.action_delete),
             onClose = { confirm ->
                 val postId = confirmDeletePostId.orEmpty()
                 confirmDeletePostId = null
@@ -657,7 +672,7 @@ fun TimelineScreen(
         CustomConfirmDialog(
             title =
             buildString {
-                append(LocalStrings.current.actionBlock)
+                append(stringResource(CoreRes.string.action_block))
                 val handle = creator?.handle.orEmpty()
                 if (handle.isNotEmpty()) {
                     append(" @$handle")
@@ -690,8 +705,8 @@ fun TimelineScreen(
 
     if (confirmReblogPost != null) {
         CustomConfirmDialog(
-            title = LocalStrings.current.buttonConfirm,
-            body = LocalStrings.current.messageAreYouSureReblog,
+            title = stringResource(CoreRes.string.button_confirm),
+            body = stringResource(CoreRes.string.message_are_you_sure_reblog),
             onClose = { confirm ->
                 val post = confirmReblogPost
                 confirmReblogPost = null

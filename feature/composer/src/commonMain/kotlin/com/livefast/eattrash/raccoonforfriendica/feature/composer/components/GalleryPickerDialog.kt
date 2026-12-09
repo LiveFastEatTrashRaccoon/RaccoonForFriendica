@@ -58,13 +58,19 @@ import com.livefast.eattrash.raccoonforfriendica.core.appearance.theme.Spacing
 import com.livefast.eattrash.raccoonforfriendica.core.commonui.components.CustomDropDown
 import com.livefast.eattrash.raccoonforfriendica.core.commonui.components.ListLoadingIndicator
 import com.livefast.eattrash.raccoonforfriendica.core.commonui.content.AlbumImageItem
-import com.livefast.eattrash.raccoonforfriendica.core.l10n.LocalStrings
-import com.livefast.eattrash.raccoonforfriendica.core.resources.LocalResources
+import com.livefast.eattrash.raccoonforfriendica.core.resources.CoreRes
+import com.livefast.eattrash.raccoonforfriendica.core.resources.action_open_options
+import com.livefast.eattrash.raccoonforfriendica.core.resources.arrow_drop_down
+import com.livefast.eattrash.raccoonforfriendica.core.resources.button_confirm
+import com.livefast.eattrash.raccoonforfriendica.core.resources.message_empty_album
+import com.livefast.eattrash.raccoonforfriendica.core.resources.pick_from_gallery_dialog_title
 import com.livefast.eattrash.raccoonforfriendica.core.utils.isNearTheEnd
 import com.livefast.eattrash.raccoonforfriendica.domain.content.data.AttachmentModel
 import com.livefast.eattrash.raccoonforfriendica.domain.content.data.MediaAlbumModel
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
+import org.jetbrains.compose.resources.stringResource
+import org.jetbrains.compose.resources.vectorResource
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -110,7 +116,7 @@ fun GalleryPickerDialog(
                     Text(
                         modifier = Modifier.fillMaxWidth().align(Alignment.Center),
                         textAlign = TextAlign.Center,
-                        text = LocalStrings.current.pickFromGalleryDialogTitle,
+                        text = stringResource(CoreRes.string.pick_from_gallery_dialog_title),
                         style = MaterialTheme.typography.titleMedium,
                         color = fullColor,
                     )
@@ -133,7 +139,7 @@ fun GalleryPickerDialog(
                         Text(
                             text =
                             buildString {
-                                append(LocalStrings.current.buttonConfirm)
+                                append(stringResource(CoreRes.string.button_confirm))
                                 if (selection.isNotEmpty()) {
                                     append(" (")
                                     append(selection.size)
@@ -190,8 +196,8 @@ fun GalleryPickerDialog(
                                     },
                                 ) {
                                     Icon(
-                                        imageVector = LocalResources.current.arrowDropDown,
-                                        contentDescription = LocalStrings.current.actionOpenOptions,
+                                        imageVector = vectorResource(CoreRes.drawable.arrow_drop_down),
+                                        contentDescription = stringResource(CoreRes.string.action_open_options),
                                     )
                                 }
 
@@ -228,7 +234,7 @@ fun GalleryPickerDialog(
                         item(span = StaggeredGridItemSpan.FullLine) {
                             Text(
                                 modifier = Modifier.fillMaxWidth().padding(top = Spacing.m),
-                                text = LocalStrings.current.messageEmptyAlbum,
+                                text = stringResource(CoreRes.string.message_empty_album),
                                 textAlign = TextAlign.Center,
                                 style = MaterialTheme.typography.bodyLarge,
                             )

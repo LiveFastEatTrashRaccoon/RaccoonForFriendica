@@ -31,8 +31,9 @@ import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.ui.NavDisplay
 import com.livefast.eattrash.raccoonforfriendica.bottomnavigation.BottomNavigationItem
 import com.livefast.eattrash.raccoonforfriendica.core.di.utils.LocalUiDeps
-import com.livefast.eattrash.raccoonforfriendica.core.l10n.LocalStrings
 import com.livefast.eattrash.raccoonforfriendica.core.navigation.BottomNavigationSection
+import com.livefast.eattrash.raccoonforfriendica.core.resources.CoreRes
+import com.livefast.eattrash.raccoonforfriendica.core.resources.message_confirm_exit
 import com.livefast.eattrash.raccoonforfriendica.core.utils.compose.isWidthSizeClassBelow
 import com.livefast.eattrash.raccoonforfriendica.feature.explore.ExploreMvi
 import com.livefast.eattrash.raccoonforfriendica.feature.explore.ExploreScreen
@@ -47,6 +48,7 @@ import com.livefast.eattrash.raccoonforfriendica.navigation.bottomGetEntryProvid
 import dev.zacsweers.metrox.viewmodel.metroViewModel
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.onEach
+import org.jetbrains.compose.resources.stringResource
 import kotlin.math.roundToInt
 
 @Composable
@@ -93,7 +95,7 @@ fun MainScreen(
             }
         }
     navigationCoordinator.setBottomBarScrollConnection(scrollConnection)
-    val exitMessage = LocalStrings.current.messageConfirmExit
+    val exitMessage = stringResource(CoreRes.string.message_confirm_exit)
     val backStack = rememberNavBackStack(
         configuration = BottomNavigationSection.SavedStateConfiguration,
         BottomNavigationSection.Home

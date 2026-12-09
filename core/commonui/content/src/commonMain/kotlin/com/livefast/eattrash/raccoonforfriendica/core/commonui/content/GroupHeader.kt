@@ -30,11 +30,13 @@ import com.livefast.eattrash.raccoonforfriendica.core.commonui.components.Custom
 import com.livefast.eattrash.raccoonforfriendica.core.commonui.components.PlaceholderImage
 import com.livefast.eattrash.raccoonforfriendica.core.commonui.components.di.PreviewWrapper
 import com.livefast.eattrash.raccoonforfriendica.core.di.utils.LocalUiDeps
-import com.livefast.eattrash.raccoonforfriendica.core.l10n.LocalStrings
+import com.livefast.eattrash.raccoonforfriendica.core.resources.CoreRes
+import com.livefast.eattrash.raccoonforfriendica.core.resources.account_follower
 import com.livefast.eattrash.raccoonforfriendica.domain.content.data.EmojiModel
 import com.livefast.eattrash.raccoonforfriendica.domain.content.data.NotificationStatus
 import com.livefast.eattrash.raccoonforfriendica.domain.content.data.RelationshipStatus
 import com.livefast.eattrash.raccoonforfriendica.domain.content.data.UserModel
+import org.jetbrains.compose.resources.pluralStringResource
 
 private val GROUP_AVATAR_SIZE = 50.dp
 
@@ -185,7 +187,7 @@ private fun GroupHeaderInfo(
                         Modifier
                     },
                 ),
-            text = LocalStrings.current.accountFollower(followersCount),
+            text = pluralStringResource(CoreRes.plurals.account_follower, followersCount, followersCount),
             style = MaterialTheme.typography.labelMedium,
             color = ancillaryColor,
         )

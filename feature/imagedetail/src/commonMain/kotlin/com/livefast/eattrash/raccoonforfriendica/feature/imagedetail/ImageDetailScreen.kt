@@ -37,12 +37,28 @@ import com.livefast.eattrash.raccoonforfriendica.core.commonui.components.Progre
 import com.livefast.eattrash.raccoonforfriendica.core.commonui.components.VideoPlayer
 import com.livefast.eattrash.raccoonforfriendica.core.commonui.components.ZoomableImage
 import com.livefast.eattrash.raccoonforfriendica.core.di.utils.LocalUiDeps
-import com.livefast.eattrash.raccoonforfriendica.core.l10n.LocalStrings
-import com.livefast.eattrash.raccoonforfriendica.core.resources.LocalResources
+import com.livefast.eattrash.raccoonforfriendica.core.resources.CoreRes
+import com.livefast.eattrash.raccoonforfriendica.core.resources.action_download
+import com.livefast.eattrash.raccoonforfriendica.core.resources.action_go_back
+import com.livefast.eattrash.raccoonforfriendica.core.resources.action_share
+import com.livefast.eattrash.raccoonforfriendica.core.resources.arrow_back
+import com.livefast.eattrash.raccoonforfriendica.core.resources.aspect_ratio
+import com.livefast.eattrash.raccoonforfriendica.core.resources.content_scale_fill_height
+import com.livefast.eattrash.raccoonforfriendica.core.resources.content_scale_fill_width
+import com.livefast.eattrash.raccoonforfriendica.core.resources.content_scale_fit
+import com.livefast.eattrash.raccoonforfriendica.core.resources.content_scale_title
+import com.livefast.eattrash.raccoonforfriendica.core.resources.download
+import com.livefast.eattrash.raccoonforfriendica.core.resources.message_generic_error
+import com.livefast.eattrash.raccoonforfriendica.core.resources.message_success
+import com.livefast.eattrash.raccoonforfriendica.core.resources.share
+import com.livefast.eattrash.raccoonforfriendica.core.resources.share_as_file
+import com.livefast.eattrash.raccoonforfriendica.core.resources.share_as_url
 import com.livefast.eattrash.raccoonforfriendica.core.utils.compose.optimizedForLargeScreens
 import dev.zacsweers.metrox.viewmodel.assistedMetroViewModel
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.onEach
+import org.jetbrains.compose.resources.stringResource
+import org.jetbrains.compose.resources.vectorResource
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -72,8 +88,8 @@ fun ImageDetailScreen(
         )
     var shareModeBottomSheetOpened by remember { mutableStateOf(false) }
     var scaleModeBottomSheetOpened by remember { mutableStateOf(false) }
-    val successMessage = LocalStrings.current.messageSuccess
-    val errorMessage = LocalStrings.current.messageGenericError
+    val successMessage = stringResource(CoreRes.string.message_success)
+    val errorMessage = stringResource(CoreRes.string.message_generic_error)
     val isVideo = videoIndices.contains(uiState.currentIndex)
 
     LaunchedEffect(pagerState) {
@@ -129,8 +145,8 @@ fun ImageDetailScreen(
                             },
                         ) {
                             Icon(
-                                imageVector = LocalResources.current.arrowBack,
-                                contentDescription = LocalStrings.current.actionGoBack,
+                                imageVector = vectorResource(CoreRes.drawable.arrow_back),
+                                contentDescription = stringResource(CoreRes.string.action_go_back),
                             )
                         }
                     }
@@ -142,8 +158,8 @@ fun ImageDetailScreen(
                         },
                     ) {
                         Icon(
-                            imageVector = LocalResources.current.download,
-                            contentDescription = LocalStrings.current.actionDownload,
+                            imageVector = vectorResource(CoreRes.drawable.download),
+                            contentDescription = stringResource(CoreRes.string.action_download),
                         )
                     }
                     IconButton(
@@ -152,8 +168,8 @@ fun ImageDetailScreen(
                         },
                     ) {
                         Icon(
-                            imageVector = LocalResources.current.share,
-                            contentDescription = LocalStrings.current.actionShare,
+                            imageVector = vectorResource(CoreRes.drawable.share),
+                            contentDescription = stringResource(CoreRes.string.action_share),
                         )
                     }
                     if (!isVideo) {
@@ -163,8 +179,8 @@ fun ImageDetailScreen(
                             },
                         ) {
                             Icon(
-                                imageVector = LocalResources.current.aspectRatio,
-                                contentDescription = LocalStrings.current.contentScaleTitle,
+                                imageVector = vectorResource(CoreRes.drawable.aspect_ratio),
+                                contentDescription = stringResource(CoreRes.string.content_scale_title),
                             )
                         }
                     }
@@ -232,17 +248,17 @@ fun ImageDetailScreen(
 
         if (scaleModeBottomSheetOpened) {
             CustomModalBottomSheet(
-                title = LocalStrings.current.contentScaleTitle,
+                title = stringResource(CoreRes.string.content_scale_title),
                 items =
                 listOf(
                     CustomModalBottomSheetItem(
-                        label = LocalStrings.current.contentScaleFit,
+                        label = stringResource(CoreRes.string.content_scale_fit),
                     ),
                     CustomModalBottomSheetItem(
-                        label = LocalStrings.current.contentScaleFillWidth,
+                        label = stringResource(CoreRes.string.content_scale_fill_width),
                     ),
                     CustomModalBottomSheetItem(
-                        label = LocalStrings.current.contentScaleFillHeight,
+                        label = stringResource(CoreRes.string.content_scale_fill_height),
                     ),
                 ),
                 onSelect = { index ->
@@ -264,14 +280,14 @@ fun ImageDetailScreen(
 
         if (shareModeBottomSheetOpened) {
             CustomModalBottomSheet(
-                title = LocalStrings.current.actionShare,
+                title = stringResource(CoreRes.string.action_share),
                 items =
                 listOf(
                     CustomModalBottomSheetItem(
-                        label = LocalStrings.current.shareAsUrl,
+                        label = stringResource(CoreRes.string.share_as_url),
                     ),
                     CustomModalBottomSheetItem(
-                        label = LocalStrings.current.shareAsFile,
+                        label = stringResource(CoreRes.string.share_as_file),
                     ),
                 ),
                 onSelect = { index ->

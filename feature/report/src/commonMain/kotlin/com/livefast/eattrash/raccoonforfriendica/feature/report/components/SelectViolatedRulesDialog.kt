@@ -30,8 +30,12 @@ import com.livefast.eattrash.raccoonforfriendica.core.appearance.theme.CornerSiz
 import com.livefast.eattrash.raccoonforfriendica.core.appearance.theme.IconSize
 import com.livefast.eattrash.raccoonforfriendica.core.appearance.theme.Spacing
 import com.livefast.eattrash.raccoonforfriendica.core.htmlparse.parseHtml
-import com.livefast.eattrash.raccoonforfriendica.core.l10n.LocalStrings
+import com.livefast.eattrash.raccoonforfriendica.core.resources.CoreRes
+import com.livefast.eattrash.raccoonforfriendica.core.resources.button_cancel
+import com.livefast.eattrash.raccoonforfriendica.core.resources.button_confirm
+import com.livefast.eattrash.raccoonforfriendica.core.resources.node_info_section_rules
 import com.livefast.eattrash.raccoonforfriendica.domain.content.data.RuleModel
+import org.jetbrains.compose.resources.stringResource
 
 @Composable
 fun SelectViolatedRulesDialog(
@@ -62,7 +66,7 @@ fun SelectViolatedRulesDialog(
             verticalArrangement = Arrangement.spacedBy(Spacing.xxs),
         ) {
             Text(
-                text = LocalStrings.current.nodeInfoSectionRules,
+                text = stringResource(CoreRes.string.node_info_section_rules),
                 style = MaterialTheme.typography.titleMedium,
                 color = MaterialTheme.colorScheme.onBackground,
             )
@@ -96,14 +100,14 @@ fun SelectViolatedRulesDialog(
                         onClose?.invoke(null)
                     },
                 ) {
-                    Text(text = LocalStrings.current.buttonCancel)
+                    Text(text = stringResource(CoreRes.string.button_cancel))
                 }
                 Button(
                     onClick = {
                         onClose?.invoke(selectedIds)
                     },
                 ) {
-                    Text(text = LocalStrings.current.buttonConfirm)
+                    Text(text = stringResource(CoreRes.string.button_confirm))
                 }
             }
         }

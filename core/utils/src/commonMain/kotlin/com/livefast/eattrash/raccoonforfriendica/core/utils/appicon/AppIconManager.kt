@@ -1,8 +1,11 @@
 package com.livefast.eattrash.raccoonforfriendica.core.utils.appicon
 
 import androidx.compose.runtime.Composable
-import com.livefast.eattrash.raccoonforfriendica.core.l10n.LocalStrings
+import com.livefast.eattrash.raccoonforfriendica.core.resources.CoreRes
+import com.livefast.eattrash.raccoonforfriendica.core.resources.app_icon_classical
+import com.livefast.eattrash.raccoonforfriendica.core.resources.app_icon_default
 import kotlinx.coroutines.flow.StateFlow
+import org.jetbrains.compose.resources.stringResource
 
 sealed interface AppIconVariant {
     data object Default : AppIconVariant
@@ -19,8 +22,8 @@ interface AppIconManager {
 
 @Composable
 fun AppIconVariant.toReadableName(): String = when (this) {
-    AppIconVariant.Alt -> LocalStrings.current.appIconClassical
-    AppIconVariant.Default -> LocalStrings.current.appIconDefault
+    AppIconVariant.Alt -> stringResource(CoreRes.string.app_icon_classical)
+    AppIconVariant.Default -> stringResource(CoreRes.string.app_icon_default)
 }
 
 fun AppIconVariant.toInt(): Int = when (this) {

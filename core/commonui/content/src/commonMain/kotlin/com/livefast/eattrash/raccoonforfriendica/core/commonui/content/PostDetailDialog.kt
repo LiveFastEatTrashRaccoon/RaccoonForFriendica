@@ -31,12 +31,24 @@ import com.livefast.eattrash.raccoonforfriendica.core.appearance.theme.CornerSiz
 import com.livefast.eattrash.raccoonforfriendica.core.appearance.theme.IconSize
 import com.livefast.eattrash.raccoonforfriendica.core.appearance.theme.Spacing
 import com.livefast.eattrash.raccoonforfriendica.core.htmlparse.prettifyHtml
-import com.livefast.eattrash.raccoonforfriendica.core.l10n.LocalStrings
-import com.livefast.eattrash.raccoonforfriendica.core.resources.LocalResources
+import com.livefast.eattrash.raccoonforfriendica.core.resources.CoreRes
+import com.livefast.eattrash.raccoonforfriendica.core.resources.action_view_details
+import com.livefast.eattrash.raccoonforfriendica.core.resources.arrow_circle_down
+import com.livefast.eattrash.raccoonforfriendica.core.resources.arrow_circle_up
+import com.livefast.eattrash.raccoonforfriendica.core.resources.button_close
+import com.livefast.eattrash.raccoonforfriendica.core.resources.creation_date
+import com.livefast.eattrash.raccoonforfriendica.core.resources.dislikes_count
+import com.livefast.eattrash.raccoonforfriendica.core.resources.extended_social_info_favorites
+import com.livefast.eattrash.raccoonforfriendica.core.resources.schedule
+import com.livefast.eattrash.raccoonforfriendica.core.resources.update
+import com.livefast.eattrash.raccoonforfriendica.core.resources.update_date
 import com.livefast.eattrash.raccoonforfriendica.domain.content.data.PostModel
 import com.livefast.eattrash.raccoonforfriendica.domain.content.data.Visibility
 import com.livefast.eattrash.raccoonforfriendica.domain.content.data.toIcon
 import com.livefast.eattrash.raccoonforfriendica.domain.content.data.toReadableName
+import org.jetbrains.compose.resources.pluralStringResource
+import org.jetbrains.compose.resources.stringResource
+import org.jetbrains.compose.resources.vectorResource
 
 @Composable
 fun PostDetailDialog(post: PostModel, modifier: Modifier = Modifier, onClose: (() -> Unit)? = null) {
@@ -57,7 +69,7 @@ fun PostDetailDialog(post: PostModel, modifier: Modifier = Modifier, onClose: ((
                 verticalArrangement = Arrangement.spacedBy(Spacing.xxs),
             ) {
                 Text(
-                    text = LocalStrings.current.actionViewDetails,
+                    text = stringResource(CoreRes.string.action_view_details),
                     style = MaterialTheme.typography.titleMedium,
                     color = fullColor,
                 )
@@ -79,7 +91,7 @@ fun PostDetailDialog(post: PostModel, modifier: Modifier = Modifier, onClose: ((
                             onClose?.invoke()
                         },
                     ) {
-                        Text(text = LocalStrings.current.buttonClose)
+                        Text(text = stringResource(CoreRes.string.button_close))
                     }
                 }
             }
@@ -142,8 +154,8 @@ private fun PostDetailContentList(post: PostModel, modifier: Modifier = Modifier
         if (updateDate.isNotEmpty()) {
             item {
                 PostDetailDateRow(
-                    icon = LocalResources.current.update,
-                    contentDescription = LocalStrings.current.updateDate,
+                    icon = vectorResource(CoreRes.drawable.update),
+                    contentDescription = stringResource(CoreRes.string.update_date),
                     date = updateDate,
                 )
             }
@@ -152,8 +164,8 @@ private fun PostDetailContentList(post: PostModel, modifier: Modifier = Modifier
         if (creationDate.isNotEmpty()) {
             item {
                 PostDetailDateRow(
-                    icon = LocalResources.current.schedule,
-                    contentDescription = LocalStrings.current.creationDate,
+                    icon = vectorResource(CoreRes.drawable.schedule),
+                    contentDescription = stringResource(CoreRes.string.creation_date),
                     date = creationDate,
                 )
             }
@@ -287,8 +299,12 @@ private fun PostDetailReactionsRow(favoriteCount: Int, dislikesCount: Int, modif
     ) {
         Icon(
             modifier = Modifier.size(IconSize.s),
-            imageVector = LocalResources.current.arrowCircleUp,
-            contentDescription = LocalStrings.current.extendedSocialInfoFavorites(favoriteCount),
+            imageVector = vectorResource(CoreRes.drawable.arrow_circle_up),
+            contentDescription = pluralStringResource(
+                CoreRes.plurals.extended_social_info_favorites,
+                favoriteCount,
+                favoriteCount,
+            ),
             tint = fullColor,
         )
         Text(
@@ -299,8 +315,8 @@ private fun PostDetailReactionsRow(favoriteCount: Int, dislikesCount: Int, modif
         Spacer(modifier = Modifier.weight(1f))
         Icon(
             modifier = Modifier.size(IconSize.s),
-            imageVector = LocalResources.current.arrowCircleDown,
-            contentDescription = LocalStrings.current.dislikesCount(dislikesCount),
+            imageVector = vectorResource(CoreRes.drawable.arrow_circle_down),
+            contentDescription = pluralStringResource(CoreRes.plurals.dislikes_count, dislikesCount, dislikesCount),
             tint = fullColor,
         )
         Text(

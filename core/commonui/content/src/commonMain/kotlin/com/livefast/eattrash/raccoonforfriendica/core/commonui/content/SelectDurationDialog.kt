@@ -32,8 +32,17 @@ import androidx.compose.ui.unit.dp
 import com.livefast.eattrash.raccoonforfriendica.core.appearance.theme.CornerSize
 import com.livefast.eattrash.raccoonforfriendica.core.appearance.theme.IconSize
 import com.livefast.eattrash.raccoonforfriendica.core.appearance.theme.Spacing
-import com.livefast.eattrash.raccoonforfriendica.core.l10n.LocalStrings
+import com.livefast.eattrash.raccoonforfriendica.core.resources.CoreRes
+import com.livefast.eattrash.raccoonforfriendica.core.resources.button_cancel
+import com.livefast.eattrash.raccoonforfriendica.core.resources.button_confirm
+import com.livefast.eattrash.raccoonforfriendica.core.resources.date_day_short
+import com.livefast.eattrash.raccoonforfriendica.core.resources.mute_duration_indefinite
+import com.livefast.eattrash.raccoonforfriendica.core.resources.select_duration_dialog_title
+import com.livefast.eattrash.raccoonforfriendica.core.resources.time_hour_short
+import com.livefast.eattrash.raccoonforfriendica.core.resources.time_minute_short
+import com.livefast.eattrash.raccoonforfriendica.core.resources.time_second_short
 import com.livefast.eattrash.raccoonforfriendica.core.utils.datetime.getPrettyDuration
+import org.jetbrains.compose.resources.stringResource
 import kotlin.time.Duration
 
 @Composable
@@ -59,7 +68,7 @@ fun SelectDurationDialog(
             verticalArrangement = Arrangement.spacedBy(Spacing.xxs),
         ) {
             Text(
-                text = LocalStrings.current.selectDurationDialogTitle,
+                text = stringResource(CoreRes.string.select_duration_dialog_title),
                 style = MaterialTheme.typography.titleMedium,
                 color = MaterialTheme.colorScheme.onBackground,
             )
@@ -82,13 +91,13 @@ fun SelectDurationDialog(
                         Text(
                             text =
                             if (value.isInfinite()) {
-                                LocalStrings.current.muteDurationIndefinite
+                                stringResource(CoreRes.string.mute_duration_indefinite)
                             } else {
                                 value.getPrettyDuration(
-                                    secondsLabel = LocalStrings.current.timeSecondShort,
-                                    minutesLabel = LocalStrings.current.timeMinuteShort,
-                                    hoursLabel = LocalStrings.current.timeHourShort,
-                                    daysLabel = LocalStrings.current.dateDayShort,
+                                    secondsLabel = stringResource(CoreRes.string.time_second_short),
+                                    minutesLabel = stringResource(CoreRes.string.time_minute_short),
+                                    hoursLabel = stringResource(CoreRes.string.time_hour_short),
+                                    daysLabel = stringResource(CoreRes.string.date_day_short),
                                     finePrecision = false,
                                 )
                             },
@@ -114,14 +123,14 @@ fun SelectDurationDialog(
                         onClose?.invoke(null)
                     },
                 ) {
-                    Text(text = LocalStrings.current.buttonCancel)
+                    Text(text = stringResource(CoreRes.string.button_cancel))
                 }
                 Button(
                     onClick = {
                         onClose?.invoke(currentSelection)
                     },
                 ) {
-                    Text(text = LocalStrings.current.buttonConfirm)
+                    Text(text = stringResource(CoreRes.string.button_confirm))
                 }
             }
         }

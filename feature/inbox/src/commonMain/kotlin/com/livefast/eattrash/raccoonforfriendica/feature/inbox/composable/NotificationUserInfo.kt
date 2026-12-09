@@ -32,8 +32,11 @@ import com.livefast.eattrash.raccoonforfriendica.core.commonui.content.ContentBo
 import com.livefast.eattrash.raccoonforfriendica.core.commonui.content.RelationshipStatusCallback
 import com.livefast.eattrash.raccoonforfriendica.core.commonui.content.TextWithCustomEmojis
 import com.livefast.eattrash.raccoonforfriendica.core.commonui.content.UserRelationshipButton
-import com.livefast.eattrash.raccoonforfriendica.core.l10n.LocalStrings
+import com.livefast.eattrash.raccoonforfriendica.core.resources.CoreRes
+import com.livefast.eattrash.raccoonforfriendica.core.resources.account_follower
+import com.livefast.eattrash.raccoonforfriendica.core.resources.account_following
 import com.livefast.eattrash.raccoonforfriendica.domain.content.data.UserModel
+import org.jetbrains.compose.resources.pluralStringResource
 
 @Composable
 fun NotificationUserInfo(
@@ -156,9 +159,9 @@ fun NotificationUserInfo(
             val following = user.following
             val annotatedContent =
                 buildAnnotatedString {
-                    append(LocalStrings.current.accountFollower(followers))
+                    append(pluralStringResource(CoreRes.plurals.account_follower, followers, followers))
                     append(" • ")
-                    append(LocalStrings.current.accountFollowing(following))
+                    append(pluralStringResource(CoreRes.plurals.account_following, following, following))
                 }
             Text(
                 modifier = Modifier.padding(top = Spacing.s),

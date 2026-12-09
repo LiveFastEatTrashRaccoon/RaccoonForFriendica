@@ -12,9 +12,27 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import com.livefast.eattrash.raccoonforfriendica.core.appearance.theme.Spacing
-import com.livefast.eattrash.raccoonforfriendica.core.l10n.LocalStrings
-import com.livefast.eattrash.raccoonforfriendica.core.resources.LocalResources
+import com.livefast.eattrash.raccoonforfriendica.core.resources.CoreRes
+import com.livefast.eattrash.raccoonforfriendica.core.resources.action_insert_inline_image
+import com.livefast.eattrash.raccoonforfriendica.core.resources.action_insert_link
+import com.livefast.eattrash.raccoonforfriendica.core.resources.action_submit
+import com.livefast.eattrash.raccoonforfriendica.core.resources.add_photo_alternate
+import com.livefast.eattrash.raccoonforfriendica.core.resources.camera
+import com.livefast.eattrash.raccoonforfriendica.core.resources.code
+import com.livefast.eattrash.raccoonforfriendica.core.resources.format_bold
+import com.livefast.eattrash.raccoonforfriendica.core.resources.format_italic
+import com.livefast.eattrash.raccoonforfriendica.core.resources.format_monospace
+import com.livefast.eattrash.raccoonforfriendica.core.resources.format_strikethrough
+import com.livefast.eattrash.raccoonforfriendica.core.resources.format_underlined
+import com.livefast.eattrash.raccoonforfriendica.core.resources.link
+import com.livefast.eattrash.raccoonforfriendica.core.resources.pick_from_gallery_dialog_title
+import com.livefast.eattrash.raccoonforfriendica.core.resources.save
+import com.livefast.eattrash.raccoonforfriendica.core.resources.schedule_send
+import com.livefast.eattrash.raccoonforfriendica.core.resources.send
+import com.livefast.eattrash.raccoonforfriendica.core.resources.strikethrough_s
 import com.livefast.eattrash.raccoonforfriendica.feature.composer.PublicationType
+import org.jetbrains.compose.resources.stringResource
+import org.jetbrains.compose.resources.vectorResource
 
 @Composable
 internal fun UtilsBar(
@@ -49,8 +67,8 @@ internal fun UtilsBar(
                 },
             ) {
                 Icon(
-                    imageVector = LocalResources.current.camera,
-                    contentDescription = LocalStrings.current.pickFromGalleryDialogTitle,
+                    imageVector = vectorResource(CoreRes.drawable.camera),
+                    contentDescription = stringResource(CoreRes.string.pick_from_gallery_dialog_title),
                     tint = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
@@ -62,8 +80,8 @@ internal fun UtilsBar(
                     },
                 ) {
                     Icon(
-                        imageVector = LocalResources.current.addPhotoAlternate,
-                        contentDescription = LocalStrings.current.actionInsertInlineImage,
+                        imageVector = vectorResource(CoreRes.drawable.add_photo_alternate),
+                        contentDescription = stringResource(CoreRes.string.action_insert_inline_image),
                         tint = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                 }
@@ -77,8 +95,8 @@ internal fun UtilsBar(
                     },
                 ) {
                     Icon(
-                        imageVector = LocalResources.current.link,
-                        contentDescription = LocalStrings.current.actionInsertLink,
+                        imageVector = vectorResource(CoreRes.drawable.link),
+                        contentDescription = stringResource(CoreRes.string.action_insert_link),
                         tint = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                 }
@@ -90,8 +108,8 @@ internal fun UtilsBar(
                     },
                 ) {
                     Icon(
-                        imageVector = LocalResources.current.formatBold,
-                        contentDescription = LocalStrings.current.formatBold,
+                        imageVector = vectorResource(CoreRes.drawable.format_bold),
+                        contentDescription = stringResource(CoreRes.string.format_bold),
                         tint = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                 }
@@ -103,8 +121,8 @@ internal fun UtilsBar(
                     },
                 ) {
                     Icon(
-                        imageVector = LocalResources.current.formatItalic,
-                        contentDescription = LocalStrings.current.formatItalic,
+                        imageVector = vectorResource(CoreRes.drawable.format_italic),
+                        contentDescription = stringResource(CoreRes.string.format_italic),
                         tint = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                 }
@@ -116,8 +134,8 @@ internal fun UtilsBar(
                     },
                 ) {
                     Icon(
-                        imageVector = LocalResources.current.formatUnderlined,
-                        contentDescription = LocalStrings.current.formatUnderlined,
+                        imageVector = vectorResource(CoreRes.drawable.format_underlined),
+                        contentDescription = stringResource(CoreRes.string.format_underlined),
                         tint = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                 }
@@ -129,8 +147,8 @@ internal fun UtilsBar(
                     },
                 ) {
                     Icon(
-                        imageVector = LocalResources.current.strikethroughS,
-                        contentDescription = LocalStrings.current.formatStrikethrough,
+                        imageVector = vectorResource(CoreRes.drawable.strikethrough_s),
+                        contentDescription = stringResource(CoreRes.string.format_strikethrough),
                         tint = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                 }
@@ -142,8 +160,8 @@ internal fun UtilsBar(
                     },
                 ) {
                     Icon(
-                        imageVector = LocalResources.current.code,
-                        contentDescription = LocalStrings.current.formatMonospace,
+                        imageVector = vectorResource(CoreRes.drawable.code),
+                        contentDescription = stringResource(CoreRes.string.format_monospace),
                         tint = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                 }
@@ -159,11 +177,11 @@ internal fun UtilsBar(
             Icon(
                 imageVector =
                 when (publicationType) {
-                    PublicationType.Draft -> LocalResources.current.save
-                    is PublicationType.Scheduled -> LocalResources.current.scheduleSend
-                    else -> LocalResources.current.send
+                    PublicationType.Draft -> vectorResource(CoreRes.drawable.save)
+                    is PublicationType.Scheduled -> vectorResource(CoreRes.drawable.schedule_send)
+                    else -> vectorResource(CoreRes.drawable.send)
                 },
-                contentDescription = LocalStrings.current.actionSubmit,
+                contentDescription = stringResource(CoreRes.string.action_submit),
                 tint = MaterialTheme.colorScheme.primary,
             )
         }

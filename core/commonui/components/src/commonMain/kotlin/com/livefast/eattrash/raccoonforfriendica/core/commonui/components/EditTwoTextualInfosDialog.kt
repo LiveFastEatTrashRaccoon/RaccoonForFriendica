@@ -29,12 +29,15 @@ import androidx.compose.ui.unit.dp
 import com.livefast.eattrash.raccoonforfriendica.core.appearance.theme.CornerSize
 import com.livefast.eattrash.raccoonforfriendica.core.appearance.theme.Spacing
 import com.livefast.eattrash.raccoonforfriendica.core.commonui.components.di.PreviewWrapper
-import com.livefast.eattrash.raccoonforfriendica.core.l10n.LocalStrings
+import com.livefast.eattrash.raccoonforfriendica.core.resources.CoreRes
+import com.livefast.eattrash.raccoonforfriendica.core.resources.action_edit
+import com.livefast.eattrash.raccoonforfriendica.core.resources.button_confirm
+import org.jetbrains.compose.resources.stringResource
 
 @Composable
 fun EditTwoTextualInfosDialog(
     modifier: Modifier = Modifier,
-    title: String = LocalStrings.current.actionEdit,
+    title: String = stringResource(CoreRes.string.action_edit),
     label1: String = "",
     label2: String = "",
     placeHolder1: String? = null,
@@ -172,7 +175,7 @@ private fun EditTwoTextualInfosDialogContent(
                 onClose?.invoke(textFieldState1.text.toString(), textFieldState2.text.toString())
             },
         ) {
-            Text(text = LocalStrings.current.buttonConfirm)
+            Text(text = stringResource(CoreRes.string.button_confirm))
         }
     }
 }

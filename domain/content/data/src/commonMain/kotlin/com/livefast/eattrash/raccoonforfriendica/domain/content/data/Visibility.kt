@@ -2,8 +2,21 @@ package com.livefast.eattrash.raccoonforfriendica.domain.content.data
 
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.vector.ImageVector
-import com.livefast.eattrash.raccoonforfriendica.core.l10n.LocalStrings
-import com.livefast.eattrash.raccoonforfriendica.core.resources.LocalResources
+import com.livefast.eattrash.raccoonforfriendica.core.resources.CoreRes
+import com.livefast.eattrash.raccoonforfriendica.core.resources.alternate_email
+import com.livefast.eattrash.raccoonforfriendica.core.resources.cottage
+import com.livefast.eattrash.raccoonforfriendica.core.resources.lock
+import com.livefast.eattrash.raccoonforfriendica.core.resources.lock_open
+import com.livefast.eattrash.raccoonforfriendica.core.resources.public
+import com.livefast.eattrash.raccoonforfriendica.core.resources.timeline_local
+import com.livefast.eattrash.raccoonforfriendica.core.resources.visibility_circle
+import com.livefast.eattrash.raccoonforfriendica.core.resources.visibility_direct
+import com.livefast.eattrash.raccoonforfriendica.core.resources.visibility_private
+import com.livefast.eattrash.raccoonforfriendica.core.resources.visibility_public
+import com.livefast.eattrash.raccoonforfriendica.core.resources.visibility_unlisted
+import com.livefast.eattrash.raccoonforfriendica.core.resources.workspaces_fill
+import org.jetbrains.compose.resources.stringResource
+import org.jetbrains.compose.resources.vectorResource
 
 sealed interface Visibility {
     // broadest visibility
@@ -42,42 +55,42 @@ private fun Visibility.toSortKey() = when (this) {
 
 @Composable
 fun Visibility.toIcon(): ImageVector = when (this) {
-    Visibility.Direct -> LocalResources.current.alternateEmail
-    Visibility.Private -> LocalResources.current.lock
-    Visibility.Public -> LocalResources.current.public
-    Visibility.LocalPublic -> LocalResources.current.cottage
-    Visibility.Unlisted -> LocalResources.current.lockOpen
-    Visibility.LocalUnlisted -> LocalResources.current.cottage
-    is Visibility.Circle -> LocalResources.current.workspacesFill
+    Visibility.Direct -> vectorResource(CoreRes.drawable.alternate_email)
+    Visibility.Private -> vectorResource(CoreRes.drawable.lock)
+    Visibility.Public -> vectorResource(CoreRes.drawable.public)
+    Visibility.LocalPublic -> vectorResource(CoreRes.drawable.cottage)
+    Visibility.Unlisted -> vectorResource(CoreRes.drawable.lock_open)
+    Visibility.LocalUnlisted -> vectorResource(CoreRes.drawable.cottage)
+    is Visibility.Circle -> vectorResource(CoreRes.drawable.workspaces_fill)
 }
 
 @Composable
 fun Visibility.toReadableName(): String = when (this) {
-    Visibility.Direct -> LocalStrings.current.visibilityDirect
+    Visibility.Direct -> stringResource(CoreRes.string.visibility_direct)
 
-    Visibility.Private -> LocalStrings.current.visibilityPrivate
+    Visibility.Private -> stringResource(CoreRes.string.visibility_private)
 
-    Visibility.Public -> LocalStrings.current.visibilityPublic
+    Visibility.Public -> stringResource(CoreRes.string.visibility_public)
 
     Visibility.LocalPublic ->
         buildString {
-            append(LocalStrings.current.timelineLocal)
+            append(stringResource(CoreRes.string.timeline_local))
             append(" (")
-            append(LocalStrings.current.visibilityPublic)
+            append(stringResource(CoreRes.string.visibility_public))
             append(")")
         }
 
-    Visibility.Unlisted -> LocalStrings.current.visibilityUnlisted
+    Visibility.Unlisted -> stringResource(CoreRes.string.visibility_unlisted)
 
     Visibility.LocalUnlisted ->
         buildString {
-            append(LocalStrings.current.timelineLocal)
+            append(stringResource(CoreRes.string.timeline_local))
             append(" (")
-            append(LocalStrings.current.visibilityUnlisted)
+            append(stringResource(CoreRes.string.visibility_unlisted))
             append(")")
         }
 
-    is Visibility.Circle -> name ?: LocalStrings.current.visibilityCircle
+    is Visibility.Circle -> name ?: stringResource(CoreRes.string.visibility_circle)
 }
 
 fun Visibility.toInt() = when (this) {

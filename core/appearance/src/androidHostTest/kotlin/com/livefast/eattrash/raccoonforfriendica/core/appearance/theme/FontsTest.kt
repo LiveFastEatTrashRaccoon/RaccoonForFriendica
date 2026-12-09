@@ -1,14 +1,11 @@
 package com.livefast.eattrash.raccoonforfriendica.core.appearance.theme
 
 import androidx.compose.material3.Typography
-import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
 import com.livefast.eattrash.raccoonforfriendica.core.appearance.data.UiFontFamily
-import com.livefast.eattrash.raccoonforfriendica.core.resources.DefaultCoreResources
-import com.livefast.eattrash.raccoonforfriendica.core.resources.LocalResources
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -28,9 +25,7 @@ class FontsTest {
         var typography: Typography? = null
 
         composeTestRule.setContent {
-            CompositionLocalProvider(LocalResources provides DefaultCoreResources()) {
-                typography = UiFontFamily.Default.toTypography()
-            }
+            typography = UiFontFamily.Default.toTypography()
         }
         composeTestRule.waitForIdle()
 
@@ -56,15 +51,13 @@ class FontsTest {
         val expectedFamilies = mutableMapOf<UiFontFamily, FontFamily>()
 
         composeTestRule.setContent {
-            CompositionLocalProvider(LocalResources provides DefaultCoreResources()) {
-                val resources = LocalResources.current
-                expectedFamilies[UiFontFamily.AtkinsonHyperlegible] = resources.atkinsonHyperlegible
-                expectedFamilies[UiFontFamily.Exo2] = resources.exo2
-                expectedFamilies[UiFontFamily.NotoSans] = resources.notoSans
+            expectedFamilies[UiFontFamily.AtkinsonHyperlegible] =
+                UiFontFamily.AtkinsonHyperlegible.toComposeFontFamily()
+            expectedFamilies[UiFontFamily.Exo2] = UiFontFamily.Exo2.toComposeFontFamily()
+            expectedFamilies[UiFontFamily.NotoSans] = UiFontFamily.NotoSans.toComposeFontFamily()
 
-                expectedFamilies.keys.forEach { family ->
-                    actual[family] = family.toTypography()
-                }
+            expectedFamilies.keys.forEach { family ->
+                actual[family] = family.toTypography()
             }
         }
         composeTestRule.waitForIdle()

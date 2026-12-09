@@ -42,8 +42,18 @@ import com.livefast.eattrash.raccoonforfriendica.core.appearance.theme.Spacing
 import com.livefast.eattrash.raccoonforfriendica.core.appearance.theme.toWindowInsets
 import com.livefast.eattrash.raccoonforfriendica.core.commonui.components.ProgressHud
 import com.livefast.eattrash.raccoonforfriendica.core.di.utils.LocalUiDeps
-import com.livefast.eattrash.raccoonforfriendica.core.l10n.LocalStrings
-import com.livefast.eattrash.raccoonforfriendica.core.resources.LocalResources
+import com.livefast.eattrash.raccoonforfriendica.core.resources.CoreRes
+import com.livefast.eattrash.raccoonforfriendica.core.resources.action_clear
+import com.livefast.eattrash.raccoonforfriendica.core.resources.action_go_back
+import com.livefast.eattrash.raccoonforfriendica.core.resources.action_submit
+import com.livefast.eattrash.raccoonforfriendica.core.resources.arrow_back
+import com.livefast.eattrash.raccoonforfriendica.core.resources.cancel
+import com.livefast.eattrash.raccoonforfriendica.core.resources.message_generic_error
+import com.livefast.eattrash.raccoonforfriendica.core.resources.send
+import com.livefast.eattrash.raccoonforfriendica.core.resources.settings_about_report_issue
+import com.livefast.eattrash.raccoonforfriendica.core.resources.user_feedback_comment_placeholder
+import com.livefast.eattrash.raccoonforfriendica.core.resources.user_feedback_field_comment
+import com.livefast.eattrash.raccoonforfriendica.core.resources.user_feedback_field_email
 import com.livefast.eattrash.raccoonforfriendica.core.utils.compose.optimizedForLargeScreens
 import com.livefast.eattrash.raccoonforfriendica.core.utils.compose.safeImePadding
 import com.livefast.eattrash.raccoonforfriendica.core.utils.validation.toReadableMessage
@@ -51,6 +61,8 @@ import dev.zacsweers.metrox.viewmodel.metroViewModel
 import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.onEach
+import org.jetbrains.compose.resources.stringResource
+import org.jetbrains.compose.resources.vectorResource
 
 @Composable
 fun UserFeedbackScreen(
@@ -65,7 +77,7 @@ fun UserFeedbackScreen(
     val commentState = rememberTextFieldState()
     val navigationCoordinator = LocalUiDeps.current.navigationCoordinator
     val canPopState by navigationCoordinator.canPop.collectAsStateWithLifecycle()
-    val genericError = LocalStrings.current.messageGenericError
+    val genericError = stringResource(CoreRes.string.message_generic_error)
 
     LaunchedEffect(model) {
         model.effects
@@ -103,7 +115,7 @@ fun UserFeedbackScreen(
                 scrollBehavior = scrollBehavior,
                 title = {
                     Text(
-                        text = LocalStrings.current.settingsAboutReportIssue,
+                        text = stringResource(CoreRes.string.settings_about_report_issue),
                         style = MaterialTheme.typography.titleMedium,
                     )
                 },
@@ -115,8 +127,8 @@ fun UserFeedbackScreen(
                             },
                         ) {
                             Icon(
-                                imageVector = LocalResources.current.arrowBack,
-                                contentDescription = LocalStrings.current.actionGoBack,
+                                imageVector = vectorResource(CoreRes.drawable.arrow_back),
+                                contentDescription = stringResource(CoreRes.string.action_go_back),
                             )
                         }
                     }
@@ -128,8 +140,8 @@ fun UserFeedbackScreen(
                         },
                     ) {
                         Icon(
-                            imageVector = LocalResources.current.send,
-                            contentDescription = LocalStrings.current.actionSubmit,
+                            imageVector = vectorResource(CoreRes.drawable.send),
+                            contentDescription = stringResource(CoreRes.string.action_submit),
                         )
                     }
                 },
@@ -166,7 +178,7 @@ fun UserFeedbackScreen(
             OutlinedTextField(
                 modifier = Modifier.fillMaxWidth(),
                 label = {
-                    Text(text = LocalStrings.current.userFeedbackFieldEmail)
+                    Text(text = stringResource(CoreRes.string.user_feedback_field_email))
                 },
                 state = emailTextState,
                 lineLimits = TextFieldLineLimits.SingleLine,
@@ -194,8 +206,8 @@ fun UserFeedbackScreen(
                             },
                         ) {
                             Icon(
-                                imageVector = LocalResources.current.cancel,
-                                contentDescription = LocalStrings.current.actionClear,
+                                imageVector = vectorResource(CoreRes.drawable.cancel),
+                                contentDescription = stringResource(CoreRes.string.action_clear),
                             )
                         }
                     }
@@ -205,7 +217,7 @@ fun UserFeedbackScreen(
             OutlinedTextField(
                 modifier = Modifier.fillMaxWidth().height(300.dp),
                 label = {
-                    Text(text = LocalStrings.current.userFeedbackFieldComment)
+                    Text(text = stringResource(CoreRes.string.user_feedback_field_comment))
                 },
                 state = commentState,
                 isError = uiState.commentError != null,
@@ -215,7 +227,7 @@ fun UserFeedbackScreen(
                 ),
                 placeholder = {
                     Text(
-                        text = LocalStrings.current.userFeedbackCommentPlaceholder,
+                        text = stringResource(CoreRes.string.user_feedback_comment_placeholder),
                     )
                 },
                 supportingText = {

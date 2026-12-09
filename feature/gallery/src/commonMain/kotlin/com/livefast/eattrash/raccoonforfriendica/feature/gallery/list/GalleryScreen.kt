@@ -49,8 +49,17 @@ import com.livefast.eattrash.raccoonforfriendica.core.commonui.content.OptionId
 import com.livefast.eattrash.raccoonforfriendica.core.commonui.content.TimelineDivider
 import com.livefast.eattrash.raccoonforfriendica.core.commonui.content.toOption
 import com.livefast.eattrash.raccoonforfriendica.core.di.utils.LocalUiDeps
-import com.livefast.eattrash.raccoonforfriendica.core.l10n.LocalStrings
-import com.livefast.eattrash.raccoonforfriendica.core.resources.LocalResources
+import com.livefast.eattrash.raccoonforfriendica.core.resources.CoreRes
+import com.livefast.eattrash.raccoonforfriendica.core.resources.action_add_new
+import com.livefast.eattrash.raccoonforfriendica.core.resources.action_delete
+import com.livefast.eattrash.raccoonforfriendica.core.resources.action_edit
+import com.livefast.eattrash.raccoonforfriendica.core.resources.action_go_back
+import com.livefast.eattrash.raccoonforfriendica.core.resources.add
+import com.livefast.eattrash.raccoonforfriendica.core.resources.arrow_back
+import com.livefast.eattrash.raccoonforfriendica.core.resources.gallery_field_album_name
+import com.livefast.eattrash.raccoonforfriendica.core.resources.gallery_title
+import com.livefast.eattrash.raccoonforfriendica.core.resources.message_empty_list
+import com.livefast.eattrash.raccoonforfriendica.core.resources.message_generic_error
 import com.livefast.eattrash.raccoonforfriendica.core.utils.compose.clickableWithoutFocus
 import com.livefast.eattrash.raccoonforfriendica.core.utils.compose.isWidthSizeClassBelow
 import com.livefast.eattrash.raccoonforfriendica.core.utils.compose.isWidthSizeClassEqualOrAbove
@@ -61,6 +70,8 @@ import com.livefast.eattrash.raccoonforfriendica.feature.gallery.components.Medi
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.launch
+import org.jetbrains.compose.resources.stringResource
+import org.jetbrains.compose.resources.vectorResource
 
 @Composable
 fun GalleryScreen(model: GalleryMvi, modifier: Modifier = Modifier) {
@@ -75,7 +86,7 @@ fun GalleryScreen(model: GalleryMvi, modifier: Modifier = Modifier) {
     val fabNestedScrollConnection = LocalUiDeps.current.fabNestedScrollConnection
     val isFabVisible by fabNestedScrollConnection.isFabVisible.collectAsStateWithLifecycle()
     val scope = rememberCoroutineScope()
-    val genericError = LocalStrings.current.messageGenericError
+    val genericError = stringResource(CoreRes.string.message_generic_error)
     var createDialogOpened by remember { mutableStateOf(false) }
     var albumToEditName by remember { mutableStateOf<String?>(null) }
     var albumToDeleteName by remember { mutableStateOf<String?>(null) }
@@ -109,7 +120,7 @@ fun GalleryScreen(model: GalleryMvi, modifier: Modifier = Modifier) {
                 scrollBehavior = scrollBehavior,
                 title = {
                     Text(
-                        text = LocalStrings.current.galleryTitle,
+                        text = stringResource(CoreRes.string.gallery_title),
                         style = MaterialTheme.typography.titleMedium,
                     )
                 },
@@ -121,8 +132,8 @@ fun GalleryScreen(model: GalleryMvi, modifier: Modifier = Modifier) {
                             },
                         ) {
                             Icon(
-                                imageVector = LocalResources.current.arrowBack,
-                                contentDescription = LocalStrings.current.actionGoBack,
+                                imageVector = vectorResource(CoreRes.drawable.arrow_back),
+                                contentDescription = stringResource(CoreRes.string.action_go_back),
                             )
                         }
                     }
@@ -137,8 +148,8 @@ fun GalleryScreen(model: GalleryMvi, modifier: Modifier = Modifier) {
                             },
                         ) {
                             Icon(
-                                imageVector = LocalResources.current.add,
-                                contentDescription = LocalStrings.current.actionAddNew,
+                                imageVector = vectorResource(CoreRes.drawable.add),
+                                contentDescription = stringResource(CoreRes.string.action_add_new),
                             )
                         }
                     }
@@ -174,8 +185,8 @@ fun GalleryScreen(model: GalleryMvi, modifier: Modifier = Modifier) {
                     },
                 ) {
                     Icon(
-                        imageVector = LocalResources.current.add,
-                        contentDescription = LocalStrings.current.actionAddNew,
+                        imageVector = vectorResource(CoreRes.drawable.add),
+                        contentDescription = stringResource(CoreRes.string.action_add_new),
                     )
                 }
             }
@@ -216,7 +227,7 @@ fun GalleryScreen(model: GalleryMvi, modifier: Modifier = Modifier) {
                     item {
                         Text(
                             modifier = Modifier.fillMaxWidth().padding(top = Spacing.m),
-                            text = LocalStrings.current.messageEmptyList,
+                            text = stringResource(CoreRes.string.message_empty_list),
                             textAlign = TextAlign.Center,
                             style = MaterialTheme.typography.bodyLarge,
                         )
@@ -281,8 +292,8 @@ fun GalleryScreen(model: GalleryMvi, modifier: Modifier = Modifier) {
 
     if (createDialogOpened) {
         EditTextualInfoDialog(
-            title = LocalStrings.current.actionAddNew,
-            label = LocalStrings.current.galleryFieldAlbumName,
+            title = stringResource(CoreRes.string.action_add_new),
+            label = stringResource(CoreRes.string.gallery_field_album_name),
             onClose = { name ->
                 createDialogOpened = false
                 if (!name.isNullOrBlank()) {
@@ -294,8 +305,8 @@ fun GalleryScreen(model: GalleryMvi, modifier: Modifier = Modifier) {
     if (albumToEditName != null) {
         val oldName = albumToEditName.orEmpty()
         EditTextualInfoDialog(
-            title = LocalStrings.current.actionEdit,
-            label = LocalStrings.current.galleryFieldAlbumName,
+            title = stringResource(CoreRes.string.action_edit),
+            label = stringResource(CoreRes.string.gallery_field_album_name),
             value = oldName,
             onClose = { newName ->
                 albumToEditName = null
@@ -312,7 +323,7 @@ fun GalleryScreen(model: GalleryMvi, modifier: Modifier = Modifier) {
     }
     if (albumToDeleteName != null) {
         CustomConfirmDialog(
-            title = LocalStrings.current.actionDelete,
+            title = stringResource(CoreRes.string.action_delete),
             onClose = { confirm ->
                 val albumName = albumToDeleteName
                 albumToDeleteName = null

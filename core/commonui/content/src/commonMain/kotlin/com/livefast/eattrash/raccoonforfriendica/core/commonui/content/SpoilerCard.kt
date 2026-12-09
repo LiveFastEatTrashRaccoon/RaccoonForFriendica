@@ -28,7 +28,10 @@ import com.livefast.eattrash.raccoonforfriendica.core.appearance.theme.ANCILLARY
 import com.livefast.eattrash.raccoonforfriendica.core.appearance.theme.CornerSize
 import com.livefast.eattrash.raccoonforfriendica.core.appearance.theme.Spacing
 import com.livefast.eattrash.raccoonforfriendica.core.htmlparse.parseHtml
-import com.livefast.eattrash.raccoonforfriendica.core.l10n.LocalStrings
+import com.livefast.eattrash.raccoonforfriendica.core.resources.CoreRes
+import com.livefast.eattrash.raccoonforfriendica.core.resources.action_hide_content
+import com.livefast.eattrash.raccoonforfriendica.core.resources.action_reveal_content
+import org.jetbrains.compose.resources.stringResource
 
 @Composable
 fun SpoilerCard(
@@ -91,9 +94,9 @@ fun SpoilerCard(
             Text(
                 text =
                 if (active) {
-                    LocalStrings.current.actionHideContent
+                    stringResource(CoreRes.string.action_hide_content)
                 } else {
-                    LocalStrings.current.actionRevealContent
+                    stringResource(CoreRes.string.action_reveal_content)
                 },
                 style = MaterialTheme.typography.labelMedium.copy(color = ancillaryColor),
             )

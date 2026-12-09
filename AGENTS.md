@@ -31,7 +31,7 @@ compilation (`./gradlew :androidApp:compileDebugSources :desktopApp:compileKotli
 - **Entry points**: `:androidApp` (`MainActivity`), `:desktopApp` (`main()`), and `iosApp` (Xcode
   project). All depend on `:shared` (provides `App`, iOS `MainViewController`, and the iOS umbrella
   framework).
-- **Core (`:core:*`)**: infrastructure layer (Compose utilities, Ktor, Room, l10n, navigation,
+- **Core (`:core:*`)**: infrastructure layer (Compose utilities, Ktor, Room, resources, navigation,
   etc.).
   May depend on external libraries and other core modules without cycles.
 - **Domain (`:domain:*`)**: business logic and models. May depend on core modules and other domain
@@ -82,11 +82,13 @@ implementation is required for testability because Mokkery only mocks interfaces
 
 ## UI & Code Conventions
 
-- **Strings**: never hardcode user-facing copy or call `stringResource` directly in features; add
-  entries to `:core:l10n` (`Strings` / `DefaultStrings` / `strings.xml`) and read via
-  `LocalStrings.current`.
-- **Icons & resources**: read shared drawables/icons via `LocalResources.current`
-  (`:core:resources`).
+- **Strings**: never hardcode user-facing copy; add entries to `:core:resources`
+  (`composeResources/values*/strings.xml`) and read via `stringResource(CoreRes.string.*)` /
+  `pluralStringResource(CoreRes.plurals.*, ...)` (or `getString` / `getPluralString` outside
+  Compose).
+- **Icons & resources**: add shared drawables/fonts to `:core:resources` (`composeResources/`) and
+  read via `vectorResource(CoreRes.drawable.*)` / `painterResource(CoreRes.drawable.*)` /
+  `Font(CoreRes.font.*)`.
 - **Navigation**: Jetpack Navigation 3 abstracted behind `NavigationCoordinator` and `MainRouter` in
   `:core:navigation`.
 - **Style & linting**: Spotless enforces ktlint + `ktlint-compose-rules` (120-char max line length,

@@ -56,8 +56,22 @@ import com.livefast.eattrash.raccoonforfriendica.core.commonui.content.UserItem
 import com.livefast.eattrash.raccoonforfriendica.core.commonui.content.UserItemPlaceholder
 import com.livefast.eattrash.raccoonforfriendica.core.commonui.content.toOption
 import com.livefast.eattrash.raccoonforfriendica.core.di.utils.LocalUiDeps
-import com.livefast.eattrash.raccoonforfriendica.core.l10n.LocalStrings
-import com.livefast.eattrash.raccoonforfriendica.core.resources.LocalResources
+import com.livefast.eattrash.raccoonforfriendica.core.resources.CoreRes
+import com.livefast.eattrash.raccoonforfriendica.core.resources.action_add_new
+import com.livefast.eattrash.raccoonforfriendica.core.resources.action_change_rate_limit
+import com.livefast.eattrash.raccoonforfriendica.core.resources.action_delete
+import com.livefast.eattrash.raccoonforfriendica.core.resources.action_go_back
+import com.livefast.eattrash.raccoonforfriendica.core.resources.action_open_options
+import com.livefast.eattrash.raccoonforfriendica.core.resources.action_unblock
+import com.livefast.eattrash.raccoonforfriendica.core.resources.action_unmute
+import com.livefast.eattrash.raccoonforfriendica.core.resources.arrow_back
+import com.livefast.eattrash.raccoonforfriendica.core.resources.item_selected
+import com.livefast.eattrash.raccoonforfriendica.core.resources.manage_blocks_section_stop_words
+import com.livefast.eattrash.raccoonforfriendica.core.resources.message_empty_list
+import com.livefast.eattrash.raccoonforfriendica.core.resources.more_vert
+import com.livefast.eattrash.raccoonforfriendica.core.resources.radio_button_checked
+import com.livefast.eattrash.raccoonforfriendica.core.resources.settings_item_blocked_and_muted
+import com.livefast.eattrash.raccoonforfriendica.core.resources.settings_option_unlimited
 import com.livefast.eattrash.raccoonforfriendica.core.utils.compose.clickableWithoutFocus
 import com.livefast.eattrash.raccoonforfriendica.core.utils.compose.optimizedForLargeScreens
 import com.livefast.eattrash.raccoonforfriendica.core.utils.isNearTheEnd
@@ -71,6 +85,8 @@ import dev.zacsweers.metrox.viewmodel.metroViewModel
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.launch
+import org.jetbrains.compose.resources.stringResource
+import org.jetbrains.compose.resources.vectorResource
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -119,7 +135,7 @@ fun ManageBlocksScreen(
                 scrollBehavior = scrollBehavior,
                 title = {
                     Text(
-                        text = LocalStrings.current.settingsItemBlockedAndMuted,
+                        text = stringResource(CoreRes.string.settings_item_blocked_and_muted),
                         style = MaterialTheme.typography.titleMedium,
                     )
                 },
@@ -131,8 +147,8 @@ fun ManageBlocksScreen(
                             },
                         ) {
                             Icon(
-                                imageVector = LocalResources.current.arrowBack,
-                                contentDescription = LocalStrings.current.actionGoBack,
+                                imageVector = vectorResource(CoreRes.drawable.arrow_back),
+                                contentDescription = stringResource(CoreRes.string.action_go_back),
                             )
                         }
                     }
@@ -156,8 +172,8 @@ fun ManageBlocksScreen(
                                 },
                             ) {
                                 Icon(
-                                    imageVector = LocalResources.current.moreVert,
-                                    contentDescription = LocalStrings.current.actionOpenOptions,
+                                    imageVector = vectorResource(CoreRes.drawable.more_vert),
+                                    contentDescription = stringResource(CoreRes.string.action_open_options),
                                 )
                             }
 
@@ -266,7 +282,7 @@ fun ManageBlocksScreen(
                     item {
                         Text(
                             modifier = Modifier.fillMaxWidth().padding(top = Spacing.m),
-                            text = LocalStrings.current.messageEmptyList,
+                            text = stringResource(CoreRes.string.message_empty_list),
                             textAlign = TextAlign.Center,
                             style = MaterialTheme.typography.bodyLarge,
                         )
@@ -358,7 +374,7 @@ fun ManageBlocksScreen(
 
     if (confirmUnmuteUserId != null) {
         CustomConfirmDialog(
-            title = LocalStrings.current.actionUnmute,
+            title = stringResource(CoreRes.string.action_unmute),
             onClose = { confirm ->
                 val userId = confirmUnmuteUserId
                 confirmUnmuteUserId = null
@@ -371,7 +387,7 @@ fun ManageBlocksScreen(
 
     if (confirmUnblockUserId != null) {
         CustomConfirmDialog(
-            title = LocalStrings.current.actionUnblock,
+            title = stringResource(CoreRes.string.action_unblock),
             onClose = { confirm ->
                 val userId = confirmUnblockUserId
                 confirmUnblockUserId = null
@@ -391,7 +407,7 @@ fun ManageBlocksScreen(
                 1.0,
             )
         CustomModalBottomSheet(
-            title = LocalStrings.current.actionChangeRateLimit,
+            title = stringResource(CoreRes.string.action_change_rate_limit),
             items =
             availableRates.map { rate ->
                 CustomModalBottomSheetItem(
@@ -399,14 +415,14 @@ fun ManageBlocksScreen(
                     if (rate < 1.0) {
                         "${rate * 100} %"
                     } else {
-                        LocalStrings.current.settingsOptionUnlimited
+                        stringResource(CoreRes.string.settings_option_unlimited)
                     },
                     trailingContent = {
                         val selected = rate == changeRateLimitUser?.username?.toDoubleOrNull()
                         if (selected) {
                             Icon(
-                                imageVector = LocalResources.current.radioButtonChecked,
-                                contentDescription = LocalStrings.current.itemSelected,
+                                imageVector = vectorResource(CoreRes.drawable.radio_button_checked),
+                                contentDescription = stringResource(CoreRes.string.item_selected),
                             )
                         }
                     },
@@ -430,8 +446,8 @@ fun ManageBlocksScreen(
 
     if (addStopWordDialogOpen) {
         EditTextualInfoDialog(
-            title = LocalStrings.current.actionAddNew,
-            label = LocalStrings.current.manageBlocksSectionStopWords,
+            title = stringResource(CoreRes.string.action_add_new),
+            label = stringResource(CoreRes.string.manage_blocks_section_stop_words),
             value = "",
             singleLine = true,
             onClose = { newValue ->
@@ -447,7 +463,7 @@ fun ManageBlocksScreen(
 
     if (confirmDeleteStopWord != null) {
         CustomConfirmDialog(
-            title = LocalStrings.current.actionDelete,
+            title = stringResource(CoreRes.string.action_delete),
             onClose = { confirm ->
                 val word = confirmDeleteStopWord
                 confirmDeleteStopWord = null

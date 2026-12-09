@@ -51,8 +51,18 @@ import com.livefast.eattrash.raccoonforfriendica.core.commonui.content.TimelineI
 import com.livefast.eattrash.raccoonforfriendica.core.commonui.content.conditionalCallback
 import com.livefast.eattrash.raccoonforfriendica.core.commonui.content.toOption
 import com.livefast.eattrash.raccoonforfriendica.core.di.utils.LocalUiDeps
-import com.livefast.eattrash.raccoonforfriendica.core.l10n.LocalStrings
-import com.livefast.eattrash.raccoonforfriendica.core.resources.LocalResources
+import com.livefast.eattrash.raccoonforfriendica.core.resources.CoreRes
+import com.livefast.eattrash.raccoonforfriendica.core.resources.action_block
+import com.livefast.eattrash.raccoonforfriendica.core.resources.action_copy_to_clipboard
+import com.livefast.eattrash.raccoonforfriendica.core.resources.action_delete
+import com.livefast.eattrash.raccoonforfriendica.core.resources.action_go_back
+import com.livefast.eattrash.raccoonforfriendica.core.resources.action_shortcut
+import com.livefast.eattrash.raccoonforfriendica.core.resources.action_translate_to
+import com.livefast.eattrash.raccoonforfriendica.core.resources.arrow_back
+import com.livefast.eattrash.raccoonforfriendica.core.resources.button_confirm
+import com.livefast.eattrash.raccoonforfriendica.core.resources.experimental
+import com.livefast.eattrash.raccoonforfriendica.core.resources.message_are_you_sure_reblog
+import com.livefast.eattrash.raccoonforfriendica.core.resources.message_empty_list
 import com.livefast.eattrash.raccoonforfriendica.core.utils.compose.clickableWithoutFocus
 import com.livefast.eattrash.raccoonforfriendica.core.utils.compose.optimizedForLargeScreens
 import com.livefast.eattrash.raccoonforfriendica.core.utils.datetime.getDurationFromDateToNow
@@ -68,6 +78,8 @@ import dev.zacsweers.metrox.viewmodel.assistedMetroViewModel
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.launch
+import org.jetbrains.compose.resources.stringResource
+import org.jetbrains.compose.resources.vectorResource
 import kotlin.time.Duration
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -88,7 +100,7 @@ fun CircleTimelineScreen(id: String, modifier: Modifier = Modifier) {
     val lazyListState = rememberLazyListState()
     val snackbarHostState = remember { SnackbarHostState() }
     val shareHelper = LocalUiDeps.current.shareHelper
-    val copyToClipboardSuccess = LocalStrings.current.messageTextCopiedToClipboard
+    val copyToClipboardSuccess = stringResource(CoreRes.string.action_copy_to_clipboard)
     val clipboardHelper = LocalUiDeps.current.getClipboardHelper(LocalClipboard.current)
     var confirmDeletePostId by remember { mutableStateOf<String?>(null) }
     var confirmMutePost by remember { mutableStateOf<PostModel?>(null) }
@@ -157,8 +169,8 @@ fun CircleTimelineScreen(id: String, modifier: Modifier = Modifier) {
                             },
                         ) {
                             Icon(
-                                imageVector = LocalResources.current.arrowBack,
-                                contentDescription = LocalStrings.current.actionGoBack,
+                                imageVector = vectorResource(CoreRes.drawable.arrow_back),
+                                contentDescription = stringResource(CoreRes.string.action_go_back),
                             )
                         }
                     }
@@ -218,7 +230,7 @@ fun CircleTimelineScreen(id: String, modifier: Modifier = Modifier) {
                     item {
                         Text(
                             modifier = Modifier.fillMaxWidth().padding(top = Spacing.m),
-                            text = LocalStrings.current.messageEmptyList,
+                            text = stringResource(CoreRes.string.message_empty_list),
                             textAlign = TextAlign.Center,
                             style = MaterialTheme.typography.bodyLarge,
                         )
@@ -347,12 +359,10 @@ fun CircleTimelineScreen(id: String, modifier: Modifier = Modifier) {
                                         label =
                                         buildString {
                                             append(
-                                                LocalStrings.current.actionTranslateTo(
-                                                    currentLang,
-                                                ),
+                                                stringResource(CoreRes.string.action_translate_to, currentLang),
                                             )
                                             append(" (")
-                                            append(LocalStrings.current.experimental)
+                                            append(stringResource(CoreRes.string.experimental))
                                             append(")")
                                         },
                                     )
@@ -361,7 +371,7 @@ fun CircleTimelineScreen(id: String, modifier: Modifier = Modifier) {
                             if (nodeName.isNotEmpty() && nodeName != uiState.currentNode) {
                                 this +=
                                     OptionId.AddShortcut.toOption(
-                                        LocalStrings.current.actionShortcut(nodeName),
+                                        stringResource(CoreRes.string.action_shortcut, nodeName),
                                     )
                             }
                             this += OptionId.OpenInBrowser.toOption()
@@ -487,7 +497,7 @@ fun CircleTimelineScreen(id: String, modifier: Modifier = Modifier) {
 
     if (confirmDeletePostId != null) {
         CustomConfirmDialog(
-            title = LocalStrings.current.actionDelete,
+            title = stringResource(CoreRes.string.action_delete),
             onClose = { confirm ->
                 val postId = confirmDeletePostId.orEmpty()
                 confirmDeletePostId = null
@@ -528,7 +538,7 @@ fun CircleTimelineScreen(id: String, modifier: Modifier = Modifier) {
         CustomConfirmDialog(
             title =
             buildString {
-                append(LocalStrings.current.actionBlock)
+                append(stringResource(CoreRes.string.action_block))
                 val handle = creator?.handle.orEmpty()
                 if (handle.isNotEmpty()) {
                     append(" @$handle")
@@ -561,8 +571,8 @@ fun CircleTimelineScreen(id: String, modifier: Modifier = Modifier) {
 
     if (confirmReblogPost != null) {
         CustomConfirmDialog(
-            title = LocalStrings.current.buttonConfirm,
-            body = LocalStrings.current.messageAreYouSureReblog,
+            title = stringResource(CoreRes.string.button_confirm),
+            body = stringResource(CoreRes.string.message_are_you_sure_reblog),
             onClose = { confirm ->
                 val e = confirmReblogPost
                 confirmReblogPost = null

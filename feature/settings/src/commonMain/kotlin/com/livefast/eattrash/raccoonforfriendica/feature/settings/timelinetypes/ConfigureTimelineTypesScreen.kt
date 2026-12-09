@@ -37,8 +37,17 @@ import com.livefast.eattrash.raccoonforfriendica.core.commonui.content.CustomCon
 import com.livefast.eattrash.raccoonforfriendica.core.commonui.content.OptionId
 import com.livefast.eattrash.raccoonforfriendica.core.commonui.content.toOption
 import com.livefast.eattrash.raccoonforfriendica.core.di.utils.LocalUiDeps
-import com.livefast.eattrash.raccoonforfriendica.core.l10n.LocalStrings
-import com.livefast.eattrash.raccoonforfriendica.core.resources.LocalResources
+import com.livefast.eattrash.raccoonforfriendica.core.resources.CoreRes
+import com.livefast.eattrash.raccoonforfriendica.core.resources.action_add_new
+import com.livefast.eattrash.raccoonforfriendica.core.resources.action_delete
+import com.livefast.eattrash.raccoonforfriendica.core.resources.action_enter_reorder_mode
+import com.livefast.eattrash.raccoonforfriendica.core.resources.action_go_back
+import com.livefast.eattrash.raccoonforfriendica.core.resources.action_save
+import com.livefast.eattrash.raccoonforfriendica.core.resources.add
+import com.livefast.eattrash.raccoonforfriendica.core.resources.arrow_back
+import com.livefast.eattrash.raccoonforfriendica.core.resources.check
+import com.livefast.eattrash.raccoonforfriendica.core.resources.configure_timeline_types_title
+import com.livefast.eattrash.raccoonforfriendica.core.resources.sort
 import com.livefast.eattrash.raccoonforfriendica.core.utils.compose.isWidthSizeClassBelow
 import com.livefast.eattrash.raccoonforfriendica.core.utils.compose.isWidthSizeClassEqualOrAbove
 import com.livefast.eattrash.raccoonforfriendica.core.utils.compose.optimizedForLargeScreens
@@ -46,6 +55,8 @@ import com.livefast.eattrash.raccoonforfriendica.domain.content.data.CircleType
 import com.livefast.eattrash.raccoonforfriendica.domain.content.data.TimelineType
 import dev.zacsweers.metrox.viewmodel.assistedMetroViewModel
 import dev.zacsweers.metrox.viewmodel.metroViewModel
+import org.jetbrains.compose.resources.stringResource
+import org.jetbrains.compose.resources.vectorResource
 import sh.calvin.reorderable.ReorderableItem
 import sh.calvin.reorderable.rememberReorderableLazyListState
 
@@ -76,7 +87,7 @@ fun ConfigureTimelineTypesScreen(
                 scrollBehavior = scrollBehavior,
                 title = {
                     Text(
-                        LocalStrings.current.configureTimelineTypesTitle,
+                        stringResource(CoreRes.string.configure_timeline_types_title),
                         style = MaterialTheme.typography.titleMedium,
                     )
                 },
@@ -88,8 +99,8 @@ fun ConfigureTimelineTypesScreen(
                             },
                         ) {
                             Icon(
-                                imageVector = LocalResources.current.arrowBack,
-                                contentDescription = LocalStrings.current.actionGoBack,
+                                imageVector = vectorResource(CoreRes.drawable.arrow_back),
+                                contentDescription = stringResource(CoreRes.string.action_go_back),
                             )
                         }
                     }
@@ -104,8 +115,8 @@ fun ConfigureTimelineTypesScreen(
                             },
                         ) {
                             Icon(
-                                imageVector = LocalResources.current.add,
-                                contentDescription = LocalStrings.current.actionAddNew,
+                                imageVector = vectorResource(CoreRes.drawable.add),
+                                contentDescription = stringResource(CoreRes.string.action_add_new),
                             )
                         }
                     }
@@ -116,8 +127,8 @@ fun ConfigureTimelineTypesScreen(
                             },
                         ) {
                             Icon(
-                                imageVector = LocalResources.current.sort,
-                                contentDescription = LocalStrings.current.actionEnterReorderMode,
+                                imageVector = vectorResource(CoreRes.drawable.sort),
+                                contentDescription = stringResource(CoreRes.string.action_enter_reorder_mode),
                             )
                         }
                     } else {
@@ -127,8 +138,8 @@ fun ConfigureTimelineTypesScreen(
                             },
                         ) {
                             Icon(
-                                imageVector = LocalResources.current.check,
-                                contentDescription = LocalStrings.current.actionSave,
+                                imageVector = vectorResource(CoreRes.drawable.check),
+                                contentDescription = stringResource(CoreRes.string.action_save),
                             )
                         }
                     }
@@ -154,8 +165,8 @@ fun ConfigureTimelineTypesScreen(
                         },
                     ) {
                         Icon(
-                            imageVector = LocalResources.current.add,
-                            contentDescription = LocalStrings.current.actionAddNew,
+                            imageVector = vectorResource(CoreRes.drawable.add),
+                            contentDescription = stringResource(CoreRes.string.action_add_new),
                         )
                     }
                 }
@@ -203,7 +214,7 @@ fun ConfigureTimelineTypesScreen(
 
     if (timelineTypeToDelete != null) {
         CustomConfirmDialog(
-            title = LocalStrings.current.actionDelete,
+            title = stringResource(CoreRes.string.action_delete),
             onClose = { confirm ->
                 val type = timelineTypeToDelete
                 timelineTypeToDelete = null

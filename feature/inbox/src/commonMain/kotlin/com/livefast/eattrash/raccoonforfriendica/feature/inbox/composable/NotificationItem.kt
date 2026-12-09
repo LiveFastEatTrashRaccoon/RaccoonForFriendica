@@ -34,11 +34,31 @@ import com.livefast.eattrash.raccoonforfriendica.core.commonui.content.PostCallb
 import com.livefast.eattrash.raccoonforfriendica.core.commonui.content.TimelineItem
 import com.livefast.eattrash.raccoonforfriendica.core.commonui.content.UserCallback
 import com.livefast.eattrash.raccoonforfriendica.core.commonui.content.toOption
-import com.livefast.eattrash.raccoonforfriendica.core.l10n.LocalStrings
-import com.livefast.eattrash.raccoonforfriendica.core.resources.LocalResources
+import com.livefast.eattrash.raccoonforfriendica.core.resources.CoreRes
+import com.livefast.eattrash.raccoonforfriendica.core.resources.alternate_email
+import com.livefast.eattrash.raccoonforfriendica.core.resources.bar_chart
+import com.livefast.eattrash.raccoonforfriendica.core.resources.edit
+import com.livefast.eattrash.raccoonforfriendica.core.resources.favorite_fill
+import com.livefast.eattrash.raccoonforfriendica.core.resources.format_quote_fill
+import com.livefast.eattrash.raccoonforfriendica.core.resources.notification_type_favorite
+import com.livefast.eattrash.raccoonforfriendica.core.resources.notification_type_follow
+import com.livefast.eattrash.raccoonforfriendica.core.resources.notification_type_follow_request
+import com.livefast.eattrash.raccoonforfriendica.core.resources.notification_type_mention
+import com.livefast.eattrash.raccoonforfriendica.core.resources.notification_type_poll
+import com.livefast.eattrash.raccoonforfriendica.core.resources.notification_type_post
+import com.livefast.eattrash.raccoonforfriendica.core.resources.notification_type_quote
+import com.livefast.eattrash.raccoonforfriendica.core.resources.notification_type_quoted_update
+import com.livefast.eattrash.raccoonforfriendica.core.resources.notification_type_reblog
+import com.livefast.eattrash.raccoonforfriendica.core.resources.notification_type_update
+import com.livefast.eattrash.raccoonforfriendica.core.resources.notifications
+import com.livefast.eattrash.raccoonforfriendica.core.resources.person_add
+import com.livefast.eattrash.raccoonforfriendica.core.resources.post_add
+import com.livefast.eattrash.raccoonforfriendica.core.resources.rocket_launch_fill
 import com.livefast.eattrash.raccoonforfriendica.domain.content.data.NotificationModel
 import com.livefast.eattrash.raccoonforfriendica.domain.content.data.NotificationType
 import com.livefast.eattrash.raccoonforfriendica.domain.content.data.RelationshipStatusNextAction
+import org.jetbrains.compose.resources.stringResource
+import org.jetbrains.compose.resources.vectorResource
 
 @Composable
 internal fun NotificationItem(
@@ -177,30 +197,30 @@ internal fun NotificationItem(
 
 @Composable
 private fun NotificationType.toReadableName(): String = when (this) {
-    NotificationType.Post -> LocalStrings.current.notificationTypePost
-    NotificationType.Favorite -> LocalStrings.current.notificationTypeFavorite
-    NotificationType.Follow -> LocalStrings.current.notificationTypeFollow
-    NotificationType.FollowRequest -> LocalStrings.current.notificationTypeFollowRequest
-    NotificationType.Mention -> LocalStrings.current.notificationTypeMention
-    NotificationType.Poll -> LocalStrings.current.notificationTypePoll
-    NotificationType.Reblog -> LocalStrings.current.notificationTypeReblog
-    NotificationType.Update -> LocalStrings.current.notificationTypeUpdate
-    NotificationType.Quote -> LocalStrings.current.notificationTypeQuote
-    NotificationType.QuotedUpdate -> LocalStrings.current.notificationTypeQuotedUpdate
+    NotificationType.Post -> stringResource(CoreRes.string.notification_type_post)
+    NotificationType.Favorite -> stringResource(CoreRes.string.notification_type_favorite)
+    NotificationType.Follow -> stringResource(CoreRes.string.notification_type_follow)
+    NotificationType.FollowRequest -> stringResource(CoreRes.string.notification_type_follow_request)
+    NotificationType.Mention -> stringResource(CoreRes.string.notification_type_mention)
+    NotificationType.Poll -> stringResource(CoreRes.string.notification_type_poll)
+    NotificationType.Reblog -> stringResource(CoreRes.string.notification_type_reblog)
+    NotificationType.Update -> stringResource(CoreRes.string.notification_type_update)
+    NotificationType.Quote -> stringResource(CoreRes.string.notification_type_quote)
+    NotificationType.QuotedUpdate -> stringResource(CoreRes.string.notification_type_quoted_update)
     NotificationType.Unknown -> ""
 }
 
 @Composable
 private fun NotificationType.toIcon(): ImageVector = when (this) {
-    NotificationType.Post -> LocalResources.current.postAdd
-    NotificationType.Favorite -> LocalResources.current.favoriteFill
-    NotificationType.Follow -> LocalResources.current.personAdd
-    NotificationType.FollowRequest -> LocalResources.current.personAdd
-    NotificationType.Mention -> LocalResources.current.alternateEmail
-    NotificationType.Poll -> LocalResources.current.barChart
-    NotificationType.Reblog -> LocalResources.current.rocketLaunchFill
-    NotificationType.Update -> LocalResources.current.edit
-    NotificationType.Quote -> LocalResources.current.formatQuoteFill
-    NotificationType.QuotedUpdate -> LocalResources.current.edit
-    NotificationType.Unknown -> LocalResources.current.notifications
+    NotificationType.Post -> vectorResource(CoreRes.drawable.post_add)
+    NotificationType.Favorite -> vectorResource(CoreRes.drawable.favorite_fill)
+    NotificationType.Follow -> vectorResource(CoreRes.drawable.person_add)
+    NotificationType.FollowRequest -> vectorResource(CoreRes.drawable.person_add)
+    NotificationType.Mention -> vectorResource(CoreRes.drawable.alternate_email)
+    NotificationType.Poll -> vectorResource(CoreRes.drawable.bar_chart)
+    NotificationType.Reblog -> vectorResource(CoreRes.drawable.rocket_launch_fill)
+    NotificationType.Update -> vectorResource(CoreRes.drawable.edit)
+    NotificationType.Quote -> vectorResource(CoreRes.drawable.format_quote_fill)
+    NotificationType.QuotedUpdate -> vectorResource(CoreRes.drawable.edit)
+    NotificationType.Unknown -> vectorResource(CoreRes.drawable.notifications)
 }

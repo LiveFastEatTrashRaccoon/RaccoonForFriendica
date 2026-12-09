@@ -81,8 +81,34 @@ import com.livefast.eattrash.raccoonforfriendica.core.commonui.content.condition
 import com.livefast.eattrash.raccoonforfriendica.core.commonui.content.toOption
 import com.livefast.eattrash.raccoonforfriendica.core.commonui.content.toReadableName
 import com.livefast.eattrash.raccoonforfriendica.core.di.utils.LocalUiDeps
-import com.livefast.eattrash.raccoonforfriendica.core.l10n.LocalStrings
-import com.livefast.eattrash.raccoonforfriendica.core.resources.LocalResources
+import com.livefast.eattrash.raccoonforfriendica.core.resources.CoreRes
+import com.livefast.eattrash.raccoonforfriendica.core.resources.account_age
+import com.livefast.eattrash.raccoonforfriendica.core.resources.action_block
+import com.livefast.eattrash.raccoonforfriendica.core.resources.action_cancel_edit_personal_note
+import com.livefast.eattrash.raccoonforfriendica.core.resources.action_change_rate_limit
+import com.livefast.eattrash.raccoonforfriendica.core.resources.action_copy_to_clipboard
+import com.livefast.eattrash.raccoonforfriendica.core.resources.action_delete_follow_request
+import com.livefast.eattrash.raccoonforfriendica.core.resources.action_edit_personal_note
+import com.livefast.eattrash.raccoonforfriendica.core.resources.action_go_back
+import com.livefast.eattrash.raccoonforfriendica.core.resources.action_manage_circles
+import com.livefast.eattrash.raccoonforfriendica.core.resources.action_mute_notifications
+import com.livefast.eattrash.raccoonforfriendica.core.resources.action_open_options
+import com.livefast.eattrash.raccoonforfriendica.core.resources.action_reply
+import com.livefast.eattrash.raccoonforfriendica.core.resources.action_shortcut
+import com.livefast.eattrash.raccoonforfriendica.core.resources.action_switch_to_forum_mode
+import com.livefast.eattrash.raccoonforfriendica.core.resources.action_translate_to
+import com.livefast.eattrash.raccoonforfriendica.core.resources.action_unfollow
+import com.livefast.eattrash.raccoonforfriendica.core.resources.arrow_back
+import com.livefast.eattrash.raccoonforfriendica.core.resources.button_confirm
+import com.livefast.eattrash.raccoonforfriendica.core.resources.experimental
+import com.livefast.eattrash.raccoonforfriendica.core.resources.item_selected
+import com.livefast.eattrash.raccoonforfriendica.core.resources.message_are_you_sure_reblog
+import com.livefast.eattrash.raccoonforfriendica.core.resources.message_empty_list
+import com.livefast.eattrash.raccoonforfriendica.core.resources.message_generic_error
+import com.livefast.eattrash.raccoonforfriendica.core.resources.more_vert
+import com.livefast.eattrash.raccoonforfriendica.core.resources.radio_button_checked
+import com.livefast.eattrash.raccoonforfriendica.core.resources.reply
+import com.livefast.eattrash.raccoonforfriendica.core.resources.settings_option_unlimited
 import com.livefast.eattrash.raccoonforfriendica.core.utils.compose.clickableWithoutFocus
 import com.livefast.eattrash.raccoonforfriendica.core.utils.compose.isWidthSizeClassBelow
 import com.livefast.eattrash.raccoonforfriendica.core.utils.compose.isWidthSizeClassEqualOrAbove
@@ -107,6 +133,8 @@ import dev.zacsweers.metrox.viewmodel.assistedMetroViewModel
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.launch
+import org.jetbrains.compose.resources.stringResource
+import org.jetbrains.compose.resources.vectorResource
 import kotlin.time.Duration
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -135,9 +163,9 @@ fun UserDetailScreen(id: String, modifier: Modifier = Modifier, otherInstance: S
             0.dp
         },
     )
-    val copyToClipboardSuccess = LocalStrings.current.messageTextCopiedToClipboard
+    val copyToClipboardSuccess = stringResource(CoreRes.string.action_copy_to_clipboard)
     val clipboardHelper = LocalUiDeps.current.getClipboardHelper(LocalClipboard.current)
-    val genericError = LocalStrings.current.messageGenericError
+    val genericError = stringResource(CoreRes.string.message_generic_error)
     val focusManager = LocalFocusManager.current
     var confirmUnfollowDialogOpen by remember { mutableStateOf(false) }
     var confirmDeleteFollowRequestDialogOpen by remember { mutableStateOf(false) }
@@ -150,7 +178,7 @@ fun UserDetailScreen(id: String, modifier: Modifier = Modifier, otherInstance: S
     var changeRateLimitBottomSheetOpen by remember { mutableStateOf(false) }
     val isHomeInstance = otherInstance.isNullOrEmpty()
 
-    val accountAgeLabel = LocalStrings.current.accountAge
+    val accountAgeLabel = stringResource(CoreRes.string.account_age)
     val creationDate = uiState.user?.created?.prettifyDate()
     val fields =
         remember(creationDate, uiState.user?.fields, accountAgeLabel) {
@@ -235,8 +263,8 @@ fun UserDetailScreen(id: String, modifier: Modifier = Modifier, otherInstance: S
                             },
                         ) {
                             Icon(
-                                imageVector = LocalResources.current.arrowBack,
-                                contentDescription = LocalStrings.current.actionGoBack,
+                                imageVector = vectorResource(CoreRes.drawable.arrow_back),
+                                contentDescription = stringResource(CoreRes.string.action_go_back),
                             )
                         }
                     }
@@ -261,7 +289,7 @@ fun UserDetailScreen(id: String, modifier: Modifier = Modifier, otherInstance: S
                                     }
                                     this +=
                                         CustomOptions.ChangeRateLimit.toOption(
-                                            label = LocalStrings.current.actionChangeRateLimit,
+                                            label = stringResource(CoreRes.string.action_change_rate_limit),
                                         )
 
                                     this += OptionId.ReportUser.toOption()
@@ -270,27 +298,27 @@ fun UserDetailScreen(id: String, modifier: Modifier = Modifier, otherInstance: S
                                             id = OptionId.Edit,
                                             label =
                                             if (uiState.personalNoteEditEnabled) {
-                                                LocalStrings.current.actionCancelEditPersonalNote
+                                                stringResource(CoreRes.string.action_cancel_edit_personal_note)
                                             } else {
-                                                LocalStrings.current.actionEditPersonalNote
+                                                stringResource(CoreRes.string.action_edit_personal_note)
                                             },
                                         )
 
                                     this += CustomOptions.ManageCircles.toOption(
-                                        label = LocalStrings.current.actionManageCircles,
+                                        label = stringResource(CoreRes.string.action_manage_circles),
                                     )
                                 }
                                 if (user.group) {
                                     this +=
                                         CustomOptions.SwitchToForumMode.toOption(
-                                            label = LocalStrings.current.actionSwitchToForumMode,
+                                            label = stringResource(CoreRes.string.action_switch_to_forum_mode),
                                         )
                                 }
                                 val nodeName = user.handle.nodeName
                                 if (nodeName != null && nodeName != uiState.currentNode) {
                                     this +=
                                         OptionId.AddShortcut.toOption(
-                                            LocalStrings.current.actionShortcut(nodeName),
+                                            stringResource(CoreRes.string.action_shortcut, nodeName),
                                         )
                                 }
                             }
@@ -310,8 +338,8 @@ fun UserDetailScreen(id: String, modifier: Modifier = Modifier, otherInstance: S
                             ) {
                                 Icon(
                                     modifier = Modifier.size(IconSize.s),
-                                    imageVector = LocalResources.current.moreVert,
-                                    contentDescription = LocalStrings.current.actionOpenOptions,
+                                    imageVector = vectorResource(CoreRes.drawable.more_vert),
+                                    contentDescription = stringResource(CoreRes.string.action_open_options),
                                 )
                             }
 
@@ -417,8 +445,8 @@ fun UserDetailScreen(id: String, modifier: Modifier = Modifier, otherInstance: S
                             },
                         ) {
                             Icon(
-                                imageVector = LocalResources.current.reply,
-                                contentDescription = LocalStrings.current.actionReply,
+                                imageVector = vectorResource(CoreRes.drawable.reply),
+                                contentDescription = stringResource(CoreRes.string.action_reply),
                             )
                         }
                     }
@@ -446,8 +474,8 @@ fun UserDetailScreen(id: String, modifier: Modifier = Modifier, otherInstance: S
                         },
                     ) {
                         Icon(
-                            imageVector = LocalResources.current.reply,
-                            contentDescription = LocalStrings.current.actionReply,
+                            imageVector = vectorResource(CoreRes.drawable.reply),
+                            contentDescription = stringResource(CoreRes.string.action_reply),
                         )
                     }
                 }
@@ -751,12 +779,10 @@ fun UserDetailScreen(id: String, modifier: Modifier = Modifier, otherInstance: S
                                         label =
                                         buildString {
                                             append(
-                                                LocalStrings.current.actionTranslateTo(
-                                                    currentLang,
-                                                ),
+                                                stringResource(CoreRes.string.action_translate_to, currentLang),
                                             )
                                             append(" (")
-                                            append(LocalStrings.current.experimental)
+                                            append(stringResource(CoreRes.string.experimental))
                                             append(")")
                                         },
                                     )
@@ -765,7 +791,7 @@ fun UserDetailScreen(id: String, modifier: Modifier = Modifier, otherInstance: S
                             if (nodeName.isNotEmpty() && nodeName != uiState.currentNode) {
                                 this +=
                                     OptionId.AddShortcut.toOption(
-                                        LocalStrings.current.actionShortcut(nodeName),
+                                        stringResource(CoreRes.string.action_shortcut, nodeName),
                                     )
                             }
                             this += OptionId.OpenInBrowser.toOption()
@@ -844,7 +870,7 @@ fun UserDetailScreen(id: String, modifier: Modifier = Modifier, otherInstance: S
                     item {
                         Text(
                             modifier = Modifier.fillMaxWidth().padding(top = Spacing.m),
-                            text = LocalStrings.current.messageEmptyList,
+                            text = stringResource(CoreRes.string.message_empty_list),
                             textAlign = TextAlign.Center,
                             style = MaterialTheme.typography.bodyLarge,
                         )
@@ -872,7 +898,7 @@ fun UserDetailScreen(id: String, modifier: Modifier = Modifier, otherInstance: S
 
     if (confirmUnfollowDialogOpen) {
         CustomConfirmDialog(
-            title = LocalStrings.current.actionUnfollow,
+            title = stringResource(CoreRes.string.action_unfollow),
             onClose = { confirm ->
                 confirmUnfollowDialogOpen = false
                 if (confirm) {
@@ -884,7 +910,7 @@ fun UserDetailScreen(id: String, modifier: Modifier = Modifier, otherInstance: S
 
     if (confirmDeleteFollowRequestDialogOpen) {
         CustomConfirmDialog(
-            title = LocalStrings.current.actionDeleteFollowRequest,
+            title = stringResource(CoreRes.string.action_delete_follow_request),
             onClose = { confirm ->
                 confirmDeleteFollowRequestDialogOpen = false
                 if (confirm) {
@@ -896,7 +922,7 @@ fun UserDetailScreen(id: String, modifier: Modifier = Modifier, otherInstance: S
 
     if (confirmMuteNotificationsDialogOpen) {
         CustomConfirmDialog(
-            title = LocalStrings.current.actionMuteNotifications,
+            title = stringResource(CoreRes.string.action_mute_notifications),
             onClose = { confirm ->
                 confirmMuteNotificationsDialogOpen = false
                 if (confirm) {
@@ -929,7 +955,7 @@ fun UserDetailScreen(id: String, modifier: Modifier = Modifier, otherInstance: S
         CustomConfirmDialog(
             title =
             buildString {
-                append(LocalStrings.current.actionBlock)
+                append(stringResource(CoreRes.string.action_block))
                 val handle = uiState.user?.handle.orEmpty()
                 if (handle.isNotEmpty()) {
                     append(" @$handle")
@@ -954,8 +980,8 @@ fun UserDetailScreen(id: String, modifier: Modifier = Modifier, otherInstance: S
 
     if (confirmReblogPost != null) {
         CustomConfirmDialog(
-            title = LocalStrings.current.buttonConfirm,
-            body = LocalStrings.current.messageAreYouSureReblog,
+            title = stringResource(CoreRes.string.button_confirm),
+            body = stringResource(CoreRes.string.message_are_you_sure_reblog),
             onClose = { confirm ->
                 val e = confirmReblogPost
                 confirmReblogPost = null
@@ -975,7 +1001,7 @@ fun UserDetailScreen(id: String, modifier: Modifier = Modifier, otherInstance: S
                 1.0,
             )
         CustomModalBottomSheet(
-            title = LocalStrings.current.actionChangeRateLimit,
+            title = stringResource(CoreRes.string.action_change_rate_limit),
             items =
             availableRates.map { rate ->
                 CustomModalBottomSheetItem(
@@ -983,15 +1009,15 @@ fun UserDetailScreen(id: String, modifier: Modifier = Modifier, otherInstance: S
                     if (rate < 1.0) {
                         "${rate * 100} %"
                     } else {
-                        LocalStrings.current.settingsOptionUnlimited
+                        stringResource(CoreRes.string.settings_option_unlimited)
                     },
                     trailingContent = {
                         val selected =
                             rate == uiState.rateLimit?.rate || (rate >= 1 && uiState.rateLimit == null)
                         if (selected) {
                             Icon(
-                                imageVector = LocalResources.current.radioButtonChecked,
-                                contentDescription = LocalStrings.current.itemSelected,
+                                imageVector = vectorResource(CoreRes.drawable.radio_button_checked),
+                                contentDescription = stringResource(CoreRes.string.item_selected),
                             )
                         }
                     },

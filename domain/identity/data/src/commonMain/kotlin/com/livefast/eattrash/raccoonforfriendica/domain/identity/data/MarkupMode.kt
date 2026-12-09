@@ -1,7 +1,12 @@
 package com.livefast.eattrash.raccoonforfriendica.domain.identity.data
 
 import androidx.compose.runtime.Composable
-import com.livefast.eattrash.raccoonforfriendica.core.l10n.LocalStrings
+import com.livefast.eattrash.raccoonforfriendica.core.resources.CoreRes
+import com.livefast.eattrash.raccoonforfriendica.core.resources.markup_mode_bbcode
+import com.livefast.eattrash.raccoonforfriendica.core.resources.markup_mode_html
+import com.livefast.eattrash.raccoonforfriendica.core.resources.markup_mode_markdown
+import com.livefast.eattrash.raccoonforfriendica.core.resources.markup_mode_plain_text
+import org.jetbrains.compose.resources.stringResource
 
 sealed interface MarkupMode {
     val supportsRichEditing: Boolean
@@ -25,10 +30,10 @@ sealed interface MarkupMode {
 
 @Composable
 fun MarkupMode.toReadableName() = when (this) {
-    MarkupMode.BBCode -> LocalStrings.current.markupModeBBCode
-    MarkupMode.HTML -> LocalStrings.current.markupModeHTML
-    MarkupMode.Markdown -> LocalStrings.current.markupModeMarkdown
-    MarkupMode.PlainText -> LocalStrings.current.markupModePlainText
+    MarkupMode.BBCode -> stringResource(CoreRes.string.markup_mode_bbcode)
+    MarkupMode.HTML -> stringResource(CoreRes.string.markup_mode_html)
+    MarkupMode.Markdown -> stringResource(CoreRes.string.markup_mode_markdown)
+    MarkupMode.PlainText -> stringResource(CoreRes.string.markup_mode_plain_text)
 }
 
 fun Int.toMarkupMode(): MarkupMode = when (this) {

@@ -21,10 +21,8 @@ kotlin {
 
                 implementation(projects.core.api)
                 implementation(projects.core.appearance)
-                implementation(projects.core.l10n)
                 implementation(projects.core.navigation)
                 implementation(projects.core.preferences)
-                implementation(projects.core.resources)
                 implementation(projects.core.utils)
 
                 implementation(projects.domain.content.data)

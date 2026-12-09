@@ -29,8 +29,12 @@ import androidx.compose.ui.unit.dp
 import com.livefast.eattrash.raccoonforfriendica.core.appearance.theme.CornerSize
 import com.livefast.eattrash.raccoonforfriendica.core.appearance.theme.Spacing
 import com.livefast.eattrash.raccoonforfriendica.core.commonui.components.CustomImage
-import com.livefast.eattrash.raccoonforfriendica.core.l10n.LocalStrings
+import com.livefast.eattrash.raccoonforfriendica.core.resources.CoreRes
+import com.livefast.eattrash.raccoonforfriendica.core.resources.button_confirm
+import com.livefast.eattrash.raccoonforfriendica.core.resources.image_field_alt_text
+import com.livefast.eattrash.raccoonforfriendica.core.resources.picture_description_placeholder
 import com.livefast.eattrash.raccoonforfriendica.domain.content.data.AttachmentModel
+import org.jetbrains.compose.resources.stringResource
 
 @Composable
 fun EditAttachmentDescriptionDialog(
@@ -55,7 +59,7 @@ fun EditAttachmentDescriptionDialog(
             verticalArrangement = Arrangement.spacedBy(Spacing.xxs),
         ) {
             Text(
-                text = LocalStrings.current.pictureDescriptionPlaceholder,
+                text = stringResource(CoreRes.string.picture_description_placeholder),
                 style = MaterialTheme.typography.titleMedium,
                 color = MaterialTheme.colorScheme.onBackground,
             )
@@ -80,7 +84,7 @@ fun EditAttachmentDescriptionDialog(
                 ),
                 label = {
                     Text(
-                        text = LocalStrings.current.imageFieldAltText,
+                        text = stringResource(CoreRes.string.image_field_alt_text),
                         style = MaterialTheme.typography.bodyMedium,
                     )
                 },
@@ -98,7 +102,7 @@ fun EditAttachmentDescriptionDialog(
                     onClose?.invoke(textFieldState.text.toString())
                 },
             ) {
-                Text(text = LocalStrings.current.buttonConfirm)
+                Text(text = stringResource(CoreRes.string.button_confirm))
             }
         }
     }

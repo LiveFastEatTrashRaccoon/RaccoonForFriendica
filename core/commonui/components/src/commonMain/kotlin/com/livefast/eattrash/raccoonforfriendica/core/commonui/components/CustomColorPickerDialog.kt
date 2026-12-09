@@ -38,8 +38,16 @@ import com.github.skydoves.colorpicker.compose.rememberColorPickerController
 import com.livefast.eattrash.raccoonforfriendica.core.appearance.theme.CornerSize
 import com.livefast.eattrash.raccoonforfriendica.core.appearance.theme.Spacing
 import com.livefast.eattrash.raccoonforfriendica.core.commonui.components.di.PreviewWrapper
-import com.livefast.eattrash.raccoonforfriendica.core.l10n.LocalStrings
-import com.livefast.eattrash.raccoonforfriendica.core.resources.LocalResources
+import com.livefast.eattrash.raccoonforfriendica.core.resources.CoreRes
+import com.livefast.eattrash.raccoonforfriendica.core.resources.action_edit
+import com.livefast.eattrash.raccoonforfriendica.core.resources.button_cancel
+import com.livefast.eattrash.raccoonforfriendica.core.resources.button_confirm
+import com.livefast.eattrash.raccoonforfriendica.core.resources.color_picker_dialog_insert_hex
+import com.livefast.eattrash.raccoonforfriendica.core.resources.color_picker_dialog_title
+import com.livefast.eattrash.raccoonforfriendica.core.resources.edit
+import com.livefast.eattrash.raccoonforfriendica.core.resources.message_invalid_field
+import org.jetbrains.compose.resources.stringResource
+import org.jetbrains.compose.resources.vectorResource
 
 @Composable
 fun CustomColorPickerDialog(
@@ -77,10 +85,10 @@ fun CustomColorPickerDialog(
     if (manualInputDialogOpen) {
         var isError by remember { mutableStateOf(false) }
         var label by remember { mutableStateOf("") }
-        val invalidFieldMessage = LocalStrings.current.messageInvalidField
+        val invalidFieldMessage = stringResource(CoreRes.string.message_invalid_field)
 
         EditTextualInfoDialog(
-            title = LocalStrings.current.colorPickerDialogInsertHex,
+            title = stringResource(CoreRes.string.color_picker_dialog_insert_hex),
             value = selectedColorHex,
             label = label,
             isError = isError,
@@ -130,7 +138,7 @@ private fun CustomColorPickerDialogContent(
         verticalArrangement = Arrangement.spacedBy(Spacing.xxs),
     ) {
         Text(
-            text = LocalStrings.current.colorPickerDialogTitle,
+            text = stringResource(CoreRes.string.color_picker_dialog_title),
             style = MaterialTheme.typography.titleMedium,
             color = MaterialTheme.colorScheme.onBackground,
         )
@@ -181,8 +189,8 @@ private fun CustomColorPickerDialogContent(
                     },
                 ) {
                     Icon(
-                        imageVector = LocalResources.current.edit,
-                        contentDescription = LocalStrings.current.actionEdit,
+                        imageVector = vectorResource(CoreRes.drawable.edit),
+                        contentDescription = stringResource(CoreRes.string.action_edit),
                     )
                 }
             }
@@ -199,14 +207,14 @@ private fun CustomColorPickerDialogContent(
                     onClose?.invoke(null)
                 },
             ) {
-                Text(text = LocalStrings.current.buttonCancel)
+                Text(text = stringResource(CoreRes.string.button_cancel))
             }
             Button(
                 onClick = {
                     onClose?.invoke(selectedValue)
                 },
             ) {
-                Text(text = LocalStrings.current.buttonConfirm)
+                Text(text = stringResource(CoreRes.string.button_confirm))
             }
         }
     }

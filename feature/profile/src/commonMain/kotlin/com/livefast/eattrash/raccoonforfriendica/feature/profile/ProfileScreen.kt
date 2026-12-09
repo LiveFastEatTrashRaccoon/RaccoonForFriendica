@@ -42,8 +42,18 @@ import com.livefast.eattrash.raccoonforfriendica.core.commonui.components.Placeh
 import com.livefast.eattrash.raccoonforfriendica.core.commonui.components.ProgressHud
 import com.livefast.eattrash.raccoonforfriendica.core.commonui.content.CustomConfirmDialog
 import com.livefast.eattrash.raccoonforfriendica.core.di.utils.LocalUiDeps
-import com.livefast.eattrash.raccoonforfriendica.core.l10n.LocalStrings
-import com.livefast.eattrash.raccoonforfriendica.core.resources.LocalResources
+import com.livefast.eattrash.raccoonforfriendica.core.resources.CoreRes
+import com.livefast.eattrash.raccoonforfriendica.core.resources.action_add_new
+import com.livefast.eattrash.raccoonforfriendica.core.resources.action_delete_account
+import com.livefast.eattrash.raccoonforfriendica.core.resources.action_logout
+import com.livefast.eattrash.raccoonforfriendica.core.resources.action_open_side_menu
+import com.livefast.eattrash.raccoonforfriendica.core.resources.action_switch_account
+import com.livefast.eattrash.raccoonforfriendica.core.resources.add_circle
+import com.livefast.eattrash.raccoonforfriendica.core.resources.change_circle
+import com.livefast.eattrash.raccoonforfriendica.core.resources.logout
+import com.livefast.eattrash.raccoonforfriendica.core.resources.menu
+import com.livefast.eattrash.raccoonforfriendica.core.resources.message_success
+import com.livefast.eattrash.raccoonforfriendica.core.resources.section_title_profile
 import com.livefast.eattrash.raccoonforfriendica.core.utils.compose.isWidthSizeClassBelow
 import com.livefast.eattrash.raccoonforfriendica.core.utils.compose.optimizedForLargeScreens
 import com.livefast.eattrash.raccoonforfriendica.domain.identity.data.AccountModel
@@ -58,6 +68,8 @@ import dev.zacsweers.metrox.viewmodel.metroViewModel
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.launch
+import org.jetbrains.compose.resources.stringResource
+import org.jetbrains.compose.resources.vectorResource
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -73,7 +85,7 @@ fun ProfileScreen(
     val scope = rememberCoroutineScope()
     val drawerCoordinator = LocalUiDeps.current.drawerCoordinator
     val navigationCoordinator = LocalUiDeps.current.navigationCoordinator
-    val successMessage = LocalStrings.current.messageSuccess
+    val successMessage = stringResource(CoreRes.string.message_success)
     var confirmLogoutDialogOpened by remember { mutableStateOf(false) }
     var manageAccountsDialogOpened by remember { mutableStateOf(false) }
     var confirmDeleteAccount by remember { mutableStateOf<AccountModel?>(null) }
@@ -86,7 +98,7 @@ fun ProfileScreen(
                 scrollBehavior = scrollBehavior,
                 title = {
                     Text(
-                        text = LocalStrings.current.sectionTitleProfile,
+                        text = stringResource(CoreRes.string.section_title_profile),
                         style = MaterialTheme.typography.titleMedium,
                     )
                 },
@@ -100,8 +112,8 @@ fun ProfileScreen(
                             },
                         ) {
                             Icon(
-                                imageVector = LocalResources.current.menu,
-                                contentDescription = LocalStrings.current.actionOpenSideMenu,
+                                imageVector = vectorResource(CoreRes.drawable.menu),
+                                contentDescription = stringResource(CoreRes.string.action_open_side_menu),
                             )
                         }
                     }
@@ -113,8 +125,8 @@ fun ProfileScreen(
                         },
                     ) {
                         Icon(
-                            imageVector = LocalResources.current.changeCircle,
-                            contentDescription = LocalStrings.current.actionSwitchAccount,
+                            imageVector = vectorResource(CoreRes.drawable.change_circle),
+                            contentDescription = stringResource(CoreRes.string.action_switch_account),
                         )
                     }
                     if (uiState.currentUserId != null) {
@@ -124,8 +136,8 @@ fun ProfileScreen(
                             },
                         ) {
                             Icon(
-                                imageVector = LocalResources.current.logout,
-                                contentDescription = LocalStrings.current.actionLogout,
+                                imageVector = vectorResource(CoreRes.drawable.logout),
+                                contentDescription = stringResource(CoreRes.string.action_logout),
                             )
                         }
                     }
@@ -211,20 +223,20 @@ fun ProfileScreen(
                 )
             } +
                 CustomModalBottomSheetItem(
-                    label = LocalStrings.current.actionAddNew,
+                    label = stringResource(CoreRes.string.action_add_new),
                     leadingContent = {
                         IconButton(
                             onClick = {},
                         ) {
                             Icon(
-                                imageVector = LocalResources.current.addCircle,
-                                contentDescription = LocalStrings.current.actionAddNew,
+                                imageVector = vectorResource(CoreRes.drawable.add_circle),
+                                contentDescription = stringResource(CoreRes.string.action_add_new),
                             )
                         }
                     },
                 )
         CustomModalBottomSheet(
-            title = LocalStrings.current.actionSwitchAccount,
+            title = stringResource(CoreRes.string.action_switch_account),
             sheetState = sheetState,
             items = items,
             onSelect = { index ->
@@ -262,7 +274,7 @@ fun ProfileScreen(
             }.launchIn(this)
         }
         CustomConfirmDialog(
-            title = LocalStrings.current.actionDeleteAccount,
+            title = stringResource(CoreRes.string.action_delete_account),
             onClose = { confirm ->
                 val account = confirmDeleteAccount
                 if (confirm && account != null) {
@@ -274,7 +286,7 @@ fun ProfileScreen(
 
     if (confirmLogoutDialogOpened) {
         CustomConfirmDialog(
-            title = LocalStrings.current.actionLogout,
+            title = stringResource(CoreRes.string.action_logout),
             onClose = { confirm ->
                 confirmLogoutDialogOpened = false
                 if (confirm) {

@@ -18,8 +18,11 @@ import com.livefast.eattrash.raccoonforfriendica.core.appearance.theme.ANCILLARY
 import com.livefast.eattrash.raccoonforfriendica.core.appearance.theme.IconSize
 import com.livefast.eattrash.raccoonforfriendica.core.appearance.theme.Spacing
 import com.livefast.eattrash.raccoonforfriendica.core.commonui.components.di.PreviewWrapper
-import com.livefast.eattrash.raccoonforfriendica.core.l10n.LocalStrings
-import com.livefast.eattrash.raccoonforfriendica.core.resources.LocalResources
+import com.livefast.eattrash.raccoonforfriendica.core.resources.CoreRes
+import com.livefast.eattrash.raccoonforfriendica.core.resources.action_create_thread_in_group
+import com.livefast.eattrash.raccoonforfriendica.core.resources.post_add
+import org.jetbrains.compose.resources.stringResource
+import org.jetbrains.compose.resources.vectorResource
 
 @Composable
 internal fun CreateInGroupInfo(username: String, modifier: Modifier = Modifier) {
@@ -32,14 +35,14 @@ internal fun CreateInGroupInfo(username: String, modifier: Modifier = Modifier) 
     ) {
         Icon(
             modifier = Modifier.size(IconSize.s),
-            imageVector = LocalResources.current.postAdd,
+            imageVector = vectorResource(CoreRes.drawable.post_add),
             contentDescription = null,
             tint = ancillaryColor,
         )
         Text(
             text =
             buildAnnotatedString {
-                append(LocalStrings.current.actionCreateThreadInGroup)
+                append(stringResource(CoreRes.string.action_create_thread_in_group))
                 append(" ")
                 withStyle(SpanStyle(color = fullColor)) {
                     append(username)

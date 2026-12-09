@@ -40,8 +40,13 @@ import com.livefast.eattrash.raccoonforfriendica.core.appearance.theme.ANCILLARY
 import com.livefast.eattrash.raccoonforfriendica.core.appearance.theme.IconSize
 import com.livefast.eattrash.raccoonforfriendica.core.appearance.theme.Spacing
 import com.livefast.eattrash.raccoonforfriendica.core.commonui.components.di.PreviewWrapper
-import com.livefast.eattrash.raccoonforfriendica.core.l10n.LocalStrings
-import com.livefast.eattrash.raccoonforfriendica.core.resources.LocalResources
+import com.livefast.eattrash.raccoonforfriendica.core.resources.CoreRes
+import com.livefast.eattrash.raccoonforfriendica.core.resources.action_clear
+import com.livefast.eattrash.raccoonforfriendica.core.resources.action_search
+import com.livefast.eattrash.raccoonforfriendica.core.resources.cancel
+import com.livefast.eattrash.raccoonforfriendica.core.resources.search
+import org.jetbrains.compose.resources.stringResource
+import org.jetbrains.compose.resources.vectorResource
 
 @Composable
 fun SearchField(
@@ -89,8 +94,8 @@ fun SearchField(
             ) {
                 Icon(
                     modifier = Modifier.size(IconSize.s),
-                    imageVector = LocalResources.current.search,
-                    contentDescription = LocalStrings.current.actionSearch,
+                    imageVector = vectorResource(CoreRes.drawable.search),
+                    contentDescription = stringResource(CoreRes.string.action_search),
                     tint = textColor,
                 )
                 Box(
@@ -116,8 +121,8 @@ fun SearchField(
                             .clickable {
                                 textFieldState.clearText()
                             },
-                        imageVector = LocalResources.current.cancel,
-                        contentDescription = LocalStrings.current.actionClear,
+                        imageVector = vectorResource(CoreRes.drawable.cancel),
+                        contentDescription = stringResource(CoreRes.string.action_clear),
                         tint = textColor,
                     )
                 }
@@ -131,7 +136,7 @@ fun SearchField(
 private fun SearchFieldPreview() {
     PreviewWrapper {
         SearchField(
-            hint = LocalStrings.current.actionSearch,
+            hint = stringResource(CoreRes.string.action_search),
             textFieldState = rememberTextFieldState(initialText = "Text"),
         )
     }

@@ -1,12 +1,44 @@
 package com.livefast.eattrash.raccoonforfriendica.core.appearance.data
 
-import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.test.junit4.v2.createComposeRule
-import com.livefast.eattrash.raccoonforfriendica.core.l10n.DefaultStrings
-import com.livefast.eattrash.raccoonforfriendica.core.l10n.LocalStrings
-import com.livefast.eattrash.raccoonforfriendica.core.resources.DefaultCoreResources
-import com.livefast.eattrash.raccoonforfriendica.core.resources.LocalResources
+import com.livefast.eattrash.raccoonforfriendica.core.resources.CoreRes
+import com.livefast.eattrash.raccoonforfriendica.core.resources.bar_theme_opaque
+import com.livefast.eattrash.raccoonforfriendica.core.resources.bar_theme_solid
+import com.livefast.eattrash.raccoonforfriendica.core.resources.bar_theme_transparent
+import com.livefast.eattrash.raccoonforfriendica.core.resources.comment_bar_theme_blue
+import com.livefast.eattrash.raccoonforfriendica.core.resources.comment_bar_theme_green
+import com.livefast.eattrash.raccoonforfriendica.core.resources.comment_bar_theme_rainbow
+import com.livefast.eattrash.raccoonforfriendica.core.resources.comment_bar_theme_red
+import com.livefast.eattrash.raccoonforfriendica.core.resources.computer
+import com.livefast.eattrash.raccoonforfriendica.core.resources.dark_mode
+import com.livefast.eattrash.raccoonforfriendica.core.resources.dark_mode_fill
+import com.livefast.eattrash.raccoonforfriendica.core.resources.font_scale_larger
+import com.livefast.eattrash.raccoonforfriendica.core.resources.font_scale_largest
+import com.livefast.eattrash.raccoonforfriendica.core.resources.font_scale_normal
+import com.livefast.eattrash.raccoonforfriendica.core.resources.font_scale_smaller
+import com.livefast.eattrash.raccoonforfriendica.core.resources.font_scale_smallest
+import com.livefast.eattrash.raccoonforfriendica.core.resources.light_mode
+import com.livefast.eattrash.raccoonforfriendica.core.resources.settings_theme_black
+import com.livefast.eattrash.raccoonforfriendica.core.resources.settings_theme_dark
+import com.livefast.eattrash.raccoonforfriendica.core.resources.settings_theme_light
+import com.livefast.eattrash.raccoonforfriendica.core.resources.system_default
+import com.livefast.eattrash.raccoonforfriendica.core.resources.theme_color_blue
+import com.livefast.eattrash.raccoonforfriendica.core.resources.theme_color_gray
+import com.livefast.eattrash.raccoonforfriendica.core.resources.theme_color_green
+import com.livefast.eattrash.raccoonforfriendica.core.resources.theme_color_light_blue
+import com.livefast.eattrash.raccoonforfriendica.core.resources.theme_color_orange
+import com.livefast.eattrash.raccoonforfriendica.core.resources.theme_color_pink
+import com.livefast.eattrash.raccoonforfriendica.core.resources.theme_color_purple
+import com.livefast.eattrash.raccoonforfriendica.core.resources.theme_color_red
+import com.livefast.eattrash.raccoonforfriendica.core.resources.theme_color_white
+import com.livefast.eattrash.raccoonforfriendica.core.resources.theme_color_yellow
+import com.livefast.eattrash.raccoonforfriendica.core.resources.timeline_layout_card
+import com.livefast.eattrash.raccoonforfriendica.core.resources.timeline_layout_compact
+import com.livefast.eattrash.raccoonforfriendica.core.resources.timeline_layout_distraction_free
+import com.livefast.eattrash.raccoonforfriendica.core.resources.timeline_layout_full
+import org.jetbrains.compose.resources.stringResource
+import org.jetbrains.compose.resources.vectorResource
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -27,20 +59,17 @@ class AppearanceComposableExtensionsTest {
         val expected = mutableMapOf<CommentBarTheme?, String>()
 
         composeTestRule.setContent {
-            CompositionLocalProvider(LocalStrings provides DefaultStrings()) {
-                val strings = LocalStrings.current
-                expected[CommentBarTheme.Red] = strings.commentBarThemeRed
-                expected[CommentBarTheme.Green] = strings.commentBarThemeGreen
-                expected[CommentBarTheme.Blue] = strings.commentBarThemeBlue
-                expected[CommentBarTheme.Rainbow] = strings.commentBarThemeRainbow
-                expected[null] = strings.commentBarThemeRainbow
+            expected[CommentBarTheme.Red] = stringResource(CoreRes.string.comment_bar_theme_red)
+            expected[CommentBarTheme.Green] = stringResource(CoreRes.string.comment_bar_theme_green)
+            expected[CommentBarTheme.Blue] = stringResource(CoreRes.string.comment_bar_theme_blue)
+            expected[CommentBarTheme.Rainbow] = stringResource(CoreRes.string.comment_bar_theme_rainbow)
+            expected[null] = stringResource(CoreRes.string.comment_bar_theme_rainbow)
 
-                actual[CommentBarTheme.Red] = CommentBarTheme.Red.toReadableName()
-                actual[CommentBarTheme.Green] = CommentBarTheme.Green.toReadableName()
-                actual[CommentBarTheme.Blue] = CommentBarTheme.Blue.toReadableName()
-                actual[CommentBarTheme.Rainbow] = CommentBarTheme.Rainbow.toReadableName()
-                actual[null] = (null as CommentBarTheme?).toReadableName()
-            }
+            actual[CommentBarTheme.Red] = CommentBarTheme.Red.toReadableName()
+            actual[CommentBarTheme.Green] = CommentBarTheme.Green.toReadableName()
+            actual[CommentBarTheme.Blue] = CommentBarTheme.Blue.toReadableName()
+            actual[CommentBarTheme.Rainbow] = CommentBarTheme.Rainbow.toReadableName()
+            actual[null] = (null as CommentBarTheme?).toReadableName()
         }
         composeTestRule.waitForIdle()
 
@@ -56,22 +85,19 @@ class AppearanceComposableExtensionsTest {
         val expected = mutableMapOf<ThemeColor, String>()
 
         composeTestRule.setContent {
-            CompositionLocalProvider(LocalStrings provides DefaultStrings()) {
-                val strings = LocalStrings.current
-                expected[ThemeColor.Blue] = strings.themeColorBlue
-                expected[ThemeColor.LightBlue] = strings.themeColorLightBlue
-                expected[ThemeColor.Purple] = strings.themeColorPurple
-                expected[ThemeColor.Green] = strings.themeColorGreen
-                expected[ThemeColor.Red] = strings.themeColorRed
-                expected[ThemeColor.Orange] = strings.themeColorOrange
-                expected[ThemeColor.Yellow] = strings.themeColorYellow
-                expected[ThemeColor.Gray] = strings.themeColorGray
-                expected[ThemeColor.Pink] = strings.themeColorPink
-                expected[ThemeColor.White] = strings.themeColorWhite
+            expected[ThemeColor.Blue] = stringResource(CoreRes.string.theme_color_blue)
+            expected[ThemeColor.LightBlue] = stringResource(CoreRes.string.theme_color_light_blue)
+            expected[ThemeColor.Purple] = stringResource(CoreRes.string.theme_color_purple)
+            expected[ThemeColor.Green] = stringResource(CoreRes.string.theme_color_green)
+            expected[ThemeColor.Red] = stringResource(CoreRes.string.theme_color_red)
+            expected[ThemeColor.Orange] = stringResource(CoreRes.string.theme_color_orange)
+            expected[ThemeColor.Yellow] = stringResource(CoreRes.string.theme_color_yellow)
+            expected[ThemeColor.Gray] = stringResource(CoreRes.string.theme_color_gray)
+            expected[ThemeColor.Pink] = stringResource(CoreRes.string.theme_color_pink)
+            expected[ThemeColor.White] = stringResource(CoreRes.string.theme_color_white)
 
-                expected.keys.forEach { color ->
-                    actual[color] = color.toReadableName()
-                }
+            expected.keys.forEach { color ->
+                actual[color] = color.toReadableName()
             }
         }
         composeTestRule.waitForIdle()
@@ -88,16 +114,13 @@ class AppearanceComposableExtensionsTest {
         val expected = mutableMapOf<TimelineLayout, String>()
 
         composeTestRule.setContent {
-            CompositionLocalProvider(LocalStrings provides DefaultStrings()) {
-                val strings = LocalStrings.current
-                expected[TimelineLayout.Full] = strings.timelineLayoutFull
-                expected[TimelineLayout.DistractionFree] = strings.timelineLayoutDistractionFree
-                expected[TimelineLayout.Compact] = strings.timelineLayoutCompact
-                expected[TimelineLayout.Card] = strings.timelineLayoutCard
+            expected[TimelineLayout.Full] = stringResource(CoreRes.string.timeline_layout_full)
+            expected[TimelineLayout.DistractionFree] = stringResource(CoreRes.string.timeline_layout_distraction_free)
+            expected[TimelineLayout.Compact] = stringResource(CoreRes.string.timeline_layout_compact)
+            expected[TimelineLayout.Card] = stringResource(CoreRes.string.timeline_layout_card)
 
-                TimelineLayout.entries.forEach { layout ->
-                    actual[layout] = layout.toReadableName()
-                }
+            TimelineLayout.entries.forEach { layout ->
+                actual[layout] = layout.toReadableName()
             }
         }
         composeTestRule.waitForIdle()
@@ -114,18 +137,15 @@ class AppearanceComposableExtensionsTest {
         val expected = mutableMapOf<UiBarTheme?, String>()
 
         composeTestRule.setContent {
-            CompositionLocalProvider(LocalStrings provides DefaultStrings()) {
-                val strings = LocalStrings.current
-                expected[UiBarTheme.Transparent] = strings.barThemeTransparent
-                expected[UiBarTheme.Opaque] = strings.barThemeOpaque
-                expected[UiBarTheme.Solid] = strings.barThemeSolid
-                expected[null] = strings.barThemeSolid
+            expected[UiBarTheme.Transparent] = stringResource(CoreRes.string.bar_theme_transparent)
+            expected[UiBarTheme.Opaque] = stringResource(CoreRes.string.bar_theme_opaque)
+            expected[UiBarTheme.Solid] = stringResource(CoreRes.string.bar_theme_solid)
+            expected[null] = stringResource(CoreRes.string.bar_theme_solid)
 
-                actual[UiBarTheme.Transparent] = UiBarTheme.Transparent.toReadableName()
-                actual[UiBarTheme.Opaque] = UiBarTheme.Opaque.toReadableName()
-                actual[UiBarTheme.Solid] = UiBarTheme.Solid.toReadableName()
-                actual[null] = (null as UiBarTheme?).toReadableName()
-            }
+            actual[UiBarTheme.Transparent] = UiBarTheme.Transparent.toReadableName()
+            actual[UiBarTheme.Opaque] = UiBarTheme.Opaque.toReadableName()
+            actual[UiBarTheme.Solid] = UiBarTheme.Solid.toReadableName()
+            actual[null] = (null as UiBarTheme?).toReadableName()
         }
         composeTestRule.waitForIdle()
 
@@ -141,13 +161,11 @@ class AppearanceComposableExtensionsTest {
         var expectedDefault = ""
 
         composeTestRule.setContent {
-            CompositionLocalProvider(LocalStrings provides DefaultStrings()) {
-                expectedDefault = LocalStrings.current.systemDefault
-                actual[UiFontFamily.AtkinsonHyperlegible] = UiFontFamily.AtkinsonHyperlegible.toReadableName()
-                actual[UiFontFamily.Exo2] = UiFontFamily.Exo2.toReadableName()
-                actual[UiFontFamily.NotoSans] = UiFontFamily.NotoSans.toReadableName()
-                actual[UiFontFamily.Default] = UiFontFamily.Default.toReadableName()
-            }
+            expectedDefault = stringResource(CoreRes.string.system_default)
+            actual[UiFontFamily.AtkinsonHyperlegible] = UiFontFamily.AtkinsonHyperlegible.toReadableName()
+            actual[UiFontFamily.Exo2] = UiFontFamily.Exo2.toReadableName()
+            actual[UiFontFamily.NotoSans] = UiFontFamily.NotoSans.toReadableName()
+            actual[UiFontFamily.Default] = UiFontFamily.Default.toReadableName()
         }
         composeTestRule.waitForIdle()
 
@@ -164,17 +182,14 @@ class AppearanceComposableExtensionsTest {
         val expected = mutableMapOf<UiFontScale, String>()
 
         composeTestRule.setContent {
-            CompositionLocalProvider(LocalStrings provides DefaultStrings()) {
-                val strings = LocalStrings.current
-                expected[UiFontScale.Largest] = strings.fontScaleLargest
-                expected[UiFontScale.Larger] = strings.fontScaleLarger
-                expected[UiFontScale.Normal] = strings.fontScaleNormal
-                expected[UiFontScale.Smaller] = strings.fontScaleSmaller
-                expected[UiFontScale.Smallest] = strings.fontScaleSmallest
+            expected[UiFontScale.Largest] = stringResource(CoreRes.string.font_scale_largest)
+            expected[UiFontScale.Larger] = stringResource(CoreRes.string.font_scale_larger)
+            expected[UiFontScale.Normal] = stringResource(CoreRes.string.font_scale_normal)
+            expected[UiFontScale.Smaller] = stringResource(CoreRes.string.font_scale_smaller)
+            expected[UiFontScale.Smallest] = stringResource(CoreRes.string.font_scale_smallest)
 
-                expected.keys.forEach { scale ->
-                    actual[scale] = scale.toReadableName()
-                }
+            expected.keys.forEach { scale ->
+                actual[scale] = scale.toReadableName()
             }
         }
         composeTestRule.waitForIdle()
@@ -191,20 +206,17 @@ class AppearanceComposableExtensionsTest {
         val expected = mutableMapOf<UiTheme?, String>()
 
         composeTestRule.setContent {
-            CompositionLocalProvider(LocalStrings provides DefaultStrings()) {
-                val strings = LocalStrings.current
-                expected[UiTheme.Black] = strings.settingsThemeBlack
-                expected[UiTheme.Dark] = strings.settingsThemeDark
-                expected[UiTheme.Light] = strings.settingsThemeLight
-                expected[UiTheme.Default] = strings.systemDefault
-                expected[null] = strings.systemDefault
+            expected[UiTheme.Black] = stringResource(CoreRes.string.settings_theme_black)
+            expected[UiTheme.Dark] = stringResource(CoreRes.string.settings_theme_dark)
+            expected[UiTheme.Light] = stringResource(CoreRes.string.settings_theme_light)
+            expected[UiTheme.Default] = stringResource(CoreRes.string.system_default)
+            expected[null] = stringResource(CoreRes.string.system_default)
 
-                actual[UiTheme.Black] = UiTheme.Black.toReadableName()
-                actual[UiTheme.Dark] = UiTheme.Dark.toReadableName()
-                actual[UiTheme.Light] = UiTheme.Light.toReadableName()
-                actual[UiTheme.Default] = UiTheme.Default.toReadableName()
-                actual[null] = (null as UiTheme?).toReadableName()
-            }
+            actual[UiTheme.Black] = UiTheme.Black.toReadableName()
+            actual[UiTheme.Dark] = UiTheme.Dark.toReadableName()
+            actual[UiTheme.Light] = UiTheme.Light.toReadableName()
+            actual[UiTheme.Default] = UiTheme.Default.toReadableName()
+            actual[null] = (null as UiTheme?).toReadableName()
         }
         composeTestRule.waitForIdle()
 
@@ -220,16 +232,13 @@ class AppearanceComposableExtensionsTest {
         val expected = mutableMapOf<UiTheme, ImageVector>()
 
         composeTestRule.setContent {
-            CompositionLocalProvider(LocalResources provides DefaultCoreResources()) {
-                val resources = LocalResources.current
-                expected[UiTheme.Black] = resources.darkModeFill
-                expected[UiTheme.Dark] = resources.darkMode
-                expected[UiTheme.Light] = resources.lightMode
-                expected[UiTheme.Default] = resources.computer
+            expected[UiTheme.Black] = vectorResource(CoreRes.drawable.dark_mode_fill)
+            expected[UiTheme.Dark] = vectorResource(CoreRes.drawable.dark_mode)
+            expected[UiTheme.Light] = vectorResource(CoreRes.drawable.light_mode)
+            expected[UiTheme.Default] = vectorResource(CoreRes.drawable.computer)
 
-                expected.keys.forEach { theme ->
-                    actual[theme] = theme.toIcon()
-                }
+            expected.keys.forEach { theme ->
+                actual[theme] = theme.toIcon()
             }
         }
         composeTestRule.waitForIdle()

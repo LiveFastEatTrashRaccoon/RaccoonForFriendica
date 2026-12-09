@@ -25,9 +25,12 @@ import com.livefast.eattrash.raccoonforfriendica.core.appearance.theme.IconSize
 import com.livefast.eattrash.raccoonforfriendica.core.appearance.theme.Spacing
 import com.livefast.eattrash.raccoonforfriendica.core.commonui.components.CustomImage
 import com.livefast.eattrash.raccoonforfriendica.core.commonui.components.PlaceholderImage
-import com.livefast.eattrash.raccoonforfriendica.core.l10n.LocalStrings
-import com.livefast.eattrash.raccoonforfriendica.core.resources.LocalResources
+import com.livefast.eattrash.raccoonforfriendica.core.resources.CoreRes
+import com.livefast.eattrash.raccoonforfriendica.core.resources.post_in_reply_to
+import com.livefast.eattrash.raccoonforfriendica.core.resources.reply
 import com.livefast.eattrash.raccoonforfriendica.domain.content.data.UserModel
+import org.jetbrains.compose.resources.stringResource
+import org.jetbrains.compose.resources.vectorResource
 
 @Composable
 internal fun InReplyToInfo(
@@ -64,12 +67,12 @@ internal fun InReplyToInfo(
     ) {
         Icon(
             modifier = Modifier.size(iconSize),
-            imageVector = LocalResources.current.reply,
+            imageVector = vectorResource(CoreRes.drawable.reply),
             contentDescription = null,
             tint = ancillaryColor,
         )
         Text(
-            text = LocalStrings.current.inReplyTo,
+            text = stringResource(CoreRes.string.post_in_reply_to),
             style = MaterialTheme.typography.bodyMedium,
             color = ancillaryColor,
         )

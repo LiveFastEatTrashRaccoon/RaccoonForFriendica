@@ -51,8 +51,18 @@ import com.livefast.eattrash.raccoonforfriendica.core.commonui.components.Custom
 import com.livefast.eattrash.raccoonforfriendica.core.commonui.components.SpinnerField
 import com.livefast.eattrash.raccoonforfriendica.core.commonui.components.SpinnerValue
 import com.livefast.eattrash.raccoonforfriendica.core.di.utils.LocalUiDeps
-import com.livefast.eattrash.raccoonforfriendica.core.l10n.LocalStrings
-import com.livefast.eattrash.raccoonforfriendica.core.resources.LocalResources
+import com.livefast.eattrash.raccoonforfriendica.core.resources.CoreRes
+import com.livefast.eattrash.raccoonforfriendica.core.resources.action_go_back
+import com.livefast.eattrash.raccoonforfriendica.core.resources.arrow_back
+import com.livefast.eattrash.raccoonforfriendica.core.resources.button_confirm
+import com.livefast.eattrash.raccoonforfriendica.core.resources.button_login
+import com.livefast.eattrash.raccoonforfriendica.core.resources.exempli_gratia
+import com.livefast.eattrash.raccoonforfriendica.core.resources.field_node_name
+import com.livefast.eattrash.raccoonforfriendica.core.resources.item_other
+import com.livefast.eattrash.raccoonforfriendica.core.resources.message_generic_error
+import com.livefast.eattrash.raccoonforfriendica.core.resources.message_sign_up_1
+import com.livefast.eattrash.raccoonforfriendica.core.resources.message_sign_up_2
+import com.livefast.eattrash.raccoonforfriendica.core.resources.message_success
 import com.livefast.eattrash.raccoonforfriendica.core.utils.compose.optimizedForLargeScreens
 import com.livefast.eattrash.raccoonforfriendica.core.utils.compose.safeImePadding
 import com.livefast.eattrash.raccoonforfriendica.core.utils.validation.toReadableMessage
@@ -63,6 +73,8 @@ import dev.zacsweers.metrox.viewmodel.assistedMetroViewModel
 import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.onEach
+import org.jetbrains.compose.resources.stringResource
+import org.jetbrains.compose.resources.vectorResource
 
 @Composable
 fun LoginScreen(loginType: Int, modifier: Modifier = Modifier) {
@@ -78,8 +90,8 @@ fun LoginScreen(loginType: Int, modifier: Modifier = Modifier) {
     val canPopState by navigationCoordinator.canPop.collectAsStateWithLifecycle()
     val uriHandler = LocalUriHandler.current
     val focusManager = LocalFocusManager.current
-    val genericError = LocalStrings.current.messageGenericError
-    val successMessage = LocalStrings.current.messageSuccess
+    val genericError = stringResource(CoreRes.string.message_generic_error)
+    val successMessage = stringResource(CoreRes.string.message_success)
 
     LaunchedEffect(nodeNameState) {
         snapshotFlow { nodeNameState.text.toString() }.drop(1).collect {
@@ -116,7 +128,7 @@ fun LoginScreen(loginType: Int, modifier: Modifier = Modifier) {
                 scrollBehavior = scrollBehavior,
                 title = {
                     Text(
-                        text = LocalStrings.current.buttonLogin,
+                        text = stringResource(CoreRes.string.button_login),
                         style = MaterialTheme.typography.titleMedium,
                     )
                 },
@@ -128,8 +140,8 @@ fun LoginScreen(loginType: Int, modifier: Modifier = Modifier) {
                             },
                         ) {
                             Icon(
-                                imageVector = LocalResources.current.arrowBack,
-                                contentDescription = LocalStrings.current.actionGoBack,
+                                imageVector = vectorResource(CoreRes.drawable.arrow_back),
+                                contentDescription = stringResource(CoreRes.string.action_go_back),
                             )
                         }
                     }
@@ -181,13 +193,13 @@ fun LoginScreen(loginType: Int, modifier: Modifier = Modifier) {
                 SpinnerField(
                     modifier = Modifier.fillMaxWidth().padding(top = Spacing.s),
                     label = {
-                        Text(text = LocalStrings.current.fieldNodeName)
+                        Text(text = stringResource(CoreRes.string.field_node_name))
                     },
                     placeholder = {
                         Text(
                             text =
                             buildString {
-                                append(LocalStrings.current.exempliGratia)
+                                append(stringResource(CoreRes.string.exempli_gratia))
                                 append(" ")
                                 append("friendica.world")
                             },
@@ -205,7 +217,7 @@ fun LoginScreen(loginType: Int, modifier: Modifier = Modifier) {
                                 value = instance.node,
                             )
                         }
-                        this += SpinnerValue(title = LocalStrings.current.itemOther, value = "")
+                        this += SpinnerValue(title = stringResource(CoreRes.string.item_other), value = "")
                     },
                     state = nodeNameState,
                     isError = uiState.nodeNameError != null,
@@ -220,13 +232,13 @@ fun LoginScreen(loginType: Int, modifier: Modifier = Modifier) {
                     modifier = Modifier.fillMaxWidth().padding(top = Spacing.s),
                     state = nodeNameState,
                     label = {
-                        Text(text = LocalStrings.current.fieldNodeName)
+                        Text(text = stringResource(CoreRes.string.field_node_name))
                     },
                     placeholder = {
                         Text(
                             text =
                             buildString {
-                                append(LocalStrings.current.exempliGratia)
+                                append(stringResource(CoreRes.string.exempli_gratia))
                                 append(" ")
                                 append("mastodon.social")
                             },
@@ -252,7 +264,7 @@ fun LoginScreen(loginType: Int, modifier: Modifier = Modifier) {
                     ).fillMaxWidth(),
                 text =
                 buildAnnotatedString {
-                    append(LocalStrings.current.messageSignUp1)
+                    append(stringResource(CoreRes.string.message_sign_up_1))
                     append(" ")
                     withLink(
                         LinkAnnotation.Clickable(
@@ -270,7 +282,7 @@ fun LoginScreen(loginType: Int, modifier: Modifier = Modifier) {
                             },
                         ),
                     ) {
-                        append(LocalStrings.current.messageSignUp2)
+                        append(stringResource(CoreRes.string.message_sign_up_2))
                     }
                 },
                 style = MaterialTheme.typography.bodyMedium,
@@ -293,7 +305,7 @@ fun LoginScreen(loginType: Int, modifier: Modifier = Modifier) {
                             color = MaterialTheme.colorScheme.onPrimary,
                         )
                     }
-                    Text(LocalStrings.current.buttonConfirm)
+                    Text(stringResource(CoreRes.string.button_confirm))
                 }
             }
         }

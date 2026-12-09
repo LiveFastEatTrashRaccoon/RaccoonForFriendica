@@ -21,9 +21,12 @@ import com.livefast.eattrash.raccoonforfriendica.core.appearance.theme.ANCILLARY
 import com.livefast.eattrash.raccoonforfriendica.core.appearance.theme.IconSize
 import com.livefast.eattrash.raccoonforfriendica.core.appearance.theme.Spacing
 import com.livefast.eattrash.raccoonforfriendica.core.htmlparse.parseHtml
-import com.livefast.eattrash.raccoonforfriendica.core.l10n.LocalStrings
-import com.livefast.eattrash.raccoonforfriendica.core.resources.LocalResources
+import com.livefast.eattrash.raccoonforfriendica.core.resources.CoreRes
+import com.livefast.eattrash.raccoonforfriendica.core.resources.verified
+import com.livefast.eattrash.raccoonforfriendica.core.resources.verified_field
 import com.livefast.eattrash.raccoonforfriendica.domain.content.data.FieldModel
+import org.jetbrains.compose.resources.stringResource
+import org.jetbrains.compose.resources.vectorResource
 
 private const val FIELD_KEY_FONT_WEIGHT = 350
 
@@ -78,8 +81,8 @@ fun UserFields(
                 if (field.verified) {
                     Icon(
                         modifier = Modifier.size(IconSize.s),
-                        imageVector = LocalResources.current.verified,
-                        contentDescription = LocalStrings.current.verifiedField,
+                        imageVector = vectorResource(CoreRes.drawable.verified),
+                        contentDescription = stringResource(CoreRes.string.verified_field),
                         tint = Color.Green,
                     )
                 } else {

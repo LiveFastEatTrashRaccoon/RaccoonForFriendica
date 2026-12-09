@@ -38,9 +38,13 @@ import com.livefast.eattrash.raccoonforfriendica.core.appearance.theme.CornerSiz
 import com.livefast.eattrash.raccoonforfriendica.core.appearance.theme.IconSize
 import com.livefast.eattrash.raccoonforfriendica.core.appearance.theme.Spacing
 import com.livefast.eattrash.raccoonforfriendica.core.commonui.components.CustomImage
-import com.livefast.eattrash.raccoonforfriendica.core.l10n.LocalStrings
-import com.livefast.eattrash.raccoonforfriendica.core.resources.LocalResources
+import com.livefast.eattrash.raccoonforfriendica.core.resources.CoreRes
+import com.livefast.eattrash.raccoonforfriendica.core.resources.action_submit
+import com.livefast.eattrash.raccoonforfriendica.core.resources.insert_emoji_title
+import com.livefast.eattrash.raccoonforfriendica.core.resources.send
 import com.livefast.eattrash.raccoonforfriendica.domain.content.data.EmojiModel
+import org.jetbrains.compose.resources.stringResource
+import org.jetbrains.compose.resources.vectorResource
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -73,7 +77,7 @@ fun InsertEmojiBottomSheet(
             Text(
                 modifier = Modifier.fillMaxWidth(),
                 textAlign = TextAlign.Center,
-                text = LocalStrings.current.insertEmojiTitle,
+                text = stringResource(CoreRes.string.insert_emoji_title),
                 style = MaterialTheme.typography.titleMedium,
                 color = MaterialTheme.colorScheme.onBackground,
             )
@@ -96,8 +100,8 @@ fun InsertEmojiBottomSheet(
                             },
                         ) {
                             Icon(
-                                imageVector = LocalResources.current.send,
-                                contentDescription = LocalStrings.current.actionSubmit,
+                                imageVector = vectorResource(CoreRes.drawable.send),
+                                contentDescription = stringResource(CoreRes.string.action_submit),
                                 tint = MaterialTheme.colorScheme.primary,
                             )
                         }

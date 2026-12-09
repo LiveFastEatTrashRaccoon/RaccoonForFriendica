@@ -2,7 +2,18 @@ package com.livefast.eattrash.raccoonforfriendica.core.appearance.data
 
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
-import com.livefast.eattrash.raccoonforfriendica.core.l10n.LocalStrings
+import com.livefast.eattrash.raccoonforfriendica.core.resources.CoreRes
+import com.livefast.eattrash.raccoonforfriendica.core.resources.theme_color_blue
+import com.livefast.eattrash.raccoonforfriendica.core.resources.theme_color_gray
+import com.livefast.eattrash.raccoonforfriendica.core.resources.theme_color_green
+import com.livefast.eattrash.raccoonforfriendica.core.resources.theme_color_light_blue
+import com.livefast.eattrash.raccoonforfriendica.core.resources.theme_color_orange
+import com.livefast.eattrash.raccoonforfriendica.core.resources.theme_color_pink
+import com.livefast.eattrash.raccoonforfriendica.core.resources.theme_color_purple
+import com.livefast.eattrash.raccoonforfriendica.core.resources.theme_color_red
+import com.livefast.eattrash.raccoonforfriendica.core.resources.theme_color_white
+import com.livefast.eattrash.raccoonforfriendica.core.resources.theme_color_yellow
+import org.jetbrains.compose.resources.stringResource
 
 sealed interface ThemeColor {
     data object Blue : ThemeColor
@@ -41,16 +52,16 @@ fun ThemeColor.toColor(): Color = when (this) {
 
 @Composable
 fun ThemeColor.toReadableName(): String = when (this) {
-    ThemeColor.Blue -> LocalStrings.current.themeColorBlue
-    ThemeColor.LightBlue -> LocalStrings.current.themeColorLightBlue
-    ThemeColor.Purple -> LocalStrings.current.themeColorPurple
-    ThemeColor.Green -> LocalStrings.current.themeColorGreen
-    ThemeColor.Red -> LocalStrings.current.themeColorRed
-    ThemeColor.Orange -> LocalStrings.current.themeColorOrange
-    ThemeColor.Yellow -> LocalStrings.current.themeColorYellow
-    ThemeColor.Gray -> LocalStrings.current.themeColorGray
-    ThemeColor.Pink -> LocalStrings.current.themeColorPink
-    ThemeColor.White -> LocalStrings.current.themeColorWhite
+    ThemeColor.Blue -> stringResource(CoreRes.string.theme_color_blue)
+    ThemeColor.LightBlue -> stringResource(CoreRes.string.theme_color_light_blue)
+    ThemeColor.Purple -> stringResource(CoreRes.string.theme_color_purple)
+    ThemeColor.Green -> stringResource(CoreRes.string.theme_color_green)
+    ThemeColor.Red -> stringResource(CoreRes.string.theme_color_red)
+    ThemeColor.Orange -> stringResource(CoreRes.string.theme_color_orange)
+    ThemeColor.Yellow -> stringResource(CoreRes.string.theme_color_yellow)
+    ThemeColor.Gray -> stringResource(CoreRes.string.theme_color_gray)
+    ThemeColor.Pink -> stringResource(CoreRes.string.theme_color_pink)
+    ThemeColor.White -> stringResource(CoreRes.string.theme_color_white)
 }
 
 fun ThemeColor.toEmoji(): String = when (this) {

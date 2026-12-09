@@ -36,9 +36,39 @@ import com.livefast.eattrash.raccoonforfriendica.core.commonui.components.Placeh
 import com.livefast.eattrash.raccoonforfriendica.core.commonui.content.AboutDialog
 import com.livefast.eattrash.raccoonforfriendica.core.commonui.content.ChangeInstanceDialog
 import com.livefast.eattrash.raccoonforfriendica.core.di.utils.LocalUiDeps
-import com.livefast.eattrash.raccoonforfriendica.core.l10n.LocalStrings
 import com.livefast.eattrash.raccoonforfriendica.core.navigation.BottomNavigationSection
-import com.livefast.eattrash.raccoonforfriendica.core.resources.LocalResources
+import com.livefast.eattrash.raccoonforfriendica.core.resources.CoreRes
+import com.livefast.eattrash.raccoonforfriendica.core.resources.action_switch_account
+import com.livefast.eattrash.raccoonforfriendica.core.resources.announcements_title
+import com.livefast.eattrash.raccoonforfriendica.core.resources.bookmarks_fill
+import com.livefast.eattrash.raccoonforfriendica.core.resources.bookmarks_title
+import com.livefast.eattrash.raccoonforfriendica.core.resources.calendar_month_fill
+import com.livefast.eattrash.raccoonforfriendica.core.resources.calendar_title
+import com.livefast.eattrash.raccoonforfriendica.core.resources.campaign
+import com.livefast.eattrash.raccoonforfriendica.core.resources.chatFill
+import com.livefast.eattrash.raccoonforfriendica.core.resources.dashboard
+import com.livefast.eattrash.raccoonforfriendica.core.resources.direct_messages_title
+import com.livefast.eattrash.raccoonforfriendica.core.resources.dns_fill
+import com.livefast.eattrash.raccoonforfriendica.core.resources.explore_fill
+import com.livefast.eattrash.raccoonforfriendica.core.resources.favorite_fill
+import com.livefast.eattrash.raccoonforfriendica.core.resources.favorites_title
+import com.livefast.eattrash.raccoonforfriendica.core.resources.flaky
+import com.livefast.eattrash.raccoonforfriendica.core.resources.follow_requests_title
+import com.livefast.eattrash.raccoonforfriendica.core.resources.followed_hashtags_title
+import com.livefast.eattrash.raccoonforfriendica.core.resources.gallery_title
+import com.livefast.eattrash.raccoonforfriendica.core.resources.manage_circles_title
+import com.livefast.eattrash.raccoonforfriendica.core.resources.message_success
+import com.livefast.eattrash.raccoonforfriendica.core.resources.node_info_title
+import com.livefast.eattrash.raccoonforfriendica.core.resources.settings_about
+import com.livefast.eattrash.raccoonforfriendica.core.resources.settings_fill
+import com.livefast.eattrash.raccoonforfriendica.core.resources.settings_title
+import com.livefast.eattrash.raccoonforfriendica.core.resources.shortcuts_title
+import com.livefast.eattrash.raccoonforfriendica.core.resources.sidebar_anonymous_message
+import com.livefast.eattrash.raccoonforfriendica.core.resources.stylus_fountain_pen_fill
+import com.livefast.eattrash.raccoonforfriendica.core.resources.support
+import com.livefast.eattrash.raccoonforfriendica.core.resources.tag
+import com.livefast.eattrash.raccoonforfriendica.core.resources.unpublished_title
+import com.livefast.eattrash.raccoonforfriendica.core.resources.workspaces_fill
 import com.livefast.eattrash.raccoonforfriendica.feature.drawer.components.DrawerHeader
 import com.livefast.eattrash.raccoonforfriendica.feature.drawer.components.DrawerShortcut
 import com.livefast.eattrash.raccoonforfriendica.feature.drawer.switchaccount.SwitchAccountMvi
@@ -50,6 +80,8 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.launch
+import org.jetbrains.compose.resources.stringResource
+import org.jetbrains.compose.resources.vectorResource
 import kotlin.time.Duration.Companion.milliseconds
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -63,7 +95,7 @@ fun DrawerContent(modifier: Modifier = Modifier, model: DrawerMvi = metroViewMod
     var manageAccountsDialogOpened by remember { mutableStateOf(false) }
     var changeInstanceDialogOpened by remember { mutableStateOf(false) }
     var aboutDialogOpened by remember { mutableStateOf(false) }
-    val successMessage = LocalStrings.current.messageSuccess
+    val successMessage = stringResource(CoreRes.string.message_success)
 
     fun handleAction(action: suspend () -> Unit) {
         scope.launch {
@@ -102,49 +134,49 @@ fun DrawerContent(modifier: Modifier = Modifier, model: DrawerMvi = metroViewMod
             if (uiState.user == null) {
                 Text(
                     modifier = Modifier.padding(horizontal = Spacing.s, vertical = Spacing.s),
-                    text = LocalStrings.current.sidebarAnonymousMessage,
+                    text = stringResource(CoreRes.string.sidebar_anonymous_message),
                     style = MaterialTheme.typography.bodyMedium,
                 )
             } else {
                 DrawerShortcut(
-                    title = LocalStrings.current.favoritesTitle,
-                    icon = LocalResources.current.favoriteFill,
+                    title = stringResource(CoreRes.string.favorites_title),
+                    icon = vectorResource(CoreRes.drawable.favorite_fill),
                     onSelect = {
                         handleAction { mainRouter.openFavorites() }
                     },
                 )
                 DrawerShortcut(
-                    title = LocalStrings.current.bookmarksTitle,
-                    icon = LocalResources.current.bookmarksFill,
+                    title = stringResource(CoreRes.string.bookmarks_title),
+                    icon = vectorResource(CoreRes.drawable.bookmarks_fill),
                     onSelect = {
                         handleAction { mainRouter.openBookmarks() }
                     },
                 )
                 DrawerShortcut(
-                    title = LocalStrings.current.followedHashtagsTitle,
-                    icon = LocalResources.current.tag,
+                    title = stringResource(CoreRes.string.followed_hashtags_title),
+                    icon = vectorResource(CoreRes.drawable.tag),
                     onSelect = {
                         handleAction { mainRouter.openFollowedHashtags() }
                     },
                 )
                 DrawerShortcut(
-                    title = LocalStrings.current.followRequestsTitle,
-                    icon = LocalResources.current.flaky,
+                    title = stringResource(CoreRes.string.follow_requests_title),
+                    icon = vectorResource(CoreRes.drawable.flaky),
                     onSelect = {
                         handleAction { mainRouter.openFollowRequests() }
                     },
                 )
                 DrawerShortcut(
-                    title = LocalStrings.current.manageCirclesTitle,
-                    icon = LocalResources.current.workspacesFill,
+                    title = stringResource(CoreRes.string.manage_circles_title),
+                    icon = vectorResource(CoreRes.drawable.workspaces_fill),
                     onSelect = {
                         handleAction { mainRouter.openCircles() }
                     },
                 )
                 if (uiState.hasAnnouncements) {
                     DrawerShortcut(
-                        title = LocalStrings.current.announcementsTitle,
-                        icon = LocalResources.current.campaign,
+                        title = stringResource(CoreRes.string.announcements_title),
+                        icon = vectorResource(CoreRes.drawable.campaign),
                         onSelect = {
                             handleAction { mainRouter.openAnnouncements() }
                         },
@@ -152,8 +184,8 @@ fun DrawerContent(modifier: Modifier = Modifier, model: DrawerMvi = metroViewMod
                 }
                 if (uiState.hasDirectMessages) {
                     DrawerShortcut(
-                        title = LocalStrings.current.directMessagesTitle,
-                        icon = LocalResources.current.chatFill,
+                        title = stringResource(CoreRes.string.direct_messages_title),
+                        icon = vectorResource(CoreRes.drawable.chatFill),
                         onSelect = {
                             handleAction { mainRouter.openDirectMessages() }
                         },
@@ -161,32 +193,32 @@ fun DrawerContent(modifier: Modifier = Modifier, model: DrawerMvi = metroViewMod
                 }
                 if (uiState.hasGallery) {
                     DrawerShortcut(
-                        title = LocalStrings.current.galleryTitle,
-                        icon = LocalResources.current.dashboard,
+                        title = stringResource(CoreRes.string.gallery_title),
+                        icon = vectorResource(CoreRes.drawable.dashboard),
                         onSelect = {
                             handleAction { mainRouter.openGallery() }
                         },
                     )
                 }
                 DrawerShortcut(
-                    title = LocalStrings.current.unpublishedTitle,
-                    icon = LocalResources.current.stylusFountainPenFill,
+                    title = stringResource(CoreRes.string.unpublished_title),
+                    icon = vectorResource(CoreRes.drawable.stylus_fountain_pen_fill),
                     onSelect = {
                         handleAction { mainRouter.openUnpublished() }
                     },
                 )
                 if (uiState.hasCalendar) {
                     DrawerShortcut(
-                        title = LocalStrings.current.calendarTitle,
-                        icon = LocalResources.current.calendarMonthFill,
+                        title = stringResource(CoreRes.string.calendar_title),
+                        icon = vectorResource(CoreRes.drawable.calendar_month_fill),
                         onSelect = {
                             handleAction { mainRouter.openCalendar() }
                         },
                     )
                 }
                 DrawerShortcut(
-                    title = LocalStrings.current.shortcutsTitle,
-                    icon = LocalResources.current.exploreFill,
+                    title = stringResource(CoreRes.string.shortcuts_title),
+                    icon = vectorResource(CoreRes.drawable.explore_fill),
                     onSelect = {
                         handleAction { mainRouter.openShortcuts() }
                     },
@@ -194,8 +226,8 @@ fun DrawerContent(modifier: Modifier = Modifier, model: DrawerMvi = metroViewMod
             }
 
             DrawerShortcut(
-                title = LocalStrings.current.nodeInfoTitle,
-                icon = LocalResources.current.dnsFill,
+                title = stringResource(CoreRes.string.node_info_title),
+                icon = vectorResource(CoreRes.drawable.dns_fill),
                 onSelect = {
                     handleAction { mainRouter.openNodeInfo() }
                 },
@@ -204,8 +236,8 @@ fun DrawerContent(modifier: Modifier = Modifier, model: DrawerMvi = metroViewMod
             HorizontalDivider(modifier = Modifier.padding(vertical = Spacing.xs))
 
             DrawerShortcut(
-                title = LocalStrings.current.settingsAbout,
-                icon = LocalResources.current.support,
+                title = stringResource(CoreRes.string.settings_about),
+                icon = vectorResource(CoreRes.drawable.support),
                 onSelect = {
                     scope.launch {
                         drawerCoordinator.closeDrawer()
@@ -215,8 +247,8 @@ fun DrawerContent(modifier: Modifier = Modifier, model: DrawerMvi = metroViewMod
             )
 
             DrawerShortcut(
-                title = LocalStrings.current.settingsTitle,
-                icon = LocalResources.current.settingsFill,
+                title = stringResource(CoreRes.string.settings_title),
+                icon = vectorResource(CoreRes.drawable.settings_fill),
                 onSelect = {
                     handleAction { mainRouter.openSettings() }
                 },
@@ -278,7 +310,7 @@ fun DrawerContent(modifier: Modifier = Modifier, model: DrawerMvi = metroViewMod
                     )
                 }
             CustomModalBottomSheet(
-                title = LocalStrings.current.actionSwitchAccount,
+                title = stringResource(CoreRes.string.action_switch_account),
                 sheetState = sheetState,
                 items = items,
                 onSelect = { index ->

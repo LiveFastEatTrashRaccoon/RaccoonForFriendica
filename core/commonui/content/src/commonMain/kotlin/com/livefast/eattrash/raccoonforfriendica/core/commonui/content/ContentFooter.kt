@@ -18,7 +18,19 @@ import androidx.compose.ui.semantics.clearAndSetSemantics
 import com.livefast.eattrash.raccoonforfriendica.core.appearance.theme.IconSize
 import com.livefast.eattrash.raccoonforfriendica.core.appearance.theme.Spacing
 import com.livefast.eattrash.raccoonforfriendica.core.commonui.components.FeedbackButton
-import com.livefast.eattrash.raccoonforfriendica.core.resources.LocalResources
+import com.livefast.eattrash.raccoonforfriendica.core.resources.CoreRes
+import com.livefast.eattrash.raccoonforfriendica.core.resources.bookmark
+import com.livefast.eattrash.raccoonforfriendica.core.resources.bookmark_fill
+import com.livefast.eattrash.raccoonforfriendica.core.resources.favorite
+import com.livefast.eattrash.raccoonforfriendica.core.resources.favorite_fill
+import com.livefast.eattrash.raccoonforfriendica.core.resources.reply
+import com.livefast.eattrash.raccoonforfriendica.core.resources.rocket_launch
+import com.livefast.eattrash.raccoonforfriendica.core.resources.rocket_launch_fill
+import com.livefast.eattrash.raccoonforfriendica.core.resources.thumb_down
+import com.livefast.eattrash.raccoonforfriendica.core.resources.thumb_down_fill
+import com.livefast.eattrash.raccoonforfriendica.core.resources.thumb_up
+import com.livefast.eattrash.raccoonforfriendica.core.resources.thumb_up_fill
+import org.jetbrains.compose.resources.vectorResource
 
 @Composable
 fun ContentFooter(
@@ -43,7 +55,6 @@ fun ContentFooter(
 ) {
     val canLikeAndDislike = onFavorite != null && onDislike != null
     val itemModifier = Modifier.clearAndSetSemantics { }.padding(horizontal = Spacing.s)
-    val resources = LocalResources.current
 
     Row(
         modifier =
@@ -57,7 +68,7 @@ fun ContentFooter(
         if (onReply != null) {
             FooterItem(
                 modifier = itemModifier,
-                icon = resources.reply,
+                icon = vectorResource(CoreRes.drawable.reply),
                 value = replyCount,
                 onClick = onReply,
             )
@@ -65,8 +76,8 @@ fun ContentFooter(
         if (onReblog != null) {
             FooterItem(
                 modifier = itemModifier,
-                icon = resources.rocketLaunch,
-                toggledIcon = resources.rocketLaunchFill,
+                icon = vectorResource(CoreRes.drawable.rocket_launch),
+                toggledIcon = vectorResource(CoreRes.drawable.rocket_launch_fill),
                 value = reblogCount,
                 toggled = reblogged,
                 onClick = onReblog,
@@ -75,8 +86,12 @@ fun ContentFooter(
         if (onFavorite != null) {
             FooterItem(
                 modifier = itemModifier,
-                icon = if (canLikeAndDislike) resources.thumbUp else resources.favorite,
-                toggledIcon = if (canLikeAndDislike) resources.thumbUpFill else resources.favoriteFill,
+                icon = vectorResource(
+                    if (canLikeAndDislike) CoreRes.drawable.thumb_up else CoreRes.drawable.favorite,
+                ),
+                toggledIcon = vectorResource(
+                    if (canLikeAndDislike) CoreRes.drawable.thumb_up_fill else CoreRes.drawable.favorite_fill,
+                ),
                 value = favoriteCount,
                 toggled = favorite,
                 onClick = onFavorite,
@@ -85,8 +100,8 @@ fun ContentFooter(
         if (onDislike != null) {
             FooterItem(
                 modifier = itemModifier,
-                icon = resources.thumbDown,
-                toggledIcon = resources.thumbDownFill,
+                icon = vectorResource(CoreRes.drawable.thumb_down),
+                toggledIcon = vectorResource(CoreRes.drawable.thumb_down_fill),
                 value = dislikeCount,
                 toggled = disliked,
                 onClick = onDislike,
@@ -95,8 +110,8 @@ fun ContentFooter(
         if (onBookmark != null) {
             FooterItem(
                 modifier = itemModifier,
-                icon = resources.bookmark,
-                toggledIcon = resources.bookmarkFill,
+                icon = vectorResource(CoreRes.drawable.bookmark),
+                toggledIcon = vectorResource(CoreRes.drawable.bookmark_fill),
                 toggled = bookmarked,
                 onClick = onBookmark,
             )

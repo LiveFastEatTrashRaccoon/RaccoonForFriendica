@@ -6,7 +6,8 @@ import android.app.NotificationManager
 import android.app.PendingIntent
 import android.content.Context
 import android.content.Intent
-import com.livefast.eattrash.raccoonforfriendica.core.l10n.Strings
+import com.livefast.eattrash.raccoonforfriendica.core.resources.CoreRes
+import com.livefast.eattrash.raccoonforfriendica.core.resources.unread_notification_title
 import com.livefast.eattrash.raccoonforfriendica.core.utils.debug.LogFactory
 import com.livefast.eattrash.raccoonforfriendica.core.utils.safeCallSuspend
 import com.livefast.eattrash.raccoonforfriendica.domain.content.data.NotificationPolicy
@@ -29,6 +30,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.withContext
+import org.jetbrains.compose.resources.getString
 import org.unifiedpush.android.connector.UnifiedPush
 
 @SingleIn(AppScope::class)
@@ -41,7 +43,6 @@ class DefaultPushNotificationManager(
     private val nodeInfoRepository: NodeInfoRepository,
     private val accountRepository: AccountRepository,
     private val notificationRepository: NotificationRepository,
-    private val strings: Strings,
     logFactory: LogFactory,
     private val dispatcher: CoroutineDispatcher = Dispatchers.IO,
 ) : PushNotificationManager {
@@ -220,7 +221,7 @@ class DefaultPushNotificationManager(
 
         // summary notification
         val summaryNotification = Notification.Builder(context, channelId)
-            .setContentTitle(strings.unreadNotificationTitle())
+            .setContentTitle(getString(CoreRes.string.unread_notification_title))
             .setSmallIcon(R.drawable.ic_monochrome)
             .setGroup(NOTIFICATION_GROUP_NAME)
             .setGroupSummary(true)

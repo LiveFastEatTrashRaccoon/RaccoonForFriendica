@@ -13,9 +13,12 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import com.livefast.eattrash.raccoonforfriendica.core.appearance.theme.IconSize
 import com.livefast.eattrash.raccoonforfriendica.core.appearance.theme.Spacing
-import com.livefast.eattrash.raccoonforfriendica.core.l10n.LocalStrings
-import com.livefast.eattrash.raccoonforfriendica.core.resources.LocalResources
+import com.livefast.eattrash.raccoonforfriendica.core.resources.CoreRes
+import com.livefast.eattrash.raccoonforfriendica.core.resources.action_add_reaction
+import com.livefast.eattrash.raccoonforfriendica.core.resources.add_circle
 import com.livefast.eattrash.raccoonforfriendica.domain.content.data.ReactionModel
+import org.jetbrains.compose.resources.stringResource
+import org.jetbrains.compose.resources.vectorResource
 
 @Composable
 internal fun AnnouncementReactions(
@@ -49,8 +52,8 @@ internal fun AnnouncementReactions(
         ) {
             Icon(
                 modifier = Modifier.size(IconSize.l),
-                imageVector = LocalResources.current.addCircle,
-                contentDescription = LocalStrings.current.actionAddReaction,
+                imageVector = vectorResource(CoreRes.drawable.add_circle),
+                contentDescription = stringResource(CoreRes.string.action_add_reaction),
                 tint = MaterialTheme.colorScheme.primary,
             )
         }

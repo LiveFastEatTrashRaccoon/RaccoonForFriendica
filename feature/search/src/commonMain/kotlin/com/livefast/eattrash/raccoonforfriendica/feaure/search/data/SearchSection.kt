@@ -1,7 +1,12 @@
 package com.livefast.eattrash.raccoonforfriendica.feaure.search.data
 
 import androidx.compose.runtime.Composable
-import com.livefast.eattrash.raccoonforfriendica.core.l10n.LocalStrings
+import com.livefast.eattrash.raccoonforfriendica.core.resources.CoreRes
+import com.livefast.eattrash.raccoonforfriendica.core.resources.account_section_posts
+import com.livefast.eattrash.raccoonforfriendica.core.resources.circle_type_group
+import com.livefast.eattrash.raccoonforfriendica.core.resources.explore_section_hashtags
+import com.livefast.eattrash.raccoonforfriendica.core.resources.search_section_users
+import org.jetbrains.compose.resources.stringResource
 
 sealed interface SearchSection {
     data object Posts : SearchSection
@@ -15,8 +20,8 @@ sealed interface SearchSection {
 
 @Composable
 fun SearchSection.toReadableName(): String = when (this) {
-    SearchSection.Posts -> LocalStrings.current.accountSectionPosts
-    SearchSection.Users -> LocalStrings.current.searchSectionUsers
-    SearchSection.Hashtags -> LocalStrings.current.exploreSectionHashtags
-    SearchSection.Groups -> LocalStrings.current.circleTypeGroup
+    SearchSection.Posts -> stringResource(CoreRes.string.account_section_posts)
+    SearchSection.Users -> stringResource(CoreRes.string.search_section_users)
+    SearchSection.Hashtags -> stringResource(CoreRes.string.explore_section_hashtags)
+    SearchSection.Groups -> stringResource(CoreRes.string.circle_type_group)
 }

@@ -13,10 +13,13 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.livefast.eattrash.raccoonforfriendica.core.appearance.theme.ANCILLARY_TEXT_ALPHA
 import com.livefast.eattrash.raccoonforfriendica.core.commonui.components.CustomProgressIndicator
-import com.livefast.eattrash.raccoonforfriendica.core.l10n.LocalStrings
+import com.livefast.eattrash.raccoonforfriendica.core.resources.CoreRes
+import com.livefast.eattrash.raccoonforfriendica.core.resources.action_disable_notifications
+import com.livefast.eattrash.raccoonforfriendica.core.resources.action_enable_notifications
 import com.livefast.eattrash.raccoonforfriendica.domain.content.data.NotificationStatus
 import com.livefast.eattrash.raccoonforfriendica.domain.content.data.getNextAction
 import com.livefast.eattrash.raccoonforfriendica.domain.content.data.toIcon
+import org.jetbrains.compose.resources.stringResource
 
 @Composable
 fun UserNotificationButton(
@@ -39,8 +42,8 @@ fun UserNotificationButton(
                     imageVector = status.toIcon(),
                     contentDescription =
                     when (status) {
-                        NotificationStatus.Disabled -> LocalStrings.current.actionEnableNotifications
-                        NotificationStatus.Enabled -> LocalStrings.current.actionDisableNotifications
+                        NotificationStatus.Disabled -> stringResource(CoreRes.string.action_enable_notifications)
+                        NotificationStatus.Enabled -> stringResource(CoreRes.string.action_disable_notifications)
                     },
                 )
             }

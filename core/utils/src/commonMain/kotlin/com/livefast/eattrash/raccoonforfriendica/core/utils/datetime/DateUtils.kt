@@ -1,7 +1,14 @@
 package com.livefast.eattrash.raccoonforfriendica.core.utils.datetime
 
 import androidx.compose.runtime.Composable
-import com.livefast.eattrash.raccoonforfriendica.core.l10n.LocalStrings
+import com.livefast.eattrash.raccoonforfriendica.core.resources.CoreRes
+import com.livefast.eattrash.raccoonforfriendica.core.resources.date_day_short
+import com.livefast.eattrash.raccoonforfriendica.core.resources.date_month_short
+import com.livefast.eattrash.raccoonforfriendica.core.resources.date_year_short
+import com.livefast.eattrash.raccoonforfriendica.core.resources.time_hour_short
+import com.livefast.eattrash.raccoonforfriendica.core.resources.time_minute_short
+import com.livefast.eattrash.raccoonforfriendica.core.resources.time_second_short
+import org.jetbrains.compose.resources.stringResource
 import kotlin.math.round
 import kotlin.time.Duration
 
@@ -15,12 +22,12 @@ fun String.prettifyDate(): String {
     }
     val normalizedTimestamp = if (endsWith("Z")) this else "${this}Z"
     val labels = PrettyDateLabels(
-        year = LocalStrings.current.dateYearShort,
-        month = LocalStrings.current.dateMonthShort,
-        day = LocalStrings.current.dateDayShort,
-        hour = LocalStrings.current.timeHourShort,
-        minute = LocalStrings.current.timeMinuteShort,
-        second = LocalStrings.current.timeSecondShort,
+        year = stringResource(CoreRes.string.date_year_short),
+        month = stringResource(CoreRes.string.date_month_short),
+        day = stringResource(CoreRes.string.date_day_short),
+        hour = stringResource(CoreRes.string.time_hour_short),
+        minute = stringResource(CoreRes.string.time_minute_short),
+        second = stringResource(CoreRes.string.time_second_short),
     )
     return getPrettyDate(
         iso8601Timestamp = normalizedTimestamp,

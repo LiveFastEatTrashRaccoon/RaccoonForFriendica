@@ -5,11 +5,9 @@ import androidx.compose.ui.platform.UriHandler
 import com.livefast.eattrash.raccoonforfriendica.core.appearance.repository.ThemeRepository
 import com.livefast.eattrash.raccoonforfriendica.core.appearance.theme.BarColorProvider
 import com.livefast.eattrash.raccoonforfriendica.core.appearance.theme.ColorSchemeProvider
-import com.livefast.eattrash.raccoonforfriendica.core.l10n.Strings
 import com.livefast.eattrash.raccoonforfriendica.core.navigation.DrawerCoordinator
 import com.livefast.eattrash.raccoonforfriendica.core.navigation.MainRouter
 import com.livefast.eattrash.raccoonforfriendica.core.navigation.NavigationCoordinator
-import com.livefast.eattrash.raccoonforfriendica.core.resources.CoreResources
 import com.livefast.eattrash.raccoonforfriendica.core.utils.appinfo.AppInfoRepository
 import com.livefast.eattrash.raccoonforfriendica.core.utils.calendar.CalendarHelper
 import com.livefast.eattrash.raccoonforfriendica.core.utils.clipboard.ClipboardHelper
@@ -38,9 +36,7 @@ interface UiDeps {
     val mainRouter: MainRouter
     val navigationCoordinator: NavigationCoordinator
     val networkStateObserver: NetworkStateObserver
-    val resources: CoreResources
     val shareHelper: ShareHelper
-    val strings: Strings
     val themeRepository: ThemeRepository
 
     fun getCustomUriHandler(uriHandler: UriHandler): CustomUriHandler

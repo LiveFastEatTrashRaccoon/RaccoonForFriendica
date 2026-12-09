@@ -1,7 +1,11 @@
 package com.livefast.eattrash.raccoonforfriendica.domain.identity.data
 
 import androidx.compose.runtime.Composable
-import com.livefast.eattrash.raccoonforfriendica.core.l10n.LocalStrings
+import com.livefast.eattrash.raccoonforfriendica.core.resources.CoreRes
+import com.livefast.eattrash.raccoonforfriendica.core.resources.settings_notification_mode_disabled
+import com.livefast.eattrash.raccoonforfriendica.core.resources.settings_notification_mode_pull
+import com.livefast.eattrash.raccoonforfriendica.core.resources.settings_notification_mode_push
+import org.jetbrains.compose.resources.stringResource
 
 sealed interface NotificationMode {
     data object Pull : NotificationMode
@@ -13,9 +17,9 @@ sealed interface NotificationMode {
 
 @Composable
 fun NotificationMode.toReadableName(): String = when (this) {
-    NotificationMode.Disabled -> LocalStrings.current.settingsNotificationModeDisabled
-    NotificationMode.Pull -> LocalStrings.current.settingsNotificationModePull
-    NotificationMode.Push -> LocalStrings.current.settingsNotificationModePush
+    NotificationMode.Disabled -> stringResource(CoreRes.string.settings_notification_mode_disabled)
+    NotificationMode.Pull -> stringResource(CoreRes.string.settings_notification_mode_pull)
+    NotificationMode.Push -> stringResource(CoreRes.string.settings_notification_mode_push)
 }
 
 fun Int.toNotificationMode(): NotificationMode = when (this) {

@@ -39,8 +39,12 @@ import com.livefast.eattrash.raccoonforfriendica.core.commonui.content.OptionId
 import com.livefast.eattrash.raccoonforfriendica.core.commonui.content.TimelineDivider
 import com.livefast.eattrash.raccoonforfriendica.core.commonui.content.toOption
 import com.livefast.eattrash.raccoonforfriendica.core.di.utils.LocalUiDeps
-import com.livefast.eattrash.raccoonforfriendica.core.l10n.LocalStrings
-import com.livefast.eattrash.raccoonforfriendica.core.resources.LocalResources
+import com.livefast.eattrash.raccoonforfriendica.core.resources.CoreRes
+import com.livefast.eattrash.raccoonforfriendica.core.resources.action_go_back
+import com.livefast.eattrash.raccoonforfriendica.core.resources.action_save_to_calendar
+import com.livefast.eattrash.raccoonforfriendica.core.resources.arrow_back
+import com.livefast.eattrash.raccoonforfriendica.core.resources.calendar_title
+import com.livefast.eattrash.raccoonforfriendica.core.resources.message_empty_list
 import com.livefast.eattrash.raccoonforfriendica.core.utils.compose.clickableWithoutFocus
 import com.livefast.eattrash.raccoonforfriendica.core.utils.compose.isWidthSizeClassBelow
 import com.livefast.eattrash.raccoonforfriendica.core.utils.compose.optimizedForLargeScreens
@@ -52,6 +56,8 @@ import com.livefast.eattrash.raccoonforfriendica.feature.calendar.composables.Ca
 import com.livefast.eattrash.raccoonforfriendica.feature.calendar.composables.CalendarRow
 import com.livefast.eattrash.raccoonforfriendica.feature.calendar.composables.CalendarRowPlaceholder
 import kotlinx.coroutines.launch
+import org.jetbrains.compose.resources.stringResource
+import org.jetbrains.compose.resources.vectorResource
 
 @Composable
 fun CalendarScreen(model: CalendarMvi, modifier: Modifier = Modifier) {
@@ -84,7 +90,7 @@ fun CalendarScreen(model: CalendarMvi, modifier: Modifier = Modifier) {
                 scrollBehavior = scrollBehavior,
                 title = {
                     Text(
-                        text = LocalStrings.current.calendarTitle,
+                        text = stringResource(CoreRes.string.calendar_title),
                         style = MaterialTheme.typography.titleMedium,
                     )
                 },
@@ -96,8 +102,8 @@ fun CalendarScreen(model: CalendarMvi, modifier: Modifier = Modifier) {
                             },
                         ) {
                             Icon(
-                                imageVector = LocalResources.current.arrowBack,
-                                contentDescription = LocalStrings.current.actionGoBack,
+                                imageVector = vectorResource(CoreRes.drawable.arrow_back),
+                                contentDescription = stringResource(CoreRes.string.action_go_back),
                             )
                         }
                     }
@@ -183,7 +189,9 @@ fun CalendarScreen(model: CalendarMvi, modifier: Modifier = Modifier) {
                                 buildList {
                                     if (calendarHelper.supportsExport) {
                                         this +=
-                                            SaveToCalendar.toOption(LocalStrings.current.actionSaveToCalendar)
+                                            SaveToCalendar.toOption(
+                                                stringResource(CoreRes.string.action_save_to_calendar),
+                                            )
                                     }
                                 },
                                 onSelectOption = { optionId ->
@@ -232,7 +240,7 @@ fun CalendarScreen(model: CalendarMvi, modifier: Modifier = Modifier) {
                     item {
                         Text(
                             modifier = Modifier.fillMaxWidth().padding(top = Spacing.m),
-                            text = LocalStrings.current.messageEmptyList,
+                            text = stringResource(CoreRes.string.message_empty_list),
                             textAlign = TextAlign.Center,
                             style = MaterialTheme.typography.bodyLarge,
                         )

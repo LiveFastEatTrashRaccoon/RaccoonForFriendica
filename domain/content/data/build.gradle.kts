@@ -10,9 +10,8 @@ kotlin {
     sourceSets {
         commonMain {
             dependencies {
-                implementation(projects.core.l10n)
-                implementation(projects.core.utils)
                 implementation(projects.core.resources)
+                implementation(projects.core.utils)
             }
         }
     }

@@ -1,7 +1,12 @@
 package com.livefast.eattrash.raccoonforfriendica.core.appearance.data
 
 import androidx.compose.runtime.Composable
-import com.livefast.eattrash.raccoonforfriendica.core.l10n.LocalStrings
+import com.livefast.eattrash.raccoonforfriendica.core.resources.CoreRes
+import com.livefast.eattrash.raccoonforfriendica.core.resources.timeline_layout_card
+import com.livefast.eattrash.raccoonforfriendica.core.resources.timeline_layout_compact
+import com.livefast.eattrash.raccoonforfriendica.core.resources.timeline_layout_distraction_free
+import com.livefast.eattrash.raccoonforfriendica.core.resources.timeline_layout_full
+import org.jetbrains.compose.resources.stringResource
 
 enum class TimelineLayout {
     Full,
@@ -26,8 +31,8 @@ fun Int.toTimelineLayout(): TimelineLayout = when (this) {
 
 @Composable
 fun TimelineLayout.toReadableName(): String = when (this) {
-    TimelineLayout.Full -> LocalStrings.current.timelineLayoutFull
-    TimelineLayout.DistractionFree -> LocalStrings.current.timelineLayoutDistractionFree
-    TimelineLayout.Compact -> LocalStrings.current.timelineLayoutCompact
-    TimelineLayout.Card -> LocalStrings.current.timelineLayoutCard
+    TimelineLayout.Full -> stringResource(CoreRes.string.timeline_layout_full)
+    TimelineLayout.DistractionFree -> stringResource(CoreRes.string.timeline_layout_distraction_free)
+    TimelineLayout.Compact -> stringResource(CoreRes.string.timeline_layout_compact)
+    TimelineLayout.Card -> stringResource(CoreRes.string.timeline_layout_card)
 }
