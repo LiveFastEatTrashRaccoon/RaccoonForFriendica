@@ -4,7 +4,6 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -88,7 +87,8 @@ internal fun DrawerHeader(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Column(
-                    verticalArrangement = Arrangement.spacedBy(Spacing.xxxs),
+                    modifier = Modifier.weight(1f),
+                    verticalArrangement = Arrangement.spacedBy(Spacing.xs),
                 ) {
                     TextWithCustomEmojis(
                         text = username,
@@ -100,19 +100,17 @@ internal fun DrawerHeader(
                         autoloadImages = autoloadImages,
                     )
                     Text(
-                        text =
-                        buildString {
+                        text = buildString {
                             append(stringResource(CoreRes.string.node_via))
                             append(" ")
                             append(node)
                         },
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
-                        style = MaterialTheme.typography.titleMedium,
+                        style = MaterialTheme.typography.titleSmall,
                         color = ancillaryColor,
                     )
                 }
-                Spacer(modifier = Modifier.weight(1f))
                 if (canSwitchAccount) {
                     IconButton(
                         onClick = {
@@ -133,7 +131,8 @@ internal fun DrawerHeader(
                 title = anonymousTitle,
             )
             Column(
-                verticalArrangement = Arrangement.spacedBy(Spacing.xxxs),
+                modifier = Modifier.weight(1f),
+                verticalArrangement = Arrangement.spacedBy(Spacing.xs),
             ) {
                 Text(
                     text = anonymousTitle,
@@ -144,29 +143,27 @@ internal fun DrawerHeader(
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Text(
-                        text =
-                        buildString {
+                        text = buildString {
                             append(stringResource(CoreRes.string.node_via))
                             append(" ")
                             append(node)
                         },
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
-                        style = MaterialTheme.typography.titleMedium,
+                        style = MaterialTheme.typography.titleSmall,
                         color = ancillaryColor,
                     )
-                    Spacer(modifier = Modifier.weight(1f))
-                    IconButton(
-                        onClick = {
-                            onOpenChangeInstance?.invoke()
-                        },
-                    ) {
-                        Icon(
-                            imageVector = vectorResource(CoreRes.drawable.arrow_drop_down),
-                            contentDescription = stringResource(CoreRes.string.change_node_dialog_title),
-                        )
-                    }
                 }
+            }
+            IconButton(
+                onClick = {
+                    onOpenChangeInstance?.invoke()
+                },
+            ) {
+                Icon(
+                    imageVector = vectorResource(CoreRes.drawable.arrow_drop_down),
+                    contentDescription = stringResource(CoreRes.string.change_node_dialog_title),
+                )
             }
         }
     }
