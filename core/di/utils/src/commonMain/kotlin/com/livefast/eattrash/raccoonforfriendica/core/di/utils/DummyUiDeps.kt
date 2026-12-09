@@ -5,13 +5,9 @@ import androidx.compose.ui.platform.UriHandler
 import com.livefast.eattrash.raccoonforfriendica.core.appearance.repository.ThemeRepository
 import com.livefast.eattrash.raccoonforfriendica.core.appearance.theme.BarColorProvider
 import com.livefast.eattrash.raccoonforfriendica.core.appearance.theme.ColorSchemeProvider
-import com.livefast.eattrash.raccoonforfriendica.core.l10n.DefaultStrings
-import com.livefast.eattrash.raccoonforfriendica.core.l10n.Strings
 import com.livefast.eattrash.raccoonforfriendica.core.navigation.DrawerCoordinator
 import com.livefast.eattrash.raccoonforfriendica.core.navigation.MainRouter
 import com.livefast.eattrash.raccoonforfriendica.core.navigation.NavigationCoordinator
-import com.livefast.eattrash.raccoonforfriendica.core.resources.CoreResources
-import com.livefast.eattrash.raccoonforfriendica.core.resources.DefaultCoreResources
 import com.livefast.eattrash.raccoonforfriendica.core.utils.appinfo.AppInfoRepository
 import com.livefast.eattrash.raccoonforfriendica.core.utils.calendar.CalendarHelper
 import com.livefast.eattrash.raccoonforfriendica.core.utils.clipboard.ClipboardHelper
@@ -40,9 +36,7 @@ open class DummyUiDeps : UiDeps {
     override val mainRouter: MainRouter get() = TODO("Stub!")
     override val navigationCoordinator: NavigationCoordinator get() = TODO("Stub!")
     override val networkStateObserver: NetworkStateObserver get() = TODO("Stub!")
-    override val resources: CoreResources get() = DefaultCoreResources()
     override val shareHelper: ShareHelper get() = TODO("Stub!")
-    override val strings: Strings get() = DefaultStrings()
     override val themeRepository: ThemeRepository get() = TODO("Stub!")
 
     override fun getCustomUriHandler(uriHandler: UriHandler): CustomUriHandler = TODO("Stub!")
