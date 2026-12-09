@@ -9,7 +9,12 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalUriHandler
 import com.livefast.eattrash.raccoonforfriendica.core.appearance.theme.Spacing
-import com.livefast.eattrash.raccoonforfriendica.core.l10n.LocalStrings
+import com.livefast.eattrash.raccoonforfriendica.core.resources.CoreRes
+import com.livefast.eattrash.raccoonforfriendica.core.resources.button_close
+import com.livefast.eattrash.raccoonforfriendica.core.resources.button_poll_error_open_issue
+import com.livefast.eattrash.raccoonforfriendica.core.resources.dialog_error_title
+import com.livefast.eattrash.raccoonforfriendica.core.resources.message_poll_vote_error_body
+import org.jetbrains.compose.resources.stringResource
 
 @Composable
 fun PollVoteErrorDialog(modifier: Modifier = Modifier, onDismissRequest: () -> Unit) {
@@ -19,13 +24,13 @@ fun PollVoteErrorDialog(modifier: Modifier = Modifier, onDismissRequest: () -> U
         modifier = modifier,
         onDismissRequest = onDismissRequest,
         title = {
-            Text(text = LocalStrings.current.dialogErrorTitle)
+            Text(text = stringResource(CoreRes.string.dialog_error_title))
         },
         text = {
             Column(
                 verticalArrangement = Arrangement.spacedBy(Spacing.xs),
             ) {
-                Text(text = LocalStrings.current.messagePollVoteErrorBody)
+                Text(text = stringResource(CoreRes.string.message_poll_vote_error_body))
             }
         },
         dismissButton = {
@@ -34,7 +39,7 @@ fun PollVoteErrorDialog(modifier: Modifier = Modifier, onDismissRequest: () -> U
                     onDismissRequest()
                 },
             ) {
-                Text(text = LocalStrings.current.buttonClose)
+                Text(text = stringResource(CoreRes.string.button_close))
             }
         },
         confirmButton = {
@@ -43,7 +48,7 @@ fun PollVoteErrorDialog(modifier: Modifier = Modifier, onDismissRequest: () -> U
                     uriHandler.openUri(issueLink)
                 },
             ) {
-                Text(text = LocalStrings.current.buttonPollErrorOpenIssue)
+                Text(text = stringResource(CoreRes.string.button_poll_error_open_issue))
             }
         },
     )

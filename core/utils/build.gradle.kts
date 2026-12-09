@@ -35,8 +35,8 @@ kotlin {
                 implementation(libs.ktor.cio)
                 implementation(libs.sentry)
 
-                implementation(projects.core.l10n)
                 implementation(projects.core.preferences)
+                implementation(projects.core.resources)
             }
         }
         androidMain {

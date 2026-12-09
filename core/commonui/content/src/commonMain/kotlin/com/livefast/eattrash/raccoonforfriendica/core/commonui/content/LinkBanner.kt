@@ -16,8 +16,11 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.style.TextOverflow
 import com.livefast.eattrash.raccoonforfriendica.core.appearance.theme.CornerSize
 import com.livefast.eattrash.raccoonforfriendica.core.appearance.theme.Spacing
-import com.livefast.eattrash.raccoonforfriendica.core.l10n.LocalStrings
-import com.livefast.eattrash.raccoonforfriendica.core.resources.LocalResources
+import com.livefast.eattrash.raccoonforfriendica.core.resources.CoreRes
+import com.livefast.eattrash.raccoonforfriendica.core.resources.action_open_link
+import com.livefast.eattrash.raccoonforfriendica.core.resources.link
+import org.jetbrains.compose.resources.stringResource
+import org.jetbrains.compose.resources.vectorResource
 
 @Composable
 fun LinkBanner(url: String, modifier: Modifier = Modifier, onClick: (() -> Unit)? = null) {
@@ -46,8 +49,8 @@ fun LinkBanner(url: String, modifier: Modifier = Modifier, onClick: (() -> Unit)
                 style = MaterialTheme.typography.labelMedium,
             )
             Icon(
-                imageVector = LocalResources.current.link,
-                contentDescription = LocalStrings.current.actionOpenLink,
+                imageVector = vectorResource(CoreRes.drawable.link),
+                contentDescription = stringResource(CoreRes.string.action_open_link),
             )
         }
     }

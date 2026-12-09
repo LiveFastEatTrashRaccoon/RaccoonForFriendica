@@ -39,8 +39,11 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.toSize
 import com.livefast.eattrash.raccoonforfriendica.core.appearance.theme.Spacing
 import com.livefast.eattrash.raccoonforfriendica.core.commonui.components.di.PreviewWrapper
-import com.livefast.eattrash.raccoonforfriendica.core.l10n.LocalStrings
-import com.livefast.eattrash.raccoonforfriendica.core.resources.LocalResources
+import com.livefast.eattrash.raccoonforfriendica.core.resources.CoreRes
+import com.livefast.eattrash.raccoonforfriendica.core.resources.action_select
+import com.livefast.eattrash.raccoonforfriendica.core.resources.arrow_drop_down
+import org.jetbrains.compose.resources.stringResource
+import org.jetbrains.compose.resources.vectorResource
 
 @Composable
 fun SpinnerField(
@@ -86,8 +89,8 @@ fun SpinnerField(
                         },
                     ) {
                         Icon(
-                            imageVector = LocalResources.current.arrowDropDown,
-                            contentDescription = LocalStrings.current.actionSelect,
+                            imageVector = vectorResource(CoreRes.drawable.arrow_drop_down),
+                            contentDescription = stringResource(CoreRes.string.action_select),
                         )
                     }
                 },

@@ -20,8 +20,10 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.tooling.preview.Preview
 import com.livefast.eattrash.raccoonforfriendica.core.commonui.components.di.PreviewWrapper
-import com.livefast.eattrash.raccoonforfriendica.core.resources.LocalResources
+import com.livefast.eattrash.raccoonforfriendica.core.resources.CoreRes
+import com.livefast.eattrash.raccoonforfriendica.core.resources.thumb_up
 import kotlinx.coroutines.launch
+import org.jetbrains.compose.resources.vectorResource
 
 @Composable
 fun FeedbackButton(
@@ -101,7 +103,7 @@ fun FeedbackButton(
 private fun FeedbackButtonPreview() {
     PreviewWrapper {
         FeedbackButton(
-            imageVector = LocalResources.current.thumbUp,
+            imageVector = vectorResource(CoreRes.drawable.thumb_up),
             onClick = {},
         )
     }

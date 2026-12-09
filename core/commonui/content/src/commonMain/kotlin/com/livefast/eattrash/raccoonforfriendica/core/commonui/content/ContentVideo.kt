@@ -24,8 +24,12 @@ import androidx.compose.ui.unit.dp
 import com.livefast.eattrash.raccoonforfriendica.core.appearance.theme.Spacing
 import com.livefast.eattrash.raccoonforfriendica.core.commonui.components.VideoPlayerPreview
 import com.livefast.eattrash.raccoonforfriendica.core.commonui.components.di.PreviewWrapper
-import com.livefast.eattrash.raccoonforfriendica.core.l10n.LocalStrings
-import com.livefast.eattrash.raccoonforfriendica.core.resources.LocalResources
+import com.livefast.eattrash.raccoonforfriendica.core.resources.CoreRes
+import com.livefast.eattrash.raccoonforfriendica.core.resources.action_open_full_screen
+import com.livefast.eattrash.raccoonforfriendica.core.resources.button_load
+import com.livefast.eattrash.raccoonforfriendica.core.resources.play_arrow_fill
+import org.jetbrains.compose.resources.stringResource
+import org.jetbrains.compose.resources.vectorResource
 
 @Composable
 fun ContentVideo(
@@ -64,8 +68,8 @@ fun ContentVideo(
                     onClick = onClick,
                 ) {
                     Icon(
-                        imageVector = LocalResources.current.playArrow,
-                        contentDescription = LocalStrings.current.actionOpenFullScreen,
+                        imageVector = vectorResource(CoreRes.drawable.play_arrow_fill),
+                        contentDescription = stringResource(CoreRes.string.action_open_full_screen),
                     )
                 }
             }
@@ -80,7 +84,7 @@ fun ContentVideo(
                     },
                 ) {
                     Text(
-                        text = LocalStrings.current.buttonLoad,
+                        text = stringResource(CoreRes.string.button_load),
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                     )

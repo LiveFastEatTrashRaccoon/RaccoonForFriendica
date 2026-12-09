@@ -22,9 +22,11 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.dp
 import com.livefast.eattrash.raccoonforfriendica.core.appearance.theme.ANCILLARY_TEXT_ALPHA
 import com.livefast.eattrash.raccoonforfriendica.core.appearance.theme.Spacing
-import com.livefast.eattrash.raccoonforfriendica.core.l10n.LocalStrings
+import com.livefast.eattrash.raccoonforfriendica.core.resources.CoreRes
+import com.livefast.eattrash.raccoonforfriendica.core.resources.hashtag_people_using
 import com.livefast.eattrash.raccoonforfriendica.domain.content.data.HashtagHistoryItem
 import com.livefast.eattrash.raccoonforfriendica.domain.content.data.TagModel
+import org.jetbrains.compose.resources.pluralStringResource
 
 private const val CHART_ASPECT_RATIO = 3f
 
@@ -61,7 +63,7 @@ fun HashtagItem(hashtag: TagModel, modifier: Modifier = Modifier, onOpen: ((Stri
             if (hashtag.history.isNotEmpty()) {
                 val count = hashtag.history.run { first().users.toInt() }
                 Text(
-                    text = LocalStrings.current.hashtagPeopleUsing(count),
+                    text = pluralStringResource(CoreRes.plurals.hashtag_people_using, count, count),
                     style = MaterialTheme.typography.labelMedium,
                     color = ancillaryColor,
                 )

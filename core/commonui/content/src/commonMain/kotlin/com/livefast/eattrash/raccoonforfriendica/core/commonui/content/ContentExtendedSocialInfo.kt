@@ -13,12 +13,21 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
 import com.livefast.eattrash.raccoonforfriendica.core.appearance.theme.ANCILLARY_TEXT_ALPHA
 import com.livefast.eattrash.raccoonforfriendica.core.appearance.theme.CornerSize
 import com.livefast.eattrash.raccoonforfriendica.core.appearance.theme.IconSize
 import com.livefast.eattrash.raccoonforfriendica.core.appearance.theme.Spacing
-import com.livefast.eattrash.raccoonforfriendica.core.l10n.LocalStrings
-import com.livefast.eattrash.raccoonforfriendica.core.resources.LocalResources
+import com.livefast.eattrash.raccoonforfriendica.core.resources.CoreRes
+import com.livefast.eattrash.raccoonforfriendica.core.resources.extended_social_info_favorites
+import com.livefast.eattrash.raccoonforfriendica.core.resources.extended_social_info_quotes
+import com.livefast.eattrash.raccoonforfriendica.core.resources.extended_social_info_reblogs
+import com.livefast.eattrash.raccoonforfriendica.core.resources.favorite
+import com.livefast.eattrash.raccoonforfriendica.core.resources.format_quote_fill
+import com.livefast.eattrash.raccoonforfriendica.core.resources.repeat
+import org.jetbrains.compose.resources.pluralStringResource
+import org.jetbrains.compose.resources.vectorResource
 
 @Composable
 fun ContentExtendedSocialInfo(
@@ -37,95 +46,71 @@ fun ContentExtendedSocialInfo(
         horizontalArrangement = Arrangement.spacedBy(Spacing.xs),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Row(
-            modifier =
-            Modifier
-                .clip(RoundedCornerShape(CornerSize.xl))
-                .then(
-                    if (reblogCount > 0 && onOpenUsersReblog != null) {
-                        Modifier.clickable(onClick = onOpenUsersReblog)
-                    } else {
-                        Modifier
-                    },
-                ).padding(horizontal = Spacing.s),
-            horizontalArrangement = Arrangement.spacedBy(Spacing.s),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            Icon(
-                modifier = Modifier.size(IconSize.s),
-                imageVector = LocalResources.current.repeat,
-                contentDescription = null,
-                tint = ancillaryColor,
-            )
-            Text(
-                text = LocalStrings.current.extendedSocialInfoReblogs(reblogCount),
-                style = MaterialTheme.typography.labelMedium,
-                color = ancillaryColor,
-            )
-        }
+        SocialInfoItem(
+            icon = vectorResource(CoreRes.drawable.repeat),
+            text = pluralStringResource(CoreRes.plurals.extended_social_info_reblogs, reblogCount, reblogCount),
+            color = ancillaryColor,
+            onClick = onOpenUsersReblog.takeIf { reblogCount > 0 },
+        )
         Text(
             text = "•",
             style = MaterialTheme.typography.labelMedium,
             color = ancillaryColor,
         )
-        Row(
-            modifier =
-            Modifier
-                .clip(RoundedCornerShape(CornerSize.xl))
-                .then(
-                    if (favoriteCount > 0 && onOpenUsersFavorite != null) {
-                        Modifier.clickable(onClick = onOpenUsersFavorite)
-                    } else {
-                        Modifier
-                    },
-                ).padding(horizontal = Spacing.s),
-            horizontalArrangement = Arrangement.spacedBy(Spacing.s),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            Icon(
-                modifier = Modifier.size(IconSize.s),
-                imageVector = LocalResources.current.favorite,
-                contentDescription = null,
-                tint = ancillaryColor,
-            )
-            Text(
-                text = LocalStrings.current.extendedSocialInfoFavorites(favoriteCount),
-                style = MaterialTheme.typography.labelMedium,
-                color = ancillaryColor,
-            )
-        }
+        SocialInfoItem(
+            icon = vectorResource(CoreRes.drawable.favorite),
+            text = pluralStringResource(CoreRes.plurals.extended_social_info_favorites, favoriteCount, favoriteCount),
+            color = ancillaryColor,
+            onClick = onOpenUsersFavorite.takeIf { favoriteCount > 0 },
+        )
         if (quoteCount > 0) {
             Text(
                 text = "•",
                 style = MaterialTheme.typography.labelMedium,
                 color = ancillaryColor,
             )
-            Row(
-                modifier =
-                Modifier
-                    .clip(RoundedCornerShape(CornerSize.xl))
-                    .then(
-                        if (quoteCount > 0 && onOpenPostsQuoting != null) {
-                            Modifier.clickable(onClick = onOpenPostsQuoting)
-                        } else {
-                            Modifier
-                        },
-                    ).padding(horizontal = Spacing.s),
-                horizontalArrangement = Arrangement.spacedBy(Spacing.s),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Icon(
-                    modifier = Modifier.size(IconSize.s),
-                    imageVector = LocalResources.current.formatQuoteFill,
-                    contentDescription = null,
-                    tint = ancillaryColor,
-                )
-                Text(
-                    text = LocalStrings.current.extendedSocialInfoQuotes(quoteCount),
-                    style = MaterialTheme.typography.labelMedium,
-                    color = ancillaryColor,
-                )
-            }
+            SocialInfoItem(
+                icon = vectorResource(CoreRes.drawable.format_quote_fill),
+                text = pluralStringResource(CoreRes.plurals.extended_social_info_quotes, quoteCount, quoteCount),
+                color = ancillaryColor,
+                onClick = onOpenPostsQuoting,
+            )
         }
+    }
+}
+
+@Composable
+private fun SocialInfoItem(
+    icon: ImageVector,
+    text: String,
+    color: Color,
+    modifier: Modifier = Modifier,
+    onClick: (() -> Unit)? = null,
+) {
+    Row(
+        modifier =
+        modifier
+            .clip(RoundedCornerShape(CornerSize.xl))
+            .then(
+                if (onClick != null) {
+                    Modifier.clickable(onClick = onClick)
+                } else {
+                    Modifier
+                },
+            ).padding(horizontal = Spacing.s),
+        horizontalArrangement = Arrangement.spacedBy(Spacing.s),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Icon(
+            modifier = Modifier.size(IconSize.s),
+            imageVector = icon,
+            contentDescription = null,
+            tint = color,
+        )
+        Text(
+            text = text,
+            style = MaterialTheme.typography.labelMedium,
+            color = color,
+        )
     }
 }

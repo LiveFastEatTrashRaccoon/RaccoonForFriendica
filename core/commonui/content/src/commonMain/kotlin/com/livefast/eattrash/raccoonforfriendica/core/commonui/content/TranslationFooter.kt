@@ -13,8 +13,13 @@ import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.withLink
 import com.livefast.eattrash.raccoonforfriendica.core.appearance.theme.ANCILLARY_TEXT_ALPHA
-import com.livefast.eattrash.raccoonforfriendica.core.l10n.LocalStrings
+import com.livefast.eattrash.raccoonforfriendica.core.resources.CoreRes
+import com.livefast.eattrash.raccoonforfriendica.core.resources.action_show_original
+import com.livefast.eattrash.raccoonforfriendica.core.resources.message_loading_translation
+import com.livefast.eattrash.raccoonforfriendica.core.resources.translated_from
+import com.livefast.eattrash.raccoonforfriendica.core.resources.translated_using
 import com.livefast.eattrash.raccoonforfriendica.core.utils.compose.getAnimatedDots
+import org.jetbrains.compose.resources.stringResource
 
 @Composable
 internal fun TranslationFooter(
@@ -29,7 +34,7 @@ internal fun TranslationFooter(
         buildAnnotatedString {
             when {
                 translationLoading -> {
-                    append(LocalStrings.current.messageLoadingTranslation)
+                    append(stringResource(CoreRes.string.message_loading_translation))
                     append(" ")
                     val animatedPart = getAnimatedDots().padEnd(3, ' ')
                     append(animatedPart)
@@ -37,10 +42,10 @@ internal fun TranslationFooter(
 
                 isShowingTranslation -> {
                     if (lang != null) {
-                        append(LocalStrings.current.translatedFrom(lang.uppercase()))
+                        append(stringResource(CoreRes.string.translated_from, lang.uppercase()))
                         if (!provider.isNullOrEmpty()) {
                             append(" (")
-                            append(LocalStrings.current.translatedUsing(provider))
+                            append(stringResource(CoreRes.string.translated_using, provider))
                             append(")")
                         }
                         if (onShowOriginal != null) {
@@ -61,7 +66,7 @@ internal fun TranslationFooter(
                                     ),
                                 ),
                             ) {
-                                append(LocalStrings.current.actionShowOriginal)
+                                append(stringResource(CoreRes.string.action_show_original))
                             }
                         }
                     }

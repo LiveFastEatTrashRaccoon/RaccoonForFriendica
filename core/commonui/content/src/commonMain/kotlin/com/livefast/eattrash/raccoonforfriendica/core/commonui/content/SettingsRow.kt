@@ -23,8 +23,11 @@ import com.livefast.eattrash.raccoonforfriendica.core.appearance.theme.ANCILLARY
 import com.livefast.eattrash.raccoonforfriendica.core.appearance.theme.CornerSize
 import com.livefast.eattrash.raccoonforfriendica.core.appearance.theme.IconSize
 import com.livefast.eattrash.raccoonforfriendica.core.appearance.theme.Spacing
-import com.livefast.eattrash.raccoonforfriendica.core.l10n.LocalStrings
-import com.livefast.eattrash.raccoonforfriendica.core.resources.LocalResources
+import com.livefast.eattrash.raccoonforfriendica.core.resources.CoreRes
+import com.livefast.eattrash.raccoonforfriendica.core.resources.action_open_detail
+import com.livefast.eattrash.raccoonforfriendica.core.resources.chevron_forward
+import org.jetbrains.compose.resources.stringResource
+import org.jetbrains.compose.resources.vectorResource
 
 @Composable
 fun SettingsRow(
@@ -104,9 +107,9 @@ fun SettingsRow(
         }
         if (disclosureIndicator) {
             Icon(
-                imageVector = LocalResources.current.chevronForward,
+                imageVector = vectorResource(CoreRes.drawable.chevron_forward),
                 tint = fullColor,
-                contentDescription = LocalStrings.current.actionOpenDetail,
+                contentDescription = stringResource(CoreRes.string.action_open_detail),
             )
         }
     }

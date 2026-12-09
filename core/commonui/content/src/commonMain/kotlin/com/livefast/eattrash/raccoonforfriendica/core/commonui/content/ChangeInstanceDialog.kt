@@ -29,10 +29,15 @@ import com.livefast.eattrash.raccoonforfriendica.core.appearance.theme.Spacing
 import com.livefast.eattrash.raccoonforfriendica.core.commonui.components.CustomProgressIndicator
 import com.livefast.eattrash.raccoonforfriendica.core.commonui.components.SpinnerField
 import com.livefast.eattrash.raccoonforfriendica.core.commonui.components.SpinnerValue
-import com.livefast.eattrash.raccoonforfriendica.core.l10n.LocalStrings
+import com.livefast.eattrash.raccoonforfriendica.core.resources.CoreRes
+import com.livefast.eattrash.raccoonforfriendica.core.resources.button_confirm
+import com.livefast.eattrash.raccoonforfriendica.core.resources.change_node_dialog_title
+import com.livefast.eattrash.raccoonforfriendica.core.resources.field_node_name
+import com.livefast.eattrash.raccoonforfriendica.core.resources.item_other
 import com.livefast.eattrash.raccoonforfriendica.core.utils.validation.ValidationError
 import com.livefast.eattrash.raccoonforfriendica.core.utils.validation.toReadableMessage
 import com.livefast.eattrash.raccoonforfriendica.domain.content.data.DefaultFriendicaInstances
+import org.jetbrains.compose.resources.stringResource
 
 @Composable
 fun ChangeInstanceDialog(
@@ -60,7 +65,7 @@ fun ChangeInstanceDialog(
             verticalArrangement = Arrangement.spacedBy(Spacing.xxs),
         ) {
             Text(
-                text = LocalStrings.current.changeNodeDialogTitle,
+                text = stringResource(CoreRes.string.change_node_dialog_title),
                 style = MaterialTheme.typography.titleMedium,
                 color = MaterialTheme.colorScheme.onBackground,
             )
@@ -70,7 +75,7 @@ fun ChangeInstanceDialog(
                 modifier = Modifier.fillMaxWidth(),
                 label = {
                     Text(
-                        text = LocalStrings.current.fieldNodeName,
+                        text = stringResource(CoreRes.string.field_node_name),
                         style = MaterialTheme.typography.bodyMedium,
                     )
                 },
@@ -94,7 +99,7 @@ fun ChangeInstanceDialog(
                             value = instance.node,
                         )
                     }
-                    this += SpinnerValue(title = LocalStrings.current.itemOther, value = "")
+                    this += SpinnerValue(title = stringResource(CoreRes.string.item_other), value = "")
                 },
                 state = nodeState,
                 keyboardOptions = KeyboardOptions(
@@ -119,7 +124,7 @@ fun ChangeInstanceDialog(
                             color = MaterialTheme.colorScheme.onPrimary,
                         )
                     }
-                    Text(text = LocalStrings.current.buttonConfirm)
+                    Text(text = stringResource(CoreRes.string.button_confirm))
                 }
             }
         }

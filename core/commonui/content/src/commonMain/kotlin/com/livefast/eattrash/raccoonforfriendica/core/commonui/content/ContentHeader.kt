@@ -29,11 +29,13 @@ import com.livefast.eattrash.raccoonforfriendica.core.appearance.theme.IconSize
 import com.livefast.eattrash.raccoonforfriendica.core.appearance.theme.Spacing
 import com.livefast.eattrash.raccoonforfriendica.core.commonui.components.CustomImage
 import com.livefast.eattrash.raccoonforfriendica.core.commonui.components.PlaceholderImage
-import com.livefast.eattrash.raccoonforfriendica.core.l10n.LocalStrings
+import com.livefast.eattrash.raccoonforfriendica.core.resources.CoreRes
+import com.livefast.eattrash.raccoonforfriendica.core.resources.info_edited
 import com.livefast.eattrash.raccoonforfriendica.core.utils.datetime.getFormattedDate
 import com.livefast.eattrash.raccoonforfriendica.core.utils.datetime.prettifyDate
 import com.livefast.eattrash.raccoonforfriendica.core.utils.ellipsize
 import com.livefast.eattrash.raccoonforfriendica.domain.content.data.UserModel
+import org.jetbrains.compose.resources.stringResource
 
 private val SOURCE_PLATFORM_SIZE = 14.dp
 private const val MAX_HANDLE_LENGTH = 30
@@ -203,7 +205,7 @@ private fun formatHeaderDate(date: String?, scheduleDate: String?, isEdited: Boo
 
     !date.isNullOrBlank() -> {
         val prettified = date.prettifyDate()
-        val editedLabel = LocalStrings.current.infoEdited
+        val editedLabel = stringResource(CoreRes.string.info_edited)
         buildString {
             append(prettified)
             if (isEdited) {

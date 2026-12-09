@@ -38,12 +38,18 @@ import chaintech.videoplayer.model.AudioPlayerConfig
 import chaintech.videoplayer.ui.audio.AudioPlayerComposable
 import com.livefast.eattrash.raccoonforfriendica.core.appearance.theme.CornerSize
 import com.livefast.eattrash.raccoonforfriendica.core.commonui.components.di.PreviewWrapper
-import com.livefast.eattrash.raccoonforfriendica.core.l10n.LocalStrings
-import com.livefast.eattrash.raccoonforfriendica.core.resources.LocalResources
+import com.livefast.eattrash.raccoonforfriendica.core.resources.CoreRes
+import com.livefast.eattrash.raccoonforfriendica.core.resources.action_play
+import com.livefast.eattrash.raccoonforfriendica.core.resources.music_note
+import com.livefast.eattrash.raccoonforfriendica.core.resources.play_arrow_fill
+import org.jetbrains.compose.resources.stringResource
+import org.jetbrains.compose.resources.vectorResource
 
 private const val ALBUM_ART_BOTTOM_SPACER_WEIGHT = 0.05f
 private const val ALBUM_ART_HEIGHT_FRACTION = 0.7f
 private const val ALBUM_ART_ICON_FRACTION = 0.8f
+
+private val CONTROLS_BOTTOM_PADDING = 4.dp
 
 @Composable
 fun AudioPlayer(urls: List<String>, titles: List<String>, modifier: Modifier = Modifier, autoplay: Boolean = false) {
@@ -53,7 +59,7 @@ fun AudioPlayer(urls: List<String>, titles: List<String>, modifier: Modifier = M
     if (!autoplay && isInitial) {
         FakeAudioPlayerComposable(
             modifier = modifier,
-            audioPlayerConfig = LocalResources.current.audioPlayerConfig,
+            audioPlayerConfig = AudioPlayerConfig(controlsBottomPadding = CONTROLS_BOTTOM_PADDING),
             onPlay = {
                 isInitial = false
             },
@@ -67,7 +73,7 @@ fun AudioPlayer(urls: List<String>, titles: List<String>, modifier: Modifier = M
             }
         AudioPlayerComposable(
             modifier = modifier,
-            audioPlayerConfig = LocalResources.current.audioPlayerConfig,
+            audioPlayerConfig = AudioPlayerConfig(controlsBottomPadding = CONTROLS_BOTTOM_PADDING),
             playerHost = playerHost,
             audios =
             urls.mapIndexed { idx, url ->
@@ -160,7 +166,7 @@ private fun FakeAlbumArt(coverBackground: Color, modifier: Modifier = Modifier) 
             contentAlignment = Alignment.Center,
         ) {
             Icon(
-                imageVector = LocalResources.current.musicNote,
+                imageVector = vectorResource(CoreRes.drawable.music_note),
                 contentDescription = "",
                 tint = Color.White,
                 modifier = Modifier.fillMaxSize(ALBUM_ART_ICON_FRACTION), // Scale down the icon size
@@ -245,8 +251,8 @@ private fun FakeAudioPlayControl(
             onClick = onPlay,
         ) {
             Icon(
-                imageVector = LocalResources.current.playArrow,
-                contentDescription = LocalStrings.current.actionPlay,
+                imageVector = vectorResource(CoreRes.drawable.play_arrow_fill),
+                contentDescription = stringResource(CoreRes.string.action_play),
                 tint = iconTintColor,
                 modifier = Modifier.fillMaxSize(),
             )

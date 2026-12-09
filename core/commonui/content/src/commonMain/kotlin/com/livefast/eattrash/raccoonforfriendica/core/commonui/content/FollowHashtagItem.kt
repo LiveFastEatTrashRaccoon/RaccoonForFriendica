@@ -12,8 +12,11 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import com.livefast.eattrash.raccoonforfriendica.core.appearance.theme.Spacing
-import com.livefast.eattrash.raccoonforfriendica.core.l10n.LocalStrings
+import com.livefast.eattrash.raccoonforfriendica.core.resources.CoreRes
+import com.livefast.eattrash.raccoonforfriendica.core.resources.action_follow
+import com.livefast.eattrash.raccoonforfriendica.core.resources.action_unfollow
 import com.livefast.eattrash.raccoonforfriendica.domain.content.data.TagModel
+import org.jetbrains.compose.resources.stringResource
 
 @Composable
 fun FollowHashtagItem(
@@ -48,8 +51,8 @@ fun FollowHashtagItem(
         )
         TwoStateButton(
             isProminent = hashtag.following != true,
-            label = LocalStrings.current.actionUnfollow,
-            prominentLabel = LocalStrings.current.actionFollow,
+            label = stringResource(CoreRes.string.action_unfollow),
+            prominentLabel = stringResource(CoreRes.string.action_follow),
             pending = hashtag.followingPending,
             onValueChange = { notFollowing ->
                 onToggleFollow?.invoke(!notFollowing)

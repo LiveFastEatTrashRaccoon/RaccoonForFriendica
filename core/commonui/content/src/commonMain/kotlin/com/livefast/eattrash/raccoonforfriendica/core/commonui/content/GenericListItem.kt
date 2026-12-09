@@ -34,8 +34,12 @@ import com.livefast.eattrash.raccoonforfriendica.core.appearance.theme.IconSize
 import com.livefast.eattrash.raccoonforfriendica.core.appearance.theme.Spacing
 import com.livefast.eattrash.raccoonforfriendica.core.commonui.components.CustomDropDown
 import com.livefast.eattrash.raccoonforfriendica.core.commonui.components.di.PreviewWrapper
-import com.livefast.eattrash.raccoonforfriendica.core.l10n.LocalStrings
-import com.livefast.eattrash.raccoonforfriendica.core.resources.LocalResources
+import com.livefast.eattrash.raccoonforfriendica.core.resources.CoreRes
+import com.livefast.eattrash.raccoonforfriendica.core.resources.action_open_options
+import com.livefast.eattrash.raccoonforfriendica.core.resources.more_vert
+import com.livefast.eattrash.raccoonforfriendica.core.resources.style_fill
+import org.jetbrains.compose.resources.stringResource
+import org.jetbrains.compose.resources.vectorResource
 
 @Composable
 fun GenericListItem(
@@ -99,8 +103,8 @@ fun GenericListItem(
                 ) {
                     Icon(
                         modifier = Modifier.size(IconSize.s),
-                        imageVector = LocalResources.current.moreVert,
-                        contentDescription = LocalStrings.current.actionOpenOptions,
+                        imageVector = vectorResource(CoreRes.drawable.more_vert),
+                        contentDescription = stringResource(CoreRes.string.action_open_options),
                         tint = MaterialTheme.colorScheme.onBackground,
                     )
                 }
@@ -141,7 +145,7 @@ private fun GenericListItemPreview() {
     PreviewWrapper {
         Surface {
             GenericListItem(
-                leadingIcon = LocalResources.current.styleFill,
+                leadingIcon = vectorResource(CoreRes.drawable.style_fill),
                 title = "Style",
             )
         }

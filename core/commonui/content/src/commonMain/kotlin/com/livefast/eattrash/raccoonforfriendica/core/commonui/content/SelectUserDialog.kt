@@ -44,7 +44,11 @@ import com.livefast.eattrash.raccoonforfriendica.core.commonui.components.Custom
 import com.livefast.eattrash.raccoonforfriendica.core.commonui.components.ListLoadingIndicator
 import com.livefast.eattrash.raccoonforfriendica.core.commonui.components.PlaceholderImage
 import com.livefast.eattrash.raccoonforfriendica.core.commonui.components.SearchField
-import com.livefast.eattrash.raccoonforfriendica.core.l10n.LocalStrings
+import com.livefast.eattrash.raccoonforfriendica.core.resources.CoreRes
+import com.livefast.eattrash.raccoonforfriendica.core.resources.message_empty_list
+import com.livefast.eattrash.raccoonforfriendica.core.resources.message_search_initial_empty
+import com.livefast.eattrash.raccoonforfriendica.core.resources.select_user_dialog_title
+import com.livefast.eattrash.raccoonforfriendica.core.resources.select_user_search_placeholder
 import com.livefast.eattrash.raccoonforfriendica.core.utils.compose.getAnimatedDots
 import com.livefast.eattrash.raccoonforfriendica.core.utils.isNearTheEnd
 import com.livefast.eattrash.raccoonforfriendica.domain.content.data.UserModel
@@ -52,6 +56,7 @@ import kotlinx.coroutines.FlowPreview
 import kotlinx.coroutines.flow.debounce
 import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.flow.map
+import org.jetbrains.compose.resources.stringResource
 import kotlin.time.Duration.Companion.milliseconds
 
 @OptIn(FlowPreview::class)
@@ -96,7 +101,7 @@ fun SelectUserDialog(
             verticalArrangement = Arrangement.spacedBy(Spacing.xxs),
         ) {
             Text(
-                text = LocalStrings.current.selectUserDialogTitle,
+                text = stringResource(CoreRes.string.select_user_dialog_title),
                 style = MaterialTheme.typography.titleMedium,
                 color = MaterialTheme.colorScheme.onBackground,
             )
@@ -105,7 +110,7 @@ fun SelectUserDialog(
 
             SearchField(
                 backgroundColor = MaterialTheme.colorScheme.surfaceColorAtElevation(20.dp),
-                hint = LocalStrings.current.selectUserSearchPlaceholder,
+                hint = stringResource(CoreRes.string.select_user_search_placeholder),
                 textFieldState = searchTextFieldState,
             )
             Spacer(modifier = Modifier.height(Spacing.xs))
@@ -181,14 +186,14 @@ private fun SelectUserEmptyState(isQueryEmpty: Boolean, modifier: Modifier = Mod
             modifier
                 .fillMaxWidth()
                 .padding(top = Spacing.s, start = Spacing.s),
-            text = "🔦 ${LocalStrings.current.messageSearchInitialEmpty}$animatingPart",
+            text = "🔦 ${stringResource(CoreRes.string.message_search_initial_empty)}$animatingPart",
             style = MaterialTheme.typography.bodyLarge,
             color = MaterialTheme.colorScheme.onBackground,
         )
     } else {
         Text(
             modifier = modifier.fillMaxWidth().padding(top = Spacing.s),
-            text = LocalStrings.current.messageEmptyList,
+            text = stringResource(CoreRes.string.message_empty_list),
             textAlign = TextAlign.Center,
             style = MaterialTheme.typography.bodyLarge,
             color = MaterialTheme.colorScheme.onBackground,

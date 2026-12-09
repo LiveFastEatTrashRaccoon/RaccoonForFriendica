@@ -31,8 +31,11 @@ import coil3.compose.AsyncImage
 import coil3.compose.AsyncImagePainter
 import com.livefast.eattrash.raccoonforfriendica.core.commonui.components.di.PreviewWrapper
 import com.livefast.eattrash.raccoonforfriendica.core.di.utils.LocalUiDeps
-import com.livefast.eattrash.raccoonforfriendica.core.l10n.LocalStrings
-import com.livefast.eattrash.raccoonforfriendica.core.resources.LocalResources
+import com.livefast.eattrash.raccoonforfriendica.core.resources.CoreRes
+import com.livefast.eattrash.raccoonforfriendica.core.resources.button_load
+import com.livefast.eattrash.raccoonforfriendica.core.resources.image
+import org.jetbrains.compose.resources.stringResource
+import org.jetbrains.compose.resources.vectorResource
 
 @Composable
 fun CustomImage(
@@ -65,7 +68,7 @@ fun CustomImage(
         ) {
             Icon(
                 modifier = Modifier.fillMaxSize(),
-                imageVector = LocalResources.current.image,
+                imageVector = vectorResource(CoreRes.drawable.image),
                 contentDescription = null,
                 tint = Color.White,
             )
@@ -111,7 +114,7 @@ fun CustomImage(
                     },
                 ) {
                     Text(
-                        text = LocalStrings.current.buttonLoad,
+                        text = stringResource(CoreRes.string.button_load),
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                     )

@@ -40,10 +40,31 @@ import com.livefast.eattrash.raccoonforfriendica.core.appearance.theme.CornerSiz
 import com.livefast.eattrash.raccoonforfriendica.core.appearance.theme.Spacing
 import com.livefast.eattrash.raccoonforfriendica.core.commonui.components.di.PreviewWrapper
 import com.livefast.eattrash.raccoonforfriendica.core.di.utils.LocalUiDeps
-import com.livefast.eattrash.raccoonforfriendica.core.l10n.LocalStrings
 import com.livefast.eattrash.raccoonforfriendica.core.navigation.MainRouter
-import com.livefast.eattrash.raccoonforfriendica.core.resources.LocalResources
+import com.livefast.eattrash.raccoonforfriendica.core.resources.CoreRes
+import com.livefast.eattrash.raccoonforfriendica.core.resources.book
+import com.livefast.eattrash.raccoonforfriendica.core.resources.bug_report
+import com.livefast.eattrash.raccoonforfriendica.core.resources.button_close
+import com.livefast.eattrash.raccoonforfriendica.core.resources.friendica_small
+import com.livefast.eattrash.raccoonforfriendica.core.resources.gavel
+import com.livefast.eattrash.raccoonforfriendica.core.resources.github
+import com.livefast.eattrash.raccoonforfriendica.core.resources.matrix
+import com.livefast.eattrash.raccoonforfriendica.core.resources.rss_feed
+import com.livefast.eattrash.raccoonforfriendica.core.resources.settings_about
+import com.livefast.eattrash.raccoonforfriendica.core.resources.settings_about_acknowledgements
+import com.livefast.eattrash.raccoonforfriendica.core.resources.settings_about_app_version
+import com.livefast.eattrash.raccoonforfriendica.core.resources.settings_about_licences
+import com.livefast.eattrash.raccoonforfriendica.core.resources.settings_about_matrix
+import com.livefast.eattrash.raccoonforfriendica.core.resources.settings_about_read_blog
+import com.livefast.eattrash.raccoonforfriendica.core.resources.settings_about_report_issue
+import com.livefast.eattrash.raccoonforfriendica.core.resources.settings_about_user_manual
+import com.livefast.eattrash.raccoonforfriendica.core.resources.settings_about_view_friendica
+import com.livefast.eattrash.raccoonforfriendica.core.resources.settings_about_view_github
+import com.livefast.eattrash.raccoonforfriendica.core.resources.volunteer_activism
 import com.livefast.eattrash.raccoonforfriendica.core.utils.appinfo.AppInfo
+import org.jetbrains.compose.resources.painterResource
+import org.jetbrains.compose.resources.stringResource
+import org.jetbrains.compose.resources.vectorResource
 
 @Composable
 fun AboutDialog(modifier: Modifier = Modifier, onClose: (() -> Unit)? = null) {
@@ -94,7 +115,7 @@ private fun AboutDialogContent(
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Text(
-            text = LocalStrings.current.settingsAbout,
+            text = stringResource(CoreRes.string.settings_about),
             style = MaterialTheme.typography.titleMedium,
             color = MaterialTheme.colorScheme.onBackground,
         )
@@ -108,7 +129,7 @@ private fun AboutDialogContent(
         ) {
             item {
                 AboutItem(
-                    text = LocalStrings.current.settingsAboutAppVersion,
+                    text = stringResource(CoreRes.string.settings_about_app_version),
                     value = appInfo?.versionCode.orEmpty(),
                 )
             }
@@ -136,7 +157,7 @@ private fun AboutDialogContent(
                 onClose?.invoke()
             },
         ) {
-            Text(text = LocalStrings.current.buttonClose)
+            Text(text = stringResource(CoreRes.string.button_close))
         }
     }
 }
@@ -154,11 +175,11 @@ private fun AboutReportIssueButton(onClick: () -> Unit, modifier: Modifier = Mod
         ) {
             Text(
                 modifier = Modifier.weight(1f),
-                text = LocalStrings.current.settingsAboutReportIssue,
+                text = stringResource(CoreRes.string.settings_about_report_issue),
                 style = MaterialTheme.typography.labelLarge,
             )
             Icon(
-                imageVector = LocalResources.current.bugReport,
+                imageVector = vectorResource(CoreRes.drawable.bug_report),
                 contentDescription = null,
             )
         }
@@ -172,38 +193,38 @@ private fun buildAboutLinks(
     onOpenLicences: () -> Unit,
 ): List<AboutLinkSpec> = listOf(
     AboutLinkSpec(
-        painter = LocalResources.current.githubLogo,
-        text = LocalStrings.current.settingsAboutViewGithub,
+        painter = painterResource(CoreRes.drawable.github),
+        text = stringResource(CoreRes.string.settings_about_view_github),
         onClick = { onOpenUrl(AboutConstants.HOMEPAGE_URL) },
     ),
     AboutLinkSpec(
-        icon = LocalResources.current.rssFeed,
-        text = LocalStrings.current.settingsAboutReadBlog,
+        icon = vectorResource(CoreRes.drawable.rss_feed),
+        text = stringResource(CoreRes.string.settings_about_read_blog),
         onClick = { onOpenUrl(AboutConstants.BLOG_URL) },
     ),
     AboutLinkSpec(
-        painter = LocalResources.current.friendicaSmallLogo,
-        text = LocalStrings.current.settingsAboutViewFriendica,
+        painter = painterResource(CoreRes.drawable.friendica_small),
+        text = stringResource(CoreRes.string.settings_about_view_friendica),
         onClick = { onOpenUrl(AboutConstants.GROUP_URL) },
     ),
     AboutLinkSpec(
-        painter = LocalResources.current.matrixLogo,
-        text = LocalStrings.current.settingsAboutMatrix,
+        painter = painterResource(CoreRes.drawable.matrix),
+        text = stringResource(CoreRes.string.settings_about_matrix),
         onClick = { onOpenUrl(AboutConstants.MATRIX_URL) },
     ),
     AboutLinkSpec(
-        icon = LocalResources.current.book,
-        text = LocalStrings.current.settingsAboutUserManual,
+        icon = vectorResource(CoreRes.drawable.book),
+        text = stringResource(CoreRes.string.settings_about_user_manual),
         onClick = { onOpenUrl(AboutConstants.MANUAL_URL) },
     ),
     AboutLinkSpec(
-        icon = LocalResources.current.volunteerActivism,
-        text = LocalStrings.current.settingsAboutAcknowledgements,
+        icon = vectorResource(CoreRes.drawable.volunteer_activism),
+        text = stringResource(CoreRes.string.settings_about_acknowledgements),
         onClick = onOpenAcknowledgements,
     ),
     AboutLinkSpec(
-        icon = LocalResources.current.gavel,
-        text = LocalStrings.current.settingsAboutLicences,
+        icon = vectorResource(CoreRes.drawable.gavel),
+        text = stringResource(CoreRes.string.settings_about_licences),
         onClick = onOpenLicences,
     ),
 )

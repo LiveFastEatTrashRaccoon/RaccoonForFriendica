@@ -26,8 +26,11 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Popup
 import com.livefast.eattrash.raccoonforfriendica.core.appearance.theme.CornerSize
 import com.livefast.eattrash.raccoonforfriendica.core.appearance.theme.Spacing
-import com.livefast.eattrash.raccoonforfriendica.core.l10n.LocalStrings
-import com.livefast.eattrash.raccoonforfriendica.core.resources.LocalResources
+import com.livefast.eattrash.raccoonforfriendica.core.resources.CoreRes
+import com.livefast.eattrash.raccoonforfriendica.core.resources.abc
+import com.livefast.eattrash.raccoonforfriendica.core.resources.action_show_content_description
+import org.jetbrains.compose.resources.stringResource
+import org.jetbrains.compose.resources.vectorResource
 import kotlin.math.roundToInt
 
 private const val ALT_TEXT_BACKGROUND_ALPHA = 0.9f
@@ -94,8 +97,8 @@ internal fun AltTextPopupButton(
         ) {
             Icon(
                 modifier = iconModifier,
-                imageVector = LocalResources.current.abc,
-                contentDescription = LocalStrings.current.actionShowContentDescription,
+                imageVector = vectorResource(CoreRes.drawable.abc),
+                contentDescription = stringResource(CoreRes.string.action_show_content_description),
                 tint = MaterialTheme.colorScheme.onBackground,
             )
         }

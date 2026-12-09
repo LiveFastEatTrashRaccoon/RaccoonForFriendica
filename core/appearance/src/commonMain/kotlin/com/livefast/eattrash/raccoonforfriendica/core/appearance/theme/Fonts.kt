@@ -4,10 +4,23 @@ import androidx.compose.material3.Typography
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
 import com.livefast.eattrash.raccoonforfriendica.core.appearance.data.UiFontFamily
-import com.livefast.eattrash.raccoonforfriendica.core.resources.LocalResources
+import com.livefast.eattrash.raccoonforfriendica.core.resources.CoreRes
+import com.livefast.eattrash.raccoonforfriendica.core.resources.atkinsonhyperlegible_bold
+import com.livefast.eattrash.raccoonforfriendica.core.resources.atkinsonhyperlegible_italic
+import com.livefast.eattrash.raccoonforfriendica.core.resources.atkinsonhyperlegible_regular
+import com.livefast.eattrash.raccoonforfriendica.core.resources.exo_bold
+import com.livefast.eattrash.raccoonforfriendica.core.resources.exo_italic
+import com.livefast.eattrash.raccoonforfriendica.core.resources.exo_light
+import com.livefast.eattrash.raccoonforfriendica.core.resources.exo_regular
+import com.livefast.eattrash.raccoonforfriendica.core.resources.notosans_bold
+import com.livefast.eattrash.raccoonforfriendica.core.resources.notosans_italic
+import com.livefast.eattrash.raccoonforfriendica.core.resources.notosans_medium
+import com.livefast.eattrash.raccoonforfriendica.core.resources.notosans_regular
+import org.jetbrains.compose.resources.Font
 
 /*
  * Reference:
@@ -123,10 +136,27 @@ private val BaseTypography = Typography(
 fun UiFontFamily.toTypography(): Typography = BaseTypography.withFontFamily(toComposeFontFamily())
 
 @Composable
-private fun UiFontFamily.toComposeFontFamily(): FontFamily = when (this) {
-    UiFontFamily.AtkinsonHyperlegible -> LocalResources.current.atkinsonHyperlegible
-    UiFontFamily.Exo2 -> LocalResources.current.exo2
-    UiFontFamily.NotoSans -> LocalResources.current.notoSans
+internal fun UiFontFamily.toComposeFontFamily(): FontFamily = when (this) {
+    UiFontFamily.AtkinsonHyperlegible -> FontFamily(
+        Font(CoreRes.font.atkinsonhyperlegible_regular, FontWeight.Normal, FontStyle.Normal),
+        Font(CoreRes.font.atkinsonhyperlegible_bold, FontWeight.Bold, FontStyle.Normal),
+        Font(CoreRes.font.atkinsonhyperlegible_italic, FontWeight.Normal, FontStyle.Italic),
+    )
+
+    UiFontFamily.Exo2 -> FontFamily(
+        Font(CoreRes.font.exo_regular, FontWeight.Normal, FontStyle.Normal),
+        Font(CoreRes.font.exo_bold, FontWeight.Bold, FontStyle.Normal),
+        Font(CoreRes.font.exo_light, FontWeight.Light, FontStyle.Normal),
+        Font(CoreRes.font.exo_italic, FontWeight.Normal, FontStyle.Italic),
+    )
+
+    UiFontFamily.NotoSans -> FontFamily(
+        Font(CoreRes.font.notosans_regular, FontWeight.Normal, FontStyle.Normal),
+        Font(CoreRes.font.notosans_bold, FontWeight.Bold, FontStyle.Normal),
+        Font(CoreRes.font.notosans_medium, FontWeight.Medium, FontStyle.Normal),
+        Font(CoreRes.font.notosans_italic, FontWeight.Normal, FontStyle.Italic),
+    )
+
     else -> FontFamily.Default
 }
 

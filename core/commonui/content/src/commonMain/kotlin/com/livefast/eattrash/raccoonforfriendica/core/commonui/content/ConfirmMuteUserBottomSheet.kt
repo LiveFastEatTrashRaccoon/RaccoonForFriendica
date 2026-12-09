@@ -24,8 +24,18 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextAlign
 import com.livefast.eattrash.raccoonforfriendica.core.appearance.theme.Spacing
-import com.livefast.eattrash.raccoonforfriendica.core.l10n.LocalStrings
+import com.livefast.eattrash.raccoonforfriendica.core.resources.CoreRes
+import com.livefast.eattrash.raccoonforfriendica.core.resources.action_mute
+import com.livefast.eattrash.raccoonforfriendica.core.resources.button_confirm
+import com.livefast.eattrash.raccoonforfriendica.core.resources.date_day_short
+import com.livefast.eattrash.raccoonforfriendica.core.resources.mute_disable_notifications_item
+import com.livefast.eattrash.raccoonforfriendica.core.resources.mute_duration_indefinite
+import com.livefast.eattrash.raccoonforfriendica.core.resources.mute_duration_item
+import com.livefast.eattrash.raccoonforfriendica.core.resources.time_hour_short
+import com.livefast.eattrash.raccoonforfriendica.core.resources.time_minute_short
+import com.livefast.eattrash.raccoonforfriendica.core.resources.time_second_short
 import com.livefast.eattrash.raccoonforfriendica.core.utils.datetime.getPrettyDuration
+import org.jetbrains.compose.resources.stringResource
 import kotlin.time.Duration
 import kotlin.time.Duration.Companion.days
 import kotlin.time.Duration.Companion.hours
@@ -83,7 +93,7 @@ fun ConfirmMuteUserBottomSheet(
                 textAlign = TextAlign.Center,
                 text =
                 buildString {
-                    append(LocalStrings.current.actionMute)
+                    append(stringResource(CoreRes.string.action_mute))
                     if (userHandle.isNotEmpty()) {
                         append(" @$userHandle")
                     }
@@ -94,16 +104,16 @@ fun ConfirmMuteUserBottomSheet(
             Spacer(modifier = Modifier.height(Spacing.s))
 
             SettingsRow(
-                title = LocalStrings.current.muteDurationItem,
+                title = stringResource(CoreRes.string.mute_duration_item),
                 value =
                 if (selectedDuration.isInfinite()) {
-                    LocalStrings.current.muteDurationIndefinite
+                    stringResource(CoreRes.string.mute_duration_indefinite)
                 } else {
                     selectedDuration.getPrettyDuration(
-                        secondsLabel = LocalStrings.current.timeSecondShort,
-                        minutesLabel = LocalStrings.current.timeMinuteShort,
-                        hoursLabel = LocalStrings.current.timeHourShort,
-                        daysLabel = LocalStrings.current.dateDayShort,
+                        secondsLabel = stringResource(CoreRes.string.time_second_short),
+                        minutesLabel = stringResource(CoreRes.string.time_minute_short),
+                        hoursLabel = stringResource(CoreRes.string.time_hour_short),
+                        daysLabel = stringResource(CoreRes.string.date_day_short),
                         finePrecision = false,
                     )
                 },
@@ -112,7 +122,7 @@ fun ConfirmMuteUserBottomSheet(
                 },
             )
             SettingsSwitchRow(
-                title = LocalStrings.current.muteDisableNotificationsItem,
+                title = stringResource(CoreRes.string.mute_disable_notifications_item),
                 value = selectedDisableNotifications,
                 onValueChange = {
                     selectedDisableNotifications = it
@@ -132,7 +142,7 @@ fun ConfirmMuteUserBottomSheet(
             ) {
                 Text(
                     modifier = Modifier.fillMaxWidth(),
-                    text = LocalStrings.current.buttonConfirm,
+                    text = stringResource(CoreRes.string.button_confirm),
                     textAlign = TextAlign.Center,
                 )
             }

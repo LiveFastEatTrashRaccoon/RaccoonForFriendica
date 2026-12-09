@@ -1,7 +1,9 @@
 package com.livefast.eattrash.raccoonforfriendica.core.appearance.data
 
 import androidx.compose.runtime.Composable
-import com.livefast.eattrash.raccoonforfriendica.core.l10n.LocalStrings
+import com.livefast.eattrash.raccoonforfriendica.core.resources.CoreRes
+import com.livefast.eattrash.raccoonforfriendica.core.resources.system_default
+import org.jetbrains.compose.resources.stringResource
 
 sealed interface UiFontFamily {
     data object AtkinsonHyperlegible : UiFontFamily
@@ -32,5 +34,5 @@ fun UiFontFamily.toReadableName() = when (this) {
     UiFontFamily.AtkinsonHyperlegible -> "Atkinson Hyperlegible"
     UiFontFamily.Exo2 -> "Exo2"
     UiFontFamily.NotoSans -> "Noto Sans"
-    UiFontFamily.Default -> LocalStrings.current.systemDefault
+    UiFontFamily.Default -> stringResource(CoreRes.string.system_default)
 }

@@ -1,7 +1,12 @@
 package com.livefast.eattrash.raccoonforfriendica.core.appearance.data
 
 import androidx.compose.runtime.Composable
-import com.livefast.eattrash.raccoonforfriendica.core.l10n.LocalStrings
+import com.livefast.eattrash.raccoonforfriendica.core.resources.CoreRes
+import com.livefast.eattrash.raccoonforfriendica.core.resources.comment_bar_theme_blue
+import com.livefast.eattrash.raccoonforfriendica.core.resources.comment_bar_theme_green
+import com.livefast.eattrash.raccoonforfriendica.core.resources.comment_bar_theme_rainbow
+import com.livefast.eattrash.raccoonforfriendica.core.resources.comment_bar_theme_red
+import org.jetbrains.compose.resources.stringResource
 
 sealed interface CommentBarTheme {
     data object Red : CommentBarTheme
@@ -32,10 +37,10 @@ fun CommentBarTheme.toInt(): Int =
 @Composable
 fun CommentBarTheme?.toReadableName() =
     when (this) {
-        CommentBarTheme.Red -> LocalStrings.current.commentBarThemeRed
-        CommentBarTheme.Green -> LocalStrings.current.commentBarThemeGreen
-        CommentBarTheme.Blue -> LocalStrings.current.commentBarThemeBlue
-        else -> LocalStrings.current.commentBarThemeRainbow
+        CommentBarTheme.Red -> stringResource(CoreRes.string.comment_bar_theme_red)
+        CommentBarTheme.Green -> stringResource(CoreRes.string.comment_bar_theme_green)
+        CommentBarTheme.Blue -> stringResource(CoreRes.string.comment_bar_theme_blue)
+        else -> stringResource(CoreRes.string.comment_bar_theme_rainbow)
     }
 
 fun CommentBarTheme?.toEmoji() =

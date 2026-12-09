@@ -35,11 +35,16 @@ import com.livefast.eattrash.raccoonforfriendica.core.commonui.components.Custom
 import com.livefast.eattrash.raccoonforfriendica.core.commonui.components.VideoPlayerPreview
 import com.livefast.eattrash.raccoonforfriendica.core.di.utils.LocalUiDeps
 import com.livefast.eattrash.raccoonforfriendica.core.htmlparse.parseHtml
-import com.livefast.eattrash.raccoonforfriendica.core.l10n.LocalStrings
-import com.livefast.eattrash.raccoonforfriendica.core.resources.LocalResources
+import com.livefast.eattrash.raccoonforfriendica.core.resources.CoreRes
+import com.livefast.eattrash.raccoonforfriendica.core.resources.action_open_full_screen
+import com.livefast.eattrash.raccoonforfriendica.core.resources.action_open_link
+import com.livefast.eattrash.raccoonforfriendica.core.resources.play_arrow_fill
+import com.livefast.eattrash.raccoonforfriendica.core.resources.preview_image
 import com.livefast.eattrash.raccoonforfriendica.core.utils.compose.isWidthSizeClassEqualOrAbove
 import com.livefast.eattrash.raccoonforfriendica.domain.content.data.PreviewCardModel
 import com.livefast.eattrash.raccoonforfriendica.domain.content.data.PreviewType
+import org.jetbrains.compose.resources.stringResource
+import org.jetbrains.compose.resources.vectorResource
 
 private const val DESKTOP_PREVIEW_WIDTH_FRACTION = 0.9f
 
@@ -77,7 +82,7 @@ fun ContentPreview(
                     .clickable(
                         interactionSource = remember { MutableInteractionSource() },
                         indication = null,
-                        onClickLabel = LocalStrings.current.actionOpenLink,
+                        onClickLabel = stringResource(CoreRes.string.action_open_link),
                     ) {
                         if (url.isNotEmpty()) {
                             onOpen?.invoke(url)
@@ -190,7 +195,7 @@ private fun ContentPreviewImage(
                     )
                     .then(onOpenImage?.let { Modifier.clickable { it(imageUrl) } } ?: Modifier),
                 url = imageUrl,
-                contentDescription = LocalStrings.current.previewImage,
+                contentDescription = stringResource(CoreRes.string.preview_image),
                 quality = FilterQuality.Low,
                 contentScale = if (isDesktop) ContentScale.Crop else ContentScale.FillWidth,
             )
@@ -223,8 +228,8 @@ private fun ContentPreviewVideo(url: String, modifier: Modifier = Modifier, onOp
             },
         ) {
             Icon(
-                imageVector = LocalResources.current.playArrow,
-                contentDescription = LocalStrings.current.actionOpenFullScreen,
+                imageVector = vectorResource(CoreRes.drawable.play_arrow_fill),
+                contentDescription = stringResource(CoreRes.string.action_open_full_screen),
             )
         }
     }

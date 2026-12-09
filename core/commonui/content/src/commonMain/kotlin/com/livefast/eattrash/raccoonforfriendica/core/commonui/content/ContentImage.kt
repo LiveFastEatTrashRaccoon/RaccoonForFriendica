@@ -31,8 +31,12 @@ import com.livefast.eattrash.raccoonforfriendica.core.appearance.theme.CornerSiz
 import com.livefast.eattrash.raccoonforfriendica.core.appearance.theme.Spacing
 import com.livefast.eattrash.raccoonforfriendica.core.commonui.components.CustomImage
 import com.livefast.eattrash.raccoonforfriendica.core.di.utils.LocalUiDeps
-import com.livefast.eattrash.raccoonforfriendica.core.l10n.LocalStrings
-import com.livefast.eattrash.raccoonforfriendica.core.resources.LocalResources
+import com.livefast.eattrash.raccoonforfriendica.core.resources.CoreRes
+import com.livefast.eattrash.raccoonforfriendica.core.resources.action_toggle_reveal
+import com.livefast.eattrash.raccoonforfriendica.core.resources.visibility
+import com.livefast.eattrash.raccoonforfriendica.core.resources.visibility_off
+import org.jetbrains.compose.resources.stringResource
+import org.jetbrains.compose.resources.vectorResource
 
 @Composable
 fun ContentImage(
@@ -152,11 +156,11 @@ private fun ContentImageOverlayControls(
                     modifier = iconModifier,
                     imageVector =
                     if (revealing) {
-                        LocalResources.current.visibilityOff
+                        vectorResource(CoreRes.drawable.visibility_off)
                     } else {
-                        LocalResources.current.visibility
+                        vectorResource(CoreRes.drawable.visibility)
                     },
-                    contentDescription = LocalStrings.current.actionToggleReveal,
+                    contentDescription = stringResource(CoreRes.string.action_toggle_reveal),
                     tint = MaterialTheme.colorScheme.onBackground,
                 )
             }

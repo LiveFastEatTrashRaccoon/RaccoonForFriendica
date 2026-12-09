@@ -5,14 +5,18 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import com.livefast.eattrash.raccoonforfriendica.core.l10n.LocalStrings
+import com.livefast.eattrash.raccoonforfriendica.core.resources.CoreRes
+import com.livefast.eattrash.raccoonforfriendica.core.resources.button_cancel
+import com.livefast.eattrash.raccoonforfriendica.core.resources.button_confirm
+import com.livefast.eattrash.raccoonforfriendica.core.resources.message_are_you_sure
+import org.jetbrains.compose.resources.stringResource
 
 @Composable
 fun CustomConfirmDialog(
     title: String,
-    body: String = LocalStrings.current.messageAreYouSure,
-    confirmButtonLabel: String? = LocalStrings.current.buttonConfirm,
-    cancelButtonLabel: String? = LocalStrings.current.buttonCancel,
+    body: String = stringResource(CoreRes.string.message_are_you_sure),
+    confirmButtonLabel: String? = stringResource(CoreRes.string.button_confirm),
+    cancelButtonLabel: String? = stringResource(CoreRes.string.button_cancel),
     onClose: ((Boolean) -> Unit)? = null,
 ) {
     AlertDialog(

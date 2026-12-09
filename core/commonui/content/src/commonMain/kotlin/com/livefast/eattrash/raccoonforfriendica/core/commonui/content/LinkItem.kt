@@ -38,9 +38,12 @@ import com.livefast.eattrash.raccoonforfriendica.core.appearance.theme.ANCILLARY
 import com.livefast.eattrash.raccoonforfriendica.core.appearance.theme.CornerSize
 import com.livefast.eattrash.raccoonforfriendica.core.appearance.theme.Spacing
 import com.livefast.eattrash.raccoonforfriendica.core.commonui.components.CustomImage
-import com.livefast.eattrash.raccoonforfriendica.core.l10n.LocalStrings
-import com.livefast.eattrash.raccoonforfriendica.core.resources.LocalResources
+import com.livefast.eattrash.raccoonforfriendica.core.resources.CoreRes
+import com.livefast.eattrash.raccoonforfriendica.core.resources.action_open_link
+import com.livefast.eattrash.raccoonforfriendica.core.resources.link
 import com.livefast.eattrash.raccoonforfriendica.domain.content.data.LinkModel
+import org.jetbrains.compose.resources.stringResource
+import org.jetbrains.compose.resources.vectorResource
 
 private const val IMAGE_BANNER_ALPHA = 0.45f
 
@@ -216,8 +219,8 @@ private fun UrlBanner(url: String, modifier: Modifier = Modifier) {
             style = MaterialTheme.typography.labelMedium,
         )
         Icon(
-            imageVector = LocalResources.current.link,
-            contentDescription = LocalStrings.current.actionOpenLink,
+            imageVector = vectorResource(CoreRes.drawable.link),
+            contentDescription = stringResource(CoreRes.string.action_open_link),
         )
     }
 }

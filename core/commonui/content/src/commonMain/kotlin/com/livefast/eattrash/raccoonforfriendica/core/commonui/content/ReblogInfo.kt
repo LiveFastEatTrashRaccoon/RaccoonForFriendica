@@ -25,9 +25,12 @@ import com.livefast.eattrash.raccoonforfriendica.core.appearance.theme.IconSize
 import com.livefast.eattrash.raccoonforfriendica.core.appearance.theme.Spacing
 import com.livefast.eattrash.raccoonforfriendica.core.commonui.components.CustomImage
 import com.livefast.eattrash.raccoonforfriendica.core.commonui.components.PlaceholderImage
-import com.livefast.eattrash.raccoonforfriendica.core.l10n.LocalStrings
-import com.livefast.eattrash.raccoonforfriendica.core.resources.LocalResources
+import com.livefast.eattrash.raccoonforfriendica.core.resources.CoreRes
+import com.livefast.eattrash.raccoonforfriendica.core.resources.post_reblogged_by
+import com.livefast.eattrash.raccoonforfriendica.core.resources.repeat
 import com.livefast.eattrash.raccoonforfriendica.domain.content.data.UserModel
+import org.jetbrains.compose.resources.stringResource
+import org.jetbrains.compose.resources.vectorResource
 
 @Composable
 internal fun ReblogInfo(
@@ -65,12 +68,12 @@ internal fun ReblogInfo(
         // There is no need for a contentDescription here as this is decorative image with no click handler
         Icon(
             modifier = Modifier.size(iconSize),
-            imageVector = LocalResources.current.repeat,
+            imageVector = vectorResource(CoreRes.drawable.repeat),
             contentDescription = null,
             tint = ancillaryColor,
         )
         Text(
-            text = LocalStrings.current.rebloggedBy,
+            text = stringResource(CoreRes.string.post_reblogged_by),
             style = MaterialTheme.typography.bodyMedium,
             color = ancillaryColor,
         )

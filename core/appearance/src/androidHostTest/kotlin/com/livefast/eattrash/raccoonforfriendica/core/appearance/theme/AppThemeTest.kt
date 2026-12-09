@@ -4,7 +4,6 @@ import androidx.activity.ComponentActivity
 import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Typography
-import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.text.font.FontFamily
@@ -13,8 +12,6 @@ import com.livefast.eattrash.raccoonforfriendica.core.appearance.data.UiBarTheme
 import com.livefast.eattrash.raccoonforfriendica.core.appearance.data.UiFontFamily
 import com.livefast.eattrash.raccoonforfriendica.core.appearance.data.UiTheme
 import com.livefast.eattrash.raccoonforfriendica.core.appearance.repository.DefaultThemeRepository
-import com.livefast.eattrash.raccoonforfriendica.core.resources.DefaultCoreResources
-import com.livefast.eattrash.raccoonforfriendica.core.resources.LocalResources
 import dev.mokkery.answering.returns
 import dev.mokkery.every
 import dev.mokkery.matcher.any
@@ -59,18 +56,16 @@ class AppThemeTest {
         var expectedFontFamily: FontFamily? = null
 
         composeTestRule.setContent {
-            CompositionLocalProvider(LocalResources provides DefaultCoreResources()) {
-                expectedFontFamily = LocalResources.current.notoSans
-                AppTheme(
-                    repository = repository,
-                    barColorProvider = barColorProvider,
-                    colorSchemeProvider = colorSchemeProvider,
-                    useDynamicColors = true,
-                    barTheme = UiBarTheme.Solid,
-                ) {
-                    actualColorScheme = MaterialTheme.colorScheme
-                    actualTypography = MaterialTheme.typography
-                }
+            expectedFontFamily = UiFontFamily.NotoSans.toComposeFontFamily()
+            AppTheme(
+                repository = repository,
+                barColorProvider = barColorProvider,
+                colorSchemeProvider = colorSchemeProvider,
+                useDynamicColors = true,
+                barTheme = UiBarTheme.Solid,
+            ) {
+                actualColorScheme = MaterialTheme.colorScheme
+                actualTypography = MaterialTheme.typography
             }
         }
         composeTestRule.waitForIdle()
@@ -121,18 +116,16 @@ class AppThemeTest {
         var expectedExo2: FontFamily? = null
 
         composeTestRule.setContent {
-            CompositionLocalProvider(LocalResources provides DefaultCoreResources()) {
-                expectedExo2 = LocalResources.current.exo2
-                AppTheme(
-                    repository = repository,
-                    barColorProvider = barColorProvider,
-                    colorSchemeProvider = colorSchemeProvider,
-                    useDynamicColors = false,
-                    barTheme = UiBarTheme.Transparent,
-                ) {
-                    actualColorScheme = MaterialTheme.colorScheme
-                    actualTypography = MaterialTheme.typography
-                }
+            expectedExo2 = UiFontFamily.Exo2.toComposeFontFamily()
+            AppTheme(
+                repository = repository,
+                barColorProvider = barColorProvider,
+                colorSchemeProvider = colorSchemeProvider,
+                useDynamicColors = false,
+                barTheme = UiBarTheme.Transparent,
+            ) {
+                actualColorScheme = MaterialTheme.colorScheme
+                actualTypography = MaterialTheme.typography
             }
         }
         composeTestRule.waitForIdle()

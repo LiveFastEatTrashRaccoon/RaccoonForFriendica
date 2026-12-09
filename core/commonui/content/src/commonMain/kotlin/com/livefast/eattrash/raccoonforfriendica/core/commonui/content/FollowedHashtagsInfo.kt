@@ -18,8 +18,10 @@ import com.livefast.eattrash.raccoonforfriendica.core.appearance.theme.ANCILLARY
 import com.livefast.eattrash.raccoonforfriendica.core.appearance.theme.CornerSize
 import com.livefast.eattrash.raccoonforfriendica.core.appearance.theme.IconSize
 import com.livefast.eattrash.raccoonforfriendica.core.appearance.theme.Spacing
-import com.livefast.eattrash.raccoonforfriendica.core.resources.LocalResources
+import com.livefast.eattrash.raccoonforfriendica.core.resources.CoreRes
+import com.livefast.eattrash.raccoonforfriendica.core.resources.tag
 import com.livefast.eattrash.raccoonforfriendica.domain.content.data.TagModel
+import org.jetbrains.compose.resources.vectorResource
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
@@ -38,7 +40,7 @@ internal fun FollowedHashtagsInfo(
     ) {
         Icon(
             modifier = Modifier.size(iconSize),
-            imageVector = LocalResources.current.tag,
+            imageVector = vectorResource(CoreRes.drawable.tag),
             contentDescription = null,
             tint = ancillaryColor,
         )

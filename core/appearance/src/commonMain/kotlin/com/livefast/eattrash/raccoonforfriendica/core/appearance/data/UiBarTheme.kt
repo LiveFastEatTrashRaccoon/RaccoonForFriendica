@@ -1,7 +1,11 @@
 package com.livefast.eattrash.raccoonforfriendica.core.appearance.data
 
 import androidx.compose.runtime.Composable
-import com.livefast.eattrash.raccoonforfriendica.core.l10n.LocalStrings
+import com.livefast.eattrash.raccoonforfriendica.core.resources.CoreRes
+import com.livefast.eattrash.raccoonforfriendica.core.resources.bar_theme_opaque
+import com.livefast.eattrash.raccoonforfriendica.core.resources.bar_theme_solid
+import com.livefast.eattrash.raccoonforfriendica.core.resources.bar_theme_transparent
+import org.jetbrains.compose.resources.stringResource
 
 sealed interface UiBarTheme {
     data object Solid : UiBarTheme
@@ -25,7 +29,7 @@ fun Int.toUIBarTheme(): UiBarTheme = when (this) {
 
 @Composable
 fun UiBarTheme?.toReadableName(): String = when (this) {
-    UiBarTheme.Transparent -> LocalStrings.current.barThemeTransparent
-    UiBarTheme.Opaque -> LocalStrings.current.barThemeOpaque
-    else -> LocalStrings.current.barThemeSolid
+    UiBarTheme.Transparent -> stringResource(CoreRes.string.bar_theme_transparent)
+    UiBarTheme.Opaque -> stringResource(CoreRes.string.bar_theme_opaque)
+    else -> stringResource(CoreRes.string.bar_theme_solid)
 }
