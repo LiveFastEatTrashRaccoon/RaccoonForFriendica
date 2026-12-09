@@ -10,6 +10,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -18,11 +19,13 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.FilterQuality
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.livefast.eattrash.raccoonforfriendica.core.appearance.theme.ANCILLARY_TEXT_ALPHA
 import com.livefast.eattrash.raccoonforfriendica.core.appearance.theme.Spacing
 import com.livefast.eattrash.raccoonforfriendica.core.commonui.components.CustomImage
 import com.livefast.eattrash.raccoonforfriendica.core.commonui.components.PlaceholderImage
+import com.livefast.eattrash.raccoonforfriendica.core.commonui.components.di.PreviewWrapper
 import com.livefast.eattrash.raccoonforfriendica.core.commonui.content.TextWithCustomEmojis
 import com.livefast.eattrash.raccoonforfriendica.core.resources.CoreRes
 import com.livefast.eattrash.raccoonforfriendica.core.resources.action_switch_account
@@ -165,6 +168,36 @@ internal fun DrawerHeader(
                     contentDescription = stringResource(CoreRes.string.change_node_dialog_title),
                 )
             }
+        }
+    }
+}
+
+@Composable
+@Preview
+private fun DrawerHeaderPreview() {
+    PreviewWrapper {
+        Surface {
+            DrawerHeader(
+                user = UserModel(
+                    id = "1",
+                    displayName = "John Doe",
+                    username = "johndoe",
+                ),
+                node = "example.com",
+                canSwitchAccount = true,
+            )
+        }
+    }
+}
+
+@Composable
+@Preview
+private fun DrawerHeaderAnonymousPreview() {
+    PreviewWrapper {
+        Surface {
+            DrawerHeader(
+                node = "example.com",
+            )
         }
     }
 }
