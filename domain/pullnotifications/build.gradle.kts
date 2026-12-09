@@ -15,8 +15,9 @@ kotlin {
         }
         commonMain {
             dependencies {
+                implementation(libs.compose.components.resources)
+
                 implementation(projects.core.appearance)
-                implementation(projects.core.l10n)
                 implementation(projects.core.navigation)
                 implementation(projects.core.preferences)
                 implementation(projects.core.resources)

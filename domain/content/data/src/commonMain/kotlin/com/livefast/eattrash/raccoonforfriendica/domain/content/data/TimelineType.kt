@@ -2,8 +2,16 @@ package com.livefast.eattrash.raccoonforfriendica.domain.content.data
 
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.vector.ImageVector
-import com.livefast.eattrash.raccoonforfriendica.core.l10n.LocalStrings
-import com.livefast.eattrash.raccoonforfriendica.core.resources.LocalResources
+import com.livefast.eattrash.raccoonforfriendica.core.resources.CoreRes
+import com.livefast.eattrash.raccoonforfriendica.core.resources.book
+import com.livefast.eattrash.raccoonforfriendica.core.resources.cottage
+import com.livefast.eattrash.raccoonforfriendica.core.resources.explore_fill
+import com.livefast.eattrash.raccoonforfriendica.core.resources.public
+import com.livefast.eattrash.raccoonforfriendica.core.resources.timeline_all
+import com.livefast.eattrash.raccoonforfriendica.core.resources.timeline_local
+import com.livefast.eattrash.raccoonforfriendica.core.resources.timeline_subscriptions
+import org.jetbrains.compose.resources.stringResource
+import org.jetbrains.compose.resources.vectorResource
 
 sealed interface TimelineType {
     data object All : TimelineType
@@ -19,9 +27,9 @@ sealed interface TimelineType {
 
 @Composable
 fun TimelineType.toReadableName(): String = when (this) {
-    TimelineType.All -> LocalStrings.current.timelineAll
-    TimelineType.Subscriptions -> LocalStrings.current.timelineSubscriptions
-    TimelineType.Local -> LocalStrings.current.timelineLocal
+    TimelineType.All -> stringResource(CoreRes.string.timeline_all)
+    TimelineType.Subscriptions -> stringResource(CoreRes.string.timeline_subscriptions)
+    TimelineType.Local -> stringResource(CoreRes.string.timeline_local)
     is TimelineType.Circle -> circle?.name.orEmpty()
     is TimelineType.Foreign -> otherInstance
 }
@@ -44,9 +52,9 @@ fun Int.toTimelineType(): TimelineType = when (this) {
 
 @Composable
 fun TimelineType.toIcon(): ImageVector = when (this) {
-    TimelineType.All -> LocalResources.current.public
-    TimelineType.Local -> LocalResources.current.cottage
-    TimelineType.Subscriptions -> LocalResources.current.book
+    TimelineType.All -> vectorResource(CoreRes.drawable.public)
+    TimelineType.Local -> vectorResource(CoreRes.drawable.cottage)
+    TimelineType.Subscriptions -> vectorResource(CoreRes.drawable.book)
     is TimelineType.Circle -> (circle?.type ?: CircleType.Other).toIcon()
-    is TimelineType.Foreign -> LocalResources.current.exploreFill
+    is TimelineType.Foreign -> vectorResource(CoreRes.drawable.explore_fill)
 }

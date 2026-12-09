@@ -7,9 +7,12 @@ import androidx.navigation3.runtime.NavEntry
 import androidx.navigation3.runtime.NavKey
 import androidx.navigation3.runtime.entryProvider
 import com.livefast.eattrash.raccoonforfriendica.core.commonui.content.WebViewScreen
-import com.livefast.eattrash.raccoonforfriendica.core.l10n.LocalStrings
 import com.livefast.eattrash.raccoonforfriendica.core.navigation.BottomNavigationSection
 import com.livefast.eattrash.raccoonforfriendica.core.navigation.Destination
+import com.livefast.eattrash.raccoonforfriendica.core.resources.CoreRes
+import com.livefast.eattrash.raccoonforfriendica.core.resources.bookmarks_title
+import com.livefast.eattrash.raccoonforfriendica.core.resources.extended_social_info_quotes
+import com.livefast.eattrash.raccoonforfriendica.core.resources.favorites_title
 import com.livefast.eattrash.raccoonforfriendica.domain.content.data.PostListType
 import com.livefast.eattrash.raccoonforfriendica.feature.acknowledgements.main.AcknowledgementsScreen
 import com.livefast.eattrash.raccoonforfriendica.feature.announcements.AnnouncementsScreen
@@ -77,6 +80,8 @@ import com.livefast.eattrash.raccoonforfriendica.feaure.search.SearchScreen
 import com.livefast.eattrash.raccoonforfriendica.main.MainScreen
 import dev.zacsweers.metrox.viewmodel.assistedMetroViewModel
 import dev.zacsweers.metrox.viewmodel.metroViewModel
+import org.jetbrains.compose.resources.pluralStringResource
+import org.jetbrains.compose.resources.stringResource
 
 internal val NavKey.isDetailDestination: Boolean
     get() =
@@ -167,7 +172,7 @@ internal fun getEntryProvider(
         )
         PostListScreen(
             model = model,
-            title = LocalStrings.current.favoritesTitle,
+            title = stringResource(CoreRes.string.favorites_title),
         )
     }
     entry<Destination.Bookmarks>(metadata = ListDetailSceneStrategy.listPane()) {
@@ -176,7 +181,7 @@ internal fun getEntryProvider(
         )
         PostListScreen(
             model = model,
-            title = LocalStrings.current.bookmarksTitle,
+            title = stringResource(CoreRes.string.bookmarks_title),
         )
     }
     entry<Destination.QuotingPosts>(metadata = ListDetailSceneStrategy.listPane()) {
@@ -190,7 +195,7 @@ internal fun getEntryProvider(
         )
         PostListScreen(
             model = model,
-            title = LocalStrings.current.extendedSocialInfoQuotes(it.count),
+            title = pluralStringResource(CoreRes.plurals.extended_social_info_quotes, it.count, it.count),
             otherInstance = it.otherInstance,
         )
     }

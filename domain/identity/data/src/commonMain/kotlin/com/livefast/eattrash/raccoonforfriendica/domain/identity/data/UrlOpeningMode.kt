@@ -1,7 +1,11 @@
 package com.livefast.eattrash.raccoonforfriendica.domain.identity.data
 
 import androidx.compose.runtime.Composable
-import com.livefast.eattrash.raccoonforfriendica.core.l10n.LocalStrings
+import com.livefast.eattrash.raccoonforfriendica.core.resources.CoreRes
+import com.livefast.eattrash.raccoonforfriendica.core.resources.url_opening_mode_custom_tabs
+import com.livefast.eattrash.raccoonforfriendica.core.resources.url_opening_mode_external
+import com.livefast.eattrash.raccoonforfriendica.core.resources.url_opening_mode_internal
+import org.jetbrains.compose.resources.stringResource
 
 sealed interface UrlOpeningMode {
     data object Internal : UrlOpeningMode
@@ -25,7 +29,7 @@ fun UrlOpeningMode.toInt(): Int = when (this) {
 
 @Composable
 fun UrlOpeningMode.toReadableName(): String = when (this) {
-    UrlOpeningMode.Internal -> LocalStrings.current.urlOpeningModeInternal
-    UrlOpeningMode.CustomTabs -> LocalStrings.current.urlOpeningModeCustomTabs
-    UrlOpeningMode.External -> LocalStrings.current.urlOpeningModeExternal
+    UrlOpeningMode.Internal -> stringResource(CoreRes.string.url_opening_mode_internal)
+    UrlOpeningMode.CustomTabs -> stringResource(CoreRes.string.url_opening_mode_custom_tabs)
+    UrlOpeningMode.External -> stringResource(CoreRes.string.url_opening_mode_external)
 }

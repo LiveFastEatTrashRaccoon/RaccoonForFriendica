@@ -8,12 +8,16 @@ import android.content.Intent
 import androidx.work.CoroutineWorker
 import androidx.work.ForegroundInfo
 import androidx.work.WorkerParameters
-import com.livefast.eattrash.raccoonforfriendica.core.l10n.Strings
+import com.livefast.eattrash.raccoonforfriendica.core.resources.CoreRes
+import com.livefast.eattrash.raccoonforfriendica.core.resources.unread_notification_body
+import com.livefast.eattrash.raccoonforfriendica.core.resources.unread_notification_title
 import com.livefast.eattrash.raccoonforfriendica.core.utils.safeCallSuspend
 import com.livefast.eattrash.raccoonforfriendica.domain.content.repository.InboxManager
 import dev.zacsweers.metrox.android.MetroApplication
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+import org.jetbrains.compose.resources.getPluralString
+import org.jetbrains.compose.resources.getString
 import java.util.Collections.max
 
 internal class CheckNotificationWorker(private val context: Context, parameters: WorkerParameters) :
@@ -22,7 +26,6 @@ internal class CheckNotificationWorker(private val context: Context, parameters:
         (applicationContext as? MetroApplication)?.appComponentProviders as? PullNotificationComponent
             ?: error("PullNotificationComponent not found in MetroApplication")
     private val inboxManager: InboxManager by lazy { component.inboxManager }
-    private val strings: Strings by lazy { component.strings }
 
     private val notificationManager: NotificationManager
         get() = context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
@@ -51,8 +54,8 @@ internal class CheckNotificationWorker(private val context: Context, parameters:
             val notification =
                 Notification
                     .Builder(context, NotificationConstants.CHANNEL_ID)
-                    .setContentTitle(strings.unreadNotificationTitle())
-                    .setContentText(strings.unreadNotificationBody(count))
+                    .setContentTitle(getString(CoreRes.string.unread_notification_title))
+                    .setContentText(getPluralString(CoreRes.plurals.unread_notification_body, count, count))
                     .setSmallIcon(R.drawable.ic_monochrome)
                     .setContentIntent(getPendingIntent())
                     .setNumber(count)

@@ -15,9 +15,18 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.sp
-import com.livefast.eattrash.raccoonforfriendica.core.l10n.LocalStrings
 import com.livefast.eattrash.raccoonforfriendica.core.navigation.BottomNavigationSection
-import com.livefast.eattrash.raccoonforfriendica.core.resources.LocalResources
+import com.livefast.eattrash.raccoonforfriendica.core.resources.CoreRes
+import com.livefast.eattrash.raccoonforfriendica.core.resources.account_circle_fill
+import com.livefast.eattrash.raccoonforfriendica.core.resources.explore_fill
+import com.livefast.eattrash.raccoonforfriendica.core.resources.home_fill
+import com.livefast.eattrash.raccoonforfriendica.core.resources.inbox_fill
+import com.livefast.eattrash.raccoonforfriendica.core.resources.section_title_explore
+import com.livefast.eattrash.raccoonforfriendica.core.resources.section_title_home
+import com.livefast.eattrash.raccoonforfriendica.core.resources.section_title_inbox
+import com.livefast.eattrash.raccoonforfriendica.core.resources.section_title_profile
+import org.jetbrains.compose.resources.stringResource
+import org.jetbrains.compose.resources.vectorResource
 
 @Composable
 internal fun RowScope.BottomNavigationItem(
@@ -66,16 +75,16 @@ internal fun RowScope.BottomNavigationItem(
 
 @Composable
 private fun BottomNavigationSection.toIcon(): ImageVector = when (this) {
-    BottomNavigationSection.Explore -> LocalResources.current.exploreFill
-    BottomNavigationSection.Home -> LocalResources.current.homeFill
-    is BottomNavigationSection.Inbox -> LocalResources.current.inboxFill
-    BottomNavigationSection.Profile -> LocalResources.current.accountCircleFill
+    BottomNavigationSection.Explore -> vectorResource(CoreRes.drawable.explore_fill)
+    BottomNavigationSection.Home -> vectorResource(CoreRes.drawable.home_fill)
+    is BottomNavigationSection.Inbox -> vectorResource(CoreRes.drawable.inbox_fill)
+    BottomNavigationSection.Profile -> vectorResource(CoreRes.drawable.account_circle_fill)
 }
 
 @Composable
 private fun BottomNavigationSection.toReadableName(): String = when (this) {
-    BottomNavigationSection.Explore -> LocalStrings.current.sectionTitleExplore
-    BottomNavigationSection.Home -> LocalStrings.current.sectionTitleHome
-    is BottomNavigationSection.Inbox -> LocalStrings.current.sectionTitleInbox
-    BottomNavigationSection.Profile -> LocalStrings.current.sectionTitleProfile
+    BottomNavigationSection.Explore -> stringResource(CoreRes.string.section_title_explore)
+    BottomNavigationSection.Home -> stringResource(CoreRes.string.section_title_home)
+    is BottomNavigationSection.Inbox -> stringResource(CoreRes.string.section_title_inbox)
+    BottomNavigationSection.Profile -> stringResource(CoreRes.string.section_title_profile)
 }

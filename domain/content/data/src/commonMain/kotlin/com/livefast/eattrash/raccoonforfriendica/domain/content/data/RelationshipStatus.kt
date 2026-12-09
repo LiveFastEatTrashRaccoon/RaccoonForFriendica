@@ -1,7 +1,15 @@
 package com.livefast.eattrash.raccoonforfriendica.domain.content.data
 
 import androidx.compose.runtime.Composable
-import com.livefast.eattrash.raccoonforfriendica.core.l10n.LocalStrings
+import com.livefast.eattrash.raccoonforfriendica.core.resources.CoreRes
+import com.livefast.eattrash.raccoonforfriendica.core.resources.action_follow
+import com.livefast.eattrash.raccoonforfriendica.core.resources.action_send_follow_request
+import com.livefast.eattrash.raccoonforfriendica.core.resources.relationship_status_following
+import com.livefast.eattrash.raccoonforfriendica.core.resources.relationship_status_follows_you
+import com.livefast.eattrash.raccoonforfriendica.core.resources.relationship_status_mutual
+import com.livefast.eattrash.raccoonforfriendica.core.resources.relationship_status_requested_to_other
+import com.livefast.eattrash.raccoonforfriendica.core.resources.relationship_status_requested_to_you
+import org.jetbrains.compose.resources.stringResource
 
 sealed interface RelationshipStatus {
     data object MutualFollow : RelationshipStatus
@@ -28,13 +36,13 @@ fun RelationshipModel.toStatus(): RelationshipStatus = when {
 
 @Composable
 fun RelationshipStatus.toReadableName(userLocked: Boolean = false): String = when {
-    this == RelationshipStatus.Following -> LocalStrings.current.relationshipStatusFollowing
-    this == RelationshipStatus.FollowsYou -> LocalStrings.current.relationshipStatusFollowsYou
-    this == RelationshipStatus.MutualFollow -> LocalStrings.current.relationshipStatusMutual
-    this == RelationshipStatus.RequestedToOther -> LocalStrings.current.relationshipStatusRequestedToOther
-    this == RelationshipStatus.RequestedToYou -> LocalStrings.current.relationshipStatusRequestedToYou
-    userLocked -> LocalStrings.current.actionSendFollowRequest
-    else -> LocalStrings.current.actionFollow
+    this == RelationshipStatus.Following -> stringResource(CoreRes.string.relationship_status_following)
+    this == RelationshipStatus.FollowsYou -> stringResource(CoreRes.string.relationship_status_follows_you)
+    this == RelationshipStatus.MutualFollow -> stringResource(CoreRes.string.relationship_status_mutual)
+    this == RelationshipStatus.RequestedToOther -> stringResource(CoreRes.string.relationship_status_requested_to_other)
+    this == RelationshipStatus.RequestedToYou -> stringResource(CoreRes.string.relationship_status_requested_to_you)
+    userLocked -> stringResource(CoreRes.string.action_send_follow_request)
+    else -> stringResource(CoreRes.string.action_follow)
 }
 
 @Composable

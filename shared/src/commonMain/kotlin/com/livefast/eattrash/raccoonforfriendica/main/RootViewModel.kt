@@ -6,7 +6,7 @@ import androidx.lifecycle.viewModelScope
 import com.livefast.eattrash.raccoonforfriendica.core.appearance.repository.ThemeRepository
 import com.livefast.eattrash.raccoonforfriendica.core.architecture.DefaultMviDelegate
 import com.livefast.eattrash.raccoonforfriendica.core.architecture.MviDelegate
-import com.livefast.eattrash.raccoonforfriendica.core.l10n.L10nManager
+import com.livefast.eattrash.raccoonforfriendica.core.resources.L10nManager
 import com.livefast.eattrash.raccoonforfriendica.core.utils.appinfo.AppInfoRepository
 import com.livefast.eattrash.raccoonforfriendica.core.utils.debug.CrashReportManager
 import com.livefast.eattrash.raccoonforfriendica.core.utils.debug.LogInitializer
@@ -67,8 +67,6 @@ class RootViewModel(
                 }
 
                 settingsRepository.current.onEach { settings ->
-                    updateState { it.copy(currentSettings = settings) }
-
                     if (settings != null) {
                         l10nManager.changeLanguage(settings.lang)
                         themeRepository.changeTheme(settings.theme)
@@ -80,6 +78,7 @@ class RootViewModel(
                         )
                         finishInitialization()
                     }
+                    updateState { it.copy(currentSettings = settings) }
                 }.launchIn(this)
             }
         }

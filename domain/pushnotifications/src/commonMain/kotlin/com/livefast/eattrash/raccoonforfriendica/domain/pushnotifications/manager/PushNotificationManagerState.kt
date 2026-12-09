@@ -1,7 +1,14 @@
 package com.livefast.eattrash.raccoonforfriendica.domain.pushnotifications.manager
 
 import androidx.compose.runtime.Composable
-import com.livefast.eattrash.raccoonforfriendica.core.l10n.LocalStrings
+import com.livefast.eattrash.raccoonforfriendica.core.resources.CoreRes
+import com.livefast.eattrash.raccoonforfriendica.core.resources.settings_push_notification_state_enabled
+import com.livefast.eattrash.raccoonforfriendica.core.resources.settings_push_notification_state_idle
+import com.livefast.eattrash.raccoonforfriendica.core.resources.settings_push_notification_state_initializing
+import com.livefast.eattrash.raccoonforfriendica.core.resources.settings_push_notification_state_no_distributor_selected
+import com.livefast.eattrash.raccoonforfriendica.core.resources.settings_push_notification_state_no_distributors
+import com.livefast.eattrash.raccoonforfriendica.core.resources.settings_push_notification_state_unsupported
+import org.jetbrains.compose.resources.stringResource
 
 sealed interface PushNotificationManagerState {
     data object Unsupported : PushNotificationManagerState
@@ -19,16 +26,22 @@ sealed interface PushNotificationManagerState {
 
 @Composable
 fun PushNotificationManagerState.toReadableName(): String = when (this) {
-    PushNotificationManagerState.Unsupported -> LocalStrings.current.settingsPushNotificationStateUnsupported
+    PushNotificationManagerState.Unsupported -> stringResource(
+        CoreRes.string.settings_push_notification_state_unsupported,
+    )
 
-    PushNotificationManagerState.Initializing -> LocalStrings.current.settingsPushNotificationStateInitializing
+    PushNotificationManagerState.Initializing -> stringResource(
+        CoreRes.string.settings_push_notification_state_initializing,
+    )
 
-    PushNotificationManagerState.NoDistributors -> LocalStrings.current.settingsPushNotificationStateNoDistributors
+    PushNotificationManagerState.NoDistributors -> stringResource(
+        CoreRes.string.settings_push_notification_state_no_distributors,
+    )
 
-    PushNotificationManagerState.Enabled -> LocalStrings.current.settingsPushNotificationStateEnabled
+    PushNotificationManagerState.Enabled -> stringResource(CoreRes.string.settings_push_notification_state_enabled)
 
-    PushNotificationManagerState.Idle -> LocalStrings.current.settingsPushNotificationStateIdle
+    PushNotificationManagerState.Idle -> stringResource(CoreRes.string.settings_push_notification_state_idle)
 
     PushNotificationManagerState.NoDistributorSelected ->
-        LocalStrings.current.settingsPushNotificationStateNoDistributorSelected
+        stringResource(CoreRes.string.settings_push_notification_state_no_distributor_selected)
 }

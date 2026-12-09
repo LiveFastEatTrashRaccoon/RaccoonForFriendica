@@ -2,8 +2,17 @@ package com.livefast.eattrash.raccoonforfriendica.domain.content.data
 
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.vector.ImageVector
-import com.livefast.eattrash.raccoonforfriendica.core.l10n.LocalStrings
-import com.livefast.eattrash.raccoonforfriendica.core.resources.LocalResources
+import com.livefast.eattrash.raccoonforfriendica.core.resources.CoreRes
+import com.livefast.eattrash.raccoonforfriendica.core.resources.circle
+import com.livefast.eattrash.raccoonforfriendica.core.resources.circle_type_group
+import com.livefast.eattrash.raccoonforfriendica.core.resources.circle_type_predefined
+import com.livefast.eattrash.raccoonforfriendica.core.resources.circle_type_user_defined
+import com.livefast.eattrash.raccoonforfriendica.core.resources.group
+import com.livefast.eattrash.raccoonforfriendica.core.resources.item_other
+import com.livefast.eattrash.raccoonforfriendica.core.resources.lightbulb
+import com.livefast.eattrash.raccoonforfriendica.core.resources.workspaces_fill
+import org.jetbrains.compose.resources.stringResource
+import org.jetbrains.compose.resources.vectorResource
 
 sealed interface CircleType {
     data object UserDefined : CircleType
@@ -17,16 +26,16 @@ sealed interface CircleType {
 
 @Composable
 fun CircleType.toIcon(): ImageVector = when (this) {
-    CircleType.Group -> LocalResources.current.group
-    CircleType.Predefined -> LocalResources.current.lightbulb
-    CircleType.UserDefined -> LocalResources.current.workspacesFill
-    CircleType.Other -> LocalResources.current.circle
+    CircleType.Group -> vectorResource(CoreRes.drawable.group)
+    CircleType.Predefined -> vectorResource(CoreRes.drawable.lightbulb)
+    CircleType.UserDefined -> vectorResource(CoreRes.drawable.workspaces_fill)
+    CircleType.Other -> vectorResource(CoreRes.drawable.circle)
 }
 
 @Composable
 fun CircleType.toReadableName(): String = when (this) {
-    CircleType.Group -> LocalStrings.current.circleTypeGroup
-    CircleType.Predefined -> LocalStrings.current.circleTypePredefined
-    CircleType.UserDefined -> LocalStrings.current.circleTypeUserDefined
-    CircleType.Other -> LocalStrings.current.itemOther
+    CircleType.Group -> stringResource(CoreRes.string.circle_type_group)
+    CircleType.Predefined -> stringResource(CoreRes.string.circle_type_predefined)
+    CircleType.UserDefined -> stringResource(CoreRes.string.circle_type_user_defined)
+    CircleType.Other -> stringResource(CoreRes.string.item_other)
 }

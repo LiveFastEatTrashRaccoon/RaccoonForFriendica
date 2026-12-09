@@ -41,9 +41,9 @@ import com.livefast.eattrash.raccoonforfriendica.core.appearance.data.UiBarTheme
 import com.livefast.eattrash.raccoonforfriendica.core.appearance.theme.AppTheme
 import com.livefast.eattrash.raccoonforfriendica.core.di.utils.ProvideAppCompositionLocals
 import com.livefast.eattrash.raccoonforfriendica.core.di.utils.UiDeps
-import com.livefast.eattrash.raccoonforfriendica.core.l10n.Locales
 import com.livefast.eattrash.raccoonforfriendica.core.navigation.Destination
 import com.livefast.eattrash.raccoonforfriendica.core.navigation.DrawerEvent
+import com.livefast.eattrash.raccoonforfriendica.core.resources.Locales
 import com.livefast.eattrash.raccoonforfriendica.core.utils.compose.isWidthSizeClassBelow
 import com.livefast.eattrash.raccoonforfriendica.di.RootGraph
 import com.livefast.eattrash.raccoonforfriendica.domain.content.data.PostListType
