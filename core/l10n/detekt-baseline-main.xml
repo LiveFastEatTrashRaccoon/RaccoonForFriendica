@@ -1,9 +1,0 @@
-<?xml version="1.0" ?>
-<SmellBaseline>
-  <ManuallySuppressedIssues/>
-  <CurrentIssues>
-    <ID>LargeClass:DefaultStrings.kt:DefaultStrings : Strings</ID>
-    <ID>TooManyFunctions:DefaultStrings.kt:DefaultStrings : Strings</ID>
-    <ID>TooManyFunctions:Strings.kt:Strings</ID>
-  </CurrentIssues>
-</SmellBaseline>
