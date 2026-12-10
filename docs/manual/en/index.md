@@ -496,9 +496,9 @@ The profile data which can be edited are:
 
 - display name;
 - bio;
-- avatar;<a href="#user-profile-experimental-disclaimer">*</a>
-- banner;<a href="#user-profile-experimental-disclaimer">*</a>
-- custom fields;<a href="#user-profile-experimental-disclaimer">*</a>
+- avatar; <a href="#user-profile-experimental-disclaimer">*</a>
+- banner; <a href="#user-profile-experimental-disclaimer">*</a>
+- custom fields; <a href="#user-profile-experimental-disclaimer">*</a>
 - bot (mark account as bot);
 - manual approval of follow requests (`locked`);
 - make account visible in searches (`discoverable`);

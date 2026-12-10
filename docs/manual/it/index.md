@@ -536,9 +536,9 @@ I dati del profilo che possono essere modificati sono:
 
 - nome visualizzato;
 - biografia;
-- immagine profilo;<a href="#user-profile-experimental-disclaimer">*</a>
-- immagine copertina;<a href="#profilo-utente-disclaimer-sperimentale">*</a>
-- campi personalizzati;<a href="#user-profile-experimental-disclaimer">*</a>
+- immagine profilo; <a href="#user-profile-experimental-disclaimer">*</a>
+- immagine copertina; <a href="#user-profile-experimental-disclaimer">*</a>
+- campi personalizzati; <a href="#user-profile-experimental-disclaimer">*</a>
 - bot (per contrassegnare l'account come bot);
 - abilita approvazione manuale delle richieste di essere seguito (`blocked`);
 - rendi l'account visibile nelle ricerche (`discoverable`);
