@@ -17,6 +17,5 @@
     <ID>LongMethod:UtilsBar.kt:@Composable internal fun UtilsBar</ID>
     <ID>ReturnCount:ComposerViewModel.kt:ComposerViewModel$private suspend fun validate: Boolean</ID>
     <ID>TooManyFunctions:ComposerViewModel.kt:ComposerViewModel : ViewModelMviDelegateComposerMvi</ID>
-    <ID>UnusedImport:AttachmentsGrid.kt:import androidx.compose.ui.unit.dp</ID>
   </CurrentIssues>
 </SmellBaseline>
