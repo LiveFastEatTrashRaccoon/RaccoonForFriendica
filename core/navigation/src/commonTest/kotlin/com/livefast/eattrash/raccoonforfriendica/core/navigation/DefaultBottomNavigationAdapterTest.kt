@@ -90,6 +90,18 @@ class DefaultBottomNavigationAdapterTest {
     }
 
     @Test
+    fun `given empty backStack when navigate then section is added to backStack and currentSection is updated`() {
+        val backStack = NavBackStack<NavKey>()
+        val sut = DefaultBottomNavigationAdapter(backStack)
+
+        sut.navigate(BottomNavigationSection.Explore)
+
+        assertEquals(1, backStack.size)
+        assertEquals(BottomNavigationSection.Explore, backStack[0])
+        assertEquals(BottomNavigationSection.Explore, sut.currentSection.value)
+    }
+
+    @Test
     fun `given Inbox with unread items when navigate to Inbox with zero unread then unread count is preserved`() {
         val initial = BottomNavigationSection.Inbox(unreadItems = 3)
         val backStack = NavBackStack<NavKey>(initial)
@@ -98,7 +110,7 @@ class DefaultBottomNavigationAdapterTest {
 
         sut.navigate(target)
 
-        assertEquals(target, backStack[0])
+        assertEquals(initial, backStack[0])
         assertEquals(initial, sut.currentSection.value)
     }
 
