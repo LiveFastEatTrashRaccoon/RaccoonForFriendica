@@ -49,10 +49,10 @@ similar federated platforms:
 All these features can be accessed using the official web application, but a lot of them are also
 open to third-party apps using their public APIs.
 
-Raccoon intends to do just that: use the APIs to create a client specifically designed for mobile
-devices. Since it uses (mostly) the Mastodon-like APIs exposed by the backend, the app is also
-compatible with Mastodon instances (Friendica-specific features like the calendar or direct messages
-will not be displayed).
+Raccoon intends to do just that: use the APIs to create a multiplatform client targeting Android
+and Desktop (JVM/Linux), with experimental iOS support. Since it uses (mostly) the Mastodon-like
+APIs exposed by the backend, the app is also compatible with Mastodon instances and derivatives
+(Friendica-specific features like the calendar or direct messages will not be displayed).
 
 !!! warning "Disclaimer: unimplemented features"
 
@@ -60,38 +60,49 @@ will not be displayed).
     support for third-party clients:
 
     - creating events in the calendar;
-    - voting in polls;
-    - create an account / delete your account;
-    - delegating users or access a delegated account;
-    - re-share posts from imported RSS feeds;
-    - automatically re-share posts from followed users;
-    - admin moderation tools (access incoming reports, purge contents, ban users, etc.).
+    - voting in polls on Friendica (creating and voting in polls are supported on Mastodon and
+      compatible derivatives);
+    - creating or deleting an account directly inside the app (shortcuts to the instance's web
+      sign-up and account deletion pages are provided where available);
+    - delegating users or accessing a delegated account;
+    - re-sharing posts from imported RSS feeds;
+    - automatically re-sharing posts from followed users;
+    - admin moderation tools (accessing incoming reports, purging contents, banning users, etc.).
 
-    If you want to access those features you will have to use the web interface, except for polls which
-    are not yet supported (it is a
+    If you want to access those features you will have to use the web interface, except for polls on
+    Friendica which are not yet supported via API (it is a
     known [issue](https://github.com/friendica/friendica/issues/11093)).
 
     This disclaimer does not mean at all these features will never be supported. For example, in the
-    beginning the app could not support embedded images withing post bodies, but the backend devs made a
-    great job and changed the API response in order to make it possible to any app (not just Raccoon!)
-    to display them properly.
+    beginning the app could not support embedded images within post bodies, but the backend devs
+    made a great job and changed the API response in order to make it possible for any app (not just
+    Raccoon!) to display them properly.
 
 ## UI general structure
 
-The application UI is divided into three parts:
+The application UI adapts to the available screen size (compact mobile screens vs. expanded tablet
+and desktop windows) and is divided into three main parts:
 
-- the navigation drawer (accessible from the hamburger menu in the top-start corner or with a swipe
-  gesture from the start direction), containing your user and instance name if you're logged or just
-  the instance name in anonymous mode and a series of shortcuts to different app sections (e.g.
-  settings or node info pages);
-- the bottom navigation bar, containing shortcuts for the most important app sections (Timeline,
-  Explore, Inbox and Profile) which is visible only in top-level screens;
-- the main content which usually is structured in the following way:
+- the navigation drawer:
+  - on compact screens, a modal drawer (accessible from the hamburger menu in the top-start corner
+    or with a swipe gesture from the start direction), containing your user and instance name if
+    you're logged in (tapping the header opens your own [profile](#profile)) or just the instance
+    name in anonymous mode, followed by shortcuts to secondary app sections (e.g. settings, circles,
+    or node info pages);
+  - on expanded screens (tablets and desktop), a permanent collapsible navigation drawer that
+    replaces the bottom navigation bar and provides direct access to both top-level and secondary
+    sections;
+- the bottom navigation bar (on compact screens only), containing shortcuts for the most important
+  app sections (Timeline, Explore, Inbox and Profile), visible only in top-level screens;
+- the main content, which is usually structured in the following way:
   - a top bar containing:
     - a navigation icon (the hamburger or back button) in the start corner;
     - the screen title;
-    - one or more (optional) actions in the end corner or a drop-down "⋮" menu;
-  - the screen content;
+    - one or more (optional) actions in the end corner or a drop-down "⋮" menu (on expanded screens,
+      primary actions that appear as floating action buttons on mobile are placed as buttons in the
+      top bar);
+  - the screen content (on expanded screens, list-detail screens such as timelines with post details
+    or circles with their members can be displayed side-by-side in a two-pane layout);
   - an optional bottom bar (e.g. formatting toolbar and/or text field).
 
 The totality of the components used come from the [Material 3](https://m3.material.io/) design
@@ -115,17 +126,22 @@ Custom feeds, on the other hand, can be:
 - any of your [user-defined lists](#circles);
 - a channel, i.e. predefined aggregations e.g. "For you", "Discover", "Followers", "Images", etc.
   (Friendica-specific);
-- any of the groups you are following (Friendica-specific);
+- any of the groups you are following (Friendica-specific).
+
+You can customize which feeds appear in the timeline selector and their order from **Configure
+timeline types** in the [application settings](#application-settings).
 
 Every item in the timeline has the following structure:
 
 - re-share or reply indication (user who re-shared and original poster);
-- author (avatar, display name and username of author);
+- author (avatar, display name, username, and optional source platform indicator);
 - creation date;
 - title (only from sources which allow it like Friendica or Lemmy);
 - spoiler text (optional);
 - textual content (visible if no spoiler or spoiler expanded);
-- attachments (videos or images);
+- attachments (images, videos, audio players, or polls — interactive on Mastodon and derivatives,
+  read-only on Friendica);
+- quoted post (if the post quotes another post, tapping the embedded quote opens its detail);
 - preview card (additional preview content or external URL).
 
 If the content of a post contains a hashtag you will be able to open the
@@ -135,12 +151,12 @@ corresponding [profile](#user-profile).
 Using the footer buttons, you will be able to perform the following post interactions:
 
 - reply;
-- re-share (boost);
+- re-share (boost — a confirmation prompt is shown when re-sharing an old post);
 - add to favorites;
 - dislike (only on Friendica);
 - add to bookmarks.
 
-and see the number of replies, re-shares favorites and whether it is in your bookmarks or not.
+and see the number of replies, re-shares, favorites and whether it is in your bookmarks or not.
 
 Moreover, from each single post it is possible to:
 
@@ -148,16 +164,22 @@ Moreover, from each single post it is possible to:
 - enter the [post detail](#post-detail) screen;
 - open a drop-down action menu to:
   - share it via the system share mechanism;
+  - open it in the browser;
   - copy its URL to the clipboard;
   - copy its title and content to clipboard;
   - mute its author indefinitely or for a limited amount of time;
   - block its author;
   - report it or its author to administrators;
-  - quote it (i.e. cross-posting it, Friendica-only);
+  - quote it (cross-posting on Friendica, or native quoted post on Mastodon and compatible backends
+    when permitted by the post's quote policy);
+  - pin or unpin it on your profile (only if you are the author);
   - open a "Details" screen with the raw source and additional information;
   - edit or delete it (only if you are the author);
-  - translate the post content if its language is different from the current one (experimental);
-  - add a [shortcut](#shortcuts) to the instance where the posts belong (if it is different from
+  - translate the post content if its language is different from the current one (using the
+    instance's built-in translation service or a custom LibreTranslate server configured in
+    [application settings](#application-settings), with an option to switch back to the original
+    text);
+  - add a [shortcut](#shortcuts) to the instance where the post belongs (if it is different from
     the current one).
 
 <div style="text-align: center;">
@@ -167,17 +189,19 @@ Moreover, from each single post it is possible to:
 
 ## Post detail
 
-In this screen you will be able to see it in its context (with ancestors until the root post
+In this screen you will be able to see a post in its context (with ancestors until the root post
 and all descendants).
 
-Moreover, you can the list of users who re-shared it or added it to their favorites.
+Moreover, you can see the number of re-shares, favorites, and quotations, and open the list of
+users who re-shared the post or added it to their favorites.
 
-Apart from that, this screen is very similar to a regular [timeline](#timeline), and allows to
+Apart from that, this screen is very similar to a regular [timeline](#timeline), and allows you to
 perform the same actions and open user profiles or other post details.
 
 If you open a post detail from a timeline-like screen (Home, Explore, Search, Favorites, Bookmarks,
 list content, hashtag timeline, user detail) you will be able to navigate to the previous or next
-post in the sequence with horizontal swipe gestures.
+post in the sequence with horizontal swipe gestures. On expanded screens (tablets and desktop), post
+details can be displayed alongside the post list in a two-pane layout.
 
 <div style="text-align: center;">
   <img width="310" alt="post detail screen" src="../images/post_detail.png" />
@@ -185,11 +209,12 @@ post in the sequence with horizontal swipe gestures.
 
 ## Image detail
 
-From a video or image attachment, you can open the full-screen image viewer. For images, use double
-tap to enter the pinch-to-zoom mode.
+From a video or image attachment, you can open the full-screen media viewer. For images,
+pinch-to-zoom and panning are enabled by default, and double-tapping toggles zoom in and out. When a
+post has multiple attachments, you can swipe horizontally between them.
 
 From the top bar action menu, you can download the attachment to your device, share it as a file or
-as a URL and, for images, adjust the aspect ratio in case if were not displaying correctly.
+as a URL and, for images, adjust the aspect ratio in case it is not displaying correctly.
 
 <div style="text-align: center;">
   <img width="310" alt="zoomable image detail screen" src="../images/image_detail.png" />
@@ -228,11 +253,18 @@ If you follow the user, you will also see the notification status (enabled or di
 
 From the top app bar action menu, you can also:
 
+- share the user profile URL;
 - block/unblock the user;
-- mute/unmute the user (and specify for how much time);
+- mute/unmute the user (and specify for how long);
+- change the rate limit applied to posts from this user (managed in
+  [filter management](#filter-management));
+- manage [circles](#circles) the user belongs to;
 - report the user;
 - add a personal note on the user;
+- add a [shortcut](#shortcuts) to the user's instance (if it is different from yours);
 - switch to [forum mode](#forum-mode) (if it is a group).
+
+You can also start a new post mentioning the user directly from this screen.
 
 <div style="text-align: center;">
   <img width="310" alt="user detail (classic mode) screen" src="../images/user_detail.png" />
@@ -240,11 +272,14 @@ From the top app bar action menu, you can also:
 
 ### Forum mode
 
-In forum mode, you will be presented with all the top-level posts that have been re-shared by the
-group, i.e. the list of topics of this forum. This is a special kind of timeline, by tapping on each
-item you will enter the [thread detail](#thread-detail).
+In forum mode, you will be presented with a group header (showing the group avatar, description,
+follower count, and follow/unfollow action) followed by all the top-level posts that have been
+re-shared by the group, i.e. the list of topics of this forum. This is a special kind of timeline,
+and by tapping on each item you will enter the [thread detail](#thread-detail). You can also publish
+a new topic in the group directly from this screen.
 
-From the top app bar action menu, you can also switch to [classic mode](#classic-mode).
+From the top app bar action menu, you can also enable or disable notifications for the group, add a
+[shortcut](#shortcuts) to its instance, or switch to [classic mode](#classic-mode).
 
 <div style="text-align: center;">
   <img width="310" alt="user detail (forum mode) screen" src="../images/forum_list.png" />
@@ -297,15 +332,16 @@ Each item of this list allows to open the corresponding [feed](#hashtag-feed).
 
 ## Explore
 
-This section allows you to see the most trending content in the instance you are connected to. The
-screen is divided into the following sections:
+This section allows you to see the most trending content in the instance you are connected to (or on
+a foreign instance selected from the top bar "⋮" menu via **Select foreign instance**, with an
+option to return **Back to home instance**). The screen is divided into the following sections:
 
 - **Hashtags** contains the list of trending hashtags, with the number of people talking about it
-  and a
-  chart about its usage in the last week;<a href="#hashtag-usage-disclaimer">*</a>
-- **Posts** list of treding posts
-- **Links** aggregated view of the URLS used most frequently in posts;
-- (only for logged users) **For you** contains the list of follow suggestions for your user.
+  and a chart about its usage in the last week;<a href="#hashtag-usage-disclaimer">*</a>
+- **Posts** list of trending posts;
+- **Links** aggregated view of the URLs used most frequently in posts;
+- (only for logged users on their home instance) **For you** contains the list of follow suggestions
+  for your user.
 
 Opening a hashtag will lead you to the [dedicated feed](#hashtag-feed), opening a post to
 its [detail](#post-detail) and opening a user to the corresponding [profile](#user-profile). Opening
@@ -313,7 +349,8 @@ a link will either open the external browser or custom tabs depending on the "UR
 option selected in the [app settings](#application-settings).
 
 <p id="hashtag-usage-disclaimer">
-* note that on different backends the number or days may vary from 1 to 7 days depending on the server
+* note that on different backends the number of days may vary from 1 to 7 days depending on the
+server
 </p>
 
 <div style="text-align: center;">
@@ -324,12 +361,14 @@ option selected in the [app settings](#application-settings).
 ## Search
 
 This screen makes it possible to search in the Fediverse: it contains a search field to enter the
-query string and a tab selector to choose the desired result type (either Posts, Users or Hashtags).
+query string and a tab selector to choose the desired result type (**Posts**, **Users**,
+**Hashtags**, or **Groups**).
 
 **Be careful**: it is not possible to search unless a non-empty query has been inserted.
 
 Opening a hashtag will lead you to the [dedicated feed](#hashtag-feed), opening a post to
-its [detail](#post-detail) and opening a user to the corresponding [profile](#user-profile).
+its [detail](#post-detail) and opening a user or group to the corresponding
+[profile](#user-profile).
 
 <div style="text-align: center;">
   <img width="310" alt="search screen (posts section with 'raccoon' keyword)" src="../images/search.png" />
@@ -349,7 +388,10 @@ The main content presents the list of notifications, which can be of the followi
 - **Favorite** one of your posts has been added to favorites;
 - **Follow** someone has started following you;
 - **Follow request** someone has sent you a follow request;
-- **Poll** a poll you have participated in has expired.
+- **Poll** a poll you have participated in has expired;
+- **Quote** someone quoted one of your posts (you can also revoke the quote directly from the
+  notification);
+- **Quote update** a post you quoted has been edited by its author.
 
 From the top bar menu it is possible to select/unselect specific categories of notifications to
 filter the results displayed in the list.
@@ -406,8 +448,8 @@ The login flow involves two of these steps:
 - the instance and credentials input (only for HTTP Basic) where you have to select your Friendica
   instance (from a drop-down list or entering it manually) and insert your credentials.
 
-If you do not have an account, you will have to first create one from the instance website, then
-log in from the mobile app.
+If you do not have an account, you can use the **Sign up now!** link on the login screen to open
+the instance's registration page in the browser, then log in from the app.
 
 <div style="text-align: center;">
   <img width="310" alt="login intro screen" src="../images/login_1.png" />
@@ -433,7 +475,8 @@ the [user profile](#user-profile) (to see who is following or followed by a give
 the avatar, display name and username of users plus the corresponding relationship status.
 
 You can use the follow/send request/mutuals button to modify your relationship with the given
-account.
+account. When viewing your own followers or following list, you can also export the list from the
+top bar "⋮" menu.
 
 <div style="text-align: center;">
   <img width="310" alt="user list screen (profile following)" src="../images/user_list.png" />
@@ -471,16 +514,17 @@ This screen contains some information about the current instance you are connect
 This dialog contains more information about the app:
 
 - version name and code;
-- a link to the changelog;
 - a button to open a feedback form;
 - a link to the GitHub main page of the app;
+- a link to the project's blog;
 - a shortcut to the Friendica discussion group for the app;
-- a link to the project's Matrix room.
+- a link to the project's Matrix room;
+- a link to this user manual.
 
 Moreover, this dialog is the entry point for two informative screens:
 
-- the list of licences for the libraries and resources used in the app;
-- an acknowledgements page where all app contributors are listed.
+- an acknowledgements page where all app contributors are listed;
+- the list of licences for the libraries and resources used in the app.
 
 <div style="text-align: center;">
   <img width="310" alt="app information dialog" src="../images/app_info.png" />
@@ -492,7 +536,10 @@ Moreover, this dialog is the entry point for two informative screens:
 This screen allows you to edit your profile data and configure (to some extent) the discoverability
 and visibility of your profile.
 
-The profile data which can be edited are:
+From the top bar "⋮" menu, you can also insert a custom emoji into your display name or bio, or open
+the external web page to delete your account.
+
+The profile data and preferences which can be edited are:
 
 - display name;
 - bio;
@@ -503,7 +550,9 @@ The profile data which can be edited are:
 - manual approval of follow requests (`locked`);
 - make account visible in searches (`discoverable`);
 - make following and follower lists private (`hide_collections`);
-- include posts by this account in public timeline (`indexable`).
+- exclude your posts from public timelines (`no_index`);
+- default **Quote policy** (`Everyone`, `Followers`, or `Nobody`, on Mastodon and compatible
+  backends).
 
 <p id="user-profile-experimental-disclaimer">
 * depending on the back-end type these fields may not work, e.g. there are some known compatibility
@@ -520,11 +569,13 @@ This screen allows to customize the application appearance and behaviour, it has
 sections:
 
 - **General**
-  - **Language**  configures the language for the user interface;
+  - **Language** configures the language for the user interface;
   - **Default timeline type** sets the timeline type used by default in the Timeline screen;
-  - **Configure timeline types** configures the available feed types for the Timeline screen;
-  - **Default visibility for posts** configures the visibility (`public`, `unlisted`, `private` -
-    i.e. only followers — or `direct` — i.e. ony mentions) used for posts by default;
+  - **Configure timeline types** lets you add, remove, and reorder the available feed types
+    (default feeds, circles, channels, and groups) shown in the Timeline screen;
+  - **Default visibility for posts** configures the visibility (`public`, `unlisted`, `private` —
+    i.e. only followers — or `direct` — i.e. only mentions; plus local-only options on compatible
+    instances) used for posts by default;
   - **Default visibility for replies** configures the visibility used for replies by default;
   - **URL opening mode** configures how URLs will be opened (external browser or custom tabs);
   - **Exclude replies from timeline** determines whether replies are included by default in the
@@ -542,42 +593,49 @@ sections:
     specific);<a href="#markdown-formatting">*</a>
   - **Max post body lines** configures the maximum number of lines for posts which will be shown in
     feeds;
+  - **Conversation reply depth** configures how many nesting levels of replies are loaded and
+    displayed in conversations;
+  - **Translation provider** lets you configure and select a custom **LibreTranslate** server
+    (server URL and optional API key) for translating posts;
   - **Notification mode** allows to configure the notification strategy among the following values:
-    - **Push** receive push notifications using
+    - **Push** receive end-to-end encrypted push notifications using
       UnifiedPush;<a href="#notifications-unifiedpush">**</a>
     - **Pull** periodically check in background for incoming
       notifications;<a href="#notifications-background-check">***</a>
     - **Disabled** notifications will be fetched at app startup or when refreshing the list;
-  - **Push notification state** displays the state of the UnifiedPush integration (e.g. "Enabled"
-    or "Initializing…", if more than a distributor is available on the device the "Select
-    distributor" value will allow to open a bottom sheet to pick one);
+  - **Push notification state** displays the state of the UnifiedPush integration and notification
+    permission (e.g. "Enabled" or "Initializing…"; if more than one distributor is available on the
+    device, the "Select distributor" value allows you to open a bottom sheet to pick one);
   - **Check for notifications in background** (if "Pull" strategy selected) configures the time
     interval between background checks for incoming notifications;
 - **Look & Feel**
   - **Post layout** choose the layout used for posts in timelines (full, compact, distraction-free,
-    card)
-  - **UI theme** configures the color theme (light, dark or dark optimized for AMOLED screens);
+    card);
+  - **UI theme** configures the color theme (system default, light, dark, or dark optimized for
+    AMOLED screens);
   - **Font family** configures the font used in the UI;
-  - **Font size** configures the scale factor applied to fonts in the UI
+  - **Font size** configures the scale factor applied to fonts in the UI;
   - **Theme color** allows to choose a color to generate a Material 3 palette from;
-  - **Material You** generate a color palette based on the launcher image;
+  - **Reply bar theme** configures the color palette used for nested reply bars in threads;
+  - **Material You** (Android) generate a color palette based on the system wallpaper;
   - **Hide navigation bar while scrolling** determines whether the bottom navigation (and top bar)
     are going to disappear or not while the inner screen content is scrolled;
-  - **Application icon** change the application icon (default or "classic" one);
-  - **Status and navigation bar theme** change the theme of the status bar (top) and of the system
-    navigation bar (bottom);
+  - **Application icon** (Android) change the application icon (default or "classic" one);
+  - **Status and navigation bar theme** (Android) change the theme of the status bar (top) and of
+    the system navigation bar (bottom);
 - **NSFW**
   - **Manage filters** opens the ban and [filter management](#filter-management) screen;
   - **Include NSFW contents** enables a client-side filter to exclude sensitive posts;
   - **Blur NSFW media** allows, if sensitive contents are included, to blur images and hide videos
     when they occur in timelines;
 - **Debug**
+  - **About this app** opens the [app information](#app-information) dialog;
   - **Enable anonymous crash reports** determines whether anonymous crash reports are enabled for
     all accounts (changing this option requires the app to be restarted afterward);
 - **Other**
   - **Export settings** export the current settings to a JSON file (which can be imported if you
     change account or clear the app data);
-  - **Import settings** import application settings from a JSON file;
+  - **Import settings** import application settings from a JSON file.
 
 <p id="markdown-formatting">
 * please choose wisely: <em>Markdown</em> is supported only by some versions of Mastodon (e.g.
@@ -594,7 +652,7 @@ remote account you are currently using on your instance
 
 <p id="notifications-background-check">
 *** in order for this to work, the application must not have any restriction for background activity,
-so please make sure the battery saving restrictions for Raccoon in your system settigs
+so please make sure to check the battery saving restrictions for Raccoon in your system settings
 </p>
 
 <div style="text-align: center;">
@@ -604,13 +662,14 @@ so please make sure the battery saving restrictions for Raccoon in your system s
 
 ## Filter management
 
-This screen allows to revoke current restrictions on other accounts. It is divided into the
-following sections:
+This screen allows you to manage and revoke current restrictions on other accounts or keywords. It is
+divided into the following four sections:
 
 - **Muted** for muted accounts;
 - **Bans** for banned ones;
-- **Limited** for user with a rate-limit;
-- **Words** for specific filters based on words you choose to exclude from your timeline.
+- **Limited** for users with a rate-limit;
+- **Words** for specific filters based on words you choose to exclude from your timeline (you can
+  add new stop words from the top bar "⋮" menu).
 
 <div style="text-align: center;">
   <img width="310" alt="manage bans screen" src="../images/manage_bans.png" />
@@ -618,39 +677,53 @@ following sections:
 
 ## Post composer
 
-This screen allows to create new posts or replies. The action menu in the top app bar contains the
-following items:
+This screen allows you to create new posts, replies, quotes, or edits. The action menu in the top
+app bar contains the following items (depending on the current mode and instance capabilities):
 
-- **Save draft** changes the publishing type from regular to draft;
-- **Set schedule** changes the publishing type from regular to scheduled posts;
-- **Insert emoji** allows to insert a custom emoji;
-- **Open preview** opens a preview of the post (only if "Markup for compositing" option in Settings
-  is _not_ plain text);
-- **Add spoiler**/**Remove spoiler** to add or remove a spoiler for the post;
+- **Save draft** changes the publishing type from regular or scheduled to draft;
+- **Set schedule** / **Update schedule date** changes the publishing type to scheduled or updates
+  the scheduled date and time;
+- **Publish immediately** switches back from draft or scheduled mode to regular publication;
+- **Insert emoji** allows you to insert a custom emoji;
+- **Open preview** opens a preview of the post (only if the active markup mode is _not_ plain
+  text);
+- **Add spoiler**/**Remove spoiler** to add or remove a content warning/spoiler for the post;
 - **Add title**/**Remove title** to add or remove a title for the post (Friendica only);
-- **Add image (media gallery)** adds an image from an album in the media gallery (Friendica only);
-- **Insert list** adds an itemized list;
-- **Change markup type** to change the markup syntax for rich text editing for the current post.
+- **Add poll**/**Remove poll** to attach or remove a poll with custom options, multiple-choice
+  toggle, and expiration date (Mastodon and derivatives, when no attachments or quoted post are
+  present);
+- **Insert list** adds an itemized list (only in rich editing modes);
+- **Change markup type** to change the markup syntax for rich text editing for the current post;
+- **Quote policy** overrides who is allowed to quote this post (`Everyone`, `Followers`, or
+  `Nobody`, on compatible backends when not saving as a draft).
 
 Below the top bar there is a header containing:
 
 - an indication of the current user (who will be the author of the post);
-- the visibility (`public`, `unlisted`, `private`, `direct` or a Friendica circle);
+- the visibility (`public`, `unlisted`, `private`, `direct`, local-only visibilities on compatible
+  instances, or a Friendica circle);
 - the schedule date and time (for scheduled posts);
 - the current character count / character limit according to instance configuration.
 
-Below the header you can find the main text field for the post body. In the bottom part of the
-screen, only if "Markup for compositing" option in Settings is _not_ plain text, you will find a
-formatting toolbar with the following buttons:
+Below the header you can find the main text field for the post body (with autocomplete suggestions
+when typing `@` mentions or `#` hashtags), a **Sensitive content (NSFW)** toggle, and any attached
+media (with editable alt text), poll editor, or quoted post preview. Before publishing, Raccoon can
+also warn you if an attachment is missing alt text or if a reply has wider visibility than the
+parent post.
 
-- **Add image** to add an image from the device gallery as an attachment;
-- **Embed image** add an image from the device gallery in the post body (Friendica only);
-- **Add link** to add a hyperlink;
-- **Bold** to insert some text in bold;
-- **Italic** to insert some text in italic;
-- **Underline** to insert some underlined text;
-- **Strikethrough** to insert some text with a strikethrough effect;
-- **Code** to insert monospaced font;
+In the bottom part of the screen there is a toolbar with:
+
+- **Add image** to add an image from the device gallery as an attachment (disabled when a poll or
+  quote incompatible with attachments is present);
+- **Embed image** to insert an image from the device gallery directly in the post body (Friendica
+  only);
+- formatting buttons (shown only when the markup mode is _not_ plain text):
+  - **Add link** to add a hyperlink;
+  - **Bold** to insert some text in bold;
+  - **Italic** to insert some text in italic;
+  - **Underline** to insert some underlined text;
+  - **Strikethrough** to insert some text with a strikethrough effect;
+  - **Code** to insert monospaced font;
 - **Submit** the submit button displaying:
   - a Send icon for regular publication;
   - a Save icon for drafts;
@@ -711,7 +784,7 @@ the [settings](#application-settings) screen.
 
 ## Circles
 
-This screens contains all the custom feeds that can be used in the timeline, which comprise:
+This screen contains all the custom feeds that can be used in the timeline, which comprise:
 
 - user-defined lists (like Mastodon lists or
   Friendica [circles](https://wiki.friendi.ca/docs/groups-and-privacy));
@@ -837,17 +910,17 @@ For each item in the list you can see:
 Every time you refresh this list, all unread items are marked as read.
 
 You can tap on an existing reaction to increment the counter by 1, or you can use the "+" button to
-insert a new reaction. If you tap again on your reaction, you are going to remove it and the
-counter will therefore be decremented by 1.
+insert a new reaction (when reactions are enabled for the announcement). If you tap again on your
+reaction, you are going to remove it and the counter will therefore be decremented by 1.
 
 <div style="text-align: center;">
-  <img width="310" alt="calendar event list screen" src="../images/announcements.png" />
+  <img width="310" alt="announcements screen" src="../images/announcements.png" />
 </div>
 
 ## Shortcuts
 
-This screen contains a list of the shortcuts to foreign instance you added from the post drop-down
-menu. By using the "⋮" button, each item can be removed from the list.
+This screen contains a list of the shortcuts to foreign instances you added from the post or user
+drop-down menu. By using the "⋮" button, each item can be removed from the list.
 
 If you tap on an item, the corresponding local timeline will be displayed. This screen looks very
 similar to a regular [timeline](#timeline) but, whenever you perform an interaction (e.g. like or
@@ -855,7 +928,7 @@ add to bookmarks) the post is "translated" to a reference on your current instan
 takes effect on that (this is why operations may take longer).
 
 <div style="text-align: center;">
-  <img width="310" alt="calendar event list screen" src="../images/shortcut_list.png" />
-  <img width="310" alt="event detail screen" src="../images/shortcut_detail.png" />
+  <img width="310" alt="shortcut list screen" src="../images/shortcut_list.png" />
+  <img width="310" alt="shortcut timeline screen" src="../images/shortcut_detail.png" />
 </div>
 
