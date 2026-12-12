@@ -28,6 +28,7 @@ import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation3.runtime.rememberNavBackStack
+import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
 import androidx.navigation3.ui.NavDisplay
 import com.livefast.eattrash.raccoonforfriendica.bottomnavigation.BottomNavigationItem
 import com.livefast.eattrash.raccoonforfriendica.core.di.utils.LocalUiDeps
@@ -44,6 +45,7 @@ import com.livefast.eattrash.raccoonforfriendica.feature.profile.ProfileScreen
 import com.livefast.eattrash.raccoonforfriendica.feature.profile.myaccount.MyAccountMvi
 import com.livefast.eattrash.raccoonforfriendica.feature.timeline.TimelineMvi
 import com.livefast.eattrash.raccoonforfriendica.feature.timeline.TimelineScreen
+import com.livefast.eattrash.raccoonforfriendica.navigation.BottomEntryProviderParams
 import com.livefast.eattrash.raccoonforfriendica.navigation.bottomGetEntryProvider
 import dev.zacsweers.metrox.viewmodel.metroViewModel
 import kotlinx.coroutines.flow.launchIn
@@ -102,6 +104,11 @@ fun MainScreen(
     )
 
     val hasBottomNavigation = isWidthSizeClassBelow(WindowWidthSizeClass.Expanded)
+    LaunchedEffect(navigationCoordinator, hasBottomNavigation, backStack) {
+        if (hasBottomNavigation) {
+            navigationCoordinator.setupBottomNavigationAdapter(backStack)
+        }
+    }
     LaunchedEffect(navigationCoordinator, hasBottomNavigation) {
         navigationCoordinator.exitMessageVisible
             .onEach { visible ->
@@ -116,8 +123,6 @@ fun MainScreen(
             }.launchIn(this)
 
         if (hasBottomNavigation) {
-            navigationCoordinator.setupBottomNavigationAdapter(backStack)
-
             navigationCoordinator.currentBottomNavSection.onEach {
                 // when the current tab changes, reset the bottom bar offset to the default value
                 model.reduce(MainMvi.Intent.SetBottomBarOffsetHeightPx(0f))
@@ -185,20 +190,36 @@ fun MainScreen(
         },
     ) {
         if (hasBottomNavigation) {
+            val entryProvider = remember(
+                timelineViewModel,
+                timelineLazyListState,
+                exploreViewModel,
+                exploreLazyListState,
+                inboxViewModel,
+                inboxLazyListState,
+                profileViewModel,
+                myAccountViewModel,
+                myAccountLazyListState,
+            ) {
+                bottomGetEntryProvider(
+                    BottomEntryProviderParams(
+                        timelineViewModel = timelineViewModel,
+                        timelineLazyListState = timelineLazyListState,
+                        exploreViewModel = exploreViewModel,
+                        exploreLazyListState = exploreLazyListState,
+                        inboxViewModel = inboxViewModel,
+                        inboxLazyListState = inboxLazyListState,
+                        profileViewModel = profileViewModel,
+                        myAccountViewModel = myAccountViewModel,
+                        myAccountLazyListState = myAccountLazyListState,
+                    ),
+                )
+            }
             NavDisplay(
                 backStack = backStack,
                 onBack = { navigationCoordinator.pop() },
-                entryProvider = bottomGetEntryProvider(
-                    timelineViewModel = timelineViewModel,
-                    timelineLazyListState = timelineLazyListState,
-                    exploreViewModel = exploreViewModel,
-                    exploreLazyListState = exploreLazyListState,
-                    inboxViewModel = inboxViewModel,
-                    inboxLazyListState = inboxLazyListState,
-                    profileViewModel = profileViewModel,
-                    myAccountViewModel = myAccountViewModel,
-                    myAccountLazyListState = myAccountLazyListState
-                )
+                entryDecorators = listOf(rememberSaveableStateHolderNavEntryDecorator()),
+                entryProvider = entryProvider,
             )
         } else {
             when(lockedSection) {
