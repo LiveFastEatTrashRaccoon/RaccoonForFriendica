@@ -16,22 +16,24 @@ class DefaultBottomNavigationAdapter(@Assisted private val backStack: NavBackSta
     override val currentSection = MutableStateFlow(backStack.lastOrNull() as? BottomNavigationSection)
 
     override fun navigate(section: BottomNavigationSection) {
-        backStack[0] = section
-        currentSection.update { old ->
-            when (section) {
-                is BottomNavigationSection.Inbox -> {
-                    if (old is BottomNavigationSection.Inbox && section.unreadItems == 0) {
-                        old
-                    } else {
-                        section
-                    }
+        val old = currentSection.value
+        val resolved = when (section) {
+            is BottomNavigationSection.Inbox -> {
+                if (old is BottomNavigationSection.Inbox && section.unreadItems == 0) {
+                    old
+                } else {
+                    section
                 }
-
-                BottomNavigationSection.Profile -> BottomNavigationSection.Profile
-
-                else -> section
             }
+
+            else -> section
         }
+        if (backStack.isNotEmpty()) {
+            backStack[0] = resolved
+        } else {
+            backStack.add(resolved)
+        }
+        currentSection.update { resolved }
     }
 }
 

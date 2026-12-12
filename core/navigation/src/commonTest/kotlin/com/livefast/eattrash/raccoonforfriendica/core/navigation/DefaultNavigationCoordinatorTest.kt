@@ -346,6 +346,51 @@ class DefaultNavigationCoordinatorTest {
     }
 
     @Test
+    fun `given paused dispatcher when setupRootNavigationAdapter then canPop is synchronized immediately`() = runTest {
+        val coordinator = DefaultNavigationCoordinator(
+            navigationAdapterFactory = navigationAdapterFactory,
+            bottomNavigationAdapterFactory = bottomNavigationAdapterFactory,
+            dispatcher = StandardTestDispatcher(testScheduler),
+        )
+        val adapterCanPop = MutableStateFlow(true)
+        val adapter = mock<NavigationAdapter>(MockMode.autoUnit) {
+            every { canPop } returns adapterCanPop
+        }
+        every { navigationAdapterFactory.create(any()) } returns adapter
+
+        coordinator.setupRootNavigationAdapter(NavBackStack())
+
+        assertTrue(coordinator.canPop.value)
+
+        adapterCanPop.value = false
+        runCurrent()
+        assertFalse(coordinator.canPop.value)
+    }
+
+    @Test
+    fun `given paused dispatcher when setupBottomNavigationAdapter then section is synchronized immediately`() =
+        runTest {
+            val coordinator = DefaultNavigationCoordinator(
+                navigationAdapterFactory = navigationAdapterFactory,
+                bottomNavigationAdapterFactory = bottomNavigationAdapterFactory,
+                dispatcher = StandardTestDispatcher(testScheduler),
+            )
+            val adapterSection = MutableStateFlow<BottomNavigationSection?>(BottomNavigationSection.Explore)
+            val adapter = mock<BottomNavigationAdapter>(MockMode.autoUnit) {
+                every { currentSection } returns adapterSection
+            }
+            every { bottomNavigationAdapterFactory.create(any()) } returns adapter
+
+            coordinator.setupBottomNavigationAdapter(NavBackStack())
+
+            assertEquals(BottomNavigationSection.Explore, coordinator.currentBottomNavSection.value)
+
+            adapterSection.value = BottomNavigationSection.Profile
+            runCurrent()
+            assertEquals(BottomNavigationSection.Profile, coordinator.currentBottomNavSection.value)
+        }
+
+    @Test
     fun `given non-zero delay when showGlobalMessage then message is emitted after delay`() = runTest {
         val coordinator = DefaultNavigationCoordinator(
             navigationAdapterFactory = navigationAdapterFactory,

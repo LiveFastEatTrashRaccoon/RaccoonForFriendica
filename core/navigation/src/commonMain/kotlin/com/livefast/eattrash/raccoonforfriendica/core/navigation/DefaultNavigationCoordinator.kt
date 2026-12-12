@@ -50,6 +50,7 @@ class DefaultNavigationCoordinator(
         val adapter = navigationAdapterFactory.create(backStack)
         rootNavAdapter = adapter
         updateCanPopJob?.cancel()
+        canPop.update { adapter.canPop.value }
         updateCanPopJob = adapter.canPop.onEach { newValue ->
             canPop.update { newValue }
         }.launchIn(scope)
@@ -59,6 +60,7 @@ class DefaultNavigationCoordinator(
         val adapter = bottomNavigationAdapterFactory.create(backStack)
         bottomNavAdapter = adapter
         updateBottomNavigationSectionJob?.cancel()
+        currentBottomNavSection.update { adapter.currentSection.value }
         updateBottomNavigationSectionJob = adapter.currentSection.onEach { newValue ->
             currentBottomNavSection.update { newValue }
         }.launchIn(scope)

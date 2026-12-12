@@ -20,7 +20,7 @@ class DefaultNavigationAdapter(@Assisted private val backStack: NavBackStack<Nav
     }
 
     override fun navigate(destination: Destination, replaceTop: Boolean) {
-        if (replaceTop) {
+        if (replaceTop && backStack.isNotEmpty()) {
             backStack[backStack.lastIndex] = destination
         } else {
             backStack.add(destination)
@@ -29,14 +29,16 @@ class DefaultNavigationAdapter(@Assisted private val backStack: NavBackStack<Nav
     }
 
     override fun pop() {
-        if (canPop.value && backStack.isNotEmpty()) {
+        if (backStack.size > 1) {
             backStack.removeAt(backStack.lastIndex)
         }
         updateCanPop()
     }
 
     override fun popUntilRoot() {
-        backStack.retainAll { it == backStack.first() }
+        while (backStack.size > 1) {
+            backStack.removeAt(backStack.lastIndex)
+        }
         updateCanPop()
     }
 

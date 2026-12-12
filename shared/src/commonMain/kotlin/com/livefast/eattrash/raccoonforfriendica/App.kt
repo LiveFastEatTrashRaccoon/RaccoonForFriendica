@@ -21,6 +21,7 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
@@ -154,9 +155,11 @@ fun App(graph: RootGraph, onLoadingFinished: (() -> Unit)? = null) {
         }
     }
 
-    LaunchedEffect(navigationCoordinator) {
+    LaunchedEffect(navigationCoordinator, backStack) {
         navigationCoordinator.setupRootNavigationAdapter(backStack)
+    }
 
+    LaunchedEffect(navigationCoordinator) {
         navigationCoordinator.deepLinkUrl
             .debounce(750.milliseconds)
             .onEach { url ->
@@ -207,17 +210,6 @@ fun App(graph: RootGraph, onLoadingFinished: (() -> Unit)? = null) {
                             }
                         },
                     ) {
-                        val canPop by drawerCoordinator.drawerOpened.collectAsStateWithLifecycle()
-                        val navState = rememberNavigationEventState(NavigationEventInfo.None)
-                        NavigationBackHandler(
-                            state = navState,
-                            isBackEnabled = canPop,
-                            onBackCompleted = {
-                                scope.launch {
-                                    drawerCoordinator.toggleDrawer()
-                                }
-                            },
-                        )
                         ProvideAppCompositionLocals(fontScale = uiState.currentSettings?.fontScale) {
                             SharedTransitionLayout {
                                 navigationCoordinator.setSharedTransitionScope(this)
@@ -231,15 +223,18 @@ fun App(graph: RootGraph, onLoadingFinished: (() -> Unit)? = null) {
                                 val exploreLazyListState = rememberLazyListState()
                                 val inboxLazyListState = rememberLazyListState()
                                 val myAccountLazyListState = rememberLazyListState()
-                                NavDisplay(
-                                    backStack = backStack,
-                                    onBack = { navigationCoordinator.pop() },
-                                    entryDecorators = listOf(
-                                        rememberSaveableStateHolderNavEntryDecorator(),
-                                        rememberViewModelStoreNavEntryDecorator(),
-                                    ),
-                                    sceneStrategies = listOf(listDetailStrategy, SinglePaneSceneStrategy()),
-                                    entryProvider = getEntryProvider(
+                                val entryProvider = remember(
+                                    timelineModel,
+                                    timelineLazyListState,
+                                    exploreModel,
+                                    exploreLazyListState,
+                                    inboxModel,
+                                    inboxLazyListState,
+                                    profileModel,
+                                    myAccountModel,
+                                    myAccountLazyListState,
+                                ) {
+                                    getEntryProvider(
                                         timelineViewModel = timelineModel,
                                         timelineLazyListState = timelineLazyListState,
                                         exploreViewModel = exploreModel,
@@ -249,10 +244,31 @@ fun App(graph: RootGraph, onLoadingFinished: (() -> Unit)? = null) {
                                         profileViewModel = profileModel,
                                         myAccountViewModel = myAccountModel,
                                         myAccountLazyListState = myAccountLazyListState,
+                                    )
+                                }
+                                NavDisplay(
+                                    backStack = backStack,
+                                    onBack = { navigationCoordinator.pop() },
+                                    entryDecorators = listOf(
+                                        rememberSaveableStateHolderNavEntryDecorator(),
+                                        rememberViewModelStoreNavEntryDecorator(),
                                     ),
+                                    sceneStrategies = listOf(listDetailStrategy, SinglePaneSceneStrategy()),
+                                    entryProvider = entryProvider,
                                 )
                             }
                         }
+                        val canPop by drawerCoordinator.drawerOpened.collectAsStateWithLifecycle()
+                        val navState = rememberNavigationEventState(NavigationEventInfo.None)
+                        NavigationBackHandler(
+                            state = navState,
+                            isBackEnabled = canPop,
+                            onBackCompleted = {
+                                scope.launch {
+                                    drawerCoordinator.toggleDrawer()
+                                }
+                            },
+                        )
                     }
                 } else {
                     ProvideAppCompositionLocals(fontScale = uiState.currentSettings?.fontScale) {
@@ -272,7 +288,8 @@ fun App(graph: RootGraph, onLoadingFinished: (() -> Unit)? = null) {
                                                 currentDestination = selectedDestination,
                                                 onSelectDestination = { destination ->
                                                     selectedDestination = destination
-                                                    backStack[backStack.lastIndex] = destination
+                                                    navigationCoordinator.popUntilRoot()
+                                                    navigationCoordinator.replace(destination)
                                                 },
                                             )
                                         },
@@ -311,15 +328,29 @@ fun App(graph: RootGraph, onLoadingFinished: (() -> Unit)? = null) {
                                             val exploreLazyListState = rememberLazyListState()
                                             val inboxLazyListState = rememberLazyListState()
                                             val myAccountLazyListState = rememberLazyListState()
-                                            NavDisplay(
-                                                backStack = backStack,
-                                                onBack = { navigationCoordinator.pop() },
-                                                entryDecorators = listOf(
-                                                    rememberSaveableStateHolderNavEntryDecorator(),
-                                                    rememberViewModelStoreNavEntryDecorator(),
-                                                ),
-                                                sceneStrategies = listOf(listDetailStrategy, SinglePaneSceneStrategy()),
-                                                entryProvider = getEntryProvider(
+                                            val entryProvider = remember(
+                                                timelineViewModel,
+                                                timelineLazyListState,
+                                                exploreViewModel,
+                                                exploreLazyListState,
+                                                inboxViewModel,
+                                                inboxLazyListState,
+                                                profileViewModel,
+                                                myAccountViewModel,
+                                                myAccountLazyListState,
+                                                favoritesViewModel,
+                                                bookmarksViewModel,
+                                                followedHashtagsViewModel,
+                                                followRequestsViewModel,
+                                                circlesViewModel,
+                                                conversationListViewModel,
+                                                galleryViewModel,
+                                                unpublishedViewModel,
+                                                calendarViewModel,
+                                                shortcutListViewModel,
+                                                nodeInfoViewModel,
+                                            ) {
+                                                getEntryProvider(
                                                     timelineViewModel = timelineViewModel,
                                                     timelineLazyListState = timelineLazyListState,
                                                     exploreViewModel = exploreViewModel,
@@ -340,7 +371,17 @@ fun App(graph: RootGraph, onLoadingFinished: (() -> Unit)? = null) {
                                                     calendarViewModel = calendarViewModel,
                                                     shortcutListViewModel = shortcutListViewModel,
                                                     nodeInfoViewModel = nodeInfoViewModel,
+                                                )
+                                            }
+                                            NavDisplay(
+                                                backStack = backStack,
+                                                onBack = { navigationCoordinator.pop() },
+                                                entryDecorators = listOf(
+                                                    rememberSaveableStateHolderNavEntryDecorator(),
+                                                    rememberViewModelStoreNavEntryDecorator(),
                                                 ),
+                                                sceneStrategies = listOf(listDetailStrategy, SinglePaneSceneStrategy()),
+                                                entryProvider = entryProvider,
                                             )
                                         }
                                     }
