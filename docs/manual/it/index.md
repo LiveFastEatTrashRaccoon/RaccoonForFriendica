@@ -42,7 +42,7 @@ altre piattaforme federate simili:
 - galleria foto: permette di caricare foto e organizzarle in album, inoltre puoi inserire gli
   allegati facilmente nei tuoi post selezionandoli dal catalogo;
 - calendario eventi: permette di creare eventi e renderli visibili ai tuoi seguaci oppure
-  visualizzare gli venti che sono stati condivisi con te;
+  visualizzare gli eventi che sono stati condivisi con te;
 - supporta la citazione di post all'interno di altri post (ovvero il _cross-posting_);
 - permette di importare feed RSS in modo da poterli seguire come account normali e ricondividere
   i loro post;
@@ -54,10 +54,11 @@ altre piattaforme federate simili:
 sono disponibili (per molte di queste) anche una serie di API pubbliche che possono essere
 richiamate da app di terze parti.
 
-Questo è esattamente quello che fa Raccoon: utilizza le API per creare un client pensato per
-i dispositivi mobile. Dal momento che utilizza (principalmente) le API Mastodon esposte dal
-backend, l'app è compatible anche con le istanze Mastodon (e le funzionalità specifiche di Friendica
-non verranno visualizzate).
+Questo è esattamente quello che fa Raccoon: utilizza le API per creare un client multipiattaforma
+per Android e Desktop (JVM/Linux), con supporto sperimentale per iOS. Dal momento che utilizza
+(principalmente) le API Mastodon esposte dal backend, l'app è compatibile anche con le istanze
+Mastodon e derivate (le funzionalità specifiche di Friendica, come il calendario o i messaggi
+diretti, non verranno visualizzate).
 
 !!! warning "Disclaimer: funzionalità non implementate"
 
@@ -65,8 +66,10 @@ non verranno visualizzate).
     mancanza di supporto a client di terze parti:
 
     - creazione eventi nel calendario;
-    - partecipazione ai sondaggi;
-    - creazione account / cancellazione account;
+    - partecipazione ai sondaggi su Friendica (creazione e voto nei sondaggi sono invece supportati
+      su Mastodon e derivati compatibili);
+    - creazione o eliminazione dell'account direttamente dall'app (dove disponibile sono presenti
+      scorciatoie verso le pagine web di registrazione ed eliminazione dell'istanza);
     - delega gestione ad altri utenti o accesso ad account delegati;
     - ricondivisione dei post importati da feed RSS;
     - ricondivisione automatica dei post degli utenti seguiti;
@@ -74,7 +77,7 @@ non verranno visualizzate).
       contenuti, ban utenti, ecc.).
 
     Per accedere a tali funzionalità sarà necessario utilizzare l'interfaccia web, ad eccezione dei
-    sondaggi che non sono ancora supportati (si tratta di
+    sondaggi su Friendica che non sono ancora supportati via API (si tratta di
     un [problema](https://github.com/friendica/friendica/issues/11093) noto).
 
     Questo avviso non significa in assoluto che queste funzioni non saranno mai supportate. Ad esempio,
@@ -84,21 +87,32 @@ non verranno visualizzate).
 
 ## Struttura generale della UI
 
-L'interfaccia utente dell'applicazione è divisa in tre parti:
+L'interfaccia utente dell'applicazione si adatta alle dimensioni dello schermo (schermi compatti su
+mobile rispetto a schermi ampi su tablet e desktop) ed è divisa in tre parti principali:
 
-- il menu laterale di navigazione (accessibile dall'icona hamburger nell'angolo in alto a sinistra o
-  con uno swipe da sinistra a destra): se hai effettuato l'accesso mostra il tuo nome utente e
-  l'istanza cui sei connesso oppure, in modalità anonima, mostra semplicemente il nome dell'istanza —
-  seguito da una serie di scorciatoie a diverse sezioni dell'app (es. le impostazioni o la
-  informazioni sull'istanza attuale);
-- la barra di navigazione inferiore, con le scorciatoie per le sezioni più importanti dell'app
-  (Timeline, Esplora, Notifiche e Profilo), visibile solo nelle schermate di primo livello;
+- il menu laterale di navigazione:
+  - su schermi compatti, un cassetto di navigazione a comparsa (accessibile dall'icona hamburger
+    nell'angolo in alto a sinistra o con uno swipe da sinistra a destra): se hai effettuato
+    l'accesso mostra il tuo nome utente e l'istanza cui sei connesso (un tap sull'intestazione apre
+    il tuo [profilo](#profilo)) oppure, in modalità anonima, mostra semplicemente il nome
+    dell'istanza — seguito da una serie di scorciatoie verso le sezioni secondarie dell'app (es. le
+    impostazioni, le cerchie o le informazioni sull'istanza attuale);
+  - su schermi ampi (tablet e desktop), un menu laterale permanente richiudibile che sostituisce la
+    barra di navigazione inferiore e offre accesso diretto sia alle sezioni principali che a quelle
+    secondarie;
+- la barra di navigazione inferiore (solo su schermi compatti), con le scorciatoie per le sezioni
+  più importanti dell'app (Timeline, Esplora, Notifiche e Profilo), visibile solo nelle schermate di
+  primo livello;
 - il contenuto principale, solitamente strutturato nel seguente modo:
   - barra superiore contenente:
     - icona di navigazione (hamburger o pulsante Indietro) nell'angolo a sinistra;
     - il titolo della schermata;
-    - (opzionale) una o più azioni nell'angolo a destra o il menu a scomparsa "⋮";
-  - il contenuto della schermata;
+    - (opzionale) una o più azioni nell'angolo a destra o il menu a scomparsa "⋮" (su schermi ampi,
+      le azioni principali che su mobile compaiono come pulsanti flottanti vengono spostate nella
+      barra superiore);
+  - il contenuto della schermata (su schermi ampi, le schermate elenco-dettaglio come timeline e
+    dettaglio post o cerchie e relativi membri possono essere affiancate in un layout a due
+    pannelli);
   - una barra inferiore (opzionale, ad esempio gli strumenti di formattazione e/o un campo di
     inserimento testo).
 
@@ -121,18 +135,25 @@ Gli elenchi personalizzati, d'altra parte, possono essere:
 - una delle [liste definite da te](#cerchie);
 - un canale, ovvero le aggregazioni predefinite come "Per te", "Scopri", "Seguaci", "Immagini", ecc.
   (specifico di Friendica);
-- uno dei gruppi che segui (specifico di Friendica);
+- uno dei gruppi che segui (specifico di Friendica).
+
+Puoi personalizzare quali feed compaiono nel selettore della timeline e il loro ordine da
+**Configura tipi feed** nelle [impostazioni dell'applicazione](#impostazioni-applicazione).
 
 Ogni elemento nella timeline ha la seguente struttura:
 
 - indicazione di ricondivisione o risposta (l'utente che ha ricondiviso e l'autore del post
   originale);
-- autore del post (immagine profilo, nome visualizzato e nome utente);
+- autore del post (immagine profilo, nome visualizzato, nome utente e indicazione opzionale della
+  piattaforma di origine);
 - data di creazione;
 - titolo (solo sui tipi di istanze che lo permettono, ad es. Friendica o Lemmy);
 - testo dello spoiler (opzionale);
 - contenuto testuale (visibile senza spoiler o quando lo spoiler è espanso);
-- allegati (video o immagini, opzionali);
+- allegati (immagini, video, lettore audio o sondaggi — interattivi su Mastodon e derivati, in sola
+  lettura su Friendica);
+- post citato (se il post cita un altro post, un tap sulla citazione incorporata ne apre il
+  dettaglio);
 - scheda di anteprima (contenuto aggiuntivo o URL esterno).
 
 Se un post contiene degli hashtag sarà possibile aprire per ognuno di essi
@@ -143,12 +164,13 @@ Utilizzando i pulsanti presenti nella parte inferiore è possibile effettuare le
 interazioni sul post:
 
 - creare un post di risposta;
-- ricondividerlo (boost);
+- ricondividerlo (boost — viene mostrata una richiesta di conferma quando si ricondivide un post
+  datato);
 - aggiungerlo ai preferiti;
-- mettere "non mi piace" (solo su Friendica)
-- aggiungerlo ai segnalibri.
+- mettere "non mi piace" (solo su Friendica);
+- aggiungerlo ai segnalibri;
 
-e visualizzare il numero di risposte/ricondivisioni o se il post è presente nei tuoi
+e visualizzare il numero di risposte, ricondivisioni, preferiti e se il post è presente nei tuoi
 segnalibri o meno.
 
 Infine, a partire da ogni post è possibile:
@@ -158,15 +180,21 @@ Infine, a partire da ogni post è possibile:
 - entrare nella schermata di [dettaglio post](#dettaglio-post);
 - aprire il menu di azione a scomparsa per:
   - condividerlo tramite il meccanismo del sistema;
+  - aprirlo nel browser;
   - copiare il suo URL negli appunti;
   - copiare il titolo e il contenuto negli appunti;
   - silenziare l'autore a tempo indeterminato o per un periodo di tempo limitato;
   - bloccare l'autore;
   - segnalare il post o il suo autore agli amministratori per la moderazione;
-  - citarlo (ovvero effettuare il cross-post, solo su Friendica);
-  - aprire una schermata "Dettagli" con il codice sorgente e una serie informazioni aggiuntive;
+  - citarlo (cross-post su Friendica oppure citazione nativa su Mastodon e backend compatibili, nel
+    rispetto della politica di citazione del post);
+  - fissarlo o rimuoverlo dai post fissati sul proprio profilo (solo se l'autore sei tu);
+  - aprire una schermata "Dettagli" con il codice sorgente e una serie di informazioni aggiuntive;
   - modificarlo o cancellarlo (solo se l'autore sei tu);
-  - tradurre il contenuto del post se è in una lingua diversa da quella attuale (sperimentale);
+  - tradurre il contenuto del post se è in una lingua diversa da quella attuale (usando il servizio
+    integrato nell'istanza oppure un server LibreTranslate configurato nelle
+    [impostazioni dell'applicazione](#impostazioni-applicazione), con la possibilità di tornare al
+    testo originale);
   - aggiungere una [scorciatoia](#scorciatoie) all'istanza cui appartiene (se diversa da quella
     attuale).
 
@@ -178,11 +206,11 @@ Infine, a partire da ogni post è possibile:
 ## Dettaglio post
 
 Questa schermata permette di visualizzare un post nel suo contesto (ovvero tutti i post
-precedenti fino a quello radice da cui è si originata la conversazione e tutte le risposte
+precedenti fino a quello radice da cui si è originata la conversazione e tutte le risposte
 ricevute).
 
-Inoltre, è possibile visualizzare l'elenco degli utenti che lo hanno ricondiviso o aggiunto ai
-preferiti.
+Inoltre, è possibile visualizzare il conteggio di ricondivisioni, preferiti e citazioni, nonché
+aprire l'elenco degli utenti che hanno ricondiviso il post o lo hanno aggiunto ai preferiti.
 
 Comunque, questa schermata è molto simile a una normale [timeline](#timeline) e consente di
 eseguire le stesse azioni su post (reazioni e menu opzioni a scomparsa), nonché aprire i profili
@@ -190,7 +218,8 @@ utente o il dettaglio di altri post della conversazione.
 
 Se il dettaglio post viene aperto da una timeline (Home, Esplora, Preferiti, Segnalibri, contenuto
 lista, lista post contenenti hashtag, dettaglio utente) sarà possibile navigare al post precedente o
-al successivo con gesti di scorrimento orizzontale.
+al successivo con gesti di scorrimento orizzontale. Su schermi ampi (tablet e desktop), il dettaglio
+post può essere affiancato all'elenco dei post in un layout a due pannelli.
 
 <div style="text-align: center;">
   <img width="310" alt="post detail screen" src="../images/post_detail.png" />
@@ -199,7 +228,9 @@ al successivo con gesti di scorrimento orizzontale.
 ## Dettaglio immagine
 
 A partire da un video o un'immagine allegata è possibile aprire il visualizzatore a schermo intero.
-Per le immagini, fai doppio tap per accedere alla modalità "pinch to zoom".
+Per le immagini, zoom (pinch-to-zoom) e trascinamento sono attivi di default, mentre il doppio tap
+alterna tra ingrandimento e dimensione normale. Quando un post contiene più allegati, è possibile
+scorrere orizzontalmente dall'uno all'altro.
 
 Dal menu azioni della barra superiore, è possibile scaricare l'allegato sul tuo dispositivo,
 condividerlo come file o come URL e, per le immagini, regolare le proporzioni nel caso in cui non
@@ -215,7 +246,7 @@ Lo scopo del profilo utente è visualizzare informazioni su un utente specifico 
 all'insieme dei contenuti che ha creato. Sono disponibili due versioni di questa schermata:
 la _modalità classica_ (per account individuali) e la _modalità forum_ (per account di gruppo).
 
-### Modalità classica {: modalita-classica }
+### Modalità classica { #modalita-classica }
 
 Questa schermata si compone di due parti:
 
@@ -246,24 +277,34 @@ attività.
 
 Dal menu a scomparsa nella barra superiore è inoltre possibile:
 
+- condividere l'URL del profilo utente;
 - bloccare/sbloccare l'utente;
 - silenziare (specificando per quanto tempo) e de-silenziare l'utente;
+- cambiare la frequenza limite dei post di questo utente (gestibile successivamente in
+  [gestione filtri](#gestione-filtri));
+- gestire le [cerchie](#cerchie) a cui appartiene l'utente;
 - segnalare l'utente agli amministratori;
 - aggiungere una nota personale;
+- aggiungere una [scorciatoia](#scorciatoie) all'istanza dell'utente (se diversa dalla tua);
 - passare alla [modalità forum](#modalita-forum) (se si tratta di un gruppo).
+
+Da questa schermata puoi anche iniziare a comporre un nuovo post menzionando direttamente l'utente.
 
 <div style="text-align: center;">
   <img width="310" alt="user detail (classic mode) screen" src="../images/user_detail.png" />
 </div>
 
-### Modalità forum { :modalita-forum }
+### Modalità forum { #modalita-forum }
 
-In modalità forum vengono presentati tutti i post di primo livello che sono stati
-ricondivisi dal gruppo, che possono essere interpretati come l'elenco degli argomenti del forum.
-Si tratta di un tipo speciale di timeline da cui, facendo tap su ciascuno elemento sarà possibile
-accedere al [dettaglio discussione](#dettaglio-discussione).
+In modalità forum viene mostrata un'intestazione del gruppo (con immagine profilo, descrizione,
+numero di seguaci e pulsante per seguire o smettere di seguire), seguita da tutti i post di primo
+livello che sono stati ricondivisi dal gruppo, che possono essere interpretati come l'elenco degli
+argomenti del forum. Si tratta di un tipo speciale di timeline da cui, facendo tap su ciascun
+elemento, sarà possibile accedere al [dettaglio discussione](#dettaglio-discussione). Da questa
+schermata puoi anche pubblicare direttamente un nuovo argomento nel gruppo.
 
-Dal menu a scomparsa nella barra superiore, è inoltre possibile passare
+Dal menu a scomparsa nella barra superiore è inoltre possibile abilitare o disabilitare le notifiche
+per il gruppo, aggiungere una [scorciatoia](#scorciatoie) alla sua istanza oppure passare
 alla [modalità classica](#modalita-classica).
 
 <div style="text-align: center;">
@@ -321,18 +362,20 @@ l'[elenco post](#elenco-post-contenenti-un-hashtag) associato.
 ## Esplora
 
 A partire da questa sezione è possibile vedere i contenuti di tendenza nell'istanza a cui sei
-connesso. La schermata è suddivisa nelle seguenti sezioni:
+connesso (oppure su un'istanza esterna scelta dal menu "⋮" della barra superiore tramite
+**Seleziona istanza esterna**, con l'opzione per tornare all'istanza originale tramite **Torna
+all'istanza originale**). La schermata è suddivisa nelle seguenti sezioni:
 
 - **Hashtag** contiene l'elenco degli hashtag di tendenza, con il numero di persone che ne parlano
   e un grafico sul suo utilizzo nell'ultima settimana;<a href="#hashtag-usage-disclaimer">*</a>
 - **Post** contenente l'elenco dei post di tendenza;
 - **Link** visualizzazione aggregata degli URL utilizzati più frequentemente nei post;
-- (solo per utenti registrati) **Per te** contiene l'elenco dei suggerimenti su chi seguire per il
-  tuo utente.
+- (solo per utenti registrati sulla propria istanza originale) **Per te** contiene l'elenco dei
+  suggerimenti su chi seguire per il tuo utente.
 
 L'apertura di un hashtag ti porterà all'[elenco dedicato](#elenco-post-contenenti-un-hashtag),
 facendo tap su un post è possibile accedere al relativo [dettaglio](#dettaglio-post) e facendo tap
-su un utente si aprirà il relativo [profilo](#profilo-utente). Infine, al tap su un
+su un utente si aprirà il relativo [profilo](#profilo-utente). Infine, il tap su un
 collegamento aprirà il browser esterno o una custom tab a seconda dell'opzione "Modalità apertura
 URL" selezionata nelle [impostazioni](#impostazioni-applicazione).
 
@@ -350,15 +393,15 @@ seconda della tipologia di istanza
 
 Questa schermata permette di effettuare ricerche nel Fediverso: contiene un campo di ricerca per
 inserire il testo da usare come criterio e un selettore a schede per selezionare il tipo di
-risultato desiderato (Post, Utenti o Hashtag).
+risultato desiderato (**Post**, **Utenti**, **Hashtag** o **Gruppi**).
 
-**Attenzione**: non è possibile effettuare la ricerca a meno che non sia stata inserito un
+**Attenzione**: non è possibile effettuare la ricerca a meno che non sia stato inserito un
 criterio non vuoto.
 
 Facendo tap su un hashtag sarà possibile accedere al
 relativo [elenco post](#elenco-post-contenenti-un-hashtag),
 facendo tap su un post si aprirà il relativo [dettaglio](#dettaglio-post) e facendo tap su un utente
-il [profilo](#profilo-utente) associato.
+o su un gruppo si aprirà il [profilo](#profilo-utente) associato.
 
 <div style="text-align: center;">
   <img width="310" alt="search screen (posts section with 'raccoon' keyword)" src="../images/search.png" />
@@ -379,7 +422,10 @@ delle seguenti categorie:
 - **Preferito** uno dei tuoi post è stato aggiunto ai preferiti;
 - **Seguace** qualcuno ha iniziato a seguirti;
 - **Richiesta di essere seguito** qualcuno ti ha inviato una richiesta di essere seguito;
-- **Sondaggio** un sondaggio a cui hai partecipato è scaduto.
+- **Sondaggio** un sondaggio a cui hai partecipato è scaduto;
+- **Citazione** qualcuno ha citato un tuo post (è possibile anche revocare la citazione
+  direttamente dalla notifica);
+- **Aggiornamento citazione** un post che hai citato è stato modificato dal suo autore.
 
 Dal menù della barra superiore è possibile selezionare/deselezionare specifiche categorie di
 notifiche e filtrare i risultati visualizzati nell'elenco.
@@ -442,8 +488,9 @@ Il flusso di accesso prevede due tra questi passaggi:
   la tua istanza Friendica (da un elenco a tendina o inserendolo manualmente se non presente) e
   immettere le tue credenziali.
 
-Se non disponi di un account, è necessario prima di tutto crearlo dal sito web dell'istanza, quindi
-effettuare il login nell'app mobile.
+Se non disponi di un account, puoi usare il collegamento **Registrati ora!** nella schermata di
+login per aprire la pagina di registrazione dell'istanza nel browser, quindi effettuare il login
+nell'app.
 
 <div style="text-align: center;">
   <img width="310" alt="login intro screen" src="../images/login_1.png" />
@@ -471,7 +518,8 @@ da un determinato utente). Per ogni utente vengono mostrati l'immagine profilo, 
 e il nome utente, oltre al corrispondente stato di relazione con il tuo account.
 
 Puoi utilizzare i pulsanti Segui/Invia richiesta/Reciproci per modificare la tua relazione con
-questo utente.
+questo utente. Quando consulti il tuo elenco di seguaci o seguiti, dal menu "⋮" della barra
+superiore puoi anche esportare la lista.
 
 <div style="text-align: center;">
   <img width="310" alt="user list screen (profile following)" src="../images/user_list.png" />
@@ -511,16 +559,17 @@ particolare:
 Questa finestra di dialogo contiene alcune informazioni aggiuntive a proposito dell'app:
 
 - nome e codice di versione;
-- link all'elenco delle modifiche;
 - un pulsante per aprire un form di inserimento commenti;
 - il link alla pagina principale dell'app su GitHub;
+- il link al blog del progetto;
 - una scorciatoia di accesso al gruppo Friendica dedicato all'app;
-- un link alla room Matrix dedicata al progetto.
+- un link alla room Matrix dedicata al progetto;
+- un link a questo manuale utente.
 
-Inoltre, questa finestra di dialogo contiene il punto accesso a due schermate informative:
+Inoltre, questa finestra di dialogo contiene il punto di accesso a due schermate informative:
 
-- lista delle licenze relative alle librerie e alle risorse usate nell'app;
-- una pagina di Riconoscimenti che elenca tutti coloro i quali hanno contribuito all'app.
+- una pagina di Riconoscimenti che elenca tutti coloro i quali hanno contribuito all'app;
+- la lista delle licenze relative alle librerie e alle risorse usate nell'app.
 
 <div style="text-align: center;">
   <img width="310" alt="app information dialog" src="../images/app_info.png" />
@@ -532,7 +581,10 @@ Inoltre, questa finestra di dialogo contiene il punto accesso a due schermate in
 Questa schermata ti consente di modificare i dati del tuo profilo e configurare (in una certa
 misura) la rilevabilità e visibilità del tuo profilo.
 
-I dati del profilo che possono essere modificati sono:
+Dal menu "⋮" nella barra superiore puoi inoltre inserire un'emoji personalizzata nel nome
+visualizzato o nella biografia, oppure aprire la pagina web esterna per eliminare il tuo account.
+
+I dati e le preferenze del profilo che possono essere modificati sono:
 
 - nome visualizzato;
 - biografia;
@@ -540,10 +592,12 @@ I dati del profilo che possono essere modificati sono:
 - immagine copertina; <a href="#user-profile-experimental-disclaimer">*</a>
 - campi personalizzati; <a href="#user-profile-experimental-disclaimer">*</a>
 - bot (per contrassegnare l'account come bot);
-- abilita approvazione manuale delle richieste di essere seguito (`blocked`);
+- abilita approvazione manuale delle richieste di essere seguito (`locked`);
 - rendi l'account visibile nelle ricerche (`discoverable`);
 - rendi private le liste dei seguaci e seguiti (`hide_collections`);
-- includi i post creati da te nella timeline pubblica (`indexable`).
+- escludi i tuoi post dalle timeline pubbliche (`no_index`);
+- **Politica di citazione** predefinita (`Tutti`, `Seguaci` o `Nessuno`, su Mastodon e backend
+  compatibili).
 
 <p id="user-profile-experimental-disclaimer">
 * a seconda del backend questi campi potrebbero non essere modificabili, ad es. ci sono dei
@@ -562,9 +616,11 @@ costituita dalle seguenti sezioni:
 - **Generali**
   - **Lingua** configura la lingua dell'interfaccia utente;
   - **Tipo di feed predefinito** configura il tipo di elenco predefinito della schermata Timeline;
-  - **Configura tipi feed** configura i tipi di feed disponibili nella schermata Timeline;
+  - **Configura tipi feed** consente di aggiungere, rimuovere e riordinare i tipi di feed
+    disponibili nella schermata Timeline (feed predefiniti, cerchie, canali e gruppi);
   - **Visibilità predefinita post** configura la visibilità predefinita (Pubblica, Non in lista,
-    Solo seguaci o Solo menzioni) usata per i nuovi post;
+    Solo seguaci o Solo menzioni; più le opzioni solo-locale su istanze compatibili) usata per i
+    nuovi post;
   - **Visibilità predefinita risposte** configura la visibilità predefinita delle risposte;
   - **Modalità apertura URL** configura la modalità di apertura degli URL (sul browser di sistema
     oppure tramite "custom tab");
@@ -576,59 +632,69 @@ costituita dalle seguenti sezioni:
     caricamento delle immagini, scegliendo uno tra questi valori:
     - **Sempre** le immagini vengono caricate automaticamente indipendentemente dalla connessione di
       rete;
-    - **Su richiesta** le immagini non vengono mai caricate a meno che non si utilizzi il pulsante "
-      Carica" per avviare manualmente il caricamento;
-    - **In WiFi** le immagini vengono caricate automaticamente se sei connesso in WiFi, su richiesta se
-      stai utilizzando una connessione dati (modalità risparmio dati mobili);
+    - **Su richiesta** le immagini non vengono mai caricate a meno che non si utilizzi il pulsante
+      "Carica" per avviare manualmente il caricamento;
+    - **In WiFi** le immagini vengono caricate automaticamente se sei connesso in WiFi, su richiesta
+      se stai utilizzando una connessione dati (modalità risparmio dati mobili);
   - **Markup per la composizione** determina la sintassi di formattazione per i nuovi post (Testo
     semplice — ovvero senza formattazione — BBCode — specifico di Friendica — HTML o Markdown —
-    specifico di Mastodon;<a href="#markdown-formatting">*</a>
+    specifico di Mastodon);<a href="#markdown-formatting">*</a>
   - **Numero massimo righe testo post** configura il numero massimo di righe che verrà visualizzato
     nelle timeline per ciascun post;
+  - **Profondità risposte in conversazione** configura quanti livelli di annidamento delle risposte
+    vengono caricati e mostrati nelle conversazioni;
+  - **Servizio di traduzione** permette di configurare e selezionare un server **LibreTranslate**
+    personalizzato (URL del server e chiave API opzionale) per la traduzione dei post;
   - **Modalità notifiche** permette di configurare la strategia da usare per le notifiche scegliendo
     tra i seguenti valori:
-    - **Push** ricevi le notifiche push attraverso
+    - **Push** ricevi le notifiche push cifrate end-to-end attraverso
       UnifiedPush;<a href="#notifications-unifiedpush">**</a>
     - **Pull** controlla periodicamente in background la presenza di nuove
       notifiche;<a href="#notifications-background-check">***</a>
     - **Disabilitate** le notifiche saranno ricevute all'avvio dell'app o facendo refresh della
       lista manualmente;
-  - **Stato notifiche push** visualizza lo stato dell'integrazione UnifiedPush attuale (es. "Attivo"
-    o "Inizializzazione…", se sul dispositivo sono disponibili più distributori la voce sarà "
-    Seleziona distributore" e permetterà di aprire una bottom sheet per sceglierne uno);
+  - **Stato notifiche push** visualizza lo stato dell'integrazione UnifiedPush e del permesso per le
+    notifiche (es. "Attivo" o "Inizializzazione…"; se sul dispositivo sono disponibili più
+    distributori, la voce "Seleziona distributore" permette di aprire una bottom sheet per
+    sceglierne uno);
   - **Controlla notifiche in background** (se la strategia selezionata è "Pull") configura
     l'intervallo di tempo tra le verifiche periodiche delle notifiche in arrivo;
 - **Aspetto**
   - **Layout post** configura l'aspetto dei post nelle timeline (Completo, Compatto, Senza
-    distrazioni, Scheda)
-  - **Tema UI** configura il tema di colori (chiaro, scuro o scuro ottimizzato per display AMOLED);
+    distrazioni, Scheda);
+  - **Tema UI** configura il tema di colori (predefinito di sistema, chiaro, scuro o scuro
+    ottimizzato per display AMOLED);
   - **Tipo di carattere** configura il tipo di carattere usato nell'interfaccia utente;
   - **Dimensione testo** configura il fattore di scala che sarà applicato ai font nell'interfaccia
     utente;
   - **Colore tema** permette di selezionare un colore a partire dal quale verrà generata una palette
     di colori Material 3;
-  - **Material You** genera una palette di colori a partire dall'immagine di sfondo;
+  - **Tema barra delle risposte** configura la palette di colori usata per le barre verticali delle
+    risposte annidate nelle discussioni;
+  - **Material You** (Android) genera una palette di colori a partire dall'immagine di sfondo;
   - **Nascondi barra di navigazione durante lo scroll** determina se la barra di navigazione
     inferiore (e la barra superiore) vengono nascoste durante lo scorrimento del contenuto interno;
-  - **Icona applicazione** permette di selezionare un'icona per l'applicazione (predefinita o "
-    classica");
-  - **Tema barra di stato e di navigazione** permette di cambiare il tema della barra di stato
-    superiore e della barra di navigazione di sistema inferiore;
+  - **Icona applicazione** (Android) permette di selezionare un'icona per l'applicazione
+    (predefinita o "classica");
+  - **Tema barra di stato e di navigazione** (Android) permette di cambiare il tema della barra di
+    stato superiore e della barra di navigazione di sistema inferiore;
 - **NSFW**
   - **Gestione filtri** apre la schermata di [gestione](#gestione-filtri) degli utenti bloccati e
     silenziati;
   - **Includi contenuti NSFW** abilita un filtro lato client sui contenuti contrassegnati come
     sensibili;
   - **Offusca media NSFW** permette, se i contenuti sensibili sono inclusi, di offuscare le immagini
-    e nascondere i video all'interno delle timeline.
+    e nascondere i video all'interno delle timeline;
 - **Debug**
+  - **Informazioni sull'app** apre la finestra di dialogo delle
+    [informazioni sull'applicazione](#informazioni-sullapplicazione);
   - **Abilita segnalazioni anonime arresti anomali** determina se abilitare o meno le segnalazioni
     anonime inviate in caso di arresto anomalo per tutti gli account (affinché la modifica sia
     effettiva sarà necessario riavviare l'applicazione);
 - **Altro**
   - **Esporta impostazioni** salva le impostazioni attuali in un file JSON (per poterle importare
     nuovamente se cambi account o cancelli i dati dell'applicazione);
-  - **Importa impostazioni** carica le impostazioni dell'app da un file JSON;
+  - **Importa impostazioni** carica le impostazioni dell'app da un file JSON.
 
 <p id="markdown-formatting">
 * scegliere con cautela: <em>Markdown</em> è supportato solo da alcune versioni di Mastodon (es.
@@ -640,7 +706,7 @@ tuoi post potrebbero non essere formattati correttamente!
 ** affinché UnifiedPush funzioni, sul tuo dispositivo deve essere installato un distributore, ad es.
 <a href="https://unifiedpush.org/users/distributors/nextpush/">NextPush</a> che deve essere abbinato
 all'app NextPush ospitata in Cloud dove hai effettuato l'accesso e configurato l'account remoto che
-stati utilizzando sulla tua istanza
+stai utilizzando sulla tua istanza
 </p>
 
 <p id="notifications-background-check">
@@ -655,13 +721,14 @@ background, controlla le impostazioni di risparmio energetico di Raccoon nelle i
 
 ## Gestione filtri
 
-Questa schermata consente di revocare le restrizioni (silenziare o bloccare) attualmente applicate
-ad altri account. È suddivisa in due sezioni:
+Questa schermata consente di gestire e revocare le restrizioni attualmente applicate ad altri
+account o parole chiave. È suddivisa in quattro sezioni:
 
 - **Silenziati** dedicata agli utenti che sono stati silenziati;
 - **Bloccati** dedicata agli utenti bloccati;
 - **Limitati** dedicata agli utenti con una quota di pubblicazione;
-- **Parole** per filtri specifici basati su parole da escludere dalle timeline.
+- **Parole** per filtri specifici basati su parole da escludere dalle timeline (puoi aggiungere nuove
+  parole dal menu "⋮" nella barra superiore).
 
 <div style="text-align: center;">
   <img width="310" alt="manage bans screen" src="../images/manage_bans.png" />
@@ -669,48 +736,60 @@ ad altri account. È suddivisa in due sezioni:
 
 ## Creazione post
 
-Questa schermata consente di creare nuovi post o risposte. Il menu azioni nella barra superiore
-contiene le seguenti voci:
+Questa schermata consente di creare nuovi post, risposte, citazioni o modifiche. Il menu azioni
+nella barra superiore contiene le seguenti voci (in base alla modalità corrente e alle funzionalità
+supportate dall'istanza):
 
-- **Salva bozza** cambia il tipo di pubblicazione da immediata a bozza;
-- **Imposta schedulazione** cambia il tipo di pubblicazione da immediata a schedulata;
+- **Salva bozza** cambia il tipo di pubblicazione da immediata o schedulata a bozza;
+- **Imposta schedulazione** / **Modifica data schedulazione** imposta o aggiorna la data e l'orario
+  di pubblicazione schedulata;
+- **Pubblica immediatamente** riporta il post dalla modalità bozza o schedulata alla pubblicazione
+  immediata;
 - **Inserisci emoji** permette di inserire una emoji personalizzata;
-- **Visualizza anteprima** apre un'anteprima del post (solo se l'opzione "Markup per la
-  composizione"
-  nelle impostazioni _non_ è "Testo semplice");
+- **Visualizza anteprima** apre un'anteprima del post (solo se la modalità di markup attiva _non_ è
+  "Testo semplice");
 - **Aggiungi spoiler**/**Rimuovi spoiler** per aggiungere o rimuovere lo spoiler del post;
 - **Aggiungi titolo**/**Rimuovi titolo** per aggiungere o rimuovere il titolo del post (solo su
   Friendica);
-- **Aggiungi immagine (galleria)** aggiunge un'immagine a partire da un album della galleria
-  fotografica (solo su Friendica);
-- **Inserisci lista** aggiunge un elenco puntato;
+- **Aggiungi sondaggio**/**Rimuovi sondaggio** per allegare o rimuovere un sondaggio con opzioni
+  personalizzate, scelta multipla e data di scadenza (su Mastodon e derivati, quando non sono
+  presenti allegati o un post citato);
+- **Inserisci lista** aggiunge un elenco puntato (solo in modalità di testo formattato);
 - **Cambia tipo markup** permette di cambiare la sintassi di markup utilizzata per il testo
-  formattato nel post corrente.
+  formattato nel post corrente;
+- **Politica di citazione** sovrascrive chi può citare questo post (`Tutti`, `Seguaci` o `Nessuno`,
+  sui backend compatibili quando non si salva come bozza).
 
 Sotto alla barra è presente un'intestazione che visualizza:
 
 - l'indicazione dell'utente corrente (che sarà l'autore del post);
-- la visibilità del post (Pubblica, Non in lista, Solo seguaci, Solo menzioni o una cerchia
-  Friendica);
+- la visibilità del post (Pubblica, Non in lista, Solo seguaci, Solo menzioni, visibilità
+  solo-locale su istanze compatibili oppure una cerchia Friendica);
 - la data e l'orario di schedulazione (per i post schedulati);
 - il numero di caratteri attuale/numero di caratteri massimo consentito in base alle impostazioni
   dell'istanza.
 
-Al di sotto dell'intestazione è presente il campo di testo principale per il testo del post. Nella
-parte inferiore della schermata, solo se l'opzione "Markup per la composizione" nelle impostazioni
-_non_ è"Testo semplice", viene mostrata una barra degli strumenti di formattazione con i seguenti
-pulsanti:
+Al di sotto dell'intestazione sono presenti il campo di testo principale per il corpo del post (con
+suggerimenti di completamento automatico digitando menzioni `@` o hashtag `#`), un interruttore per
+contrassegnare il contenuto come sensibile (**NSFW**) e gli eventuali allegati multimediali (con
+testo alternativo modificabile), l'editor del sondaggio o l'anteprima del post citato. Prima della
+pubblicazione, Raccoon può anche avvisarti se manca il testo alternativo su un allegato o se una
+risposta ha visibilità più ampia rispetto al post a cui risponde.
 
-- **Aggiungi immagine** per aggiungere un'immagine dal rullino foto del dispositivo come allegato;
-- **Inserisci immagine nel testo** per aggiungere un'immagine dal rullino foto del dispositivo
-  all'interno del testo del post (solo su Friendica);
-- **Aggiungi link** per aggiungere un collegamento ipertestuale;
-- **Grassetto** per inserire del testo in grassetto;
-- **Corsivo** per inserire del testo in corsivo;
-- **Sottolineato** per inserire del testo sottolineato;
-- **Barrato** per inserire del testo sbarrato;
-- **Larghezza fissa** per inserire del testo con carattere a larghezza fissa;
-- **Procedi** pulsate per procedere all'invio del post che può presentare:
+Nella parte inferiore della schermata è presente una barra degli strumenti con:
+
+- **Aggiungi immagine** per aggiungere un'immagine dal dispositivo come allegato (disabilitato
+  quando è presente un sondaggio o una citazione non compatibile con allegati);
+- **Inserisci immagine nel testo** per aggiungere un'immagine dal dispositivo all'interno del testo
+  del post (solo su Friendica);
+- pulsanti di formattazione (mostrati solo se la modalità di markup _non_ è "Testo semplice"):
+  - **Aggiungi link** per aggiungere un collegamento ipertestuale;
+  - **Grassetto** per inserire del testo in grassetto;
+  - **Corsivo** per inserire del testo in corsivo;
+  - **Sottolineato** per inserire del testo sottolineato;
+  - **Barrato** per inserire del testo sbarrato;
+  - **Larghezza fissa** per inserire del testo con carattere a larghezza fissa;
+- **Procedi** pulsante per procedere all'invio del post che può presentare:
   - un'icona Invia per la pubblicazione immediata;
   - un'icona Salva per il salvataggio in bozze;
   - un'icona Orologio per i post schedulati.
@@ -883,9 +962,9 @@ condivisi con te suddivisi per mese con, per ciascuna voce:
 - (opzionale) data di fine;
 - (opzionale) posizione.
 
-È possibile esportare ogni eventi nel calendario del tuo dispositivo mobile e, facendo tap
+È possibile esportare ogni evento nel calendario del tuo dispositivo e, facendo tap
 sugli elementi della lista, accedere alla schermata di dettaglio in cui verranno visualizzati
-maggiori dettagli(ad es. una descrizione più estesa).
+maggiori dettagli (ad es. una descrizione più estesa).
 
 <div style="text-align: center;">
   <img width="310" alt="calendar event list screen" src="../images/calendar_list.png" />
@@ -908,26 +987,27 @@ Ogni volta che viene fatto un refresh della pagina, gli elementi non letti verra
 come letti.
 
 Puoi fare tap su una delle reazioni esistenti per incrementare il contatore di 1, oppure puoi
-utilizzare il pulsante "+" per aggiungere una nuova reazione. Se fai una seconda volta tap sulla
-tua reazione, questa verrà rimossa e di conseguenza il contatore verrà decrementato di 1.
+utilizzare il pulsante "+" per aggiungere una nuova reazione (quando le reazioni sono abilitate per
+l'annuncio). Se fai una seconda volta tap sulla tua reazione, questa verrà rimossa e di conseguenza
+il contatore verrà decrementato di 1.
 
 <div style="text-align: center;">
-  <img width="310" alt="calendar event list screen" src="../images/announcements.png" />
+  <img width="310" alt="announcements screen" src="../images/announcements.png" />
 </div>
 
 ## Scorciatoie
 
 Questa schermata presenta una lista delle scorciatoie verso istanze esterne che sono state aggiunte
-dal menu a tendina dei post. Utilizzando il pulsante "⋮" è possibile rimuovere gli elementi dalla
-lista.
+dal menu a tendina dei post o dei profili utente. Utilizzando il pulsante "⋮" è possibile rimuovere
+gli elementi dalla lista.
 
 Facendo tap su ognuno di essi, verrà invece visualizzata la timeline dell'istanza corrispondente. La
 schermata è in tutto e per tutto simile a una normale [timeline](#timeline) ma, ogni qualvolta
 si effettua un'interazione (ad es. aggiungere ai preferiti o ai segnalibri), il post viene
 "convertito" nel riferimento corrispondente sull'istanza attuale e l'azione ha effetto su
-quest'ultimo (ragion per cui le operazioni potrebbero richiere un po' più di tempo).
+quest'ultimo (ragion per cui le operazioni potrebbero richiedere un po' più di tempo).
 
 <div style="text-align: center;">
-  <img width="310" alt="calendar event list screen" src="../images/shortcut_list.png" />
-  <img width="310" alt="event detail screen" src="../images/shortcut_detail.png" />
+  <img width="310" alt="shortcut list screen" src="../images/shortcut_list.png" />
+  <img width="310" alt="shortcut timeline screen" src="../images/shortcut_detail.png" />
 </div>
