@@ -1,5 +1,7 @@
 # Raccoon for Friendica
 
+![Raccoon for Mastodon & Friendica](assets/cover.png)
+
 ## Overview
 
 Raccoon is a multiplatform client for [Friendica](https://friendi.ca){ target=_blank } and
