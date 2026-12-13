@@ -8,10 +8,10 @@
 </div>
 
 <div align="center">
-  <img alt="application icon" src="https://github.com/LiveFastEatTrashRaccoon/RaccoonForFriendica/blob/b679628388ebad9299a06491334c27026d66b86c/androidApp/src/main/res/mipmap-xxxhdpi/ic_launcher.webp" width="180" height="auto" />
+  <img alt="Raccoon for Mastodon & Friendica cover" src="docs/assets/cover.png" width="100%" />
 </div>
 
-# RaccoonForFriendica
+# Raccoon for Mastodon & Friendica
 
 This is a client for the [Friendica](https://friendi.ca) federated social platform powered by
 Kotlin Multiplatform (KMP) and Compose Multiplatform (CMP). The app is also compatible with Mastodon
