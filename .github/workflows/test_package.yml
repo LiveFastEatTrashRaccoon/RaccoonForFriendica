@@ -1,8 +1,6 @@
 name: test-package
 
-on:
-  workflow_dispatch:
-    branches: [ "master" ]
+on: workflow_dispatch
 
 permissions:
   contents: write
