@@ -1,0 +1,5 @@
+- fix: fix Navigation 3 adapter and navigation wiring issues
+- fix: fix drawer header layout with long node names
+- refactor: consolidate localization and app resources
+- chore: update homepage, manual, and cover image
+- chore: update dependencies
