@@ -18,6 +18,7 @@ import com.livefast.eattrash.raccoonforfriendica.domain.content.repository.Notif
 import com.livefast.eattrash.raccoonforfriendica.domain.content.repository.PushNotificationRepository
 import com.livefast.eattrash.raccoonforfriendica.domain.identity.data.AccountModel
 import com.livefast.eattrash.raccoonforfriendica.domain.identity.repository.AccountRepository
+import com.livefast.eattrash.raccoonforfriendica.domain.identity.repository.ApiConfigurationRepository
 import com.livefast.eattrash.raccoonforfriendica.domain.pushnotifications.R
 import com.livefast.eattrash.raccoonforfriendica.domain.pushnotifications.crypto.WebPushCryptoUtil
 import dev.zacsweers.metro.AppScope
@@ -43,6 +44,8 @@ class DefaultPushNotificationManager(
     private val nodeInfoRepository: NodeInfoRepository,
     private val accountRepository: AccountRepository,
     private val notificationRepository: NotificationRepository,
+    private val apiConfigurationRepository: ApiConfigurationRepository,
+    private val inboxManager: InboxManager,
     logFactory: LogFactory,
     private val dispatcher: CoroutineDispatcher = Dispatchers.IO,
 ) : PushNotificationManager {
@@ -232,6 +235,10 @@ class DefaultPushNotificationManager(
         val notificationId = notification.id.hashCode()
         notificationManager.notify(notificationId, granularNotification)
         notificationManager.notify(SUMMARY_NOTIFICATION_ID, summaryNotification)
+
+        if (apiConfigurationRepository.isLogged.value) {
+            inboxManager.refreshUnreadCount()
+        }
     }
 
     private suspend fun getSelectedDistributor(): String? = withContext(dispatcher) {
