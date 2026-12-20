@@ -10,12 +10,13 @@ compatible version of Android Studio or IntelliJ IDEA.
 You can have a look [here](https://kotlinlang.org/docs/multiplatform-compatibility-guide.html)
 for the compatibility between the Kotlin Multiplatform plugin, Kotlin, Gradle and AGP.
 
-In order for Gradle to build, you will need to have a JDK installed on your local machine,
-if you are using stock Android Studio or IJ, you could have a look in the Settings dialog under the
-section "Build, Execution, Deployment" > "Build Tools" > "Gradle" in the "Gradle JDK" drop-down.
+In order for Gradle to build, you will need to have **JDK 21** installed on your local machine
+(required by the project's JVM toolchain configuration). If you are using stock Android Studio or
+IntelliJ IDEA, you can configure it in the Settings dialog under
+"Build, Execution, Deployment" > "Build Tools" > "Gradle" in the "Gradle JDK" drop-down.
 
-If you want to use a custom JDK (e.g. under Linux you want to try OpenJDK instead), please make
-sure that it has a suitable version, according to
+If you want to use a custom JDK (e.g. OpenJDK or Temurin on Linux), please make sure that it is
+JDK 21 and compatible with the current Gradle version according to
 [this page](https://docs.gradle.org/current/userguide/compatibility.html).
 
 Since building this project requires quite a lot of RAM due to its multi-module structure
