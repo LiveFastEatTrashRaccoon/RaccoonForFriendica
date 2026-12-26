@@ -73,7 +73,6 @@ compose-m3 = { module = "org.jetbrains.compose.material3:material3", version.ref
 compose-m3-adaptive = { module = "org.jetbrains.compose.material3.adaptive:adaptive", version.ref = "compose-m3-adaptive" }
 compose-m3-adaptive-nav3 = { module = "org.jetbrains.compose.material3.adaptive:adaptive-navigation3", version.ref = "compose-m3-adaptive" }
 compose-m3-wsc = { module = "org.jetbrains.compose.material3:material3-window-size-class", version.ref = "compose-m3" }
-compose-material = { module = "org.jetbrains.compose.material:material", version.ref = "compose-plugin" }
 compose-multiplatform-media-player = { module = "network.chaintech:compose-multiplatform-media-player", version.ref = "compose-multiplatform-media-player" }
 compose-navigationevent = { module = "org.jetbrains.androidx.navigationevent:navigationevent-compose", version.ref = "compose-navigationevent" }
 compose-runtime = { module = "org.jetbrains.compose.runtime:runtime", version.ref = "compose-plugin" }
